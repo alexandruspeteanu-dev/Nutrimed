@@ -127,3 +127,7 @@ header h1{display:flex;align-items:center}
 .wz-lang button{font-size:13px;padding:8px 14px;min-height:40px}
 .langsw button[aria-pressed="true"],.wz-lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .wz-lang{margin:4px 0 6px}
+/* Scalare pe telefoane mici */
+body{overflow-x:clip}
+@media (max-width:420px){.hdr-r .tag{display:none}.hdr-r{flex-shrink:0}}
+.wz-hero svg,.wz-art svg{max-width:100%}

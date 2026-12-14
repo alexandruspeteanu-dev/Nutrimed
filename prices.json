@@ -1,0 +1,265 @@
+{
+ "date": "2026-12-14",
+ "source": "Lista zilnică de prețuri Lidl România",
+ "items": {
+  "ovaz": {
+   "p": 4.98,
+   "src": "l",
+   "lbl": "Crownfield Fulgi de ovaz integral 500g",
+   "pack": 500
+  },
+  "lapte": {
+   "p": 5.29,
+   "src": "l",
+   "lbl": "Pilos Lapte de consum 3,5% ESL 1l",
+   "pack": 1000
+  },
+  "laptev": {
+   "p": 5.95,
+   "src": "l",
+   "lbl": "Vemondo Bautura Bio Soia 1l",
+   "pack": 1000
+  },
+  "banana": {
+   "p": 6.99,
+   "src": "l",
+   "lbl": "Banane"
+  },
+  "mar": {
+   "p": 4.99,
+   "src": "l",
+   "lbl": "Mere Golden kg"
+  },
+  "kiwi": {
+   "p": 8.99,
+   "src": "l",
+   "lbl": "Kiwi caserola 1kg",
+   "pack": 1000
+  },
+  "portocale": {
+   "p": 4.29,
+   "src": "c",
+   "lbl": "Portocale"
+  },
+  "avocado": {
+   "p": 3.99,
+   "src": "c",
+   "lbl": "Avocado buc 1buc",
+   "pack": 1
+  },
+  "oua": {
+   "p": 1.1,
+   "src": "l",
+   "lbl": "10 Oua M Sol 10buc",
+   "pack": 10
+  },
+  "paine": {
+   "p": 8.56,
+   "src": "l",
+   "lbl": "Tastino Paine cu maia 20% 700g",
+   "pack": 700
+  },
+  "paineint": {
+   "p": 13.32,
+   "src": "l",
+   "lbl": "Tastino Paine feliata integr.multicereale 600g",
+   "pack": 600
+  },
+  "telemea": {
+   "p": 34.98,
+   "src": "l",
+   "lbl": "Pilos Telemea de vaca 40% 400g",
+   "pack": 400
+  },
+  "branzavaci": {
+   "p": 32.45,
+   "src": "l",
+   "lbl": "Milbona Branza de vaci proteica 200g",
+   "pack": 200
+  },
+  "iaurtg": {
+   "p": 12.07,
+   "src": "l",
+   "lbl": "Pilos Iaurt in stil grecesc 2% 140g",
+   "pack": 140
+  },
+  "smantana": {
+   "p": 11.45,
+   "src": "l",
+   "lbl": "Pilos Smantana 12% 200g 200g",
+   "pack": 200
+  },
+  "rosii": {
+   "p": 12.49,
+   "src": "l",
+   "lbl": "Rosii"
+  },
+  "castraveti": {
+   "p": 9.97,
+   "src": "l",
+   "lbl": "Castraveti Fabio buc 1buc",
+   "pack": 400
+  },
+  "ardei": {
+   "p": 13.99,
+   "src": "l",
+   "lbl": "Ardei gras verde"
+  },
+  "iceberg": {
+   "p": 5.49,
+   "src": "l",
+   "lbl": "Salata Iceberg 1buc",
+   "pack": 1
+  },
+  "ceapa": {
+   "p": 1.79,
+   "src": "c",
+   "lbl": "Ceapa galbena"
+  },
+  "usturoi": {
+   "p": 12.99,
+   "src": "c",
+   "lbl": "Usturoi"
+  },
+  "cartofi": {
+   "p": 1.99,
+   "src": "c",
+   "lbl": "Cartofi albi"
+  },
+  "morcovi": {
+   "p": 2.29,
+   "src": "c",
+   "lbl": "Morcovi"
+  },
+  "varza": {
+   "p": 2.49,
+   "src": "l",
+   "lbl": "Varza alba"
+  },
+  "dovlecei": {
+   "p": 12.99,
+   "src": "l",
+   "lbl": "Dovlecei"
+  },
+  "spanac": {
+   "p": 9.98,
+   "src": "l",
+   "lbl": "Chira Spanac 450g",
+   "pack": 450
+  },
+  "ciuperci": {
+   "p": 13.98,
+   "src": "l",
+   "lbl": "Ciuperci Champignon albe 500g",
+   "pack": 500
+  },
+  "paste": {
+   "p": 7.58,
+   "src": "l",
+   "lbl": "Combino Fusilli grau dur 500g",
+   "pack": 500
+  },
+  "pastefg": {
+   "p": 9.98,
+   "src": "l",
+   "lbl": "Combino Paste fara gluten sort. 3 500g",
+   "pack": 500
+  },
+  "malai": {
+   "p": 1.99,
+   "src": "l",
+   "lbl": "Belbake Malai, 1-KG 1kg",
+   "pack": 1000
+  },
+  "fasole": {
+   "p": 14.96,
+   "src": "l",
+   "lbl": "Freshona Fasole alba, bob lung ATG 240g 425ml",
+   "pack": 240
+  },
+  "linte": {
+   "p": 10.59,
+   "src": "l",
+   "lbl": "Campo Largo Linte verde 1kg",
+   "pack": 1000
+  },
+  "nut": {
+   "p": 12.46,
+   "src": "l",
+   "lbl": "Freshona Naut (ATG 240g) 425 ml",
+   "pack": 240
+  },
+  "pui": {
+   "p": 26.9,
+   "src": "c",
+   "lbl": "Piept de pui dezosat fara piele"
+  },
+  "pulpe": {
+   "p": 11.5,
+   "src": "l",
+   "lbl": "Pulpe de pui intregi"
+  },
+  "tocata": {
+   "p": 19.9,
+   "src": "c",
+   "lbl": "Carne tocata porc 15% grasime 500g",
+   "pack": 500
+  },
+  "peste": {
+   "p": 32.9,
+   "src": "c",
+   "lbl": "FRESH FISH TODAY Pastrav curcubeu proaspat eviscerat"
+  },
+  "ton": {
+   "p": 60.69,
+   "src": "l",
+   "lbl": "Nixe MSC Ton bucati suc propriu ATG 102g 145g",
+   "pack": 102
+  },
+  "ulei": {
+   "p": 7.99,
+   "src": "l",
+   "lbl": "Vita D'or Ulei de rapita 1l",
+   "pack": 1000
+  },
+  "passata": {
+   "p": 11.1,
+   "src": "l",
+   "lbl": "Baresa Pasta de tomate 24 Brix 720g",
+   "pack": 720
+  },
+  "tofu": {
+   "p": 27.72,
+   "src": "l",
+   "lbl": "Vemondo Bio Tofu natur/afumat 180g",
+   "pack": 180
+  },
+  "nuci": {
+   "p": 64.95,
+   "src": "l",
+   "lbl": "Alesto Selection PM_Miez de nuca 200g",
+   "pack": 200
+  },
+  "varzam": {
+   "p": 4.99,
+   "src": "l",
+   "lbl": "Varza murata"
+  },
+  "spata": {
+   "p": 12.9,
+   "src": "c",
+   "lbl": "Pulpa porc fara os"
+  },
+  "clementine": {
+   "p": 6.51,
+   "src": "c",
+   "lbl": "Clementine cu frunze"
+  },
+  "kaki": {
+   "p": 9.99,
+   "src": "c",
+   "lbl": "Kaki / Sharon 1kg",
+   "pack": 1000
+  }
+ }
+}

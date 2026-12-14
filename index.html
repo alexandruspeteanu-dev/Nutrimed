@@ -1,4 +1,4 @@
-<title>Nutrimed</title>
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#B4275A"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%276%27 fill=%27%23B4275A%27/%3E%3C/svg%3E"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>Nutrimed</title>
 <meta name="claude:search" content="Nutrimed, planificator de meniu pe buget, în limba română. Un chestionar pas cu pas (obiectiv, calorii și proteine, gusturi, bucătărie, zile, buget) duce la un plan pe zile cu rețete, cost estimat din cataloagele Lidl și listă de cumpărături fără risipă. Tonuri de sfeclă și gutuie, făcut pentru telefon.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap">
@@ -326,7 +326,11 @@ header h1{display:flex;align-items:center}
 .wz-lang button{font-size:13px;padding:8px 14px;min-height:40px}
 .langsw button[aria-pressed="true"],.wz-lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .wz-lang{margin:4px 0 6px}
-</style>
+/* Scalare pe telefoane mici */
+body{overflow-x:clip}
+@media (max-width:420px){.hdr-r .tag{display:none}.hdr-r{flex-shrink:0}}
+.wz-hero svg,.wz-art svg{max-width:100%}
+</style></head><body>
 
 <div class="wrap">
   <header>
@@ -1831,4 +1835,6 @@ buildSettings();syncSettings();refresh();show('plan');save();
 if(!window.__MPB_TEST){wizInit();i18nStart();setLang(LANG);}
 if(window.__MPB_TEST)window.__MPB_TEST={S:S,get plan(){return plan;},set plan(v){plan=v;},locks:locks,generate:generate,lockedMap:lockedMap,shopping:shopping,realCost:realCost,evalPlan:evalPlan,RECIPES:RECIPES,RBY:RBY,ING:ING,PK:PK,targets:targets,setTT:function(){TT=targets();},nutr:nutr,allowed:allowed,renderPick:renderPick,openPick:openPick,choose:choose};
 })();
+
 </script>
+</body></html>

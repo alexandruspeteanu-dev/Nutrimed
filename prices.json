@@ -86,7 +86,7 @@
   "smantana": {
    "p": 11.45,
    "src": "l",
-   "lbl": "Pilos Smantana 12% 200g 200g",
+   "lbl": "Pilos Smantana 12% 200g",
    "pack": 200
   },
   "rosii": {
@@ -260,6 +260,125 @@
    "src": "c",
    "lbl": "Kaki / Sharon 1kg",
    "pack": 1000
+  },
+  "brocoli": {
+   "p": 14.64,
+   "src": "l",
+   "lbl": "Freshona Broccoli 450g",
+   "pack": 450
+  },
+  "conopida": {
+   "p": 11.99,
+   "src": "l",
+   "lbl": "Conopida"
+  },
+  "telina": {
+   "p": 4.99,
+   "src": "l",
+   "lbl": "Telina"
+  },
+  "vinete": {
+   "p": 11.99,
+   "src": "l",
+   "lbl": "Vinete"
+  },
+  "sfecla": {
+   "p": 2.49,
+   "src": "l",
+   "lbl": "Sfecla rosie"
+  },
+  "mazare": {
+   "p": 8.87,
+   "src": "l",
+   "lbl": "Freshona Mazare fina congelata 450g",
+   "pack": 450
+  },
+  "fasolev": {
+   "p": 8.87,
+   "src": "l",
+   "lbl": "Freshona Fasole verde taiata 450g",
+   "pack": 450
+  },
+  "somon": {
+   "p": 87.96,
+   "src": "l",
+   "lbl": "Ocean Sea File somon salbatic MSC 250g",
+   "pack": 250
+  },
+  "macrou": {
+   "p": 41.12,
+   "src": "l",
+   "lbl": "Nixe File macrou in sos tomat 170g",
+   "pack": 170
+  },
+  "cartofid": {
+   "p": 8.99,
+   "src": "l",
+   "lbl": "Cartofi dulci"
+  },
+  "ricotta": {
+   "p": 35.96,
+   "src": "l",
+   "lbl": "Milbona Branza Ricotta 250g",
+   "pack": 250
+  },
+  "iaurtn": {
+   "p": 4.93,
+   "src": "l",
+   "lbl": "Pilos Iaurt natur 0,1% 140g",
+   "pack": 140
+  },
+  "tocpui": {
+   "p": 23.98,
+   "src": "l",
+   "lbl": "Carne tocata de pui 500g",
+   "pack": 500
+  },
+  "chia": {
+   "p": 51.96,
+   "src": "l",
+   "lbl": "Naturiva Chia 250g",
+   "pack": 250
+  },
+  "dovleacs": {
+   "p": 59.9,
+   "src": "l",
+   "lbl": "Alesto Seminte dovleac descojite 100g",
+   "pack": 100
+  },
+  "migdale": {
+   "p": 79.95,
+   "src": "l",
+   "lbl": "Alesto Selection Migdale crude 200g",
+   "pack": 200
+  },
+  "lamaie": {
+   "p": 7.99,
+   "src": "l",
+   "lbl": "Lamai"
+  },
+  "praz": {
+   "p": 15.98,
+   "src": "l",
+   "lbl": "Praz 500g",
+   "pack": 500
+  },
+  "rucola": {
+   "p": 39.92,
+   "src": "l",
+   "lbl": "Rucola 125g",
+   "pack": 125
+  },
+  "pere": {
+   "p": 5.99,
+   "src": "l",
+   "lbl": "Pere Santa Maria"
+  },
+  "capsuni": {
+   "p": 18.65,
+   "src": "l",
+   "lbl": "Capsuni congelate 750g",
+   "pack": 750
   }
  }
 }

@@ -1,0 +1,104 @@
+/* Conturi (Supabase). Se activează când config.js conține adresa și cheia publică. */
+var ACCT={user:null,sb:null,timer:0,pulling:false,tab:'in',msg:'',cloud:null,ts:''};
+function acctCfg(){var c=window.NUTRIMED_CONFIG||{};return c.supabaseUrl&&c.supabaseKey?c:null;}
+function acctInit(){
+  var c=acctCfg();if(!c){acctBtn();return;}
+  var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+  s.onload=function(){
+    try{ACCT.sb=window.supabase.createClient(c.supabaseUrl,c.supabaseKey);}catch(e){return;}
+    ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;acctBtn();if(ACCT.user)acctSync();});
+    ACCT.sb.auth.onAuthStateChange(function(ev,ses){var u=ses?ses.user:null;var was=ACCT.user&&ACCT.user.id;ACCT.user=u;acctBtn();if(u&&u.id!==was)acctSync();});
+  };
+  document.head.appendChild(s);acctBtn();
+}
+function acctBtn(){
+  var b=document.querySelector('[data-x="acct"]');if(!b)return;
+  b.textContent=ACCT.user?'Cont ✓':'Cont';b.setAttribute('aria-label',ACCT.user?'Contul tău, conectat':'Cont');
+}
+function acctPayload(){return {S:S,plan:plan,locks:locks,sig:sig,checked:checked};}
+function acctPush(){
+  if(!ACCT.user||!ACCT.sb||ACCT.pulling||ACCT.cloud)return;
+  clearTimeout(ACCT.timer);
+  ACCT.timer=setTimeout(function(){acctSave();},1800);
+}
+function acctSave(){
+  if(!ACCT.user||!ACCT.sb)return Promise.resolve();
+  return ACCT.sb.from('profiles').upsert({id:ACCT.user.id,data:acctPayload(),updated_at:new Date().toISOString()}).then(function(r){
+    if(!r.error){var d=new Date();ACCT.ts=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+    else ACCT.msg='Nu am putut salva în cont. Încearcă din nou.';
+    acctRender();
+  });
+}
+function acctSync(){
+  ACCT.sb.from('profiles').select('data,updated_at').eq('id',ACCT.user.id).maybeSingle().then(function(r){
+    if(r.error){ACCT.msg='Nu am putut citi contul. Verifică tabelul „profiles” din baza de date.';acctRender();return;}
+    if(!r.data||!r.data.data){acctSave();return;}
+    var local=false;try{local=!!localStorage.getItem(KEY)&&S.onb;}catch(e){}
+    if(!local){acctApply(r.data.data);return;}
+    ACCT.cloud=r.data.data;ACCT.msg='';acctOpen();
+  });
+}
+function acctApply(d){
+  ACCT.pulling=true;ACCT.cloud=null;
+  try{
+    localStorage.setItem(KEY,JSON.stringify(d));plan=null;locks={};checked={};
+    load();applyStore();TT=targets();
+    if(!plan){plan=generate(lockedMap());sig=curSig();}
+    buildSettings();syncSettings();refresh();
+    localStorage.setItem(KEY,JSON.stringify(acctPayload()));
+  }catch(e){}
+  ACCT.pulling=false;ACCT.msg='Datele din cont au fost încărcate.';acctRender();
+}
+function acctErr(m){
+  var t={'Invalid login credentials':'Email sau parolă greșite.','User already registered':'Există deja un cont cu acest email.','Email not confirmed':'Confirmă mai întâi emailul din mesajul primit.'};
+  return t[m]||(/password/i.test(m)?'Parola trebuie să aibă cel puțin 6 caractere.':'Nu a mers: '+m);
+}
+function acctOpen(){
+  var m=el('acct');if(!m){m=document.createElement('div');m.id='acct';m.className='sheet';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Cont');document.body.appendChild(m);}
+  m.hidden=false;acctRender();
+}
+function acctClose(){var m=el('acct');if(m)m.hidden=true;}
+function acctRender(){
+  var m=el('acct');if(!m||m.hidden)return;
+  var h='<div class="sh-back" data-x="acctx"></div><div class="sh-box acct-box"><div class="sh-head"><h3>Cont</h3><button type="button" class="x" data-x="acctx" aria-label="Închide">×</button></div>';
+  if(!acctCfg()){
+    h+='<p>Conturile nu sunt active încă. Pentru a le porni, aplicația are nevoie de o bază de date conectată (instrucțiunile sunt în fișierul README din proiect).</p><p class="hint">Până atunci, planul tău rămâne salvat în acest telefon.</p>';
+  }else if(ACCT.cloud){
+    h+='<p>Ai deja date salvate în cont, dar și în acest telefon. Pe care le păstrezi?</p><div class="acts"><button type="button" class="btn" data-x="acctcloud">Folosesc datele din cont</button><button type="button" class="btn ghost" data-x="acctlocal">Păstrez datele din telefon</button></div>';
+  }else if(ACCT.user){
+    h+='<p><b>'+ACCT.user.email+'</b></p><p class="hint">Preferințele și planul se salvează automat în cont'+(ACCT.ts?' (ultima salvare la '+ACCT.ts+')':'')+'. Le vezi și pe alt telefon, după ce te conectezi.</p>'+(ACCT.msg?'<p class="hint">'+ACCT.msg+'</p>':'')+'<div class="acts"><button type="button" class="btn" data-x="acctsave">Salvează acum</button><button type="button" class="btn ghost" data-x="acctpull">Încarcă din cont</button><button type="button" class="btn ghost" data-x="acctout">Ieși</button></div><p class="hint">Contul păstrează și afecțiunile alese, care sunt date despre sănătate. Le poți șterge oricând.</p><button type="button" class="lnk" data-x="acctdel">Șterge datele din cont</button>';
+  }else{
+    var up=ACCT.tab==='up';
+    h+='<div class="wz-seg"><button type="button" class="chip" data-x="accttab" data-v="in" aria-pressed="'+!up+'">Intră</button><button type="button" class="chip" data-x="accttab" data-v="up" aria-pressed="'+up+'">Creează cont</button></div>'+
+     '<label class="lbl2">Email<input id="ac-mail" type="email" autocomplete="email" inputmode="email"></label><label class="lbl2">Parolă<input id="ac-pass" type="password" autocomplete="'+(up?'new-password':'current-password')+'" minlength="6"></label>'+
+     (up?'<label class="cons"><input id="ac-ok" type="checkbox"> Sunt de acord să se salveze în cont preferințele mele alimentare, inclusiv afecțiunile pe care le aleg (date despre sănătate), ca să le văd pe orice telefon.</label>':'')+
+     (ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+'<div class="acts"><button type="button" class="btn" data-x="acctgo">'+(up?'Creează cont':'Intră')+'</button></div>'+(up?'':'<button type="button" class="lnk" data-x="acctreset">Am uitat parola</button>');
+  }
+  m.innerHTML=h+'</div>';
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-x]');if(!t)return;var a=t.dataset.x;
+  if(a==='acct'){ACCT.msg='';acctOpen();}
+  else if(a==='acctx'){acctClose();}
+  else if(a==='accttab'){ACCT.tab=t.dataset.v;ACCT.msg='';acctRender();}
+  else if(a==='acctgo'&&ACCT.sb){
+    var em=el('ac-mail').value.trim(),pw=el('ac-pass').value,up=ACCT.tab==='up';
+    if(!em||pw.length<6){ACCT.msg='Scrie emailul și o parolă de cel puțin 6 caractere.';acctRender();return;}
+    if(up&&!el('ac-ok').checked){ACCT.msg='Bifează acordul ca să creezi contul.';acctRender();return;}
+    ACCT.msg='Se verifică…';acctRender();
+    var pr=up?ACCT.sb.auth.signUp({email:em,password:pw}):ACCT.sb.auth.signInWithPassword({email:em,password:pw});
+    pr.then(function(r){
+      if(r.error){ACCT.msg=acctErr(r.error.message);}
+      else if(up&&!r.data.session){ACCT.msg='Ți-am trimis un email de confirmare. După ce apeși linkul din el, revino și intră.';ACCT.tab='in';}
+      else ACCT.msg='';
+      acctRender();
+    });
+  }
+  else if(a==='acctreset'&&ACCT.sb){var em2=el('ac-mail').value.trim();if(!em2){ACCT.msg='Scrie emailul, apoi apasă din nou.';acctRender();return;}ACCT.sb.auth.resetPasswordForEmail(em2).then(function(){ACCT.msg='Dacă există un cont cu acest email, ai primit un mesaj pentru parolă nouă.';acctRender();});}
+  else if(a==='acctout'&&ACCT.sb){ACCT.sb.auth.signOut().then(function(){ACCT.user=null;ACCT.msg='';acctBtn();acctRender();});}
+  else if(a==='acctsave'){acctSave();}
+  else if(a==='acctpull'&&ACCT.sb){ACCT.sb.from('profiles').select('data').eq('id',ACCT.user.id).maybeSingle().then(function(r){if(r.data&&r.data.data)acctApply(r.data.data);else{ACCT.msg='Nu există încă date în cont.';acctRender();}});}
+  else if(a==='acctcloud'){acctApply(ACCT.cloud);}
+  else if(a==='acctlocal'){ACCT.cloud=null;acctSave();acctClose();}
+  else if(a==='acctdel'&&ACCT.sb){ACCT.sb.from('profiles').delete().eq('id',ACCT.user.id).then(function(){ACCT.msg='Datele din cont au fost șterse.';acctRender();});}
+});

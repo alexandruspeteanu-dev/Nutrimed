@@ -1,0 +1,33 @@
+/* Magazine, prețuri reale Lidl (prices.json) și estimări pentru celelalte lanțuri */
+var STORES=[['lidl','Lidl',1],['kaufland','Kaufland',1.02],['penny','Penny',1.04],['auchan','Auchan',1.05],['carrefour','Carrefour',1.08],['profi','Profi',1.1],['mega','Mega Image',1.15],['altul','Alt magazin',1.1]];
+var PRICES=null;
+function storeName(){return STORES.filter(function(x){return x[0]===S.store;})[0][1];}
+function storeF(){return STORES.filter(function(x){return x[0]===S.store;})[0][2];}
+function priceDate(){var m=((PRICES&&PRICES.date)||'').split('-');return m.length===3?m[2]+'.'+m[1]+'.'+m[0]:'';}
+function clockSvg(){return '<svg class="clk" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';}
+function applyPrices(P){
+  if(!P||!P.items)return;
+  PRICES=P;
+  Object.keys(ING).forEach(function(id){var g=ING[id];if(g.p0===undefined){g.p0=g.p;g.s0=g.src;}});
+  Object.keys(P.items).forEach(function(id){
+    var g=ING[id],it=P.items[id];if(!g||!(it.p>0))return;
+    g.p0=it.p;g.s0=it.src==='c'?'c':'l';g.lbl=it.lbl;
+    if(it.src!=='c'){g.plus=false;g.thu=false;}
+    if(it.pack>0&&PK[id])PK[id][0]=it.pack;
+  });
+}
+function applyStore(){
+  var f=storeF();
+  Object.keys(ING).forEach(function(id){
+    var g=ING[id];if(g.p0===undefined){g.p0=g.p;g.s0=g.src;}
+    if(S.store==='lidl'){g.p=g.p0;g.src=g.s0;}
+    else{g.p=Math.round(g.p0*f*100)/100;g.src='x';}
+  });
+}
+function loadRemotePrices(){
+  try{
+    fetch('prices.json?'+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(P){
+      if(P&&P.items&&P.date&&(!PRICES||P.date>PRICES.date)){applyPrices(P);applyStore();NC={};refresh();}
+    }).catch(function(){});
+  }catch(e){}
+}

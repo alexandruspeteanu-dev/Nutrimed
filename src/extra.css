@@ -2,3 +2,26 @@
 body{overflow-x:clip}
 @media (max-width:420px){.hdr-r .tag{display:none}.hdr-r{flex-shrink:0}}
 .wz-hero svg,.wz-art svg{max-width:100%}
+/* v6: timp de gătire, poze, afecțiuni, căutare, cont */
+.tmin{display:inline-flex;align-items:center;gap:4px;margin-right:8px;color:var(--muted);font-weight:600}
+.clk{flex:none}
+.tmeta{display:flex;align-items:center;gap:6px;margin:6px 0 4px;color:var(--ink)}
+.tmeta .clk{color:var(--accent)}
+.art{position:relative}
+.phimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--chip)}
+.hbanner{margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--chip);border:1px solid var(--line)}
+.hbanner p{margin:6px 0 0}
+.hcrow{display:flex;flex-wrap:wrap;gap:6px}
+.fs{margin:8px 0 10px}
+.fs .wz-find{width:100%;box-sizing:border-box}
+.fres{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:6px;background:var(--surface)}
+.fres .fr{display:flex;justify-content:space-between;gap:10px;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:12px 14px;font:500 15px var(--body);min-height:44px;cursor:pointer}
+.fres .fr:last-child{border-bottom:0}
+.fres .fr i{font-style:normal;color:var(--muted);font-size:13px}
+.fchips{margin-top:8px}
+.acctbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;min-height:34px;padding:0 12px;font:600 13px var(--body);cursor:pointer}
+.acct-box{gap:12px}
+.acct-box .lbl2{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.acct-box input[type=email],.acct-box input[type=password]{min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:0 14px;font:16px var(--body)}
+.cons{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted)}
+.cons input{margin-top:3px}

@@ -12,7 +12,8 @@ for ln in txt.splitlines():
 by={}
 for r in rows: by.setdefault(r[0],r)
 # unitati si preturi din catalog (cele din aplicatie, pentru comparatie): citite din src/new_block.js
-nb=open(os.path.join(here,'..','src','new_block.js'),encoding='utf-8').read()
+sd=os.path.join(here,'src') if os.path.isdir(os.path.join(here,'src')) else os.path.join(here,'..','src')
+nb=open(os.path.join(sd,'new_block.js'),encoding='utf-8').read()+open(os.path.join(sd,'ingredients_more.js'),encoding='utf-8').read()
 cur={a:(u,float(p),s) for a,u,p,s in re.findall(r"I\('([a-z0-9]+)','[^']+','([a-z]+)',([\d.]+),'[^']*',[A-Z]+,'([a-z]+)'",nb)}
 out={'date':date,'source':'Lista zilnică de prețuri Lidl România','items':{}}
 for i,(name,pk,app) in M.items():
@@ -23,7 +24,8 @@ for i,(name,pk,app) in M.items():
     price=round(price,2)
     src='l'
     if sc.startswith('c') and pc<price: price,src=pc,'c'      # oferta din catalog e mai mică
-    d={'p':price,'src':src,'lbl':r[0].lstrip('- ').strip()+(' '+r[1] if r[1] not in('per kg',) else '')}
+    nm=r[0].lstrip('- ').strip()
+    d={'p':price,'src':src,'lbl':nm+(' '+r[1] if r[1] not in('per kg',) and r[1] not in nm else '')}
     if app: d['pack']=app
     out['items'][i]=d
 json.dump(out,open(os.path.join(here,'prices.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)

@@ -1,4 +1,4 @@
-<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#B4275A"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%276%27 fill=%27%23B4275A%27/%3E%3C/svg%3E"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>Nutrimed</title>
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#B4275A"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%276%27 fill=%27%23B4275A%27/%3E%3C/svg%3E"><script src="config.js"></script><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>Nutrimed</title>
 <meta name="claude:search" content="Nutrimed, planificator de meniu pe buget, în limba română. Un chestionar pas cu pas (obiectiv, calorii și proteine, gusturi, bucătărie, zile, buget) duce la un plan pe zile cu rețete, cost estimat din cataloagele Lidl și listă de cumpărături fără risipă. Tonuri de sfeclă și gutuie, făcut pentru telefon.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap">
@@ -330,12 +330,35 @@ header h1{display:flex;align-items:center}
 body{overflow-x:clip}
 @media (max-width:420px){.hdr-r .tag{display:none}.hdr-r{flex-shrink:0}}
 .wz-hero svg,.wz-art svg{max-width:100%}
+/* v6: timp de gătire, poze, afecțiuni, căutare, cont */
+.tmin{display:inline-flex;align-items:center;gap:4px;margin-right:8px;color:var(--muted);font-weight:600}
+.clk{flex:none}
+.tmeta{display:flex;align-items:center;gap:6px;margin:6px 0 4px;color:var(--ink)}
+.tmeta .clk{color:var(--accent)}
+.art{position:relative}
+.phimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--chip)}
+.hbanner{margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--chip);border:1px solid var(--line)}
+.hbanner p{margin:6px 0 0}
+.hcrow{display:flex;flex-wrap:wrap;gap:6px}
+.fs{margin:8px 0 10px}
+.fs .wz-find{width:100%;box-sizing:border-box}
+.fres{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:6px;background:var(--surface)}
+.fres .fr{display:flex;justify-content:space-between;gap:10px;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:12px 14px;font:500 15px var(--body);min-height:44px;cursor:pointer}
+.fres .fr:last-child{border-bottom:0}
+.fres .fr i{font-style:normal;color:var(--muted);font-size:13px}
+.fchips{margin-top:8px}
+.acctbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;min-height:34px;padding:0 12px;font:600 13px var(--body);cursor:pointer}
+.acct-box{gap:12px}
+.acct-box .lbl2{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.acct-box input[type=email],.acct-box input[type=password]{min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:0 14px;font:16px var(--body)}
+.cons{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted)}
+.cons input{margin-top:3px}
 </style></head><body>
 
 <div class="wrap">
   <header>
     <h1><svg class="lg" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><use href="#lg"/></svg>Nutrimed</h1>
-    <span class="hdr-r"><span class="langsw" role="group" aria-label="Limba"><button type="button" data-l="ro" aria-pressed="true">RO</button><button type="button" data-l="pt" aria-pressed="false">PT</button></span><span class="tag">Prototip</span></span>
+    <span class="hdr-r"><button type="button" class="acctbtn" data-x="acct">Cont</button><span class="langsw" role="group" aria-label="Limba"><button type="button" data-l="ro" aria-pressed="true">RO</button><button type="button" data-l="pt" aria-pressed="false">PT</button></span><span class="tag">Prototip</span></span>
   </header>
   <main>
     <section id="v-setari" hidden></section>
@@ -482,6 +505,352 @@ r('puiiaurt','Pui marinat în iaurt cu salată','ld',35,'pulpe:200,iaurtg:40,ust
 r('dovleceiump','Dovlecei umpluți cu carne și orez','l',50,'dovlecei:250,tocata:90,orez:30,ceapa:30,passata:40,ulei:5','Taie dovleceii în două pe lungime și scobește miezul.|Amestecă carnea cu orezul crud, ceapa și miezul tocat; umple dovleceii.|Coace 35 de minute la 190 de grade cu pasta de roșii și puțină apă în tavă.');
 RECIPES.forEach(function(x){RBY[x.id]=x;});
 
+/* Ingrediente noi (prețurile reale vin din prices.json) */
+I('brocoli','Broccoli congelat','g',14.64,'',LF,'e',34,2.8,7);
+I('conopida','Conopidă','g',11.99,'',LF,'e',25,1.9,5);
+I('telina','Țelină (rădăcină)','g',4.99,'',LF,'e',42,1.5,9);
+I('vinete','Vinete','g',11.99,'',LF,'e',25,1,6);
+I('sfecla','Sfeclă roșie','g',2.49,'',LF,'e',43,1.6,10);
+I('mazare','Mazăre congelată','g',8.87,'',LF,'e',77,5,14);
+I('fasolev','Fasole verde congelată','g',8.87,'',LF,'e',31,1.8,7);
+I('somon','Somon (file congelat)','g',87.96,'fish',CP,'e',200,20,0);
+I('macrou','Macrou în sos de roșii (conservă)','g',41.1,'fish',CP,'e',160,15,3);
+I('cartofid','Cartofi dulci','g',8.99,'',LF,'e',86,1.6,20);
+I('ricotta','Ricotta','g',35.96,'dairy',LO,'e',174,11,3);
+I('iaurtn','Iaurt natur slab (0,1%)','g',4.93,'dairy',LO,'e',40,4,5.5);
+I('tocpui','Carne tocată de pui','g',23.98,'meat',CP,'e',150,18,0);
+I('chia','Semințe de chia','g',51.96,'',CM,'e',486,17,42);
+I('dovleacs','Semințe de dovleac','g',59.9,'',CM,'e',559,30,11);
+I('migdale','Migdale','g',79.95,'nuts',CM,'e',579,21,22);
+I('lamaie','Lămâie','g',7.99,'',LF,'e',29,1.1,9);
+I('praz','Praz','g',15.98,'',LF,'e',61,1.5,14);
+I('rucola','Rucola','g',39.92,'',LF,'e',25,2.6,3.7);
+I('pere','Pere','g',5.99,'',LF,'e',57,0.4,15);
+I('capsuni','Căpșuni congelate','g',18.65,'',LF,'e',32,0.7,8);
+var PK_MORE={brocoli:[450,120],conopida:[800,7],telina:[500,21],vinete:[350,7],sfecla:[500,21],mazare:[450,120],fasolev:[450,120],somon:[250,120],macrou:[170,4],cartofid:[500,21],ricotta:[250,5],iaurtn:[140,5],tocpui:[500,2,1],chia:[250,365],dovleacs:[100,180],migdale:[200,180],lamaie:[300,14],praz:[500,14],rucola:[125,4],pere:[300,10],capsuni:[750,180]};
+/* Nutrienți suplimentari la 100 g (la bucată pentru avocado, ouă, iceberg): [sodiu mg, grăsimi saturate g, fibre g, zaharuri g] */
+var NUT={ovaz:[2,1.2,10,1],lapte:[44,2.3,0,4.8],laptev:[40,0.3,0.5,0.5],banana:[1,0.1,2.6,12],mar:[1,0,2.4,10],kiwi:[3,0,3,9],portocale:[0,0,2.4,9],
+avocado:[10,3.2,9,1],oua:[70,1.6,0,0.3],paine:[450,0.3,3,3],paineint:[430,0.4,7,3],telemea:[1300,12,0,1],branzavaci:[300,2,0,3],iaurtg:[45,1.5,0,4],smantana:[35,7,0,3.5],
+rosii:[5,0,1.2,2.6],castraveti:[2,0,0.5,1.7],ardei:[4,0.1,2,4.2],iceberg:[80,0.1,6,6],ceapa:[4,0,1.7,4.2],usturoi:[17,0.1,2.1,1],cartofi:[6,0,2.2,0.8],morcovi:[69,0,2.8,4.7],
+varza:[18,0,2.5,3.2],dovlecei:[8,0.1,1,2.5],spanac:[70,0.1,2.4,0.4],ciuperci:[5,0.1,1,2],orez:[5,0.6,3.5,0.5],paste:[6,0.3,3,3],pastefg:[8,0.4,2,2],malai:[3,0.3,2.5,0.6],
+fasole:[250,0.1,5.5,1],linte:[6,0.4,11,2],nut:[250,0.2,5,3],pui:[70,0.5,0,0],pulpe:[90,1.6,0,0],tocata:[70,6,0,0],peste:[50,1,0,0],ton:[300,0.3,0,0],ulei:[0,7,0,0],
+passata:[60,0.1,3,6],tofu:[10,1,1,0.5],nuci:[2,6,6.7,2.6],varzam:[800,0,2.5,1.5],spata:[70,6,0,0],clementine:[1,0,1.7,9],kaki:[1,0,3.6,13],
+brocoli:[30,0.1,2.6,1.7],conopida:[30,0,2,1.9],telina:[100,0.1,1.8,1.6],vinete:[2,0,3,3.5],sfecla:[78,0,2.8,6.8],mazare:[5,0.1,5,5.7],fasolev:[6,0,3.4,3.3],
+somon:[60,2.5,0,0],macrou:[400,3,0,2],cartofid:[55,0,3,4.2],ricotta:[84,5,0,0.3],iaurtn:[50,0.1,0,5.5],tocpui:[70,2.5,0,0],chia:[16,3.3,34,0],dovleacs:[9,8.7,6,1.4],
+migdale:[1,3.8,12.5,4.4],lamaie:[2,0,2.8,2.5],praz:[20,0,1.8,3.9],rucola:[27,0.1,1.6,2.1],pere:[1,0,3.1,9.8],capsuni:[1,0,2,4.9]};
+
+r('chiaiaurt','Budincă de chia cu iaurt, ricotta și căpșuni','b',10,'iaurtn:200,chia:20,ricotta:60,capsuni:80,migdale:10','Amestecă iaurtul cu semințele de chia și ricotta.|Lasă la frigider minimum 30 de minute (sau peste noapte), până se îngroașă.|Dezgheață căpșunile 5 minute și pune-le deasupra.|Presară migdalele tocate.');
+r('ovazricotta','Terci de ovăz cu ricotta, pere și semințe de dovleac','b',12,'ovaz:40,laptev:200,ricotta:60,pere:100,dovleacs:15','Fierbe ovăzul în laptele vegetal 5 minute, amestecând.|Ia oala de pe foc și adaugă ricotta.|Taie para cubulețe și pune-o deasupra.|Presară semințele de dovleac.');
+r('omlbrocoli','Omletă cu broccoli și ricotta','bd',15,'oua:2,brocoli:100,ricotta:40,ulei:5','Fierbe broccoli în oală 4 minute, scurge-l și toacă-l mărunt.|Bate ouăle cu ricotta.|Încinge uleiul în tigaie, adaugă broccoli și ouăle.|Gătește la foc mic 4-5 minute, întorcând omleta o dată.');
+r('ouarucola','Ouă fierte cu avocado și rucola','b',12,'oua:2,avocado:0.5,rucola:40,lamaie:20,ricotta:40,chia:5','Fierbe ouăle 8 minute în oală, apoi răcește-le și curăță-le.|Taie avocado și ouăle felii.|Așază-le peste rucola și adaugă ricotta sfărâmată.|Stropește cu zeamă de lămâie, sare și piper.');
+r('bvcapsuni','Brânză de vaci cu căpșuni, chia și migdale','b',5,'branzavaci:200,capsuni:100,chia:15,migdale:10','Lasă căpșunile 5 minute la temperatura camerei, să se dezghețe.|Amestecă brânza de vaci cu semințele de chia.|Adaugă căpșunile și migdalele tocate.');
+r('iaurtseminte','Iaurt natur cu ovăz, pere și semințe de dovleac','b',5,'iaurtn:300,ovaz:30,pere:100,dovleacs:15','Pune iaurtul într-un pahar sau bol.|Adaugă ovăzul și lasă 5 minute să se înmoaie.|Taie para cubulețe și adaug-o împreună cu semințele de dovleac.');
+r('clatiteric','Clătite de ovăz cu ricotta și căpșuni','b',15,'ovaz:40,oua:1,ricotta:80,capsuni:80,ulei:3','Mixează în blender ovăzul cu oul și jumătate din ricotta.|Încinge uleiul în tigaie și coace trei clătite mici, câte 2 minute pe fiecare parte.|Încălzește căpșunile 3 minute în oală.|Servește clătitele cu restul de ricotta și căpșunile.');
+r('tofubroc','Tofu scramble cu broccoli și spanac','b',15,'tofu:150,brocoli:100,spanac:60,ceapa:30,dovleacs:15,ulei:5','Fierbe broccoli 4 minute în oală și toacă-l.|Călește ceapa în ulei 3 minute în tigaie.|Adaugă tofu sfărâmat, broccoli și spanacul dezghețat, cu sare, piper și boia.|Gătește 6-7 minute, apoi presară semințele de dovleac.');
+r('ovazchia','Terci de ovăz cu chia, pere și semințe de dovleac','b',10,'ovaz:50,laptev:250,chia:15,pere:100,dovleacs:10','Fierbe ovăzul în laptele vegetal 5 minute, amestecând.|Adaugă semințele de chia și lasă 3 minute.|Taie para cubulețe și pune-o deasupra.|Presară semințele de dovleac.');
+r('ouaspanric','Ouă coapte cu spanac și ricotta','bd',25,'oua:2,spanac:100,ricotta:50,dovleacs:10,ulei:5','Încinge cuptorul la 190 de grade.|Dezgheață spanacul, stoarce-l și călește-l 2 minute în ulei, în tigaie.|Amestecă-l cu ricotta și pune în două forme termorezistente.|Sparge câte un ou în fiecare și coace 12-14 minute la 190 de grade.');
+r('somoncuptor','Somon la cuptor cu broccoli și cartofi dulci','ld',35,'somon:130,brocoli:150,cartofid:100,ulei:5,lamaie:20','Încinge cuptorul la 200 de grade.|Taie cartofii dulci cubulețe și coace-i 15 minute la 200 de grade.|Adaugă broccoli și somonul, stropește cu ulei și coace încă 15 minute.|Servește cu zeamă de lămâie, sare și piper.');
+r('somonlinte','Somon cu linte și rucola','ld',35,'somon:120,linte:50,rucola:40,ceapa:30,lamaie:20,ulei:5','Fierbe lintea 20 de minute în oală cu apă, apoi scurge-o.|Rumenește somonul 4 minute pe fiecare parte în tigaie, cu puțin ulei.|Amestecă lintea cu ceapa tăiată mărunt, rucola și zeama de lămâie.|Așază somonul deasupra și condimentează cu sare și piper.');
+r('somonmazare','Somon cu orez brun, mazăre și fasole verde','ld',40,'somon:120,orez:20,mazare:80,fasolev:150,ulei:5','Fierbe orezul brun 25 de minute în oală cu apă sărată.|Fierbe mazărea și fasolea verde 6 minute în oală.|Rumenește somonul 4 minute pe fiecare parte în tigaie, în ulei.|Amestecă legumele cu orezul și servește cu somonul.');
+r('pastravtelina','Păstrăv la cuptor cu telină, sfeclă și fasole verde','ld',50,'peste:250,telina:150,sfecla:100,fasolev:100,ulei:10','Încinge cuptorul la 200 de grade.|Taie telina și sfecla cuburi mici și coace-le 20 de minute la 200 de grade.|Adaugă fasolea verde și păstrăvul, stropește cu ulei, sare și piper.|Coace încă 20 de minute până se rumenește peștele.');
+r('pastravconop','Păstrăv cu conopidă și mazăre','ld',40,'peste:220,conopida:200,mazare:100,ulei:8,lamaie:20','Încinge cuptorul la 200 de grade.|Împarte conopida în buchete și coace-o 15 minute la 200 de grade.|Adaugă păstrăvul, stropește cu ulei și coace încă 15 minute.|Fierbe mazărea 5 minute în oală și servește totul cu zeamă de lămâie.');
+r('macroufasolev','Macrou cu fasole verde și cartofi','ld',30,'macrou:140,fasolev:150,cartofi:100,ceapa:30,ulei:8','Fierbe cartofii cuburi 12 minute în oală și scurge-i.|Călește ceapa 3 minute în ulei, în tigaie, și adaugă fasolea verde.|Gătește 8 minute sub capac, apoi adaugă macroul și cartofii.|Încălzește totul 4-5 minute și condimentează cu piper.');
+r('macrousfecla','Salată de macrou cu sfeclă, iaurt și nuci','ld',50,'macrou:120,sfecla:150,iaurtn:80,rucola:40,nuci:10,cartofi:80','Fierbe sfecla și cartofii 35 de minute în oală, apoi curăță-le și taie-le cubulețe.|Amestecă iaurtul cu zeamă de lămâie, sare și piper.|Așază rucola, sfecla, cartofii și macroul bucăți.|Adaugă sosul de iaurt și nucile tocate.');
+r('tonmazare','Salată de ton cu mazăre, rucola și iaurt','ld',12,'ton:110,mazare:120,rucola:50,iaurtn:60,ceapa:20,dovleacs:15,lamaie:20,ulei:8','Fierbe mazărea 4 minute în oală și răcește-o sub apă rece.|Scurge tonul și sfărâmă-l.|Amestecă iaurtul cu zeamă de lămâie, piper și ceapa tocată.|Combină tonul, mazărea și rucola cu sosul și presară semințele de dovleac.');
+r('chiftelepuiconop','Chifteluțe de pui cu conopidă la cuptor','ld',40,'tocpui:130,ovaz:20,oua:0.5,ceapa:30,conopida:250,ulei:5','Încinge cuptorul la 200 de grade.|Amestecă carnea tocată cu ovăzul, oul, ceapa rasă, sare și piper și formează chifteluțe.|Taie conopida în buchete și stropește-o cu ulei.|Coace chifteluțele și conopida 25 de minute la 200 de grade.');
+r('currypui','Curry de pui cu conopidă și mazăre','ld',35,'pui:140,conopida:150,mazare:80,ceapa:40,passata:30,dovleacs:10,ulei:10','Taie puiul cuburi și rumenește-l 5 minute în ulei, în tigaie.|Adaugă ceapa tocată și condimentele pentru curry (turmeric, coriandru, boia) și gătește 2 minute.|Pune conopida în buchete, mazărea, pasta de roșii și 150 ml de apă.|Fierbe sub capac 15 minute, până se îngroașă sosul.');
+r('puibrocoli','Pui cu broccoli și orez brun la tigaie','ld',40,'pui:130,brocoli:150,fasolev:60,orez:28,ardei:60,usturoi:3,ulei:8','Fierbe orezul brun 25 de minute în oală cu apă sărată.|Taie puiul fâșii și rumenește-l 6 minute în ulei, în tigaie.|Adaugă ardeiul, broccoli și usturoiul și gătește 7 minute, amestecând.|Servește peste orez, condimentat cu piper.');
+r('supapuitelina','Supă de pui cu telină, praz și linte','ld',50,'pui:120,telina:100,morcovi:60,praz:60,ceapa:30,linte:50','Pune puiul întreg în oală cu 800 ml de apă și fierbe 15 minute.|Adaugă lintea, telina, morcovii, prazul și ceapa tăiate cubulețe.|Fierbe 25 de minute la foc mic.|Scoate puiul, taie-l bucăți și pune-l înapoi în supă, cu sare și piper.');
+r('puifasolev','Tocăniță de fasole verde cu pui','ld',40,'pui:120,fasolev:250,cartofi:90,ceapa:40,passata:30,dovleacs:10,ulei:12','Rumenește puiul tăiat cuburi 5 minute în ulei, în oală.|Adaugă ceapa tocată și gătește 3 minute.|Adaugă fasolea verde, cartofii cuburi, pasta de roșii și 200 ml de apă.|Fierbe sub capac 25 de minute, cu sare și piper.');
+r('puirucola','Salată caldă cu pui, rucola și pere','ld',15,'pui:130,rucola:60,pere:100,nuci:15,chia:10,ulei:5,lamaie:20','Taie puiul fâșii și rumenește-l 7 minute în ulei, în tigaie, cu sare și piper.|Taie para felii subțiri.|Amestecă rucola cu para, nucile tocate și semințele de chia.|Adaugă puiul cald și stropește cu zeamă de lămâie.');
+r('puipraz','Pui cu praz, ciuperci și orez în sos de iaurt','ld',40,'pui:130,praz:80,ciuperci:120,iaurtn:80,orez:40,ulei:8','Fierbe orezul brun 25 de minute în oală.|Rumenește puiul tăiat cuburi 6 minute în ulei, în tigaie.|Adaugă prazul și ciupercile feliate și gătește 8 minute.|Ia de pe foc, adaugă iaurtul și amestecă; servește cu orezul.');
+r('tocmexican','Tocană mexicană cu pui tocat și fasole','ld',30,'tocpui:120,fasole:150,passata:50,ardei:80,ceapa:40,ulei:5','Rumenește carnea tocată cu ceapa 6 minute în ulei, în tigaie.|Adaugă ardeiul tăiat cubulețe și gătește 3 minute.|Pune fasolea scursă, pasta de roșii, chili și chimen, cu 100 ml de apă.|Fierbe 12 minute, până se leagă sosul.');
+r('tofuvinete','Tofu cu vinete coapte și sos de roșii','ld',40,'tofu:150,vinete:250,passata:40,ceapa:30,dovleacs:15,usturoi:3,ulei:8','Încinge cuptorul la 220 de grade.|Taie vinetele felii și coace-le 20 de minute la 220 de grade.|Rumenește tofu cuburi cu ceapa și usturoiul 6 minute în ulei, în tigaie.|Adaugă pasta de roșii și vinetele, fierbe 5 minute și presară semințele de dovleac.');
+r('tofubrocfasole','Tofu cu broccoli, fasole verde și orez brun','ld',40,'tofu:150,brocoli:120,fasolev:100,orez:20,usturoi:3,ulei:10','Fierbe orezul brun 25 de minute în oală cu apă sărată.|Rumenește tofu cuburi 6 minute în ulei, în tigaie.|Adaugă broccoli, fasolea verde și usturoiul și gătește 8 minute, cu puțină apă.|Condimentează cu piper și coriandru și servește cu orezul.');
+r('currylinte','Curry de linte cu conopidă și spanac','ld',35,'linte:60,conopida:150,spanac:100,ceapa:40,passata:30,dovleacs:15,ulei:8','Fierbe lintea 20 de minute în oală cu 400 ml de apă.|Călește ceapa 3 minute în ulei, în tigaie, cu turmeric, chimen și boia.|Adaugă conopida în buchete, pasta de roșii și lintea cu zeama ei și fierbe 10 minute.|Adaugă spanacul dezghețat, gătește 3 minute și presară semințele de dovleac.');
+r('chilisin','Chili sin carne cu linte și tofu','ld',40,'linte:45,tofu:100,ardei:80,ceapa:40,passata:50,usturoi:3,ulei:8','Fierbe lintea 20 de minute în oală cu apă.|Călește ceapa, ardeiul și usturoiul 5 minute în ulei, în tigaie.|Adaugă tofu sfărâmat, pasta de roșii, chili și chimen.|Pune lintea scursă și fierbe 10 minute.');
+r('saltalinte','Salată de linte cu legume și semințe','ld',30,'linte:70,rosii:100,castraveti:80,ceapa:20,dovleacs:20,ulei:8,lamaie:20','Fierbe lintea 20 de minute în oală, scurge-o și lasă-o să se răcească.|Taie roșiile, castraveții și ceapa cubulețe.|Amestecă totul cu lintea.|Adaugă zeama de lămâie, uleiul, sare, piper și semințele de dovleac.');
+r('ciorbalintet','Ciorbă de linte cu telină și morcov','ld',45,'linte:80,telina:100,morcovi:60,ceapa:40,praz:50,passata:30,dovleacs:15,ulei:8','Taie legumele cubulețe și înăbușă-le 5 minute în ulei, în oală.|Adaugă lintea spălată, pasta de roșii și 800 ml de apă.|Fierbe 30 de minute la foc mic.|Condimentează cu sare, piper și cimbru.');
+r('ghivecvinete','Ghiveci de vinete și fasole verde cu linte','ld',50,'vinete:100,fasolev:100,ardei:60,morcovi:40,ceapa:30,linte:70,passata:30,dovleacs:15,ulei:8','Încinge cuptorul la 200 de grade.|Taie legumele bucăți mari, amestecă-le cu ulei și coace-le 30 de minute la 200 de grade.|Fierbe lintea 20 de minute în oală cu apă, în același timp.|Amestecă legumele coapte cu lintea și pasta de roșii și coace încă 10 minute.');
+r('tocanitalinte','Tocăniță de linte cu cartofi dulci și spanac','ld',40,'linte:60,cartofid:80,spanac:80,ceapa:40,passata:30,dovleacs:20,ulei:8','Călește ceapa 3 minute în ulei, în oală.|Adaugă cartofii dulci cubulețe, lintea spălată, pasta de roșii și 500 ml de apă.|Fierbe 25 de minute la foc mic.|Adaugă spanacul dezghețat, fierbe 3 minute și presară semințele de dovleac.');
+r('zacuscavinete','Zacuscă de vinete la cuptor cu ouă','ld',50,'vinete:300,ardei:100,ceapa:40,passata:30,oua:3,dovleacs:15,ulei:8','Încinge cuptorul la 220 de grade.|Coace vinetele și ardeii întregi 35 de minute la 220 de grade, apoi curăță-le de coajă și toacă-le.|Călește ceapa 3 minute în ulei, în tigaie, și adaugă legumele și pasta de roșii.|Fierbe 10 minute, apoi fă trei adâncituri, sparge ouăle și gătește sub capac 5 minute.');
+r('mazareou','Mazăre cu ouă poșate','ld',25,'mazare:250,ceapa:40,oua:2,ulei:8','Călește ceapa tocată 3 minute în ulei, în tigaie.|Adaugă mazărea congelată și 100 ml de apă și fierbe 12 minute sub capac.|Fă două adâncituri în mazăre și sparge ouăle în ele.|Gătește sub capac 4-5 minute, cu sare, piper și mărar uscat.');
+r('crematelinalinte','Supă cremă de linte cu telină și iaurt','ld',40,'linte:70,telina:150,morcovi:50,ceapa:40,iaurtn:120,dovleacs:10,ulei:8','Taie legumele cubulețe și înăbușă-le 5 minute în ulei, în oală.|Adaugă lintea spălată și 700 ml de apă și fierbe 25 de minute.|Mixează în blender până devine cremă.|Servește cu iaurtul deasupra.');
+r('cremabroc','Supă cremă de broccoli cu ricotta și semințe','ld',30,'brocoli:300,cartofi:100,ceapa:40,iaurtn:150,ricotta:40,dovleacs:20,ulei:3','Călește ceapa 3 minute în ulei, în oală.|Adaugă broccoli, cartofii cuburi și 500 ml de apă și fierbe 15 minute.|Mixează în blender cu iaurtul și ricotta până devine cremă.|Servește cu semințele de dovleac.');
+r('sfeclaricotta','Sfeclă coaptă cu ricotta, rucola și migdale','ld',55,'sfecla:250,ricotta:120,rucola:40,migdale:20,oua:1,ulei:5,lamaie:20','Încinge cuptorul la 200 de grade.|Coace sfecla întreagă 40 de minute la 200 de grade, apoi curăță-o și taie-o felii.|Fierbe oul 8 minute în oală.|Așază sfecla peste rucola, adaugă ricotta, oul tăiat și migdalele, apoi stropește cu ulei și lămâie.');
+r('pasteric','Paste cu broccoli, ricotta și semințe','ld',25,'paste:55,brocoli:180,ricotta:70,iaurtn:100,dovleacs:8,usturoi:3,ulei:5','Fierbe pastele 9 minute în oală cu apă sărată și adaugă broccoli ultimele 4 minute.|Scurge, păstrând puțină apă de fiert.|Încălzește usturoiul 1 minut în ulei, în tigaie, și adaugă pastele cu broccoli.|Adaugă ricotta cu puțină apă de fiert, amestecă și presară semințele de dovleac.');
+r('bowllatino','Bowl latino cu ouă, fasole și avocado','ld',25,'oua:2,fasole:100,orez:40,avocado:0.5,ardei:60,rosii:60,ulei:5','Fierbe orezul brun 25 de minute în oală cu apă sărată.|Încălzește fasolea scursă cu chimen și boia 5 minute în tigaie.|Prăjește ouăle în ulei 3 minute.|Așază orezul, fasolea, ouăle, avocado și legumele tăiate cubulețe.');
+r('salatarucola','Salată de rucola cu ouă, ricotta și migdale','ld',12,'oua:2,ricotta:60,rucola:60,rosii:100,migdale:15,chia:10,lamaie:20,ulei:5','Fierbe ouăle 8 minute în oală, apoi răcește-le și curăță-le.|Taie roșiile și ouăle în sferturi.|Așază rucola, roșiile, ouăle, ricotta și migdalele tocate.|Stropește cu ulei și zeamă de lămâie, sare și piper.');
+r('omlpraz','Omletă la cuptor cu praz și broccoli','d',25,'oua:3,praz:80,brocoli:150,ricotta:30,chia:10,ulei:5','Încinge cuptorul la 190 de grade.|Călește prazul tăiat rondele 4 minute în ulei, în tigaie, și adaugă broccoli fiert.|Bate ouăle cu ricotta, sare și piper și toarnă peste legume.|Coace tigaia 12 minute la 190 de grade, până se prinde.');
+r('cartofidricotta','Cartofi dulci la cuptor umpluți cu ricotta și spanac','ld',50,'cartofid:200,ricotta:100,spanac:100,oua:1,dovleacs:10,usturoi:3,ulei:3','Încinge cuptorul la 200 de grade.|Coace cartofii dulci tăiați în două 35 de minute la 200 de grade.|Călește spanacul dezghețat cu usturoiul 3 minute în ulei, în tigaie, și amestecă-l cu ricotta și oul.|Pune umplutura peste cartofi și coace încă 10 minute.');
+var TAGS_MORE={mediteranean:'saltalinte chiaiaurt ouarucola somoncuptor somonlinte pastravtelina pastravconop macroufasolev macrousfecla tonmazare puirucola tofuvinete salatarucola pasteric sfeclaricotta omlbrocoli ouaspanric',asiatic:'tofubroc somonmazare currypui puibrocoli tofubrocfasole currylinte',mexican:'chilisin tocmexican zacuscavinete',acasa:'supapuitelina puifasolev ciorbalintet mazareou crematelinalinte cremabroc ghivecvinete zacuscavinete omlpraz puipraz',picant:'chilisin tocmexican currylinte currypui',latino:'bowllatino tocmexican',lot:'ciorbalintet tocanitalinte crematelinalinte cremabroc ghivecvinete supapuitelina chilisin currylinte',familie:'ovazricotta clatiteric chiftelepuiconop pasteric cartofidricotta iaurtseminte bvcapsuni ovazchia puipraz somonmazare'};
+
+RECIPES.forEach(function(x){RBY[x.id]=x;});
+var PRICES_DEFAULT={"date":"2026-12-14","source":"Lista zilnică de prețuri Lidl România","items":{"ovaz":{"p":4.98,"src":"l","lbl":"Crownfield Fulgi de ovaz integral 500g","pack":500},"lapte":{"p":5.29,"src":"l","lbl":"Pilos Lapte de consum 3,5% ESL 1l","pack":1000},"laptev":{"p":5.95,"src":"l","lbl":"Vemondo Bautura Bio Soia 1l","pack":1000},"banana":{"p":6.99,"src":"l","lbl":"Banane"},"mar":{"p":4.99,"src":"l","lbl":"Mere Golden kg"},"kiwi":{"p":8.99,"src":"l","lbl":"Kiwi caserola 1kg","pack":1000},"portocale":{"p":4.29,"src":"c","lbl":"Portocale"},"avocado":{"p":3.99,"src":"c","lbl":"Avocado buc 1buc","pack":1},"oua":{"p":1.1,"src":"l","lbl":"10 Oua M Sol 10buc","pack":10},"paine":{"p":8.56,"src":"l","lbl":"Tastino Paine cu maia 20% 700g","pack":700},"paineint":{"p":13.32,"src":"l","lbl":"Tastino Paine feliata integr.multicereale 600g","pack":600},"telemea":{"p":34.98,"src":"l","lbl":"Pilos Telemea de vaca 40% 400g","pack":400},"branzavaci":{"p":32.45,"src":"l","lbl":"Milbona Branza de vaci proteica 200g","pack":200},"iaurtg":{"p":12.07,"src":"l","lbl":"Pilos Iaurt in stil grecesc 2% 140g","pack":140},"smantana":{"p":11.45,"src":"l","lbl":"Pilos Smantana 12% 200g","pack":200},"rosii":{"p":12.49,"src":"l","lbl":"Rosii"},"castraveti":{"p":9.97,"src":"l","lbl":"Castraveti Fabio buc 1buc","pack":400},"ardei":{"p":13.99,"src":"l","lbl":"Ardei gras verde"},"iceberg":{"p":5.49,"src":"l","lbl":"Salata Iceberg 1buc","pack":1},"ceapa":{"p":1.79,"src":"c","lbl":"Ceapa galbena"},"usturoi":{"p":12.99,"src":"c","lbl":"Usturoi"},"cartofi":{"p":1.99,"src":"c","lbl":"Cartofi albi"},"morcovi":{"p":2.29,"src":"c","lbl":"Morcovi"},"varza":{"p":2.49,"src":"l","lbl":"Varza alba"},"dovlecei":{"p":12.99,"src":"l","lbl":"Dovlecei"},"spanac":{"p":9.98,"src":"l","lbl":"Chira Spanac 450g","pack":450},"ciuperci":{"p":13.98,"src":"l","lbl":"Ciuperci Champignon albe 500g","pack":500},"paste":{"p":7.58,"src":"l","lbl":"Combino Fusilli grau dur 500g","pack":500},"pastefg":{"p":9.98,"src":"l","lbl":"Combino Paste fara gluten sort. 3 500g","pack":500},"malai":{"p":1.99,"src":"l","lbl":"Belbake Malai, 1-KG 1kg","pack":1000},"fasole":{"p":14.96,"src":"l","lbl":"Freshona Fasole alba, bob lung ATG 240g 425ml","pack":240},"linte":{"p":10.59,"src":"l","lbl":"Campo Largo Linte verde 1kg","pack":1000},"nut":{"p":12.46,"src":"l","lbl":"Freshona Naut (ATG 240g) 425 ml","pack":240},"pui":{"p":26.9,"src":"c","lbl":"Piept de pui dezosat fara piele"},"pulpe":{"p":11.5,"src":"l","lbl":"Pulpe de pui intregi"},"tocata":{"p":19.9,"src":"c","lbl":"Carne tocata porc 15% grasime 500g","pack":500},"peste":{"p":32.9,"src":"c","lbl":"FRESH FISH TODAY Pastrav curcubeu proaspat eviscerat"},"ton":{"p":60.69,"src":"l","lbl":"Nixe MSC Ton bucati suc propriu ATG 102g 145g","pack":102},"ulei":{"p":7.99,"src":"l","lbl":"Vita D'or Ulei de rapita 1l","pack":1000},"passata":{"p":11.1,"src":"l","lbl":"Baresa Pasta de tomate 24 Brix 720g","pack":720},"tofu":{"p":27.72,"src":"l","lbl":"Vemondo Bio Tofu natur/afumat 180g","pack":180},"nuci":{"p":64.95,"src":"l","lbl":"Alesto Selection PM_Miez de nuca 200g","pack":200},"varzam":{"p":4.99,"src":"l","lbl":"Varza murata"},"spata":{"p":12.9,"src":"c","lbl":"Pulpa porc fara os"},"clementine":{"p":6.51,"src":"c","lbl":"Clementine cu frunze"},"kaki":{"p":9.99,"src":"c","lbl":"Kaki / Sharon 1kg","pack":1000},"brocoli":{"p":14.64,"src":"l","lbl":"Freshona Broccoli 450g","pack":450},"conopida":{"p":11.99,"src":"l","lbl":"Conopida"},"telina":{"p":4.99,"src":"l","lbl":"Telina"},"vinete":{"p":11.99,"src":"l","lbl":"Vinete"},"sfecla":{"p":2.49,"src":"l","lbl":"Sfecla rosie"},"mazare":{"p":8.87,"src":"l","lbl":"Freshona Mazare fina congelata 450g","pack":450},"fasolev":{"p":8.87,"src":"l","lbl":"Freshona Fasole verde taiata 450g","pack":450},"somon":{"p":87.96,"src":"l","lbl":"Ocean Sea File somon salbatic MSC 250g","pack":250},"macrou":{"p":41.12,"src":"l","lbl":"Nixe File macrou in sos tomat 170g","pack":170},"cartofid":{"p":8.99,"src":"l","lbl":"Cartofi dulci"},"ricotta":{"p":35.96,"src":"l","lbl":"Milbona Branza Ricotta 250g","pack":250},"iaurtn":{"p":4.93,"src":"l","lbl":"Pilos Iaurt natur 0,1% 140g","pack":140},"tocpui":{"p":23.98,"src":"l","lbl":"Carne tocata de pui 500g","pack":500},"chia":{"p":51.96,"src":"l","lbl":"Naturiva Chia 250g","pack":250},"dovleacs":{"p":59.9,"src":"l","lbl":"Alesto Seminte dovleac descojite 100g","pack":100},"migdale":{"p":79.95,"src":"l","lbl":"Alesto Selection Migdale crude 200g","pack":200},"lamaie":{"p":7.99,"src":"l","lbl":"Lamai"},"praz":{"p":15.98,"src":"l","lbl":"Praz 500g","pack":500},"rucola":{"p":39.92,"src":"l","lbl":"Rucola 125g","pack":125},"pere":{"p":5.99,"src":"l","lbl":"Pere Santa Maria"},"capsuni":{"p":18.65,"src":"l","lbl":"Capsuni congelate 750g","pack":750}}};
+/* Magazine, prețuri reale Lidl (prices.json) și estimări pentru celelalte lanțuri */
+var STORES=[['lidl','Lidl',1],['kaufland','Kaufland',1.02],['penny','Penny',1.04],['auchan','Auchan',1.05],['carrefour','Carrefour',1.08],['profi','Profi',1.1],['mega','Mega Image',1.15],['altul','Alt magazin',1.1]];
+var PRICES=null;
+function storeName(){return STORES.filter(function(x){return x[0]===S.store;})[0][1];}
+function storeF(){return STORES.filter(function(x){return x[0]===S.store;})[0][2];}
+function priceDate(){var m=((PRICES&&PRICES.date)||'').split('-');return m.length===3?m[2]+'.'+m[1]+'.'+m[0]:'';}
+function clockSvg(){return '<svg class="clk" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';}
+function applyPrices(P){
+  if(!P||!P.items)return;
+  PRICES=P;
+  Object.keys(ING).forEach(function(id){var g=ING[id];if(g.p0===undefined){g.p0=g.p;g.s0=g.src;}});
+  Object.keys(P.items).forEach(function(id){
+    var g=ING[id],it=P.items[id];if(!g||!(it.p>0))return;
+    g.p0=it.p;g.s0=it.src==='c'?'c':'l';g.lbl=it.lbl;
+    if(it.src!=='c'){g.plus=false;g.thu=false;}
+    if(it.pack>0&&PK[id])PK[id][0]=it.pack;
+  });
+}
+function applyStore(){
+  var f=storeF();
+  Object.keys(ING).forEach(function(id){
+    var g=ING[id];if(g.p0===undefined){g.p0=g.p;g.s0=g.src;}
+    if(S.store==='lidl'){g.p=g.p0;g.src=g.s0;}
+    else{g.p=Math.round(g.p0*f*100)/100;g.src='x';}
+  });
+}
+function loadRemotePrices(){
+  try{
+    fetch('prices.json?'+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(P){
+      if(P&&P.items&&P.date&&(!PRICES||P.date>PRICES.date)){applyPrices(P);applyStore();NC={};refresh();}
+    }).catch(function(){});
+  }catch(e){}
+}
+
+/* Afecțiuni medicale: reguli alimentare generale (nu sfat medical) */
+var HC=[['dia','Diabet zaharat','Carbohidrați moderați, repartizați pe mese, multe fibre, fără zahăr adăugat.'],
+['col','Colesterol mărit','Puține grăsimi saturate, multe fibre, pește și leguminoase.'],
+['hta','Tensiune mare sau boli de inimă','Puțin sodiu (sare), puține grăsimi saturate, multe legume și fibre.'],
+['fic','Ficat gras','Stil mediteranean: puține zaharuri, puține grăsimi saturate, fibre, pește.']];
+function hActive(){return HC.filter(function(c){return S.health&&S.health[c[0]];}).map(function(c){return c[0];});}
+function hName(id){return HC.filter(function(c){return c[0]===id;})[0][1];}
+/* Limite pe zi, la 2000 kcal (se scalează cu ținta de calorii și cu mesele din zi) */
+function hLimits(day){
+  var act=hActive(),k=(S.kcal||2000)/2000,f=0,key,L={};
+  for(key in day)if(day[key])f+=KSH[key]||0;
+  f=f||1;
+  function mx(n,v){L[n]=L[n]===undefined?v:Math.min(L[n],v);}
+  function mn(n,v){L[n]=L[n]===undefined?v:Math.max(L[n],v);}
+  act.forEach(function(a){
+    if(a==='dia'){mx('c',0.40*(S.kcal||2000)*f/4);mx('su',45*k*f);mx('sf',16*k*f);mn('fi',28*k*f);}
+    if(a==='col'){mx('sf',13*k*f);mn('fi',30*k*f);}
+    if(a==='hta'){mx('na',1500*f);mx('sf',15*k*f);mn('fi',28*k*f);}
+    if(a==='fic'){mx('su',45*k*f);mx('sf',15*k*f);mn('fi',28*k*f);}
+  });
+  return L;
+}
+function hDay(day){
+  var t={k:0,p:0,c:0,na:0,sf:0,fi:0,su:0,fish:0},k,n;
+  for(k in day){if(!day[k])continue;var rec=RBY[day[k]];n=nutr(rec,k);
+    t.k+=n.k;t.p+=n.p;t.c+=n.c;t.na+=n.na;t.sf+=n.sf;t.fi+=n.fi;t.su+=n.su;
+    if(rec.ing.some(function(x){return x.id==='somon'||x.id==='peste'||x.id==='macrou'||x.id==='ton';}))t.fish=1;}
+  return t;
+}
+function healthPen(day){
+  var act=hActive();if(!act.length)return 0;
+  var L=hLimits(day),t=hDay(day),pen=0,k;
+  if(L.c!==undefined)pen+=Math.max(0,t.c-L.c)*0.4;
+  if(L.na!==undefined)pen+=Math.max(0,t.na-L.na)*0.012;
+  if(L.sf!==undefined)pen+=Math.max(0,t.sf-L.sf)*2;
+  if(L.su!==undefined)pen+=Math.max(0,t.su-L.su)*0.3;
+  if(L.fi!==undefined)pen+=Math.max(0,L.fi-t.fi)*0.6;
+  if(S.health.dia)for(k in day){if(day[k]){var c=nutr(RBY[day[k]],k).c;if(c>55)pen+=(c-55)*0.3;}}
+  if(t.fish&&(S.health.col||S.health.hta||S.health.fic))pen-=1.5;
+  return pen*PF();
+}
+function hOK(rec){
+  var b=baseN(rec),a=hActive();
+  if(a.indexOf('dia')>-1&&(b.c>65||b.su>22))return false;
+  if(a.indexOf('col')>-1&&b.sf>9)return false;
+  if(a.indexOf('hta')>-1&&(b.na>900||b.sf>10))return false;
+  if(a.indexOf('fic')>-1&&(b.sf>10||b.su>22))return false;
+  return true;
+}
+function healthPool(a){
+  if(!hActive().length)return a;
+  var b=a.filter(hOK);
+  return b.length?b:a;
+}
+function fmtG(v){return String(Math.round(v*10)/10).replace('.',',');}
+function healthDayHtml(dn,day){
+  if(!hActive().length)return '';
+  var L=hLimits(day),h='';
+  function chip(txt,ok){return '<span class="dp '+(ok?'ok':'lo2')+'">'+txt+(ok?' ✓':'')+'</span> ';}
+  if(L.c!==undefined)h+=chip(Math.round(dn.c)+' g carbohidrați',dn.c<=L.c);
+  if(L.na!==undefined)h+=chip('sodiu '+fmtG(dn.na/1000)+' g',dn.na<=L.na);
+  if(L.sf!==undefined)h+=chip(fmtG(dn.sf)+' g grăsimi saturate',dn.sf<=L.sf);
+  if(L.su!==undefined)h+=chip(Math.round(dn.su)+' g zaharuri',dn.su<=L.su);
+  if(L.fi!==undefined)h+=chip(Math.round(dn.fi)+' g fibre',dn.fi>=L.fi);
+  return '<p class="hint daym hcrow">'+h+'</p>';
+}
+var HDISC='Sunt orientări alimentare generale și nu înlocuiesc sfatul medicului sau al dieteticianului. Dacă ai diabet, mai ales dacă folosești insulină sau alte medicamente, discută planul cu medicul tău înainte să-l urmezi.';
+function healthBanner(){
+  var a=hActive();if(!a.length)return '';
+  return '<div class="hbanner"><b>Plan pentru: '+a.map(hName).join(', ')+'</b><p>'+HC.filter(function(c){return a.indexOf(c[0])>-1;}).map(function(c){return c[2];}).join(' ')+' Gătește cu puțină sare sau fără.</p><p class="hint">'+HDISC+'</p></div>';
+}
+function healthChips(attr){
+  return '<div class="chips">'+HC.map(function(c){return '<button type="button" class="chip" data-x="hc" data-c="'+c[0]+'" aria-pressed="'+(S.health[c[0]]?'true':'false')+'">'+c[1]+'</button>';}).join('')+'</div>';
+}
+function settingsExtra(){
+  return '<div class="grp"><h2>Afecțiuni medicale</h2><p class="hint" style="margin-top:0">Alege dacă ai o afecțiune și meniul se adaptează. Poți alege mai multe.</p>'+healthChips()+'<p class="hint">Pentru alte afecțiuni (de exemplu rinichi sau gută) nu avem reguli. Cere un meniu de la medic sau dietetician. Celiachia se setează la „Fără gluten”.</p><p class="hint">'+HDISC+'</p></div>'+
+  '<div class="grp"><h2>Magazinul tău</h2><div class="chips">'+STORES.map(function(x){return '<button type="button" class="chip" data-x="store" data-s="'+x[0]+'" aria-pressed="'+(S.store===x[0]?'true':'false')+'">'+x[1]+'</button>';}).join('')+'</div><p class="hint">Prețurile reale sunt de la Lidl. Pentru celelalte magazine sunt estimări (prețul Lidl × un coeficient), până adăugăm listele lor.</p></div>';
+}
+
+/* Căutare în orice aliment (pentru „Ce nu vrei să vezi niciodată”) */
+var FOODVOC=('Agrișe,Alune de pădure,Alune de pământ,Ananas,Anghinare,Ansoa,Ardei iute,Ardei kapia,Avocado,Banane,Bacon,Bame,Bere,Busuioc,Brânză cu mucegai,Brânză de burduf,Brânză feta,Brânză topită,Broccoli,Bulgur,Cacao,Caise,Caju,Cartofi dulci,Cașcaval,Castraveți murați,Cătină,Cârnați,Chimen,Ciuperci,Ciocolată,Cocos,Conopidă,Coriandru,Creveți,Crap,Curcan,Curmale,Dovleac,Fasole boabe,Fasole verde,Ficat,Ficat de pui,Fistic,Gutui,Hamsii,Hering,Hrișcă,Iahnie,Icre,Inimi de pui,Iaurt,Kefir,Kiwi,Lămâie,Lapte,Lapte de capră,Lapte de cocos,Leuștean,Lime,Linte,Mac,Macrou,Mandarine,Mango,Maioneză,Mazăre,Mălai,Măsline,Mămăligă,Mei,Miere,Migdale,Mere,Mușchi de porc,Murături,Mustar,Năut,Nectarine,Nuci,Oțet,Orez,Ouă,Ovăz,Paprika,Paste,Pătrunjel,Pepene galben,Pepene verde,Pere,Pește,Pește afumat,Piersici,Pipote,Porumb,Praz,Prune,Pui,Quinoa,Ridichi,Roșii,Rucola,Salam,Salată verde,Sardine,Sfeclă roșie,Slănină,Smântână,Somon,Spanac,Stridii,Struguri,Suncă,Susan,Șampinioane,Șobolani,Telemea,Țelină,Tofu,Tonul,Ton,Trandafir,Turmeric,Unt,Usturoi,Vinete,Vită,Varză,Varză murată,Varză de Bruxelles,Zacuscă,Zahăr,Zmeură,Afine,Căpșuni,Ghimbir,Dovlecei,Ceapă,Ceapă verde,Morcovi,Cartofi,Pâine,Pâine integrală,Porc,Carne de porc,Carne de vită,Carne de pui,Carne tocată,Cârnăciori,Mici,Pastramă,Ciolan,Ciorbă,Supă,Aluat,Brânză de vaci,Urdă,Ricotta,Mozzarella,Parmezan,Smochine,Stafide,Semințe de dovleac,Semințe de floarea soarelui,Semințe de chia,Semințe de in,Fructe de mare,Calamar,Midii,Păstrăv,Biban,Somn,Șalău,Ciuperci pleurotus,Anason,Scorțișoară,Cimbru,Oregano,Rozmarin,Ardei gras,Ardei capia,Sparanghel,Spanac,Gogoșari,Gulie,Păstârnac,Dovleac copt,Napi,Cicoare,Andive,Fenicul').split(',');
+function fnz(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+function dislikeHit(rec){
+  var ks=Object.keys(S.dislike).filter(function(k){return k.indexOf('f:')===0;});
+  if(!ks.length)return false;
+  var nm=fnz(rec.name),ings=rec.ing.map(function(x){return fnz(ING[x.id].n);});
+  return ks.some(function(k){var kw=k.slice(2);return nm.indexOf(kw)>-1||ings.some(function(n){return n.indexOf(kw)>-1;});});
+}
+function foodResults(q){
+  var n=fnz(q.trim()),out=[],seen={};
+  if(n.length<2)return out;
+  Object.keys(ING).forEach(function(id){if(id!=='ulei'&&fnz(ING[id].n).indexOf(n)>-1&&out.length<9){out.push({key:id,label:ING[id].n});seen[fnz(ING[id].n)]=1;}});
+  FOODVOC.forEach(function(v){
+    var vn=fnz(v);if(vn.indexOf(n)<0||seen[vn]||out.length>=9)return;
+    var dup=Object.keys(ING).some(function(id){var g=fnz(ING[id].n);return g.indexOf(vn)>-1||vn.indexOf(g)>-1;});
+    if(dup&&out.some(function(o){return ING[o.key]&&(fnz(ING[o.key].n).indexOf(vn)>-1||vn.indexOf(fnz(ING[o.key].n))>-1);}))return;
+    seen[vn]=1;out.push({key:'f:'+vn,label:v});
+  });
+  if(!out.some(function(o){return fnz(o.label)===n;})){var lab=q.trim().charAt(0).toUpperCase()+q.trim().slice(1);out.push({key:'f:'+n,label:lab});}
+  return out;
+}
+function foodSearchHtml(p){
+  return '<div class="fs"><input id="'+p+'-fs" class="wz-find" type="search" placeholder="Caută orice aliment, de exemplu țelină" autocomplete="off" aria-label="Caută un aliment" enterkeyhint="search"><div class="fres" id="'+p+'-fr" hidden></div><div class="chips fchips" id="'+p+'-fc"></div></div>';
+}
+function dislikeLabel(k){return ING[k]?ING[k].n:S.dislike[k];}
+function renderFoodChips(){
+  ['wz','set'].forEach(function(p){
+    var c=el(p+'-fc');if(!c)return;
+    var ks=Object.keys(S.dislike).filter(function(k){return k.indexOf('f:')===0;});
+    c.innerHTML=ks.map(function(k){return '<button type="button" class="chip on" data-x="fdel" data-k="'+k+'" aria-label="Scoate '+S.dislike[k]+'">'+S.dislike[k]+' ✕</button>';}).join('');
+  });
+  var n=Object.keys(S.dislike).length,dn=el('wz-dn');if(dn)dn.textContent=n?n+' excluse':'Nimic exclus încă';
+}
+function foodShow(p,q){
+  var box=el(p+'-fr');if(!box)return;
+  var res=q.trim().length>=2?foodResults(q):[];
+  if(!res.length){box.hidden=true;box.innerHTML='';return;}
+  box.hidden=false;
+  box.innerHTML=res.map(function(r){var on=!!S.dislike[r.key];return '<button type="button" class="fr" data-x="fadd" data-p="'+p+'" data-k="'+r.key+'" data-l="'+r.label.replace(/"/g,'')+'">'+r.label+(on?'<i>exclus ✓</i>':ING[r.key]?'':'<i>adaugă</i>')+'</button>';}).join('');
+}
+function foodToggle(key,label){
+  if(S.dislike[key])delete S.dislike[key];else S.dislike[key]=ING[key]?true:label;
+  save();
+}
+
+/* Conturi (Supabase). Se activează când config.js conține adresa și cheia publică. */
+var ACCT={user:null,sb:null,timer:0,pulling:false,tab:'in',msg:'',cloud:null,ts:''};
+function acctCfg(){var c=window.NUTRIMED_CONFIG||{};return c.supabaseUrl&&c.supabaseKey?c:null;}
+function acctInit(){
+  var c=acctCfg();if(!c){acctBtn();return;}
+  var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+  s.onload=function(){
+    try{ACCT.sb=window.supabase.createClient(c.supabaseUrl,c.supabaseKey);}catch(e){return;}
+    ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;acctBtn();if(ACCT.user)acctSync();});
+    ACCT.sb.auth.onAuthStateChange(function(ev,ses){var u=ses?ses.user:null;var was=ACCT.user&&ACCT.user.id;ACCT.user=u;acctBtn();if(u&&u.id!==was)acctSync();});
+  };
+  document.head.appendChild(s);acctBtn();
+}
+function acctBtn(){
+  var b=document.querySelector('[data-x="acct"]');if(!b)return;
+  b.textContent=ACCT.user?'Cont ✓':'Cont';b.setAttribute('aria-label',ACCT.user?'Contul tău, conectat':'Cont');
+}
+function acctPayload(){return {S:S,plan:plan,locks:locks,sig:sig,checked:checked};}
+function acctPush(){
+  if(!ACCT.user||!ACCT.sb||ACCT.pulling||ACCT.cloud)return;
+  clearTimeout(ACCT.timer);
+  ACCT.timer=setTimeout(function(){acctSave();},1800);
+}
+function acctSave(){
+  if(!ACCT.user||!ACCT.sb)return Promise.resolve();
+  return ACCT.sb.from('profiles').upsert({id:ACCT.user.id,data:acctPayload(),updated_at:new Date().toISOString()}).then(function(r){
+    if(!r.error){var d=new Date();ACCT.ts=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+    else ACCT.msg='Nu am putut salva în cont. Încearcă din nou.';
+    acctRender();
+  });
+}
+function acctSync(){
+  ACCT.sb.from('profiles').select('data,updated_at').eq('id',ACCT.user.id).maybeSingle().then(function(r){
+    if(r.error){ACCT.msg='Nu am putut citi contul. Verifică tabelul „profiles” din baza de date.';acctRender();return;}
+    if(!r.data||!r.data.data){acctSave();return;}
+    var local=false;try{local=!!localStorage.getItem(KEY)&&S.onb;}catch(e){}
+    if(!local){acctApply(r.data.data);return;}
+    ACCT.cloud=r.data.data;ACCT.msg='';acctOpen();
+  });
+}
+function acctApply(d){
+  ACCT.pulling=true;ACCT.cloud=null;
+  try{
+    localStorage.setItem(KEY,JSON.stringify(d));plan=null;locks={};checked={};
+    load();applyStore();TT=targets();
+    if(!plan){plan=generate(lockedMap());sig=curSig();}
+    buildSettings();syncSettings();refresh();
+    localStorage.setItem(KEY,JSON.stringify(acctPayload()));
+  }catch(e){}
+  ACCT.pulling=false;ACCT.msg='Datele din cont au fost încărcate.';acctRender();
+}
+function acctErr(m){
+  var t={'Invalid login credentials':'Email sau parolă greșite.','User already registered':'Există deja un cont cu acest email.','Email not confirmed':'Confirmă mai întâi emailul din mesajul primit.'};
+  return t[m]||(/password/i.test(m)?'Parola trebuie să aibă cel puțin 6 caractere.':'Nu a mers: '+m);
+}
+function acctOpen(){
+  var m=el('acct');if(!m){m=document.createElement('div');m.id='acct';m.className='sheet';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Cont');document.body.appendChild(m);}
+  m.hidden=false;acctRender();
+}
+function acctClose(){var m=el('acct');if(m)m.hidden=true;}
+function acctRender(){
+  var m=el('acct');if(!m||m.hidden)return;
+  var h='<div class="sh-back" data-x="acctx"></div><div class="sh-box acct-box"><div class="sh-head"><h3>Cont</h3><button type="button" class="x" data-x="acctx" aria-label="Închide">×</button></div>';
+  if(!acctCfg()){
+    h+='<p>Conturile nu sunt active încă. Pentru a le porni, aplicația are nevoie de o bază de date conectată (instrucțiunile sunt în fișierul README din proiect).</p><p class="hint">Până atunci, planul tău rămâne salvat în acest telefon.</p>';
+  }else if(ACCT.cloud){
+    h+='<p>Ai deja date salvate în cont, dar și în acest telefon. Pe care le păstrezi?</p><div class="acts"><button type="button" class="btn" data-x="acctcloud">Folosesc datele din cont</button><button type="button" class="btn ghost" data-x="acctlocal">Păstrez datele din telefon</button></div>';
+  }else if(ACCT.user){
+    h+='<p><b>'+ACCT.user.email+'</b></p><p class="hint">Preferințele și planul se salvează automat în cont'+(ACCT.ts?' (ultima salvare la '+ACCT.ts+')':'')+'. Le vezi și pe alt telefon, după ce te conectezi.</p>'+(ACCT.msg?'<p class="hint">'+ACCT.msg+'</p>':'')+'<div class="acts"><button type="button" class="btn" data-x="acctsave">Salvează acum</button><button type="button" class="btn ghost" data-x="acctpull">Încarcă din cont</button><button type="button" class="btn ghost" data-x="acctout">Ieși</button></div><p class="hint">Contul păstrează și afecțiunile alese, care sunt date despre sănătate. Le poți șterge oricând.</p><button type="button" class="lnk" data-x="acctdel">Șterge datele din cont</button>';
+  }else{
+    var up=ACCT.tab==='up';
+    h+='<div class="wz-seg"><button type="button" class="chip" data-x="accttab" data-v="in" aria-pressed="'+!up+'">Intră</button><button type="button" class="chip" data-x="accttab" data-v="up" aria-pressed="'+up+'">Creează cont</button></div>'+
+     '<label class="lbl2">Email<input id="ac-mail" type="email" autocomplete="email" inputmode="email"></label><label class="lbl2">Parolă<input id="ac-pass" type="password" autocomplete="'+(up?'new-password':'current-password')+'" minlength="6"></label>'+
+     (up?'<label class="cons"><input id="ac-ok" type="checkbox"> Sunt de acord să se salveze în cont preferințele mele alimentare, inclusiv afecțiunile pe care le aleg (date despre sănătate), ca să le văd pe orice telefon.</label>':'')+
+     (ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+'<div class="acts"><button type="button" class="btn" data-x="acctgo">'+(up?'Creează cont':'Intră')+'</button></div>'+(up?'':'<button type="button" class="lnk" data-x="acctreset">Am uitat parola</button>');
+  }
+  m.innerHTML=h+'</div>';
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-x]');if(!t)return;var a=t.dataset.x;
+  if(a==='acct'){ACCT.msg='';acctOpen();}
+  else if(a==='acctx'){acctClose();}
+  else if(a==='accttab'){ACCT.tab=t.dataset.v;ACCT.msg='';acctRender();}
+  else if(a==='acctgo'&&ACCT.sb){
+    var em=el('ac-mail').value.trim(),pw=el('ac-pass').value,up=ACCT.tab==='up';
+    if(!em||pw.length<6){ACCT.msg='Scrie emailul și o parolă de cel puțin 6 caractere.';acctRender();return;}
+    if(up&&!el('ac-ok').checked){ACCT.msg='Bifează acordul ca să creezi contul.';acctRender();return;}
+    ACCT.msg='Se verifică…';acctRender();
+    var pr=up?ACCT.sb.auth.signUp({email:em,password:pw}):ACCT.sb.auth.signInWithPassword({email:em,password:pw});
+    pr.then(function(r){
+      if(r.error){ACCT.msg=acctErr(r.error.message);}
+      else if(up&&!r.data.session){ACCT.msg='Ți-am trimis un email de confirmare. După ce apeși linkul din el, revino și intră.';ACCT.tab='in';}
+      else ACCT.msg='';
+      acctRender();
+    });
+  }
+  else if(a==='acctreset'&&ACCT.sb){var em2=el('ac-mail').value.trim();if(!em2){ACCT.msg='Scrie emailul, apoi apasă din nou.';acctRender();return;}ACCT.sb.auth.resetPasswordForEmail(em2).then(function(){ACCT.msg='Dacă există un cont cu acest email, ai primit un mesaj pentru parolă nouă.';acctRender();});}
+  else if(a==='acctout'&&ACCT.sb){ACCT.sb.auth.signOut().then(function(){ACCT.user=null;ACCT.msg='';acctBtn();acctRender();});}
+  else if(a==='acctsave'){acctSave();}
+  else if(a==='acctpull'&&ACCT.sb){ACCT.sb.from('profiles').select('data').eq('id',ACCT.user.id).maybeSingle().then(function(r){if(r.data&&r.data.data)acctApply(r.data.data);else{ACCT.msg='Nu există încă date în cont.';acctRender();}});}
+  else if(a==='acctcloud'){acctApply(ACCT.cloud);}
+  else if(a==='acctlocal'){ACCT.cloud=null;acctSave();acctClose();}
+  else if(a==='acctdel'&&ACCT.sb){ACCT.sb.from('profiles').delete().eq('id',ACCT.user.id).then(function(){ACCT.msg='Datele din cont au fost șterse.';acctRender();});}
+});
+
 /* Ambalaje: [mărime în g/ml/buc, zile cât se păstrează după cumpărare, se poate congela]. Cumperi doar ambalaje întregi. */
 var PK={
   ovaz:[500,90],lapte:[1000,5],laptev:[1000,6],banana:[120,4],mar:[150,14],kiwi:[1000,10],portocale:[250,14],avocado:[1,4],
@@ -492,10 +861,11 @@ var PK={
   ulei:[1000,365],passata:[500,10],spata:[500,2,1],clementine:[2300,14],kaki:[1000,7],tofu:[200,5],nuci:[100,60],varzam:[500,60]
 };
 
+for(var pk_ in PK_MORE)PK[pk_]=PK_MORE[pk_];
 /* Stare */
 var EQUIP=[['aragaz','Aragaz'],['cuptor','Cuptor'],['micro','Cuptor cu microunde'],['aer','Friteuză cu aer cald'],['lenta','Oală lentă'],['presiune','Oală sub presiune'],['gratar','Grătar'],['blender','Blender']];
 var DEF={budget:250,persons:2,days:7,meals:{b:true,l:true,d:true},w:{b:20,l:45,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
-  onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false};
+  onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,store:'lidl',health:{}};
 var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.25,l:0.4,d:0.35};
 function PF(){return S.pf>0?S.pf:S.persons;}
 function RM(){return S.rep==='var'?1.4:S.rep==='same'?0.25:0.5;}
@@ -504,8 +874,8 @@ function money(x){return x.toFixed(2).replace('.',',');}
 function trim(n){return String(+n.toFixed(2)).replace('.',',');}
 function rnd(n){return Math.floor(Math.random()*n);}
 function clampInt(v,a,b,d){v=parseInt(v,10);return isFinite(v)?Math.min(b,Math.max(a,v)):d;}
-function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,S.days,S.kcal,S.prot,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast]);}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({S:S,plan:plan,locks:locks,sig:sig,checked:checked}));}catch(e){}}
+function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,S.days,S.kcal,S.prot,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health]);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({S:S,plan:plan,locks:locks,sig:sig,checked:checked}));}catch(e){}if(typeof acctPush==='function')acctPush();}
 function validPlan(p){
   if(!Array.isArray(p)||!p.length||p.length>14)return false;
   return p.every(function(day){
@@ -523,7 +893,7 @@ function load(){
     S.days=clampInt(s.days,1,14,DEF.days);
     var kc=parseFloat(s.kcal);S.kcal=(kc>=800&&kc<=4500)?Math.round(kc):0;
     S.dislike={};
-    if(s.dislike&&typeof s.dislike==='object'){Object.keys(s.dislike).forEach(function(id){if(ING[id]&&s.dislike[id])S.dislike[id]=true;});}
+    if(s.dislike&&typeof s.dislike==='object'){Object.keys(s.dislike).forEach(function(id){if(ING[id]&&s.dislike[id])S.dislike[id]=true;else if(id.indexOf('f:')===0&&typeof s.dislike[id]==='string'&&s.dislike[id].length<40)S.dislike[id]=s.dislike[id];});}
     else S.dislike={linte:true};
     MEALS.forEach(function(m){
       S.meals[m.k]=!!(s.meals&&s.meals[m.k]);
@@ -542,6 +912,8 @@ function load(){
     S.rep=/^(var|mix|same)$/.test(s.rep)?s.rep:'mix';
     S.dayset=(Array.isArray(s.dayset)&&s.dayset.length===7&&s.dayset.some(function(v){return v;}))?s.dayset.map(function(v){return v?1:0;}):[1,1,1,1,1,1,1];
     S.startOff=clampInt(s.startOff,0,7,1);S.fast=!!s.fast;
+    S.store=STORES.some(function(x){return x[0]===s.store;})?s.store:'lidl';
+    S.health={};HC.forEach(function(c){if(s.health&&s.health[c[0]])S.health[c[0]]=1;});
     if(validPlan(d.plan)){
       plan=d.plan;sig=typeof d.sig==='string'?d.sig:'';
       if(d.locks&&typeof d.locks==='object')Object.keys(d.locks).forEach(function(key){
@@ -558,9 +930,9 @@ function packPrice(id){return upr(id)*PK[id][0];}
 function pcost(rec,k){var t=0,sc=k?slotScale(rec,k):1;rec.ing.forEach(function(x){if(!S.pantry[x.id])t+=x.q*sc*upr(x.id);});return t;}
 function baseN(rec){
   if(BN[rec.id])return BN[rec.id];
-  var k=0,p=0,c=0;
-  rec.ing.forEach(function(x){var g=ING[x.id],f=g.u==='buc'?x.q:x.q/100;k+=f*g.k;p+=f*g.pr;c+=f*g.cb;});
-  return (BN[rec.id]={k:k,p:p,c:c});
+  var k=0,p=0,c=0,na=0,sf=0,fi=0,su=0;
+  rec.ing.forEach(function(x){var g=ING[x.id],f=g.u==='buc'?x.q:x.q/100,nu=NUT[x.id]||[0,0,0,0];k+=f*g.k;p+=f*g.pr;c+=f*g.cb;na+=f*nu[0];sf+=f*nu[1];fi+=f*nu[2];su+=f*nu[3];});
+  return (BN[rec.id]={k:k,p:p,c:c,na:na,sf:sf,fi:fi,su:su});
 }
 /* Mărirea sau micșorarea porției unei mese ca să se atingă ținta de calorii pe zi. */
 function slotScale(rec,k){
@@ -575,7 +947,7 @@ function nutr(rec,k){
   var sc=k?slotScale(rec,k):1,key=rec.id+'|'+sc;
   if(NC[key])return NC[key];
   var b=baseN(rec);
-  return (NC[key]={k:b.k*sc,p:b.p*sc,c:b.c*sc});
+  return (NC[key]={k:b.k*sc,p:b.p*sc,c:b.c*sc,na:b.na*sc,sf:b.sf*sc,fi:b.fi*sc,su:b.su*sc});
 }
 function nfmt(n){return '≈ '+Math.round(n.k/10)*10+' kcal · '+Math.round(n.p)+' g proteine · '+Math.round(n.c)+' g carbohidrați';}
 var TAGS={mediteranean:'salatton nutspanac peste shakshuka ghiveci tonyaurt puisalata bowlnut salatanut puiiaurt frittata bvlegume avoou iaurtgn ciupumpl pastepui pastepuifg bvfructe fructe'.split(' '),
@@ -586,7 +958,7 @@ picant:'chili shakshuka fasole tocpui'.split(' '),
 latino:'chili bowlpui avoou tocdov'.split(' '),
 lot:'ciorba supapui chili tocpui ghiveci chiftepui chiftele briosaou pulpe varzapui lintev linteou overnight spatacapu supacrema fasole dovleceiump'.split(' '),
 familie:'pulpe chiftele pastepui pastepuifg dovleceiump supapui chiftepui spatacapu tocdov ghiveci chili'.split(' ')};
-function tagsOf(rec){var o=rec._t;if(o)return o;o=[];Object.keys(TAGS).forEach(function(t){if(TAGS[t].indexOf(rec.id)>-1)o.push(t);});if(rec.min<=15)o.push('rapid');rec._t=o;return o;}
+function tagsOf(rec){var o=rec._t;if(o)return o;o=[];Object.keys(TAGS).forEach(function(t){if(TAGS[t].indexOf(rec.id)>-1||(TAGS_MORE[t]&&TAGS_MORE[t].split(' ').indexOf(rec.id)>-1))o.push(t);});if(rec.min<=15)o.push('rapid');rec._t=o;return o;}
 function tasteScore(rec){var t=0;tagsOf(rec).forEach(function(g){t+=S.taste[g]||0;});return Math.max(-2,Math.min(2,t));}
 function eqNeed(rec){var o=rec._e;if(o)return o;var tx=(rec.name+' '+rec.steps.join(' ')).toLowerCase();o=[];if(/cuptor|coace|tavă|\d{3} de grade/.test(tx))o.push('cuptor');if(/blender/.test(tx))o.push('blender');if(/microunde/.test(tx))o.push('micro');if(/friteuz/.test(tx))o.push('aer');rec._e=o;return o;}
 function eqOK(rec){return eqNeed(rec).every(function(e){return S.equip[e];});}
@@ -606,9 +978,9 @@ function fastOK(rec){return rec.ing.every(function(x){var f=ING[x.id].f;return f
 function allowed(rec){
   var ban={};
   Object.keys(S.restr).forEach(function(k){if(S.restr[k])BAN[k].forEach(function(f){ban[f]=1;});});
-  return eqOK(rec)&&rec.ing.every(function(x){return !S.dislike[x.id]&&ING[x.id].f.every(function(f){return !ban[f];});});
+  return eqOK(rec)&&!dislikeHit(rec)&&rec.ing.every(function(x){return !S.dislike[x.id]&&ING[x.id].f.every(function(f){return !ban[f];});});
 }
-function poolFor(k,d,ff){var f=ff||(d!=null&&isFast(d));return RECIPES.filter(function(x){return x.meals.indexOf(k)>-1&&allowed(x)&&(!f||fastOK(x));});}
+function poolFor(k,d,ff){var f=ff||(d!=null&&isFast(d));return healthPool(RECIPES.filter(function(x){return x.meals.indexOf(k)>-1&&allowed(x)&&(!f||fastOK(x));}));}
 function selMeals(){return MEALS.filter(function(m){return S.meals[m.k];});}
 function targets(){
   var sel=selMeals(),sw=sel.reduce(function(a,m){return a+S.w[m.k];},0)||1,usable=S.budget*0.9,t={};
@@ -666,6 +1038,7 @@ function evalPlan(p){
       if(d>0&&p[d-1][k]===rid)pen+=4*PF()*RM();
     }
     if(day.l&&day.l===day.d)pen+=3*PF();
+    pen+=healthPen(day);
     if(S.prot){var dpp=0;for(k in day){if(day[k])dpp+=nutr(RBY[day[k]],k).p;}if(dpp<S.prot)pen+=(S.prot-dpp)*0.12*PF();}
   }
   return cost*0.5+pen;
@@ -733,7 +1106,7 @@ function shopping(p){
     var g=ING[id],pk=PK[id],o=q[id],packs=packsFor(id,o.q),pp=packPrice(id);
     var days=o.days.slice().sort(function(a,b){return a-b;}),last=days[days.length-1];
     return {id:id,n:g.n,u:g.u,need:o.q,packs:packs,pack:pk[0],left:Math.max(0,packs*pk[0]-o.q),cost:packs*pp,leftVal:Math.max(0,pp*(packs-o.q/pk[0])),
-      c:g.c,src:g.src,plus:g.plus,thu:g.thu,days:days,last:last,life:pk[1],frz:!!pk[2],spoil:last>=pk[1]};
+      c:g.c,src:g.src,lbl:g.lbl,plus:g.plus,thu:g.thu,days:days,last:last,life:pk[1],frz:!!pk[2],spoil:last>=pk[1]};
   });
 }
 function fmtAmt(q,u){
@@ -746,6 +1119,8 @@ function packLabel(i){
   return i.packs===1?fmtAmt(i.pack,i.u):i.packs+' × '+fmtAmt(i.pack,i.u);
 }
 function srcLabel(i){
+  if(i.src==='x')return 'preț estimat pentru '+storeName()+' (preț Lidl × '+String(storeF()).replace('.',',')+')';
+  if(i.src==='l')return (i.lbl?i.lbl+' · ':'')+'preț Lidl din '+priceDate();
   if(i.src==='c')return 'preț Lidl '+(i.thu?'17–20 dec., oferta de joi':'14–20 dec.')+(i.plus?', cu Lidl Plus':'');
   if(i.src==='o')return 'preț Lidl observat în dec.';
   if(i.src==='a')return 'preț Lidl din august';
@@ -764,7 +1139,8 @@ function buildSettings(){
   h+='<div class="weights">'+MEALS.map(function(m){return '<label class="wt" id="wt-'+m.k+'"><span>'+m.n+'</span><input type="range" id="w-'+m.k+'" min="10" max="60" step="5" aria-label="Ponderea bugetului pentru '+m.n+'"><output id="o-'+m.k+'"></output></label>';}).join('')+'</div>';
   h+='<div id="alloc" class="alloc"></div></div>';
   h+='<div class="grp"><h2>Calorii pe zi</h2><div class="chips">'+[[0,'Fără țintă'],[1500,'1500 kcal'],[1800,'1800 kcal'],[2000,'2000 kcal'],[2500,'2500 kcal']].map(function(x){return '<button type="button" class="chip" data-a="kcal" data-v="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>';}).join('')+'</div><label class="big small" style="margin-top:12px"><input id="kcal" type="number" inputmode="numeric" min="800" max="4500" step="any" placeholder="Altă valoare" aria-label="Calorii pe zi pentru fiecare persoană"><span>kcal</span></label><p class="hint">Calorii pe zi pentru fiecare persoană. Porțiile fiecărei mese se măresc sau se micșorează ca să ajungi la țintă, în limita bugetului.</p></div>';
-  h+='<div class="grp"><h2>Alimente pe care nu le vreau</h2>'+CATS.map(function(c){var ids=Object.keys(ING).filter(function(id){return ING[id].c===c&&id!=='ulei';}).sort(function(a,b){return ING[a].n.localeCompare(ING[b].n,'ro');});return '<h4 class="sub">'+c+'</h4><div class="chips">'+ids.map(function(id){return '<button type="button" class="chip sm" data-a="dis" data-i="'+id+'" aria-pressed="false">'+ING[id].n+'</button>';}).join('')+'</div>';}).join('')+'<p class="hint">Rețetele care conțin aceste alimente nu apar în plan și nici în lista de rețete.</p></div>';
+  h+=settingsExtra();
+  h+='<div class="grp"><h2>Alimente pe care nu le vreau</h2>'+foodSearchHtml('set')+CATS.map(function(c){var ids=Object.keys(ING).filter(function(id){return ING[id].c===c&&id!=='ulei';}).sort(function(a,b){return ING[a].n.localeCompare(ING[b].n,'ro');});return '<h4 class="sub">'+c+'</h4><div class="chips">'+ids.map(function(id){return '<button type="button" class="chip sm" data-a="dis" data-i="'+id+'" aria-pressed="false">'+ING[id].n+'</button>';}).join('')+'</div>';}).join('')+'<p class="hint">Rețetele care conțin aceste alimente nu apar în plan și nici în lista de rețete.</p></div>';
   h+='<div class="grp"><h2>Restricții alimentare</h2><div class="chips">'+RESTR.map(function(x){return '<button type="button" class="chip" data-a="restr" data-r="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>';}).join('')+'</div><p class="hint">Pentru alergii serioase, verifică și etichetele produselor.</p><p class="hint">Rețetele sunt orientate spre proteine și carbohidrați din legume, leguminoase și cereale integrale. Valorile nutriționale sunt orientative.</p></div>';
   h+='<div class="grp"><h2>Am deja în casă</h2><div class="chips">'+PANTRY.map(function(id){return '<button type="button" class="chip" data-a="pantry" data-p="'+id+'" aria-pressed="false">'+ING[id].n+'</button>';}).join('')+'</div><p class="hint">Aceste produse nu intră în cost și nu apar pe lista de cumpărături. Sarea, piperul și condimentele sunt presupuse din casă.</p></div>';
   h+='<div class="grp"><button type="button" class="btn" id="genbtn" data-a="gen">Generează planul</button><p class="hint">Rețetele alese de tine din listă rămân în plan. Prototip: o parte din prețuri sunt din oferta Lidl 14–20 decembrie, restul sunt estimări.</p></div>';
@@ -807,7 +1183,7 @@ function syncSettings(){
 var VIS={ovaz:['#D8C096','blob'],lapte:['#F6F3EA','blob'],laptev:['#F3EFE3','blob'],banana:['#F3D65E','slice'],mar:['#EDE9B7','cube'],kiwi:['#87B83A','slice','#C8E58A'],portocale:['#F5A02A','slice','#FBC96B'],clementine:['#F5A02A','slice','#FBC96B'],kaki:['#F08A2D','slice','#F7B66B'],avocado:['#9DBA4A','cube'],oua:['#FFFFFF','egg','#F5B82E'],paine:['#D9AB65','cube'],paineint:['#B8895A','cube'],telemea:['#F7F2E0','cube'],branzavaci:['#FBFAF3','pile'],iaurtg:['#FAF8F0','blob'],smantana:['#FFFEF8','blob'],rosii:['#D8392B','slice','#EF7A66'],castraveti:['#8CBF5C','slice','#C5E3A2'],ardei:['#E5A52A','strip'],iceberg:['#B4D898','leaf'],ceapa:['#EADCBB','strip'],cartofi:['#E7C673','cube'],morcovi:['#F28C28','slice','#F8B86A'],varza:['#C5DDA8','strip'],dovlecei:['#A9C46F','slice','#DDE7B0'],spanac:['#3E7B3C','leaf'],ciuperci:['#CDBB9F','slice','#E8DCC6'],orez:['#F4EEDF','grain'],paste:['#E9C86F','strip'],pastefg:['#E9C86F','strip'],malai:['#F2D45F','blob'],fasole:['#8C4E30','round'],linte:['#B87A3C','pile'],nut:['#D9B56E','round'],pui:['#E8BE92','cube'],pulpe:['#C98550','fillet'],tocata:['#8B4B34','round'],spata:['#C27D5D','cube'],peste:['#F1A78F','fillet'],ton:['#DE8E7A','pile'],tofu:['#F3E8C8','cube'],nuci:['#A97B4F','pile'],varzam:['#E8E5AE','strip']};
 function hs(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 function rng(seed){var a=seed;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-function art(rec,cls){
+function artSvg(rec,cls){
   var R=rng(hs(rec.id)),name=rec.name,svg='',inner='#F3F1E9';
   var sauce=rec.ing.some(function(x){return x.id==='passata';})&&/Shakshuka|Chili|Tocăniță|Dovlecei umpluți/i.test(name);
   if(sauce)inner='#C9553B';
@@ -845,8 +1221,9 @@ function art(rec,cls){
   });
   var hot=!/Salată|Iaurt|Ovăz peste|Brânză de vaci|Bowl cu năut|Terci de ovăz cu|Fructe/i.test(name)||/Supă|Ciorbă/i.test(name);
   if(hot&&cls!=='xs'&&cls!=='sm')svg+='<g class="steam" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M82 30c-6-6 6-10 0-18"/><path d="M100 28c-6-6 6-10 0-18"/><path d="M118 30c-6-6 6-10 0-18"/></g>';
-  return '<span class="art '+cls+'" aria-hidden="true"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" focusable="false">'+svg+'</svg></span>';
+  return '<span class="art '+cls+'" aria-hidden="true"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" focusable="false">'+svg+'</svg><img class="phimg" src="img/'+rec.id+'.jpg" alt="" loading="lazy" onerror="this.remove()"></span>';
 }
+function art(rec,cls){return artSvg(rec,cls);}
 function pulse(){
   var m=document.querySelector('main');if(!m)return;
   m.classList.remove('fresh');void m.offsetWidth;m.classList.add('fresh');
@@ -897,19 +1274,21 @@ function renderPlan(){
   var cntR={},tm=0;plan.forEach(function(day){for(var k in day)if(day[k]){cntR[day[k]]=(cntR[day[k]]||0)+1;tm++;}});
   var nf=Object.keys(cntR).length,nrep=Object.keys(cntR).filter(function(i){return cntR[i]>1;}).length;
   h+='<div class="stats"><div><b>'+nf+'</b><span>feluri</span></div><div><b>'+tm+'</b><span>mese</span></div><div><b>'+nrep+'</b><span>se repetă</span></div></div>';
+  h+=healthBanner();
   h+='<p class="hint">Atinge o masă ca să vezi ingredientele și pașii. Poți alege rețeta dorită din listă la fiecare masă.</p>';
   plan.forEach(function(day,d){
     var ks=MEALS.filter(function(m){return Object.prototype.hasOwnProperty.call(day,m.k);});
-    var dc=0,dn={k:0,p:0,c:0};
-    ks.forEach(function(m){if(day[m.k]){var rr=RBY[day[m.k]],nn=nutr(rr,m.k);dc+=pcost(rr,m.k)*PF();dn.k+=nn.k;dn.p+=nn.p;dn.c+=nn.c;}});
+    var dc=0,dn={k:0,p:0,c:0,na:0,sf:0,fi:0,su:0};
+    ks.forEach(function(m){if(day[m.k]){var rr=RBY[day[m.k]],nn=nutr(rr,m.k);dc+=pcost(rr,m.k)*PF();dn.k+=nn.k;dn.p+=nn.p;dn.c+=nn.c;dn.na+=nn.na;dn.sf+=nn.sf;dn.fi+=nn.fi;dn.su+=nn.su;}});
     var di=dayInfo(d),fa=isFast(d),pok=!S.prot||dn.p>=S.prot*0.97;
     h+='<section class="day"><h3><span>'+di.name.charAt(0).toUpperCase()+di.name.slice(1)+(di.date?' <span class="dd">'+di.date+'</span>':'')+(fa?' <span class="own">post</span>':'')+'</span><small>≈ '+money(dc)+' lei</small></h3><p class="hint daym"><span class="dp '+(pok?'ok':'lo2')+'">'+Math.round(dn.p)+' g proteine'+(S.prot?(pok?' ✓':' · sub pragul de '+S.prot+' g'):'')+'</span> · '+Math.round(dn.k/10)*10+' kcal · '+Math.round(dn.c)+' g carbohidrați · pe persoană</p>';
+    h+=healthDayHtml(dn,day);
     ks.forEach(function(m){
       var id=day[m.k];
       if(!id){h+='<div class="meal"><div class="empty" style="padding:12px 0"><span class="mk">'+m.n+'</span> Nicio rețetă potrivită</div></div>';return;}
       var rec=RBY[id],pc=pcost(rec,m.k),key=d+'-'+m.k,open=keepOpen===key,own=locks[key]===id;
-      h+='<details class="meal"'+(open?' open':'')+'><summary>'+art(rec,'sm')+'<span class="mt"><span class="mk">'+m.n+'</span><span class="mn">'+rec.name+(own?' <span class="own">alegerea ta</span>':'')+(cntR[id]>1?' <span class="own">×'+cntR[id]+'</span>':'')+'</span></span><span class="mc">≈ '+money(pc*PF())+' lei</span><span class="more"></span></summary><div class="mb">'+art(rec,'lg');
-      h+=macros(rec,m.k);h+='<h4>Ingrediente pentru '+S.persons+(S.persons===1?' persoană':' persoane')+'</h4><ul class="ing">';
+      h+='<details class="meal"'+(open?' open':'')+'><summary>'+art(rec,'sm')+'<span class="mt"><span class="mk">'+m.n+'</span><span class="mn">'+rec.name+(own?' <span class="own">alegerea ta</span>':'')+(cntR[id]>1?' <span class="own">×'+cntR[id]+'</span>':'')+'</span></span><span class="mc"><span class="tmin">'+clockSvg()+rec.min+' min</span>≈ '+money(pc*PF())+' lei</span><span class="more"></span></summary><div class="mb">'+art(rec,'lg');
+      h+='<p class="tmeta">'+clockSvg()+'Timp de gătire: <b>'+rec.min+' min</b></p>';h+=macros(rec,m.k);h+='<h4>Ingrediente pentru '+S.persons+(S.persons===1?' persoană':' persoane')+'</h4><ul class="ing">';
       rec.ing.forEach(function(x){
         var g=ING[x.id];
         h+='<li><span>'+g.n+(S.pantry[x.id]?'<em>din casă</em>':'')+'</span><span>'+fmtAmt(x.q*PF()*slotScale(rec,m.k),g.u)+'</span></li>';
@@ -941,9 +1320,9 @@ function renderShop(){
   var box=el('v-cump');
   if(!plan){box.innerHTML='<p class="empty">Lista apare după ce generezi un plan.</p>';return;}
   var items=shopping(plan),total=items.reduce(function(a,i){return a+i.cost;},0);
-  var sh=function(t){return total>0?Math.round(items.reduce(function(a,i){return a+(i.src===t?i.cost:0);},0)/total*100):0;};var pc1=sh('c'),pc2=sh('o')+sh('a'),pc3=Math.max(0,100-pc1-pc2);
+  var sh=function(t){return total>0?Math.round(items.reduce(function(a,i){return a+(i.src===t?i.cost:0);},0)/total*100):0;};var pc1=sh('c')+sh('l'),pc2=sh('o')+sh('a'),pc3=Math.max(0,100-pc1-pc2);
   var h='<p class="hint" style="margin-top:0">Bifează ce ai pus în coș. Cumperi ambalaje întregi, iar sub fiecare produs vezi în ce zile îl folosești.</p>';
-  h+='<p class="hint">Din catalogul Lidl 14–20 decembrie: '+pc1+'% din cost. Alte prețuri de raft Lidl observate: '+pc2+'%. Estimări: '+pc3+'%.</p>';
+  h+=S.store==='lidl'?'<p class="hint">Prețuri reale Lidl, din lista zilnică de pe '+priceDate()+' și din catalog: '+(pc1+pc2)+'% din cost. Estimări: '+pc3+'%.</p>':'<p class="hint">Prețuri estimate pentru '+storeName()+', calculate din prețurile Lidl. Listele oficiale ale acestui lanț nu sunt încă în aplicație.</p>';
   CATS.forEach(function(c){
     var list=items.filter(function(i){return i.c===c;}).sort(function(a,b){return a.n.localeCompare(b.n,'ro');});
     if(!list.length)return;
@@ -1651,6 +2030,274 @@ function setLang(l){
 }
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-l]');if(b)setLang(b.dataset.l);});
 
+(function(){
+if(typeof PT_DATA==='undefined')return;
+var M={
+"Budincă de chia cu iaurt, ricotta și căpșuni":"Pudim de chia com iogurte, ricota e morangos",
+"Amestecă iaurtul cu semințele de chia și ricotta.":"Misture o iogurte com as sementes de chia e a ricota.",
+"Lasă la frigider minimum 30 de minute (sau peste noapte), până se îngroașă.":"Deixe na geladeira por no mínimo 30 minutos (ou de um dia para o outro), até engrossar.",
+"Dezgheață căpșunile 5 minute și pune-le deasupra.":"Descongele os morangos por 5 minutos e coloque por cima.",
+"Presară migdalele tocate.":"Polvilhe as amêndoas picadas.",
+"Terci de ovăz cu ricotta, pere și semințe de dovleac":"Mingau de aveia com ricota, pera e sementes de abóbora",
+"Fierbe ovăzul în laptele vegetal 5 minute, amestecând.":"Cozinhe a aveia no leite vegetal por 5 minutos, mexendo.",
+"Ia oala de pe foc și adaugă ricotta.":"Tire a panela do fogo e acrescente a ricota.",
+"Taie para cubulețe și pune-o deasupra.":"Corte a pera em cubinhos e coloque por cima.",
+"Presară semințele de dovleac.":"Polvilhe as sementes de abóbora.",
+"Omletă cu broccoli și ricotta":"Omelete com brócolis e ricota",
+"Fierbe broccoli în oală 4 minute, scurge-l și toacă-l mărunt.":"Cozinhe o brócolis na panela por 4 minutos, escorra e pique bem miúdo.",
+"Bate ouăle cu ricotta.":"Bata os ovos com a ricota.",
+"Încinge uleiul în tigaie, adaugă broccoli și ouăle.":"Aqueça o óleo na frigideira e acrescente o brócolis e os ovos.",
+"Gătește la foc mic 4-5 minute, întorcând omleta o dată.":"Cozinhe em fogo baixo por 4 a 5 minutos, virando a omelete uma vez.",
+"Ouă fierte cu avocado și rucola":"Ovos cozidos com abacate e rúcula",
+"Fierbe ouăle 8 minute în oală, apoi răcește-le și curăță-le.":"Cozinhe os ovos por 8 minutos na panela, depois esfrie e descasque.",
+"Taie avocado și ouăle felii.":"Corte o abacate e os ovos em fatias.",
+"Așază-le peste rucola și adaugă ricotta sfărâmată.":"Disponha sobre a rúcula e acrescente a ricota esfarelada.",
+"Stropește cu zeamă de lămâie, sare și piper.":"Regue com suco de limão, sal e pimenta.",
+"Brânză de vaci cu căpșuni, chia și migdale":"Queijo cottage com morangos, chia e amêndoas",
+"Lasă căpșunile 5 minute la temperatura camerei, să se dezghețe.":"Deixe os morangos por 5 minutos em temperatura ambiente, para descongelar.",
+"Amestecă brânza de vaci cu semințele de chia.":"Misture o queijo cottage com as sementes de chia.",
+"Adaugă căpșunile și migdalele tocate.":"Acrescente os morangos e as amêndoas picadas.",
+"Iaurt natur cu ovăz, pere și semințe de dovleac":"Iogurte natural com aveia, pera e sementes de abóbora",
+"Pune iaurtul într-un pahar sau bol.":"Coloque o iogurte em um copo ou tigela.",
+"Adaugă ovăzul și lasă 5 minute să se înmoaie.":"Acrescente a aveia e deixe 5 minutos para amolecer.",
+"Taie para cubulețe și adaug-o împreună cu semințele de dovleac.":"Corte a pera em cubinhos e adicione junto com as sementes de abóbora.",
+"Clătite de ovăz cu ricotta și căpșuni":"Panquecas de aveia com ricota e morangos",
+"Mixează în blender ovăzul cu oul și jumătate din ricotta.":"Bata no liquidificador a aveia com o ovo e metade da ricota.",
+"Încinge uleiul în tigaie și coace trei clătite mici, câte 2 minute pe fiecare parte.":"Aqueça o óleo na frigideira e asse três panquecas pequenas, 2 minutos de cada lado.",
+"Încălzește căpșunile 3 minute în oală.":"Aqueça os morangos por 3 minutos na panela.",
+"Servește clătitele cu restul de ricotta și căpșunile.":"Sirva as panquecas com o restante da ricota e os morangos.",
+"Tofu scramble cu broccoli și spanac":"Tofu mexido com brócolis e espinafre",
+"Fierbe broccoli 4 minute în oală și toacă-l.":"Cozinhe o brócolis por 4 minutos na panela e pique.",
+"Călește ceapa în ulei 3 minute în tigaie.":"Refogue a cebola no óleo por 3 minutos na frigideira.",
+"Adaugă tofu sfărâmat, broccoli și spanacul dezghețat, cu sare, piper și boia.":"Acrescente o tofu esfarelado, o brócolis e o espinafre descongelado, com sal, pimenta e páprica.",
+"Gătește 6-7 minute, apoi presară semințele de dovleac.":"Cozinhe por 6 a 7 minutos e polvilhe as sementes de abóbora.",
+"Terci de ovăz cu chia, pere și semințe de dovleac":"Mingau de aveia com chia, pera e sementes de abóbora",
+"Adaugă semințele de chia și lasă 3 minute.":"Acrescente as sementes de chia e deixe por 3 minutos.",
+"Ouă coapte cu spanac și ricotta":"Ovos assados com espinafre e ricota",
+"Încinge cuptorul la 190 de grade.":"Preaqueça o forno a 190 graus.",
+"Dezgheață spanacul, stoarce-l și călește-l 2 minute în ulei, în tigaie.":"Descongele o espinafre, esprema e refogue por 2 minutos no óleo, na frigideira.",
+"Amestecă-l cu ricotta și pune în două forme termorezistente.":"Misture com a ricota e coloque em duas forminhas refratárias.",
+"Sparge câte un ou în fiecare și coace 12-14 minute la 190 de grade.":"Quebre um ovo em cada uma e asse por 12 a 14 minutos a 190 graus.",
+"Somon la cuptor cu broccoli și cartofi dulci":"Salmão assado com brócolis e batata-doce",
+"Încinge cuptorul la 200 de grade.":"Preaqueça o forno a 200 graus.",
+"Taie cartofii dulci cubulețe și coace-i 15 minute la 200 de grade.":"Corte as batatas-doces em cubinhos e asse por 15 minutos a 200 graus.",
+"Adaugă broccoli și somonul, stropește cu ulei și coace încă 15 minute.":"Acrescente o brócolis e o salmão, regue com o óleo e asse por mais 15 minutos.",
+"Servește cu zeamă de lămâie, sare și piper.":"Sirva com suco de limão, sal e pimenta.",
+"Somon cu linte și rucola":"Salmão com lentilha e rúcula",
+"Fierbe lintea 20 de minute în oală cu apă, apoi scurge-o.":"Cozinhe a lentilha por 20 minutos em uma panela com água e depois escorra.",
+"Rumenește somonul 4 minute pe fiecare parte în tigaie, cu puțin ulei.":"Doure o salmão por 4 minutos de cada lado na frigideira, com um pouco de óleo.",
+"Amestecă lintea cu ceapa tăiată mărunt, rucola și zeama de lămâie.":"Misture a lentilha com a cebola picada miúda, a rúcula e o suco de limão.",
+"Așază somonul deasupra și condimentează cu sare și piper.":"Coloque o salmão por cima e tempere com sal e pimenta.",
+"Somon cu orez brun, mazăre și fasole verde":"Salmão com arroz integral, ervilha e vagem",
+"Fierbe orezul brun 25 de minute în oală cu apă sărată.":"Cozinhe o arroz integral por 25 minutos em uma panela com água e sal.",
+"Fierbe mazărea și fasolea verde 6 minute în oală.":"Cozinhe a ervilha e a vagem por 6 minutos na panela.",
+"Rumenește somonul 4 minute pe fiecare parte în tigaie, în ulei.":"Doure o salmão por 4 minutos de cada lado na frigideira, com óleo.",
+"Amestecă legumele cu orezul și servește cu somonul.":"Misture os legumes com o arroz e sirva com o salmão.",
+"Păstrăv la cuptor cu telină, sfeclă și fasole verde":"Truta assada com aipo-rábano, beterraba e vagem",
+"Taie telina și sfecla cuburi mici și coace-le 20 de minute la 200 de grade.":"Corte o aipo-rábano e a beterraba em cubos pequenos e asse por 20 minutos a 200 graus.",
+"Adaugă fasolea verde și păstrăvul, stropește cu ulei, sare și piper.":"Acrescente a vagem e a truta, regue com o óleo e tempere com sal e pimenta.",
+"Coace încă 20 de minute până se rumenește peștele.":"Asse por mais 20 minutos, até o peixe dourar.",
+"Păstrăv cu conopidă și mazăre":"Truta com couve-flor e ervilha",
+"Împarte conopida în buchete și coace-o 15 minute la 200 de grade.":"Separe a couve-flor em buquês e asse por 15 minutos a 200 graus.",
+"Adaugă păstrăvul, stropește cu ulei și coace încă 15 minute.":"Acrescente a truta, regue com o óleo e asse por mais 15 minutos.",
+"Fierbe mazărea 5 minute în oală și servește totul cu zeamă de lămâie.":"Cozinhe a ervilha por 5 minutos na panela e sirva tudo com suco de limão.",
+"Macrou cu fasole verde și cartofi":"Cavala com vagem e batatas",
+"Fierbe cartofii cuburi 12 minute în oală și scurge-i.":"Cozinhe as batatas em cubos por 12 minutos na panela e escorra.",
+"Călește ceapa 3 minute în ulei, în tigaie, și adaugă fasolea verde.":"Refogue a cebola por 3 minutos no óleo, na frigideira, e acrescente a vagem.",
+"Gătește 8 minute sub capac, apoi adaugă macroul și cartofii.":"Cozinhe por 8 minutos com a tampa e depois acrescente a cavala e as batatas.",
+"Încălzește totul 4-5 minute și condimentează cu piper.":"Aqueça tudo por 4 a 5 minutos e tempere com pimenta.",
+"Salată de macrou cu sfeclă, iaurt și nuci":"Salada de cavala com beterraba, iogurte e nozes",
+"Fierbe sfecla și cartofii 35 de minute în oală, apoi curăță-le și taie-le cubulețe.":"Cozinhe a beterraba e as batatas por 35 minutos na panela, depois descasque e corte em cubinhos.",
+"Amestecă iaurtul cu zeamă de lămâie, sare și piper.":"Misture o iogurte com suco de limão, sal e pimenta.",
+"Așază rucola, sfecla, cartofii și macroul bucăți.":"Disponha a rúcula, a beterraba, as batatas e a cavala em pedaços.",
+"Adaugă sosul de iaurt și nucile tocate.":"Acrescente o molho de iogurte e as nozes picadas.",
+"Salată de ton cu mazăre, rucola și iaurt":"Salada de atum com ervilha, rúcula e iogurte",
+"Fierbe mazărea 4 minute în oală și răcește-o sub apă rece.":"Cozinhe a ervilha por 4 minutos na panela e esfrie em água fria.",
+"Scurge tonul și sfărâmă-l.":"Escorra o atum e desfie.",
+"Amestecă iaurtul cu zeamă de lămâie, piper și ceapa tocată.":"Misture o iogurte com suco de limão, pimenta e a cebola picada.",
+"Combină tonul, mazărea și rucola cu sosul și presară semințele de dovleac.":"Combine o atum, a ervilha e a rúcula com o molho e polvilhe as sementes de abóbora.",
+"Chifteluțe de pui cu conopidă la cuptor":"Almôndegas de frango com couve-flor assada",
+"Amestecă carnea tocată cu ovăzul, oul, ceapa rasă, sare și piper și formează chifteluțe.":"Misture a carne moída com a aveia, o ovo, a cebola ralada, sal e pimenta e modele as almôndegas.",
+"Taie conopida în buchete și stropește-o cu ulei.":"Corte a couve-flor em buquês e regue com o óleo.",
+"Coace chifteluțele și conopida 25 de minute la 200 de grade.":"Asse as almôndegas e a couve-flor por 25 minutos a 200 graus.",
+"Curry de pui cu conopidă și mazăre":"Curry de frango com couve-flor e ervilha",
+"Taie puiul cuburi și rumenește-l 5 minute în ulei, în tigaie.":"Corte o frango em cubos e doure por 5 minutos no óleo, na frigideira.",
+"Adaugă ceapa tocată și condimentele pentru curry (turmeric, coriandru, boia) și gătește 2 minute.":"Acrescente a cebola picada e os temperos para curry (cúrcuma, coentro, páprica) e cozinhe por 2 minutos.",
+"Pune conopida în buchete, mazărea, pasta de roșii și 150 ml de apă.":"Coloque a couve-flor em buquês, a ervilha, o extrato de tomate e 150 ml de água.",
+"Fierbe sub capac 15 minute, până se îngroașă sosul.":"Cozinhe com a tampa por 15 minutos, até o molho engrossar.",
+"Pui cu broccoli și orez brun la tigaie":"Frango com brócolis e arroz integral na frigideira",
+"Taie puiul fâșii și rumenește-l 6 minute în ulei, în tigaie.":"Corte o frango em tiras e doure por 6 minutos no óleo, na frigideira.",
+"Adaugă ardeiul, broccoli și usturoiul și gătește 7 minute, amestecând.":"Acrescente o pimentão, o brócolis e o alho e cozinhe por 7 minutos, mexendo.",
+"Servește peste orez, condimentat cu piper.":"Sirva sobre o arroz, temperado com pimenta.",
+"Supă de pui cu telină, praz și linte":"Sopa de frango com aipo-rábano, alho-poró e lentilha",
+"Pune puiul întreg în oală cu 800 ml de apă și fierbe 15 minute.":"Coloque o frango inteiro em uma panela com 800 ml de água e cozinhe por 15 minutos.",
+"Adaugă lintea, telina, morcovii, prazul și ceapa tăiate cubulețe.":"Acrescente a lentilha, o aipo-rábano, as cenouras, o alho-poró e a cebola cortados em cubinhos.",
+"Fierbe 25 de minute la foc mic.":"Cozinhe por 25 minutos em fogo baixo.",
+"Scoate puiul, taie-l bucăți și pune-l înapoi în supă, cu sare și piper.":"Retire o frango, corte em pedaços e devolva à sopa, com sal e pimenta.",
+"Tocăniță de fasole verde cu pui":"Ensopado de vagem com frango",
+"Rumenește puiul tăiat cuburi 5 minute în ulei, în oală.":"Doure o frango cortado em cubos por 5 minutos no óleo, na panela.",
+"Adaugă ceapa tocată și gătește 3 minute.":"Acrescente a cebola picada e cozinhe por 3 minutos.",
+"Adaugă fasolea verde, cartofii cuburi, pasta de roșii și 200 ml de apă.":"Acrescente a vagem, as batatas em cubos, o extrato de tomate e 200 ml de água.",
+"Fierbe sub capac 25 de minute, cu sare și piper.":"Cozinhe com a tampa por 25 minutos, com sal e pimenta.",
+"Salată caldă cu pui, rucola și pere":"Salada morna de frango com rúcula e pera",
+"Taie puiul fâșii și rumenește-l 7 minute în ulei, în tigaie, cu sare și piper.":"Corte o frango em tiras e doure por 7 minutos no óleo, na frigideira, com sal e pimenta.",
+"Taie para felii subțiri.":"Corte a pera em fatias finas.",
+"Amestecă rucola cu para, nucile tocate și semințele de chia.":"Misture a rúcula com a pera, as nozes picadas e as sementes de chia.",
+"Adaugă puiul cald și stropește cu zeamă de lămâie.":"Acrescente o frango quente e regue com suco de limão.",
+"Pui cu praz, ciuperci și orez în sos de iaurt":"Frango com alho-poró, cogumelos e arroz ao molho de iogurte",
+"Fierbe orezul brun 25 de minute în oală.":"Cozinhe o arroz integral por 25 minutos na panela.",
+"Rumenește puiul tăiat cuburi 6 minute în ulei, în tigaie.":"Doure o frango cortado em cubos por 6 minutos no óleo, na frigideira.",
+"Adaugă prazul și ciupercile feliate și gătește 8 minute.":"Acrescente o alho-poró e os cogumelos fatiados e cozinhe por 8 minutos.",
+"Ia de pe foc, adaugă iaurtul și amestecă; servește cu orezul.":"Tire do fogo, acrescente o iogurte e misture; sirva com o arroz.",
+"Tocană mexicană cu pui tocat și fasole":"Ensopado mexicano de frango moído com feijão",
+"Rumenește carnea tocată cu ceapa 6 minute în ulei, în tigaie.":"Doure a carne moída com a cebola por 6 minutos no óleo, na frigideira.",
+"Adaugă ardeiul tăiat cubulețe și gătește 3 minute.":"Acrescente o pimentão em cubinhos e cozinhe por 3 minutos.",
+"Pune fasolea scursă, pasta de roșii, chili și chimen, cu 100 ml de apă.":"Coloque o feijão escorrido, o extrato de tomate, pimenta chili e cominho, com 100 ml de água.",
+"Fierbe 12 minute, până se leagă sosul.":"Cozinhe por 12 minutos, até o molho ligar.",
+"Tofu cu vinete coapte și sos de roșii":"Tofu com berinjela assada e molho de tomate",
+"Încinge cuptorul la 220 de grade.":"Preaqueça o forno a 220 graus.",
+"Taie vinetele felii și coace-le 20 de minute la 220 de grade.":"Corte as berinjelas em fatias e asse por 20 minutos a 220 graus.",
+"Rumenește tofu cuburi cu ceapa și usturoiul 6 minute în ulei, în tigaie.":"Doure o tofu em cubos com a cebola e o alho por 6 minutos no óleo, na frigideira.",
+"Adaugă pasta de roșii și vinetele, fierbe 5 minute și presară semințele de dovleac.":"Acrescente o extrato de tomate e as berinjelas, cozinhe por 5 minutos e polvilhe as sementes de abóbora.",
+"Tofu cu broccoli, fasole verde și orez brun":"Tofu com brócolis, vagem e arroz integral",
+"Rumenește tofu cuburi 6 minute în ulei, în tigaie.":"Doure o tofu em cubos por 6 minutos no óleo, na frigideira.",
+"Adaugă broccoli, fasolea verde și usturoiul și gătește 8 minute, cu puțină apă.":"Acrescente o brócolis, a vagem e o alho e cozinhe por 8 minutos, com um pouco de água.",
+"Condimentează cu piper și coriandru și servește cu orezul.":"Tempere com pimenta e coentro e sirva com o arroz.",
+"Curry de linte cu conopidă și spanac":"Curry de lentilha com couve-flor e espinafre",
+"Fierbe lintea 20 de minute în oală cu 400 ml de apă.":"Cozinhe a lentilha por 20 minutos em uma panela com 400 ml de água.",
+"Călește ceapa 3 minute în ulei, în tigaie, cu turmeric, chimen și boia.":"Refogue a cebola por 3 minutos no óleo, na frigideira, com cúrcuma, cominho e páprica.",
+"Adaugă conopida în buchete, pasta de roșii și lintea cu zeama ei și fierbe 10 minute.":"Acrescente a couve-flor em buquês, o extrato de tomate e a lentilha com o caldo do cozimento e cozinhe por 10 minutos.",
+"Adaugă spanacul dezghețat, gătește 3 minute și presară semințele de dovleac.":"Acrescente o espinafre descongelado, cozinhe por 3 minutos e polvilhe as sementes de abóbora.",
+"Chili sin carne cu linte și tofu":"Chili sem carne com lentilha e tofu",
+"Fierbe lintea 20 de minute în oală cu apă.":"Cozinhe a lentilha por 20 minutos em uma panela com água.",
+"Călește ceapa, ardeiul și usturoiul 5 minute în ulei, în tigaie.":"Refogue a cebola, o pimentão e o alho por 5 minutos no óleo, na frigideira.",
+"Adaugă tofu sfărâmat, pasta de roșii, chili și chimen.":"Acrescente o tofu esfarelado, o extrato de tomate, pimenta chili e cominho.",
+"Pune lintea scursă și fierbe 10 minute.":"Coloque a lentilha escorrida e cozinhe por 10 minutos.",
+"Salată de linte cu legume și semințe":"Salada de lentilha com legumes e sementes",
+"Fierbe lintea 20 de minute în oală, scurge-o și lasă-o să se răcească.":"Cozinhe a lentilha por 20 minutos na panela, escorra e deixe esfriar.",
+"Taie roșiile, castraveții și ceapa cubulețe.":"Corte os tomates, os pepinos e a cebola em cubinhos.",
+"Amestecă totul cu lintea.":"Misture tudo com a lentilha.",
+"Adaugă zeama de lămâie, uleiul, sare, piper și semințele de dovleac.":"Acrescente o suco de limão, o óleo, sal, pimenta e as sementes de abóbora.",
+"Ciorbă de linte cu telină și morcov":"Sopa azeda de lentilha com aipo-rábano e cenoura",
+"Taie legumele cubulețe și înăbușă-le 5 minute în ulei, în oală.":"Corte os legumes em cubinhos e refogue por 5 minutos no óleo, na panela.",
+"Adaugă lintea spălată, pasta de roșii și 800 ml de apă.":"Acrescente a lentilha lavada, o extrato de tomate e 800 ml de água.",
+"Fierbe 30 de minute la foc mic.":"Cozinhe por 30 minutos em fogo baixo.",
+"Condimentează cu sare, piper și cimbru.":"Tempere com sal, pimenta e tomilho.",
+"Ghiveci de vinete și fasole verde cu linte":"Refogado de berinjela e vagem com lentilha",
+"Taie legumele bucăți mari, amestecă-le cu ulei și coace-le 30 de minute la 200 de grade.":"Corte os legumes em pedaços grandes, misture com o óleo e asse por 30 minutos a 200 graus.",
+"Fierbe lintea 20 de minute în oală cu apă, în același timp.":"Ao mesmo tempo, cozinhe a lentilha por 20 minutos em uma panela com água.",
+"Amestecă legumele coapte cu lintea și pasta de roșii și coace încă 10 minute.":"Misture os legumes assados com a lentilha e o extrato de tomate e asse por mais 10 minutos.",
+"Tocăniță de linte cu cartofi dulci și spanac":"Ensopado de lentilha com batata-doce e espinafre",
+"Călește ceapa 3 minute în ulei, în oală.":"Refogue a cebola por 3 minutos no óleo, na panela.",
+"Adaugă cartofii dulci cubulețe, lintea spălată, pasta de roșii și 500 ml de apă.":"Acrescente a batata-doce em cubinhos, a lentilha lavada, o extrato de tomate e 500 ml de água.",
+"Adaugă spanacul dezghețat, fierbe 3 minute și presară semințele de dovleac.":"Acrescente o espinafre descongelado, cozinhe por 3 minutos e polvilhe as sementes de abóbora.",
+"Zacuscă de vinete la cuptor cu ouă":"Pasta de berinjela assada com ovos",
+"Coace vinetele și ardeii întregi 35 de minute la 220 de grade, apoi curăță-le de coajă și toacă-le.":"Asse as berinjelas e os pimentões inteiros por 35 minutos a 220 graus, depois descasque e pique.",
+"Călește ceapa 3 minute în ulei, în tigaie, și adaugă legumele și pasta de roșii.":"Refogue a cebola por 3 minutos no óleo, na frigideira, e acrescente os legumes e o extrato de tomate.",
+"Fierbe 10 minute, apoi fă trei adâncituri, sparge ouăle și gătește sub capac 5 minute.":"Cozinhe por 10 minutos, depois faça três buraquinhos, quebre os ovos e cozinhe com a tampa por 5 minutos.",
+"Mazăre cu ouă poșate":"Ervilha com ovos pochê",
+"Călește ceapa tocată 3 minute în ulei, în tigaie.":"Refogue a cebola picada por 3 minutos no óleo, na frigideira.",
+"Adaugă mazărea congelată și 100 ml de apă și fierbe 12 minute sub capac.":"Acrescente a ervilha congelada e 100 ml de água e cozinhe por 12 minutos com a tampa.",
+"Fă două adâncituri în mazăre și sparge ouăle în ele.":"Faça dois buraquinhos na ervilha e quebre os ovos neles.",
+"Gătește sub capac 4-5 minute, cu sare, piper și mărar uscat.":"Cozinhe com a tampa por 4 a 5 minutos, com sal, pimenta e endro seco.",
+"Supă cremă de linte cu telină și iaurt":"Creme de lentilha com aipo-rábano e iogurte",
+"Adaugă lintea spălată și 700 ml de apă și fierbe 25 de minute.":"Acrescente a lentilha lavada e 700 ml de água e cozinhe por 25 minutos.",
+"Mixează în blender până devine cremă.":"Bata no liquidificador até virar um creme.",
+"Servește cu iaurtul deasupra.":"Sirva com o iogurte por cima.",
+"Supă cremă de broccoli cu ricotta și semințe":"Creme de brócolis com ricota e sementes",
+"Adaugă broccoli, cartofii cuburi și 500 ml de apă și fierbe 15 minute.":"Acrescente o brócolis, as batatas em cubos e 500 ml de água e cozinhe por 15 minutos.",
+"Mixează în blender cu iaurtul și ricotta până devine cremă.":"Bata no liquidificador com o iogurte e a ricota até virar um creme.",
+"Servește cu semințele de dovleac.":"Sirva com as sementes de abóbora.",
+"Sfeclă coaptă cu ricotta, rucola și migdale":"Beterraba assada com ricota, rúcula e amêndoas",
+"Coace sfecla întreagă 40 de minute la 200 de grade, apoi curăță-o și taie-o felii.":"Asse a beterraba inteira por 40 minutos a 200 graus, depois descasque e corte em fatias.",
+"Fierbe oul 8 minute în oală.":"Cozinhe o ovo por 8 minutos na panela.",
+"Așază sfecla peste rucola, adaugă ricotta, oul tăiat și migdalele, apoi stropește cu ulei și lămâie.":"Disponha a beterraba sobre a rúcula, acrescente a ricota, o ovo cortado e as amêndoas e regue com o óleo e limão.",
+"Paste cu broccoli, ricotta și semințe":"Macarrão com brócolis, ricota e sementes",
+"Fierbe pastele 9 minute în oală cu apă sărată și adaugă broccoli ultimele 4 minute.":"Cozinhe o macarrão por 9 minutos em uma panela com água e sal e acrescente o brócolis nos últimos 4 minutos.",
+"Scurge, păstrând puțină apă de fiert.":"Escorra, reservando um pouco da água do cozimento.",
+"Încălzește usturoiul 1 minut în ulei, în tigaie, și adaugă pastele cu broccoli.":"Aqueça o alho por 1 minuto no óleo, na frigideira, e acrescente o macarrão com o brócolis.",
+"Adaugă ricotta cu puțină apă de fiert, amestecă și presară semințele de dovleac.":"Acrescente a ricota com um pouco da água do cozimento, misture e polvilhe as sementes de abóbora.",
+"Bowl latino cu ouă, fasole și avocado":"Bowl latino com ovos, feijão e abacate",
+"Încălzește fasolea scursă cu chimen și boia 5 minute în tigaie.":"Aqueça o feijão escorrido com cominho e páprica por 5 minutos na frigideira.",
+"Prăjește ouăle în ulei 3 minute.":"Frite os ovos no óleo por 3 minutos.",
+"Așază orezul, fasolea, ouăle, avocado și legumele tăiate cubulețe.":"Disponha o arroz, o feijão, os ovos, o abacate e os legumes cortados em cubinhos.",
+"Salată de rucola cu ouă, ricotta și migdale":"Salada de rúcula com ovos, ricota e amêndoas",
+"Taie roșiile și ouăle în sferturi.":"Corte os tomates e os ovos em quartos.",
+"Așază rucola, roșiile, ouăle, ricotta și migdalele tocate.":"Disponha a rúcula, os tomates, os ovos, a ricota e as amêndoas picadas.",
+"Stropește cu ulei și zeamă de lămâie, sare și piper.":"Regue com óleo e suco de limão, sal e pimenta.",
+"Omletă la cuptor cu praz și broccoli":"Omelete assada com alho-poró e brócolis",
+"Călește prazul tăiat rondele 4 minute în ulei, în tigaie, și adaugă broccoli fiert.":"Refogue o alho-poró cortado em rodelas por 4 minutos no óleo, na frigideira, e acrescente o brócolis cozido.",
+"Bate ouăle cu ricotta, sare și piper și toarnă peste legume.":"Bata os ovos com a ricota, sal e pimenta e despeje sobre os legumes.",
+"Coace tigaia 12 minute la 190 de grade, până se prinde.":"Asse a frigideira por 12 minutos a 190 graus, até firmar.",
+"Cartofi dulci la cuptor umpluți cu ricotta și spanac":"Batata-doce assada recheada com ricota e espinafre",
+"Coace cartofii dulci tăiați în două 35 de minute la 200 de grade.":"Asse as batatas-doces cortadas ao meio por 35 minutos a 200 graus.",
+"Călește spanacul dezghețat cu usturoiul 3 minute în ulei, în tigaie, și amestecă-l cu ricotta și oul.":"Refogue o espinafre descongelado com o alho por 3 minutos no óleo, na frigideira, e misture com a ricota e o ovo.",
+"Pune umplutura peste cartofi și coace încă 10 minute.":"Coloque o recheio sobre as batatas e asse por mais 10 minutos.",
+"Broccoli congelat":"Brócolis congelado",
+"Conopidă":"Couve-flor",
+"Țelină (rădăcină)":"Aipo-rábano",
+"Vinete":"Berinjela",
+"Sfeclă roșie":"Beterraba",
+"Mazăre congelată":"Ervilha congelada",
+"Fasole verde congelată":"Vagem congelada",
+"Somon (file congelat)":"Salmão (filé congelado)",
+"Macrou în sos de roșii (conservă)":"Cavala ao molho de tomate (em conserva)",
+"Cartofi dulci":"Batata-doce",
+"Ricotta":"Ricota",
+"Iaurt natur slab (0,1%)":"Iogurte natural desnatado (0,1%)",
+"Carne tocată de pui":"Carne moída de frango",
+"Semințe de chia":"Sementes de chia",
+"Semințe de dovleac":"Sementes de abóbora",
+"Migdale":"Amêndoas",
+"Lămâie":"Limão",
+"Praz":"Alho-poró",
+"Rucola":"Rúcula",
+"Pere":"Peras",
+"Căpșuni congelate":"Morangos congelados"
+};
+for(var k in M)PT_DATA[k]=M[k];
+})();
+
+/* Traduceri pentru funcțiile noi (afecțiuni, magazine, căutare, cont) */
+[
+["diabet zaharat","diabetes"],["colesterol mărit","colesterol alto"],["tensiune mare sau boli de inimă","pressão alta ou doenças do coração"],["ficat gras","fígado gorduroso"],
+["carbohidrați moderați, repartizați pe mese, multe fibre, fără zahăr adăugat.","carboidratos moderados, distribuídos nas refeições, muitas fibras, sem açúcar adicionado."],
+["puține grăsimi saturate, multe fibre, pește și leguminoase.","pouca gordura saturada, muitas fibras, peixe e leguminosas."],
+["puțin sodiu (sare), puține grăsimi saturate, multe legume și fibre.","pouco sódio (sal), pouca gordura saturada, muitos legumes e fibras."],
+["stil mediteranean: puține zaharuri, puține grăsimi saturate, fibre, pește.","estilo mediterrâneo: pouco açúcar, pouca gordura saturada, fibras, peixe."],
+["gătește cu puțină sare sau fără.","Cozinhe com pouco sal ou sem sal."],["plan pentru:","Plano para:"],
+["sunt orientări alimentare generale și nu înlocuiesc sfatul medicului sau al dieteticianului. dacă ai diabet, mai ales dacă folosești insulină sau alte medicamente, discută planul cu medicul tău înainte să-l urmezi.","São orientações alimentares gerais e não substituem o conselho do médico ou do nutricionista. Se você tem diabetes, principalmente se usa insulina ou outros medicamentos, converse sobre o plano com o seu médico antes de segui-lo."],
+["afecțiuni medicale","Condições de saúde"],["alege dacă ai o afecțiune și meniul se adaptează. poți alege mai multe.","Escolha se você tem alguma condição e o cardápio se adapta. Você pode escolher mais de uma."],
+["pentru alte afecțiuni (de exemplu rinichi sau gută) nu avem reguli. cere un meniu de la medic sau dietetician. celiachia se setează la „fără gluten”.","Para outras condições (por exemplo rins ou gota) não temos regras. Peça um cardápio ao médico ou nutricionista. A doença celíaca se configura em „Sem glúten”."],
+["pentru alte afecțiuni (rinichi, gută) nu avem reguli. cere un meniu de la medic sau dietetician. celiachia se alege la pasul „cum mănânci?”, ca „fără gluten”.","Para outras condições (rins, gota) não temos regras. Peça um cardápio ao médico ou nutricionista. A doença celíaca se escolhe na etapa „Como você se alimenta?”, como „Sem glúten”."],
+["magazinul tău","Sua loja"],["prețurile reale sunt de la lidl. pentru celelalte magazine sunt estimări (prețul lidl × un coeficient), până adăugăm listele lor.","Os preços reais são do Lidl. Para as outras lojas são estimativas (preço do Lidl × um coeficiente), até adicionarmos as listas delas."],
+["alt magazin","Outra loja"],["ai o afecțiune medicală?","Você tem alguma condição de saúde?"],
+["dacă da, adaptăm meniul: mai puțin sodiu, grăsimi saturate sau carbohidrați, după caz.","Se sim, adaptamos o cardápio: menos sódio, gordura saturada ou carboidratos, conforme o caso."],
+["nu am","Não tenho"],["da, am","Sim, tenho"],["alegi una sau mai multe","Escolha uma ou mais"],["care?","Qual?"],
+["unde faci cumpărăturile?","Onde você faz as compras?"],["prețurile reale sunt de la lidl. pentru celelalte magazine folosim estimări, până adăugăm listele lor.","Os preços reais são do Lidl. Para as outras lojas usamos estimativas, até adicionarmos as listas delas."],
+["prețuri reale, din lista lidl","Preços reais, da lista do Lidl"],["preț estimat, în jur de","Preço estimado, cerca de"],["peste lidl","acima do Lidl"],
+["magazin","Loja"],["afecțiuni","Condições de saúde"],
+["caută orice aliment, de exemplu țelină","Procure qualquer alimento, por exemplo aipo"],["adaugă","adicionar"],["exclus ✓","excluído ✓"],["scoate","Remover"],
+["preț estimat pentru","preço estimado para"],["preț lidl din","preço Lidl de"],["timp de gătire:","Tempo de preparo:"],
+["prețuri reale lidl, din lista zilnică de pe","Preços reais do Lidl, da lista diária de"],["și din catalog:","e do encarte:"],["din cost.","do custo."],["estimări:","estimativas:"],
+["prețuri estimate pentru","Preços estimados para"],["calculate din prețurile lidl. listele oficiale ale acestui lanț nu sunt încă în aplicație.","calculados a partir dos preços do Lidl. As listas oficiais desta rede ainda não estão no aplicativo."],
+["g carbohidrați","g de carboidratos"],["sodiu","sódio"],["g grăsimi saturate","g de gordura saturada"],["g zaharuri","g de açúcares"],["g fibre","g de fibras"],
+["cont ✓","Conta ✓"],["cont","Conta"],["intră","Entrar"],["creează cont","Criar conta"],["parolă","Senha"],
+["sunt de acord să se salveze în cont preferințele mele alimentare, inclusiv afecțiunile pe care le aleg (date despre sănătate), ca să le văd pe orice telefon.","Concordo em salvar na conta minhas preferências alimentares, inclusive as condições de saúde que escolher (dados de saúde), para vê-las em qualquer celular."],
+["conturile nu sunt active încă. pentru a le porni, aplicația are nevoie de o bază de date conectată (instrucțiunile sunt în fișierul readme din proiect).","As contas ainda não estão ativas. Para ligá-las, o aplicativo precisa de um banco de dados conectado (as instruções estão no arquivo README do projeto)."],
+["până atunci, planul tău rămâne salvat în acest telefon.","Até lá, o seu plano fica salvo neste celular."],["închide","Fechar"],
+["ai deja date salvate în cont, dar și în acest telefon. pe care le păstrezi?","Você já tem dados salvos na conta e também neste celular. Quais você mantém?"],
+["folosesc datele din cont","Usar os dados da conta"],["păstrez datele din telefon","Manter os dados do celular"],
+["preferințele și planul se salvează automat în cont","As preferências e o plano são salvos automaticamente na conta"],["ultima salvare la","último salvamento às"],
+["le vezi și pe alt telefon, după ce te conectezi.","Você os vê também em outro celular, depois de entrar."],["salvează acum","Salvar agora"],["încarcă din cont","Carregar da conta"],["ieși","Sair"],
+["contul păstrează și afecțiunile alese, care sunt date despre sănătate. le poți șterge oricând.","A conta guarda também as condições de saúde escolhidas, que são dados de saúde. Você pode apagá-los quando quiser."],
+["șterge datele din cont","Apagar os dados da conta"],["am uitat parola","Esqueci a senha"],
+["email sau parolă greșite.","E-mail ou senha incorretos."],["există deja un cont cu acest email.","Já existe uma conta com este e-mail."],
+["scrie emailul și o parolă de cel puțin 6 caractere.","Digite o e-mail e uma senha de pelo menos 6 caracteres."],["bifează acordul ca să creezi contul.","Marque a concordância para criar a conta."],
+["se verifică…","Verificando…"],["ți-am trimis un email de confirmare. după ce apeși linkul din el, revino și intră.","Enviamos um e-mail de confirmação. Depois de tocar no link, volte e entre."],
+["datele din cont au fost încărcate.","Os dados da conta foram carregados."],["datele din cont au fost șterse.","Os dados da conta foram apagados."]
+].forEach(function(p){PT_PH.push(p);});
+
 /* Chestionar de început (Nutrimed) */
 var WSTEPS=['i1','i2','i3','goal','body','targ','meals','diet','avoid','taste','equip','who','days','budget','rep','start','final'];
 var wi=0,tIdx=0,wTimers=[],kidsOpen=false;
@@ -1826,14 +2473,73 @@ document.addEventListener('input',function(e){
   document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
 })();
 
-load();
+/* Extensii pentru chestionar: afecțiuni, magazin, căutare alimente, ecranul final */
+var healthAsk=false;
+WSTEPS.splice(WSTEPS.indexOf('diet')+1,0,'health');
+WSTEPS.splice(WSTEPS.indexOf('budget'),0,'store');
+WB.health=function(){
+  var yes=healthAsk||hActive().length>0;
+  return '<h1 class="wz-h">Ai o afecțiune medicală?</h1><p class="wz-p">Dacă da, adaptăm meniul: mai puțin sodiu, grăsimi saturate sau carbohidrați, după caz.</p>'+
+   '<button type="button" class="wz-opt" data-x="hq" data-v="no" aria-pressed="'+(!yes)+'"><span><b>Nu am</b></span><span class="ck" aria-hidden="true"></span></button>'+
+   '<button type="button" class="wz-opt" data-x="hq" data-v="yes" aria-pressed="'+yes+'"><span><b>Da, am</b><i>Alegi una sau mai multe</i></span><span class="ck" aria-hidden="true"></span></button>'+
+   (yes?'<h2 class="wz-h2">Care?</h2>'+HC.map(function(c){return '<button type="button" class="wz-opt" data-x="hc" data-c="'+c[0]+'" aria-pressed="'+(S.health[c[0]]?'true':'false')+'"><span><b>'+c[1]+'</b><i>'+c[2]+'</i></span><span class="ck" aria-hidden="true"></span></button>';}).join('')+
+   '<p class="hint">Pentru alte afecțiuni (rinichi, gută) nu avem reguli. Cere un meniu de la medic sau dietetician. Celiachia se alege la pasul „Cum mănânci?”, ca „Fără gluten”.</p><div class="wz-card"><p class="hint" style="margin:0">'+HDISC+'</p></div>':'');
+};
+WB.store=function(){
+  return '<h1 class="wz-h">Unde faci cumpărăturile?</h1><p class="wz-p">Prețurile reale sunt de la Lidl. Pentru celelalte magazine folosim estimări, până adăugăm listele lor.</p>'+
+   STORES.map(function(x){return '<button type="button" class="wz-opt" data-x="store" data-s="'+x[0]+'" aria-pressed="'+(S.store===x[0]?'true':'false')+'"><span><b>'+x[1]+'</b><i>'+(x[0]==='lidl'?'Prețuri reale, din lista Lidl':'Preț estimat, în jur de '+Math.round((x[2]-1)*100)+'% peste Lidl')+'</i></span><span class="ck" aria-hidden="true"></span></button>';}).join('');
+};
+(function(){
+  var av=WB.avoid;
+  WB.avoid=function(){return av().replace(/<input id="wz-find"[^>]*>/,foodSearchHtml('wz'));};
+  var fin=WB.final;
+  WB.final=function(){
+    var extra='<div class="frow" data-i="6"><span class="fk"></span><b>Magazin</b><span>'+storeName()+'</span></div>';
+    var a=hActive();if(a.length)extra+='<div class="frow" data-i="7"><span class="fk"></span><b>Afecțiuni</b><span>'+a.map(hName).join(', ')+'</span></div>';
+    return fin().replace('</div><p class="hint" id="wz-fm">',extra+'</div><p class="hint" id="wz-fm">');
+  };
+  var wr=wzRender;
+  wzRender=function(k){wr(k);renderFoodChips();};
+  var ss=syncSettings;
+  syncSettings=function(){ss();syncExtra();};
+})();
+function syncExtra(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-x="hc"]'),function(x){x.setAttribute('aria-pressed',String(!!S.health[x.dataset.c]));});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-x="store"]'),function(x){x.setAttribute('aria-pressed',String(S.store===x.dataset.s));});
+  renderFoodChips();
+}
+function inWiz(){return wiz()&&!wiz().hidden;}
+function afterChange(){if(inWiz()){wzRender(true);}else{syncSettings();refresh();}}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-x]');
+  if(!t){var b=e.target.closest('.fres');if(!b){Array.prototype.forEach.call(document.querySelectorAll('.fres'),function(x){x.hidden=true;});}return;}
+  var a=t.dataset.x;
+  if(a==='hc'){S.health[t.dataset.c]=S.health[t.dataset.c]?0:1;if(!S.health[t.dataset.c])delete S.health[t.dataset.c];save();afterChange();}
+  else if(a==='hq'){healthAsk=t.dataset.v==='yes';if(!healthAsk)S.health={};save();wzRender(true);}
+  else if(a==='store'){S.store=t.dataset.s;applyStore();save();afterChange();}
+  else if(a==='fadd'){foodToggle(t.dataset.k,t.dataset.l);var inp=el(t.dataset.p+'-fs');if(inp)inp.value='';var bx=el(t.dataset.p+'-fr');if(bx){bx.hidden=true;bx.innerHTML='';}if(inWiz()){wzRender(true);}else{syncSettings();refresh();}}
+  else if(a==='fdel'){delete S.dislike[t.dataset.k];save();if(inWiz())wzRender(true);else{syncSettings();refresh();}}
+});
+document.addEventListener('input',function(e){
+  var id=e.target.id;if(id==='wz-fs')foodShow('wz',e.target.value);else if(id==='set-fs')foodShow('set',e.target.value);
+});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter')return;var id=e.target.id;if(id!=='wz-fs'&&id!=='set-fs')return;
+  e.preventDefault();var p=id.slice(0,id.indexOf('-')),r=foodResults(e.target.value);if(!r.length)return;
+  var typed=fnz(e.target.value.trim()),pick=r.filter(function(x){return fnz(x.label)===typed&&x.key.indexOf('f:')!==0;})[0]||r[0];
+  foodToggle(pick.key,pick.label);e.target.value='';foodShow(p,'');if(inWiz())wzRender(true);else{syncSettings();refresh();}
+});
+/* ilustrații pentru ingredientele noi */
+Object.assign(VIS,{brocoli:['#3F8F3A','round'],conopida:['#EFE8D0','round'],telina:['#E6DDB4','cube'],vinete:['#6B3F7A','cube'],sfecla:['#8E1B4A','cube'],mazare:['#6DB04A','round'],fasolev:['#4C9A3F','strip'],somon:['#F08A6B','cube'],macrou:['#8B6B4A','cube'],cartofid:['#E58A3A','cube'],ricotta:['#FAF7EC','blob'],iaurtn:['#F6F3EA','blob'],tocpui:['#C98F6B','blob'],chia:['#6D6760','grain'],dovleacs:['#7FA24B','grain'],migdale:['#C9A27A','grain'],lamaie:['#F2D64B','slice','#FAF0A0'],praz:['#8FBF6A','slice','#DDEFC0'],rucola:['#3E8E3E','leaf'],pere:['#D8D98A','cube'],capsuni:['#D83A4A','round']});
+
+applyPrices(PRICES_DEFAULT);load();applyStore();
 if(plan&&plan.some(function(day){return Object.keys(day).some(function(k){return day[k]&&!allowed(RBY[day[k]]);});})){plan=null;}
 if(!plan){TT=targets();plan=generate(lockedMap());sig=curSig();}
 else TT=targets();
 keepOpen=plan[0]&&Object.keys(plan[0]).length?'0-'+Object.keys(plan[0])[0]:null;
-buildSettings();syncSettings();refresh();show('plan');save();
-if(!window.__MPB_TEST){wizInit();i18nStart();setLang(LANG);}
-if(window.__MPB_TEST)window.__MPB_TEST={S:S,get plan(){return plan;},set plan(v){plan=v;},locks:locks,generate:generate,lockedMap:lockedMap,shopping:shopping,realCost:realCost,evalPlan:evalPlan,RECIPES:RECIPES,RBY:RBY,ING:ING,PK:PK,targets:targets,setTT:function(){TT=targets();},nutr:nutr,allowed:allowed,renderPick:renderPick,openPick:openPick,choose:choose};
+buildSettings();syncSettings();refresh();show('plan');save();loadRemotePrices();
+if(!window.__MPB_TEST){wizInit();i18nStart();setLang(LANG);acctInit();}
+if(window.__MPB_TEST)window.__MPB_TEST={S:S,get plan(){return plan;},set plan(v){plan=v;},locks:locks,generate:generate,lockedMap:lockedMap,shopping:shopping,realCost:realCost,evalPlan:evalPlan,RECIPES:RECIPES,RBY:RBY,ING:ING,PK:PK,targets:targets,setTT:function(){TT=targets();},nutr:nutr,allowed:allowed,hDay:hDay,hLimits:hLimits,poolFor:poolFor,applyStore:applyStore,renderPick:renderPick,openPick:openPick,choose:choose};
 })();
 
 </script>

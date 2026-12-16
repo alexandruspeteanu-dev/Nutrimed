@@ -510,7 +510,7 @@ function dlabel(dl){
   return {t:'+'+money(dl)+' lei la total',c:dl>1.5?'warn':'mut'};
 }
 function openPick(d,k){
-  pick={d:d,k:k,all:false,az:false};
+  pick={d:d,k:k,all:true,az:false};
   el('sh-sub').textContent=dayInfo(d).name+(dayInfo(d).date?' · '+dayInfo(d).date:'');
   el('sh-title').textContent=mealName(k);
   el('pq').value='';
@@ -538,14 +538,15 @@ function renderPick(){
     plan[pick.d][pick.k]=x.id;var dl=realCost(plan)-base;plan[pick.d][pick.k]=cur;
     return {r:x,dl:dl};
   });
-  list.sort(function(a,b){return pick.az?a.r.name.localeCompare(b.r.name,'ro'):(a.dl-b.dl||a.r.name.localeCompare(b.r.name,'ro'));});
-  el('pchips').innerHTML='<button type="button" class="chip" data-a="pall" aria-pressed="'+pick.all+'">Toate mesele</button><button type="button" class="chip" data-a="paz" aria-pressed="'+pick.az+'">Ordine A–Z</button>';
+  list.forEach(function(it){it.fit=it.r.meals.indexOf(pick.k)>-1?0:1;});
+  list.sort(function(a,b){return pick.az?a.r.name.localeCompare(b.r.name,'ro'):(a.fit-b.fit||a.dl-b.dl||a.r.name.localeCompare(b.r.name,'ro'));});
+  el('pchips').innerHTML='<button type="button" class="chip" data-a="pall" aria-pressed="'+pick.all+'">Toate rețetele</button><button type="button" class="chip" data-a="paz" aria-pressed="'+pick.az+'">Ordine A–Z</button>';
   var h='';
   list.forEach(function(it){
     var x=it.r,n=nutr(x,pick.k),dl=dlabel(it.dl),isCur=x.id===cur;
     h+='<button type="button" class="prow" data-a="choose" data-id="'+x.id+'"'+(isCur?' aria-current="true"':'')+'>'+art(x,'xs')+'<span class="pn">'+x.name+'</span><span class="pd '+(isCur?'mut':dl.c)+'">'+(isCur?'în plan acum':dl.t)+'</span><span class="ps">≈ '+Math.round(n.k/10)*10+' kcal · '+Math.round(n.p)+' g proteine · '+Math.round(n.c)+' g carbohidrați · '+x.min+' min</span></button>';
   });
-  if(!list.length)h='<p class="empty">Nicio rețetă nu se potrivește. Încearcă „Toate mesele” sau altă căutare.</p>';
+  if(!list.length)h='<p class="empty">Nicio rețetă nu se potrivește. Încearcă „Toate rețetele” sau altă căutare.</p>';
   el('plist').innerHTML=h;
 }
 function choose(id){

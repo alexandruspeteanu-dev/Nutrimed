@@ -67,3 +67,4 @@ for(var k in U)PT_UI[k]=U[k];
 ["românească","romena"],["mediteraneană","mediterrânea"],["italiană","italiana"],["franțuzească","francesa"],["braziliană","brasileira"],["mexicană","mexicana"],["chinezească","chinesa"],["asiatică","asiática"],["coreeană","coreana"],["indiană","indiana"],["junk sănătos (friteuză)","junk food saudável (air fryer)"],["friteuză cu aer cald","air fryer"],["cuptor cu microunde","micro-ondas"],["oală sub presiune","panela de pressão"],["oală lentă","panela de cozimento lento"],["aragaz","fogão"],["cuptor","forno"],["grătar","grelha"],["blender","liquidificador"],["gustare","lanche"],["g grăsimi","g de gordura"],["g proteine","g de proteínas"]
 ].forEach(function(p){PT_PH.push(p);});
 })();
+(function(){if(typeof PT_UI==='undefined')return;PT_UI['Toate rețetele']='Todas as receitas';PT_UI['Nicio rețetă nu se potrivește. Încearcă „Toate rețetele” sau altă căutare.']='Nenhuma receita combina. Tente „Todas as receitas” ou outra busca.';})();

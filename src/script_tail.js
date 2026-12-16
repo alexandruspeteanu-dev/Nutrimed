@@ -11,9 +11,9 @@ var PK={
 for(var pk_ in PK_MORE)PK[pk_]=PK_MORE[pk_];
 /* Stare */
 var EQUIP=[['aragaz','Aragaz'],['cuptor','Cuptor'],['micro','Cuptor cu microunde'],['aer','Friteuză cu aer cald'],['lenta','Oală lentă'],['presiune','Oală sub presiune'],['gratar','Grătar'],['blender','Blender']];
-var DEF={budget:250,persons:2,days:7,meals:{b:true,l:true,d:true},w:{b:20,l:45,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
-  onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,store:'lidl',health:{}};
-var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.25,l:0.4,d:0.35};
+var DEF={budget:250,persons:2,days:7,meals:{b:true,l:true,s:false,d:true},w:{b:20,l:45,s:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
+  onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,store:'lidl',health:{},cuisOff:{}};
+var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,d:0.3};
 function PF(){return S.pf>0?S.pf:S.persons;}
 function RM(){return S.rep==='var'?1.4:S.rep==='same'?0.25:0.5;}
 function el(id){return document.getElementById(id);}
@@ -21,7 +21,7 @@ function money(x){return x.toFixed(2).replace('.',',');}
 function trim(n){return String(+n.toFixed(2)).replace('.',',');}
 function rnd(n){return Math.floor(Math.random()*n);}
 function clampInt(v,a,b,d){v=parseInt(v,10);return isFinite(v)?Math.min(b,Math.max(a,v)):d;}
-function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,S.days,S.kcal,S.prot,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health]);}
+function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,S.days,S.kcal,S.prot,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health,S.cuisOff]);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({S:S,plan:plan,locks:locks,sig:sig,checked:checked}));}catch(e){}if(typeof acctPush==='function')acctPush();}
 function validPlan(p){
   if(!Array.isArray(p)||!p.length||p.length>14)return false;
@@ -59,6 +59,7 @@ function load(){
     S.rep=/^(var|mix|same)$/.test(s.rep)?s.rep:'mix';
     S.dayset=(Array.isArray(s.dayset)&&s.dayset.length===7&&s.dayset.some(function(v){return v;}))?s.dayset.map(function(v){return v?1:0;}):[1,1,1,1,1,1,1];
     S.startOff=clampInt(s.startOff,0,7,1);S.fast=!!s.fast;
+    S.cuisOff={};if(s.cuisOff&&typeof s.cuisOff==='object')CUIS.forEach(function(c){if(s.cuisOff[c[0]])S.cuisOff[c[0]]=1;});
     S.store=STORES.some(function(x){return x[0]===s.store;})?s.store:'lidl';
     S.health={};HC.forEach(function(c){if(s.health&&s.health[c[0]])S.health[c[0]]=1;});
     if(validPlan(d.plan)){
@@ -84,7 +85,7 @@ function baseN(rec){
 /* Mărirea sau micșorarea porției unei mese ca să se atingă ținta de calorii pe zi. */
 function slotScale(rec,k){
   if(!S.kcal||!KSH[k])return 1;
-  var tot=(S.meals.b?KSH.b:0)+(S.meals.l?KSH.l:0)+(S.meals.d?KSH.d:0);
+  var tot=MEALS.reduce(function(a,m){return a+(S.meals[m.k]?KSH[m.k]:0);},0);
   var base=baseN(rec).k;if(base<=0||!tot)return 1;
   var sc=S.kcal*(KSH[k]/tot)/base;
   sc=Math.max(0.6,Math.min(2,sc));
@@ -127,7 +128,8 @@ function allowed(rec){
   Object.keys(S.restr).forEach(function(k){if(S.restr[k])BAN[k].forEach(function(f){ban[f]=1;});});
   return eqOK(rec)&&!dislikeHit(rec)&&rec.ing.every(function(x){return !S.dislike[x.id]&&ING[x.id].f.every(function(f){return !ban[f];});});
 }
-function poolFor(k,d,ff){var f=ff||(d!=null&&isFast(d));return healthPool(RECIPES.filter(function(x){return x.meals.indexOf(k)>-1&&allowed(x)&&(!f||fastOK(x));}));}
+function cuisOK(x,k){if(k==='b'||k==='s')return true;return !S.cuisOff[CU[x.id]||'ro'];}
+function poolFor(k,d,ff){var f=ff||(d!=null&&isFast(d));var base=RECIPES.filter(function(x){return x.meals.indexOf(k)>-1&&allowed(x)&&(!f||fastOK(x));});var c=base.filter(function(x){return cuisOK(x,k);});return healthPool(c.length>=3?c:base);}
 function selMeals(){return MEALS.filter(function(m){return S.meals[m.k];});}
 function targets(){
   var sel=selMeals(),sw=sel.reduce(function(a,m){return a+S.w[m.k];},0)||1,usable=S.budget*0.9,t={};
@@ -425,8 +427,8 @@ function renderPlan(){
   h+='<p class="hint">Atinge o masă ca să vezi ingredientele și pașii. Poți alege rețeta dorită din listă la fiecare masă.</p>';
   plan.forEach(function(day,d){
     var ks=MEALS.filter(function(m){return Object.prototype.hasOwnProperty.call(day,m.k);});
-    var dc=0,dn={k:0,p:0,c:0,na:0,sf:0,fi:0,su:0};
-    ks.forEach(function(m){if(day[m.k]){var rr=RBY[day[m.k]],nn=nutr(rr,m.k);dc+=pcost(rr,m.k)*PF();dn.k+=nn.k;dn.p+=nn.p;dn.c+=nn.c;dn.na+=nn.na;dn.sf+=nn.sf;dn.fi+=nn.fi;dn.su+=nn.su;}});
+    var dc=0,dn={k:0,p:0,c:0,na:0,sf:0,fi:0,su:0,f:0};
+    ks.forEach(function(m){if(day[m.k]){var rr=RBY[day[m.k]],nn=nutr(rr,m.k);dc+=pcost(rr,m.k)*PF();dn.k+=nn.k;dn.p+=nn.p;dn.c+=nn.c;dn.na+=nn.na;dn.sf+=nn.sf;dn.fi+=nn.fi;dn.su+=nn.su;dn.f+=Math.max(0,(nn.k-4*nn.p-4*nn.c)/9);}});
     var di=dayInfo(d),fa=isFast(d),pok=!S.prot||dn.p>=S.prot*0.97;
     h+='<section class="day"><h3><span>'+di.name.charAt(0).toUpperCase()+di.name.slice(1)+(di.date?' <span class="dd">'+di.date+'</span>':'')+(fa?' <span class="own">post</span>':'')+'</span><small>≈ '+money(dc)+' lei</small></h3><p class="hint daym"><span class="dp '+(pok?'ok':'lo2')+'">'+Math.round(dn.p)+' g proteine'+(S.prot?(pok?' ✓':' · sub pragul de '+S.prot+' g'):'')+'</span> · '+Math.round(dn.k/10)*10+' kcal · '+Math.round(dn.c)+' g carbohidrați · pe persoană</p>';
     h+=healthDayHtml(dn,day);
@@ -435,7 +437,7 @@ function renderPlan(){
       if(!id){h+='<div class="meal"><div class="empty" style="padding:12px 0"><span class="mk">'+m.n+'</span> Nicio rețetă potrivită</div></div>';return;}
       var rec=RBY[id],pc=pcost(rec,m.k),key=d+'-'+m.k,open=keepOpen===key,own=locks[key]===id;
       h+='<details class="meal"'+(open?' open':'')+'><summary>'+art(rec,'sm')+'<span class="mt"><span class="mk">'+m.n+'</span><span class="mn">'+rec.name+(own?' <span class="own">alegerea ta</span>':'')+(cntR[id]>1?' <span class="own">×'+cntR[id]+'</span>':'')+'</span></span><span class="mc"><span class="tmin">'+clockSvg()+rec.min+' min</span>≈ '+money(pc*PF())+' lei</span><span class="more"></span></summary><div class="mb">'+art(rec,'lg');
-      h+='<p class="tmeta">'+clockSvg()+'Timp de gătire: <b>'+rec.min+' min</b></p>';h+=macros(rec,m.k);h+='<h4>Ingrediente pentru '+S.persons+(S.persons===1?' persoană':' persoane')+'</h4><ul class="ing">';
+      h+='<p class="tmeta">'+clockSvg()+'Timp de gătire: <b>'+rec.min+' min</b> · '+cuisName(rec)+'</p>';h+=macros(rec,m.k);h+='<h4>Ingrediente pentru '+S.persons+(S.persons===1?' persoană':' persoane')+'</h4><ul class="ing">';
       rec.ing.forEach(function(x){
         var g=ING[x.id];
         h+='<li><span>'+g.n+(S.pantry[x.id]?'<em>din casă</em>':'')+'</span><span>'+fmtAmt(x.q*PF()*slotScale(rec,m.k),g.u)+'</span></li>';

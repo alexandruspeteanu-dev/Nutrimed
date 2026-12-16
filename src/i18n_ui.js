@@ -37,3 +37,33 @@
 ["se verifică…","Verificando…"],["ți-am trimis un email de confirmare. după ce apeși linkul din el, revino și intră.","Enviamos um e-mail de confirmação. Depois de tocar no link, volte e entre."],
 ["datele din cont au fost încărcate.","Os dados da conta foram carregados."],["datele din cont au fost șterse.","Os dados da conta foram apagados."]
 ].forEach(function(p){PT_PH.push(p);});
+/* Bucătării, aparatură, gustări, stiluri de meniu */
+(function(){
+if(typeof PT_UI==='undefined'||typeof PT_PH==='undefined')return;
+var U={
+"Ce bucătării vrei?":"Quais cozinhas você quer?",
+"Atinge o bucătărie ca să o stingi sau să o aprinzi. Prânzurile și cinele vin doar din cele aprinse.":"Toque em uma cozinha para apagá-la ou acendê-la. Almoços e jantares vêm apenas das acesas.",
+"Ce ai în bucătărie?":"O que você tem na cozinha?",
+"Atinge ce ai. Fiecare rețetă se potrivește cu asta.":"Toque no que você tem. Cada receita se adapta a isso.",
+"Gătești cu":"Você cozinha com",
+"Sau alege un stil de meniu":"Ou escolha um estilo de cardápio",
+"Nu cere o afecțiune. Poți alege mai multe.":"Não exige uma condição de saúde. Você pode escolher mais de uma.",
+"Stil de meniu":"Estilo de cardápio",
+"Bucătării":"Cozinhas",
+"Se aplică prânzurilor și cinelor.":"Vale para almoços e jantares.",
+"Toate bucătăriile":"Todas as cozinhas",
+"Gustare":"Lanche",
+"Românească":"Romena","Mediteraneană":"Mediterrânea","Italiană":"Italiana","Franțuzească":"Francesa","Braziliană":"Brasileira","Mexicană":"Mexicana","Chinezească":"Chinesa","Asiatică (Thai, Japoneză)":"Asiática (tailandesa, japonesa)","Asiatică":"Asiática","Coreeană":"Coreana","Indiană":"Indiana","Junk sănătos (friteuză)":"Junk food saudável (air fryer)","Junk food":"Junk food",
+"Meniu cu puțină sare":"Cardápio com pouco sal","Meniu sărac în carbohidrați":"Cardápio pobre em carboidratos","Meniu sărac în grăsimi":"Cardápio pobre em gorduras","Meniu bogat în proteine și fibre":"Cardápio rico em proteínas e fibras",
+"Sub {n} g sodiu pe zi (≈ {n} g sare), fără mezeluri sărate.":"Menos de {n} g de sódio por dia (≈ {n} g de sal), sem frios salgados.",
+"Sub {n}% din calorii din carbohidrați, mai multe proteine și legume.":"Menos de {n}% das calorias vindas de carboidratos, mais proteínas e legumes.",
+"Sub {n}% din calorii din grăsimi, puține grăsimi saturate.":"Menos de {n}% das calorias vindas de gorduras, pouca gordura saturada.",
+"Cel puțin {n}% din calorii din proteine și multe fibre.":"Pelo menos {n}% das calorias vindas de proteínas e muitas fibras.",
+"Cheltuiești mai puțin pe mâncare":"Você gasta menos com comida","Slăbești":"Você emagrece","Masă musculară":"Massa muscular","Mănânci mai sănătos":"Você come de forma mais saudável","Familie, fără stres":"Família, sem estresse",
+"Bucătăria românească":"Cozinha romena","Bucătăria mediteraneană":"Cozinha mediterrânea","Bucătăria italiană":"Cozinha italiana","Bucătăria franțuzească":"Cozinha francesa","Bucătăria braziliană":"Cozinha brasileira","Bucătăria mexicană":"Cozinha mexicana","Bucătăria chinezească":"Cozinha chinesa","Bucătăria asiatică":"Cozinha asiática","Bucătăria coreeană":"Cozinha coreana","Bucătăria indiană":"Cozinha indiana","Bucătăria junk sănătos (friteuză)":"Junk food saudável (air fryer)","Bucătăria junk food":"Junk food"
+};
+for(var k in U)PT_UI[k]=U[k];
+[["aprins:","aceso:"],["bucătăria românească","cozinha romena"],["bucătăria mediteraneană","cozinha mediterrânea"],["bucătăria italiană","cozinha italiana"],["bucătăria franțuzească","cozinha francesa"],["bucătăria braziliană","cozinha brasileira"],["bucătăria mexicană","cozinha mexicana"],["bucătăria chinezească","cozinha chinesa"],["bucătăria asiatică","cozinha asiática"],["bucătăria coreeană","cozinha coreana"],["bucătăria indiană","cozinha indiana"],["bucătăria junk food","junk food"],["bucătăria junk sănătos (friteuză)","junk food saudável (air fryer)"],
+["românească","romena"],["mediteraneană","mediterrânea"],["italiană","italiana"],["franțuzească","francesa"],["braziliană","brasileira"],["mexicană","mexicana"],["chinezească","chinesa"],["asiatică","asiática"],["coreeană","coreana"],["indiană","indiana"],["junk sănătos (friteuză)","junk food saudável (air fryer)"],["friteuză cu aer cald","air fryer"],["cuptor cu microunde","micro-ondas"],["oală sub presiune","panela de pressão"],["oală lentă","panela de cozimento lento"],["aragaz","fogão"],["cuptor","forno"],["grătar","grelha"],["blender","liquidificador"],["gustare","lanche"],["g grăsimi","g de gordura"],["g proteine","g de proteínas"]
+].forEach(function(p){PT_PH.push(p);});
+})();

@@ -18,3 +18,8 @@ Pune fișiere `img/<id-rețetă>.jpg` (~800 px). Dacă lipsesc, apare desenul im
 3. Pune în `config.js` URL-ul și cheia „anon” (niciodată „service_role”).
 Datele de sănătate sunt categorie specială (GDPR): înainte de utilizatori reali e nevoie de politică de confidențialitate.
 Notă: numele „Nutrimed” sugerează un produs medical; verifică marca înainte de lansare.
+
+## Poze pentru bucătării și aparatură
+- Bucătării: `img/cuis-<cod>.jpg` cu codurile ro, med, it, fr, br, mx, cn, as, kr, in, hj, jf.
+- Aparatură: `img/eq-<cod>.jpg` cu codurile aragaz, cuptor, micro, aer, lenta, presiune, gratar, blender.
+- Formă pătrată, ~600 px. Aplicația le aprinde sau le stinge singură (alb-negru când sunt oprite).

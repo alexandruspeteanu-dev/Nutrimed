@@ -3,7 +3,7 @@ var healthAsk=false;
 WSTEPS.splice(WSTEPS.indexOf('diet')+1,0,'health');
 WSTEPS.splice(WSTEPS.indexOf('budget'),0,'store');
 WB.health=function(){
-  var yes=healthAsk||hActive().length>0;
+  var yes=healthAsk||hcActive().length>0;
   return '<h1 class="wz-h">Ai o afecțiune medicală?</h1><p class="wz-p">Dacă da, adaptăm meniul: mai puțin sodiu, grăsimi saturate sau carbohidrați, după caz.</p>'+
    '<button type="button" class="wz-opt" data-x="hq" data-v="no" aria-pressed="'+(!yes)+'"><span><b>Nu am</b></span><span class="ck" aria-hidden="true"></span></button>'+
    '<button type="button" class="wz-opt" data-x="hq" data-v="yes" aria-pressed="'+yes+'"><span><b>Da, am</b><i>Alegi una sau mai multe</i></span><span class="ck" aria-hidden="true"></span></button>'+
@@ -29,6 +29,7 @@ WB.store=function(){
   syncSettings=function(){ss();syncExtra();};
 })();
 function syncExtra(){
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-x="cu"]'),function(x){x.setAttribute('aria-pressed',String(!S.cuisOff[x.dataset.c]));});
   Array.prototype.forEach.call(document.querySelectorAll('[data-x="hc"]'),function(x){x.setAttribute('aria-pressed',String(!!S.health[x.dataset.c]));});
   Array.prototype.forEach.call(document.querySelectorAll('[data-x="store"]'),function(x){x.setAttribute('aria-pressed',String(S.store===x.dataset.s));});
   renderFoodChips();
@@ -40,7 +41,7 @@ document.addEventListener('click',function(e){
   if(!t){var b=e.target.closest('.fres');if(!b){Array.prototype.forEach.call(document.querySelectorAll('.fres'),function(x){x.hidden=true;});}return;}
   var a=t.dataset.x;
   if(a==='hc'){S.health[t.dataset.c]=S.health[t.dataset.c]?0:1;if(!S.health[t.dataset.c])delete S.health[t.dataset.c];save();afterChange();}
-  else if(a==='hq'){healthAsk=t.dataset.v==='yes';if(!healthAsk)S.health={};save();wzRender(true);}
+  else if(a==='hq'){healthAsk=t.dataset.v==='yes';if(!healthAsk)HC.forEach(function(c){delete S.health[c[0]];});save();wzRender(true);}
   else if(a==='store'){S.store=t.dataset.s;applyStore();save();afterChange();}
   else if(a==='fadd'){foodToggle(t.dataset.k,t.dataset.l);var inp=el(t.dataset.p+'-fs');if(inp)inp.value='';var bx=el(t.dataset.p+'-fr');if(bx){bx.hidden=true;bx.innerHTML='';}if(inWiz()){wzRender(true);}else{syncSettings();refresh();}}
   else if(a==='fdel'){delete S.dislike[t.dataset.k];save();if(inWiz())wzRender(true);else{syncSettings();refresh();}}
@@ -56,3 +57,32 @@ document.addEventListener('keydown',function(e){
 });
 /* ilustrații pentru ingredientele noi */
 Object.assign(VIS,{brocoli:['#3F8F3A','round'],conopida:['#EFE8D0','round'],telina:['#E6DDB4','cube'],vinete:['#6B3F7A','cube'],sfecla:['#8E1B4A','cube'],mazare:['#6DB04A','round'],fasolev:['#4C9A3F','strip'],somon:['#F08A6B','cube'],macrou:['#8B6B4A','cube'],cartofid:['#E58A3A','cube'],ricotta:['#FAF7EC','blob'],iaurtn:['#F6F3EA','blob'],tocpui:['#C98F6B','blob'],chia:['#6D6760','grain'],dovleacs:['#7FA24B','grain'],migdale:['#C9A27A','grain'],lamaie:['#F2D64B','slice','#FAF0A0'],praz:['#8FBF6A','slice','#DDEFC0'],rucola:['#3E8E3E','leaf'],pere:['#D8D98A','cube'],capsuni:['#D83A4A','round']});
+/* Bucătării și aparatură: cartonașe care se aprind sau se sting */
+WB.taste=function(){
+  return '<h1 class="wz-h">Ce bucătării vrei?</h1><p class="wz-p">Atinge o bucătărie ca să o stingi sau să o aprinzi. Prânzurile și cinele vin doar din cele aprinse.</p>'+cuisGrid()+
+   '<div class="wz-card"><p class="hint" style="margin:0">Aprins: <b>'+cuisSummary()+'</b></p></div>';
+};
+WB.equip=function(){
+  var on=EQUIP.filter(function(x){return S.equip[x[0]];}).map(function(x){return x[1];});
+  return '<h1 class="wz-h">Ce ai în bucătărie?</h1><p class="wz-p">Atinge ce ai. Fiecare rețetă se potrivește cu asta.</p><div class="tg">'+EQUIP.map(function(x){var o=!!S.equip[x[0]];return '<button type="button" class="tile eqt" data-w="eq" data-e="'+x[0]+'" aria-pressed="'+o+'"><span class="ic"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+EQG[x[0]]+'</svg></span><img src="img/eq-'+x[0]+'.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="tl">'+x[1]+'</span><span class="dot" aria-hidden="true"></span></button>';}).join('')+
+   '<div class="tile tsum"><span class="tl2">Gătești cu</span><b>'+(on.join(', ')||'—')+'</b></div></div>';
+};
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-x="cu"]');if(!t)return;
+  var c=t.dataset.c;
+  if(S.cuisOff[c])delete S.cuisOff[c];else if(cuisOnCount()>1)S.cuisOff[c]=1;else return;
+  save();afterChange();
+});
+(function(){
+  var fin2=WB.final;
+  WB.final=function(){
+    var h=fin2(),x='<div class="frow" data-i="8"><span class="fk"></span><b>Bucătării</b><span>'+cuisSummary()+'</span></div>';
+    return h.replace('</div><p class="hint" id="wz-fm">',x+'</div><p class="hint" id="wz-fm">');
+  };
+  var hq=WB.health;
+  WB.health=function(){
+    var h=hq(),st='<h2 class="wz-h2">Sau alege un stil de meniu</h2><p class="hint" style="margin-top:0">Nu cere o afecțiune. Poți alege mai multe.</p>'+HD.map(function(c){return '<button type="button" class="wz-opt" data-x="hc" data-c="'+c[0]+'" aria-pressed="'+(S.health[c[0]]?'true':'false')+'"><span><b>'+c[1]+'</b><i>'+c[2]+'</i></span><span class="ck" aria-hidden="true"></span></button>';}).join('');
+    var i=h.lastIndexOf('<p class="hint">Pentru alte');
+    return i>-1?h.slice(0,i)+st+h.slice(i):h+st;
+  };
+})();

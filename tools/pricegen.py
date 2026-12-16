@@ -13,7 +13,7 @@ by={}
 for r in rows: by.setdefault(r[0],r)
 # unitati si preturi din catalog (cele din aplicatie, pentru comparatie): citite din src/new_block.js
 sd=os.path.join(here,'src') if os.path.isdir(os.path.join(here,'src')) else os.path.join(here,'..','src')
-nb=open(os.path.join(sd,'new_block.js'),encoding='utf-8').read()+open(os.path.join(sd,'ingredients_more.js'),encoding='utf-8').read()
+nb=open(os.path.join(sd,'new_block.js'),encoding='utf-8').read()+open(os.path.join(sd,'ingredients_more.js'),encoding='utf-8').read()+open(os.path.join(sd,'ingredients_cuis.js'),encoding='utf-8').read()
 cur={a:(u,float(p),s) for a,u,p,s in re.findall(r"I\('([a-z0-9]+)','[^']+','([a-z]+)',([\d.]+),'[^']*',[A-Z]+,'([a-z]+)'",nb)}
 out={'date':date,'source':'Lista zilnică de prețuri Lidl România','items':{}}
 for i,(name,pk,app) in M.items():

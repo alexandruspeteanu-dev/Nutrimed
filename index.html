@@ -353,6 +353,19 @@ body{overflow-x:clip}
 .acct-box input[type=email],.acct-box input[type=password]{min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:0 14px;font:16px var(--body)}
 .cons{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted)}
 .cons input{margin-top:3px}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.tile{position:relative;aspect-ratio:1;min-width:0;border:0;border-radius:16px;overflow:hidden;background:linear-gradient(145deg,var(--c1,#3b3b3b),var(--c2,#7a6a58));color:#fff;padding:0;cursor:pointer;display:flex;align-items:flex-end;text-align:left;font:600 12px/1.15 var(--body);transition:filter .2s}
+.tile.eqt{--c1:#3a3330;--c2:#8a7360}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.88);padding-bottom:18px}
+.tile .tl{position:relative;display:block;width:100%;padding:18px 24px 8px 9px;background:linear-gradient(transparent,rgba(0,0,0,.62));line-height:1.15;overflow-wrap:break-word;hyphens:auto}
+.tile .dot{position:absolute;right:9px;bottom:10px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-sizing:border-box}
+.tile[aria-pressed="true"] .dot{background:#6FCF97;border-color:#6FCF97}
+.tile[aria-pressed="false"]{filter:grayscale(1) brightness(.5)}
+.tile:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tile.tsum{grid-column:3;background:#12301f;cursor:default;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:10px;font-weight:500;font-size:12px;overflow:hidden}
+.tile.tsum .tl2{opacity:.75;margin-bottom:4px}
+.tile.tsum b{font-size:12px;line-height:1.25;font-weight:700;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 </style></head><body>
 
 <div class="wrap">
@@ -391,7 +404,7 @@ body{overflow-x:clip}
 var KEY='masa-pe-buget-v1';
 var LF='Legume și fructe',LO='Lactate și ouă',CP='Carne și pește',CM='Cămară';
 var CATS=[LF,LO,CP,CM];
-var MEALS=[{k:'b',n:'Mic dejun'},{k:'l',n:'Prânz'},{k:'d',n:'Cină'}];
+var MEALS=[{k:'b',n:'Mic dejun'},{k:'l',n:'Prânz'},{k:'s',n:'Gustare'},{k:'d',n:'Cină'}];
 var RESTR=[['veg','Vegetarian'],['vegan','Vegan'],['gluten','Fără gluten'],['lact','Fără lactoză'],['ou','Fără ouă'],['porc','Fără porc'],['peste','Fără pește'],['nuci','Fără nuci']];
 var BAN={veg:['meat','fish'],vegan:['meat','fish','dairy','egg'],gluten:['gluten'],lact:['dairy'],ou:['egg'],porc:['pork'],peste:['fish'],nuci:['nuts']};
 var PANTRY=['ulei','ceapa','usturoi','orez','paste','malai','ovaz','passata'];
@@ -539,6 +552,34 @@ brocoli:[30,0.1,2.6,1.7],conopida:[30,0,2,1.9],telina:[100,0.1,1.8,1.6],vinete:[
 somon:[60,2.5,0,0],macrou:[400,3,0,2],cartofid:[55,0,3,4.2],ricotta:[84,5,0,0.3],iaurtn:[50,0.1,0,5.5],tocpui:[70,2.5,0,0],chia:[16,3.3,34,0],dovleacs:[9,8.7,6,1.4],
 migdale:[1,3.8,12.5,4.4],lamaie:[2,0,2.8,2.5],praz:[20,0,1.8,3.9],rucola:[27,0.1,1.6,2.1],pere:[1,0,3.1,9.8],capsuni:[1,0,2,4.9]};
 
+/* Ingrediente pentru bucătării (prețurile reale vin din prices.json) */
+I('soia','Sos de soia','ml',29.93,'gluten',CM,'e',60,8,5);
+I('ghimbir','Ghimbir proaspăt','g',16.99,'',LF,'e',80,1.8,18);
+I('cocos','Lapte de cocos light','ml',11.74,'',CM,'e',70,0.6,2);
+I('taitei','Tăiței chow mein (uscați)','g',21.96,'gluten',CM,'e',360,11,70);
+I('tortilla','Tortilla integrală','buc',0.7,'gluten',CM,'e',175,5,29);
+I('mozzarella','Mozzarella light','g',35.92,'dairy',LO,'e',165,20,1);
+I('masline','Măsline','g',22.33,'',CM,'e',145,1,4);
+I('creveti','Creveți','g',49.95,'fish',CP,'e',85,18,0);
+I('humus','Humus','g',27.96,'',LO,'e',230,7,14);
+I('ananas','Ananas','g',9.99,'',LF,'e',50,0.5,13);
+I('porumb','Porumb fiert','g',19.98,'',LF,'e',96,3.4,21);
+I('burger','Carne tocată pentru burgeri (vită)','g',32.58,'meat',CP,'e',230,17,0);
+I('chilid','Sos chili dulce','ml',17.13,'',CM,'e',220,0.5,55);
+var PK_CUIS={soia:[150,365],ghimbir:[100,14],cocos:[425,3],taitei:[250,365],tortilla:[6,10],mozzarella:[125,5],masline:[210,30],creveti:[200,2],humus:[250,6],ananas:[800,5],porumb:[400,5],burger:[500,3],chilid:[700,90]};
+Object.keys(PK_CUIS).forEach(function(k){PK_MORE[k]=PK_CUIS[k];});
+var NUT_CUIS={soia:[5500,0,0,0.5],ghimbir:[13,0.2,2,1.7],cocos:[15,6,0,1.5],taitei:[10,0.5,3,2],tortilla:[330,1,4,2],mozzarella:[400,6,0,1],masline:[1500,2,3,0.5],creveti:[200,0.2,0,0],humus:[380,2,5,0.5],ananas:[1,0,1.4,10],porumb:[15,0.3,2.4,4.5],burger:[90,7,0,0],chilid:[1000,0,0.5,45]};
+Object.keys(NUT_CUIS).forEach(function(k){NUT[k]=NUT_CUIS[k];});
+
+/* Bucătării: [id, nume, culoare 1, culoare 2] */
+var CUIS=[['ro','Românească','#A23B2A','#E9A94B'],['med','Mediteraneană','#1F6F8B','#7FC4B8'],['it','Italiană','#2E7D32','#E57373'],['fr','Franțuzească','#4A5FA8','#C9B8E8'],['br','Braziliană','#1F7A5C','#E9C34A'],['mx','Mexicană','#B3261E','#F08A3C'],['cn','Chinezească','#B71C1C','#F2B33A'],['as','Asiatică (Thai, Japoneză)','#B4521E','#F2A33A'],['kr','Coreeană','#A31D3D','#F0644D'],['in','Indiană','#C06A1A','#F2C14E'],['hj','Junk sănătos (friteuză)','#6A4A2B','#F2A33A'],['jf','Junk food','#7A2E2E','#F0644D']];
+var CU={omspan:'ro',ochiuri:'ro',tmalaiv:'ro',puilegume:'ro',pulpe:'ro',chiftele:'ro',linteou:'ro',lintev:'ro',peste:'ro',varzapui:'ro',omlegume:'ro',bvlegume:'ro',supapui:'ro',ciorba:'ro',fasole:'ro',tocdov:'ro',tocpui:'ro',ghiveci:'ro',clatite:'ro',chiftepui:'ro',supacrema:'ro',frittata:'ro',spatacapu:'ro',dovleceiump:'ro',clatiteric:'ro',macroufasolev:'ro',chiftelepuiconop:'ro',supapuitelina:'ro',puifasolev:'ro',ciorbalintet:'ro',ghivecvinete:'ro',tocanitalinte:'ro',zacuscavinete:'ro',mazareou:'ro',crematelinalinte:'ro',pastepui:'it',pastepuifg:'it',pasteric:'it',chili:'mx',tocmexican:'mx',chilisin:'mx',bowllatino:'mx',currypui:'in',currylinte:'in',puibrocoli:'cn',tofu:'as',tofubrocfasole:'as',briosaou:'fr',ouaspanric:'fr',ovazbv:'med',iaurtgn:'med',bvfructe:'med',tofuscr:'med',ovazv:'med',avoou:'med',fructe:'med',puisalata:'med',nutspanac:'med',salatton:'med',salatanut:'med',shakshuka:'med',overnight:'med',bowlpui:'med',tonyaurt:'med',puiumplut:'med',ciupumpl:'med',bowlnut:'med',puiiaurt:'med',chiaiaurt:'med',ovazricotta:'med',omlbrocoli:'med',ouarucola:'med',bvcapsuni:'med',iaurtseminte:'med',tofubroc:'med',ovazchia:'med',somoncuptor:'med',somonlinte:'med',somonmazare:'med',pastravtelina:'med',pastravconop:'med',macrousfecla:'med',tonmazare:'med',puirucola:'med',puipraz:'med',tofuvinete:'med',saltalinte:'med',cremabroc:'med',sfeclaricotta:'med',salatarucola:'med',omlpraz:'med',cartofidricotta:'med'};
+function cuisName(rec){var id=CU[rec.id]||'ro',n=id;CUIS.forEach(function(c){if(c[0]===id)n=c[1];});return (rec.meals==='s')?'Gustare':'Bucătăria '+n.toLowerCase().replace(' (thai, japoneză)','');}
+function cuisOnCount(){return CUIS.filter(function(c){return !S.cuisOff[c[0]];}).length;}
+function cuisTile(c){var on=!S.cuisOff[c[0]];return '<button type="button" class="tile" data-x="cu" data-c="'+c[0]+'" aria-pressed="'+on+'" style="--c1:'+c[2]+';--c2:'+c[3]+'"><img src="img/cuis-'+c[0]+'.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="tl">'+c[1]+'</span><span class="dot" aria-hidden="true"></span></button>';}
+function cuisGrid(){return '<div class="tg">'+CUIS.map(cuisTile).join('')+'</div>';}
+function cuisSummary(){var on=CUIS.filter(function(c){return !S.cuisOff[c[0]];});return on.length===CUIS.length?'Toate bucătăriile':on.map(function(c){return c[1].replace(' (Thai, Japoneză)','');}).join(', ');}
+
 r('chiaiaurt','Budincă de chia cu iaurt, ricotta și căpșuni','b',10,'iaurtn:200,chia:20,ricotta:60,capsuni:80,migdale:10','Amestecă iaurtul cu semințele de chia și ricotta.|Lasă la frigider minimum 30 de minute (sau peste noapte), până se îngroașă.|Dezgheață căpșunile 5 minute și pune-le deasupra.|Presară migdalele tocate.');
 r('ovazricotta','Terci de ovăz cu ricotta, pere și semințe de dovleac','b',12,'ovaz:40,laptev:200,ricotta:60,pere:100,dovleacs:15','Fierbe ovăzul în laptele vegetal 5 minute, amestecând.|Ia oala de pe foc și adaugă ricotta.|Taie para cubulețe și pune-o deasupra.|Presară semințele de dovleac.');
 r('omlbrocoli','Omletă cu broccoli și ricotta','bd',15,'oua:2,brocoli:100,ricotta:40,ulei:5','Fierbe broccoli în oală 4 minute, scurge-l și toacă-l mărunt.|Bate ouăle cu ricotta.|Încinge uleiul în tigaie, adaugă broccoli și ouăle.|Gătește la foc mic 4-5 minute, întorcând omleta o dată.');
@@ -585,8 +626,157 @@ r('omlpraz','Omletă la cuptor cu praz și broccoli','d',25,'oua:3,praz:80,broco
 r('cartofidricotta','Cartofi dulci la cuptor umpluți cu ricotta și spanac','ld',50,'cartofid:200,ricotta:100,spanac:100,oua:1,dovleacs:10,usturoi:3,ulei:3','Încinge cuptorul la 200 de grade.|Coace cartofii dulci tăiați în două 35 de minute la 200 de grade.|Călește spanacul dezghețat cu usturoiul 3 minute în ulei, în tigaie, și amestecă-l cu ricotta și oul.|Pune umplutura peste cartofi și coace încă 10 minute.');
 var TAGS_MORE={mediteranean:'saltalinte chiaiaurt ouarucola somoncuptor somonlinte pastravtelina pastravconop macroufasolev macrousfecla tonmazare puirucola tofuvinete salatarucola pasteric sfeclaricotta omlbrocoli ouaspanric',asiatic:'tofubroc somonmazare currypui puibrocoli tofubrocfasole currylinte',mexican:'chilisin tocmexican zacuscavinete',acasa:'supapuitelina puifasolev ciorbalintet mazareou crematelinalinte cremabroc ghivecvinete zacuscavinete omlpraz puipraz',picant:'chilisin tocmexican currylinte currypui',latino:'bowllatino tocmexican',lot:'ciorbalintet tocanitalinte crematelinalinte cremabroc ghivecvinete supapuitelina chilisin currylinte',familie:'ovazricotta clatiteric chiftelepuiconop pasteric cartofidricotta iaurtseminte bvcapsuni ovazchia puipraz somonmazare'};
 
+r('rociorbaperis','Ciorbă de perișoare cu pui','ld',45,'tocpui:120,orez:25,morcovi:40,ceapa:30,telina:30,cartofi:80,passata:15,ulei:5','Toacă mărunt ceapa și pune jumătate într-un bol cu carnea tocată de pui, orezul spălat, sare și piper. Frământă și formează perișoare mici.|Pune într-o oală 400 ml de apă cu morcovul, țelina, cartoful tăiat cubulețe și restul de ceapă. Fierbe 15 minute.|Adaugă pasta de roșii și uleiul. Pune perișoarele în oală una câte una.|Fierbe la foc mic 20 de minute până se întăresc perișoarele și legumele sunt moi.|Gustă de sare și servește cu pătrunjel sau mărar.');
+CU.rociorbaperis='ro';
+r('romamaligaou','Mămăligă cu telemea și ou ochi','ld',30,'malai:70,telemea:40,oua:2,iaurtn:50,ulei:3','Fierbe 250 ml de apă cu puțină sare. Toarnă mălaiul în ploaie și amestecă continuu 10 minute la foc mic.|Ia mămăliga de pe foc și lasă-o 3 minute să se așeze.|Încinge uleiul într-o tigaie antiaderentă și fă ouăle ochiuri la foc mic 3-4 minute.|Servește mămăliga cu telemea mărunțită deasupra și ouăle alături.|Adaugă iaurtul natur pe lângă, în loc de smântână.');
+CU.romamaligaou='ro';
+r('rosarmalelight','Sarmale light în foi de varză la cuptor','ld',70,'varza:200,tocpui:120,orez:25,ceapa:30,passata:30,ulei:5','Încinge cuptorul la 180 de grade. Scoate frunzele de varză și opărește-le 3 minute în apă clocotită.|Amestecă carnea tocată cu orezul crud spălat și ceapa tocată. Adaugă sare și piper.|Pune câte o lingură de compoziție pe fiecare foaie și rulează strâns.|Așază sarmalele într-o tavă cu restul de varză tăiată fâșii. Adaugă pasta de roșii diluată cu 150 ml de apă și uleiul.|Acoperă cu folie și coace 50 de minute la 180 de grade în cuptor.');
+CU.rosarmalelight='ro';
+r('rotocanitapui','Tocăniță de pui cu legume','ld',40,'pui:120,cartofi:120,morcovi:50,ardei:50,ceapa:40,passata:20,ulei:8','Taie puiul cuburi de 3 cm și legumele cubulețe.|Încinge uleiul în oală și rumenește puiul 5 minute. Adaugă ceapa și călește 3 minute.|Adaugă morcovul, ardeiul, pasta de roșii, boia dulce și 200 ml de apă.|Fierbe la foc mic 10 minute, apoi adaugă cartofii.|Mai fierbe 15 minute până scade sosul. Gustă de sare și piper.');
+CU.rotocanitapui='ro';
+r('rociorbafasole','Ciorbă de fasole fără afumătură cu pui','ld',40,'fasole:150,pui:80,cartofi:100,morcovi:40,telina:30,ceapa:30,ardei:30,passata:20,ulei:5','Taie puiul cubulețe și legumele mărunt.|Pune în oală 400 ml de apă, puiul, ceapa, morcovul, țelina și ardeiul. Fierbe 15 minute.|Adaugă cartoful tăiat cubulețe, pasta de roșii și uleiul. Fierbe 10 minute.|Adaugă fasolea scursă și clătită. Fierbe încă 8 minute.|Condimentează cu sare piper și cimbru. Servește cu leuștean proaspăt.');
+CU.rociorbafasole='ro';
+r('rosalatavinete','Salată de vinete cu roșii și ouă fierte','ld',45,'vinete:200,rosii:100,ceapa:20,ulei:10,oua:2,paineint:50','Coace vinetele întregi 35 de minute la 220 de grade în cuptor, întorcându-le o dată.|Fierbe ouăle 9 minute, răcește-le și curăță-le.|Curăță vinetele de coajă, scurge zeama amară și toacă-le cu un cuțit de lemn.|Amestecă cu ceapa tocată mărunt, uleiul, sare și piper. Taie roșiile felii.|Servește salata cu roșii, ouăle tăiate și pâinea integrală.');
+CU.rosalatavinete='ro';
+r('romancarelegume','Mâncare de legume cu ou și telemea','ld',35,'dovlecei:150,ardei:80,rosii:100,cartofi:100,ceapa:30,oua:2,telemea:30,ulei:8','Taie cartofii cubulețe mici și fierbe-i 8 minute în apă cu sare. Scurge-i.|Călește ceapa în ulei 3 minute într-o tigaie mare. Adaugă ardeiul și dovleceii tăiați cubulețe.|Adaugă roșiile tăiate și cartofii. Gătește 10 minute acoperit la foc mic.|Fă două adâncituri și sparge ouăle în ele. Acoperă și gătește 5 minute.|Presară telemeaua sfărâmată și servește.');
+CU.romancarelegume='ro';
+r('ropuicuptorvarza','Pui la cuptor cu cartofi și varză','ld',55,'pui:150,cartofi:200,varza:150,ulei:8','Încinge cuptorul la 200 de grade.|Taie cartofii felii groase și varza fâșii. Amestecă-le cu jumătate din ulei sare și piper într-o tavă.|Freacă puiul cu restul de ulei boia și usturoi granulat. Așază-l peste legume.|Coace 40-45 de minute la 200 de grade, amestecând legumele la jumătate.|Lasă 5 minute înainte de servire.');
+CU.ropuicuptorvarza='ro';
+r('rosuparosiiorez','Supă de roșii cu orez și pui','ld',35,'passata:60,rosii:200,orez:40,pui:100,ricotta:50,morcovi:30,ulei:5','Taie puiul cubulețe mici și morcovul mărunt. Încinge uleiul în oală.|Rumenește puiul 4 minute, apoi adaugă morcovul și roșiile tăiate. Gătește 5 minute.|Adaugă pasta de roșii și 400 ml de apă. Fierbe 5 minute.|Adaugă orezul spălat și gătește 20 de minute la foc mic.|Servește cu ricotta sfărâmată deasupra și busuioc.');
+CU.rosuparosiiorez='ro';
+r('roplachiepeste','Plachie de păstrăv cu legume','ld',40,'peste:200,cartofi:100,rosii:100,ceapa:40,morcovi:40,ardei:50,passata:20,ulei:8','Curăță păstrăvul și taie-l porții. Taie legumele felii subțiri.|Încinge uleiul în tigaie adâncă și înmoaie ceapa 3 minute. Adaugă morcovul și cartoful.|Adaugă ardeiul roșiile pasta de roșii și 200 ml de apă. Fierbe 12 minute.|Așază peștele deasupra și presară sare piper și cimbru.|Acoperă și fierbe 12 minute la foc mic până se desface ușor.');
+CU.roplachiepeste='ro';
+r('medpuiolive','Pui cu măsline și roșii cu orez brun','ld',40,'pui:150,masline:30,rosii:150,ceapa:30,usturoi:5,orez:40,ulei:5','Fierbe orezul 25 de minute în apă cu sare și scurge-l.|Taie puiul fâșii și rumenește-l 5 minute în ulei într-o tigaie.|Adaugă ceapa tocată și usturoiul. Gătește 2 minute.|Adaugă roșiile tăiate și măslinele. Gătește 12 minute la foc mic cu oregano.|Servește puiul cu sosul peste orez.');
+CU.medpuiolive='med';
+r('medsalatagreceasca','Salată grecească cu telemea năut și ou','ld',15,'castraveti:120,rosii:150,ardei:50,telemea:60,masline:20,ceapa:20,ulei:10,nut:100,oua:1','Fierbe oul 9 minute, răcește-l și taie-l în sferturi.|Taie roșiile castraveții și ardeiul bucăți mari. Taie ceapa felii subțiri.|Scurge năutul și clătește-l.|Amestecă legumele cu năutul măslinele și uleiul. Adaugă oregano.|Pune deasupra telemeaua în bucăți și oul.');
+CU.medsalatagreceasca='med';
+r('medcrevetiusturoi','Creveți cu usturoi și lămâie cu paste','ld',20,'creveti:200,usturoi:8,lamaie:20,ulei:10,paste:50,rucola:40,rosii:100','Fierbe pastele 9 minute în apă cu sare și scurge-le.|Dezgheață creveții și usciți-i bine.|Încinge uleiul în tigaie și călește usturoiul 30 de secunde. Adaugă creveții și gătește 3 minute pe fiecare parte.|Adaugă roșiile tăiate și pastele. Amestecă 2 minute.|Stropește cu zeamă de lămâie și adaugă rucola. Servește imediat.');
+CU.medcrevetiusturoi='med';
+r('medpastetonolive','Paste cu ton roșii și măsline','ld',20,'paste:70,ton:120,masline:25,rosii:150,ulei:8,usturoi:5,passata:20','Fierbe pastele 9 minute în apă cu sare și scurge-le.|Încinge uleiul și călește usturoiul 1 minut.|Adaugă roșiile tăiate pasta de roșii și măslinele. Gătește 8 minute.|Adaugă tonul scurs și pastele. Amestecă 2 minute.|Condimentează cu oregano și piper.');
+CU.medpastetonolive='med';
+r('medhumusbowl','Hummus bowl cu legume năut și ou','ld',20,'humus:80,nut:80,rosii:100,castraveti:100,ardei:50,morcovi:50,masline:15,oua:2','Fierbe ouăle 9 minute, răcește-le și taie-le jumătăți.|Scurge năutul și rade morcovul.|Taie roșiile castraveții și ardeiul cubulețe.|Pune hummusul în bol și așază în jur legumele năutul măslinele și ouăle.|Adaugă lămâie sare piper și boia afumată.');
+CU.medhumusbowl='med';
+r('medpesteleguptor','Pește la cuptor cu legume mediteraneene','ld',45,'peste:200,cartofi:150,dovlecei:100,rosii:100,ardei:50,ceapa:30,lamaie:20,ulei:10','Încinge cuptorul la 200 de grade.|Taie cartofii felii subțiri și coace-i singuri 15 minute într-o tavă cu jumătate din ulei.|Adaugă dovleceii ardeiul roșiile și ceapa tăiate. Presară sare piper și oregano.|Așază peștele deasupra și stropește cu lămâie și restul de ulei.|Coace 20 de minute la 200 de grade în cuptor.');
+CU.medpesteleguptor='med';
+r('frratatouille','Ratatouille cu ou și mozzarella','ld',45,'dovlecei:120,vinete:100,ardei:80,rosii:150,ceapa:40,ulei:8,oua:2,usturoi:4,mozzarella:40','Taie dovleceii vinetele și ardeiul cubulețe. Taie ceapa și roșiile.|Încinge uleiul în oală și călește ceapa cu usturoiul 3 minute.|Adaugă vinetele ardeiul și dovleceii. Gătește 10 minute. Adaugă roșiile cimbru sare și piper.|Fierbe acoperit la foc mic 15 minute.|Fă două adâncituri sparge ouăle și pune mozzarella. Acoperă 5 minute până se coc ouăle.');
+CU.frratatouille='fr';
+r('frsupaceapa','Supă de ceapă light cu crutoane gratinate','ld',45,'ceapa:250,paineint:50,mozzarella:60,ulei:5,oua:1','Taie ceapa felii subțiri. Încinge uleiul în oală și gătește ceapa 20 de minute la foc mic până devine aurie.|Adaugă 400 ml de apă cimbru foi de dafin sare și piper. Fierbe 10 minute.|Încinge cuptorul la 220 de grade. Taie pâinea cubulețe.|Toarnă supa în vase termorezistente. Adaugă pâinea și mozzarella.|Gratinează 6-8 minute în cuptor. Servește cu oul fiert alături.');
+CU.frsupaceapa='fr';
+r('frpuiprovencal','Pui provençal cu cartofi','ld',50,'pui:150,rosii:150,ardei:50,masline:20,usturoi:5,cartofi:150,ulei:8','Încinge cuptorul la 200 de grade.|Taie cartofii cuburi și pune-i în tavă cu jumătate din ulei. Coace 15 minute.|Taie puiul bucăți și rumenește-l 4 minute în tigaie cu restul de ulei.|Adaugă puiul roșiile tăiate ardeiul usturoiul și măslinele peste cartofi. Presară cimbru și rozmarin.|Coace 25 de minute la 200 de grade.');
+CU.frpuiprovencal='fr';
+r('fromletaciuperci','Omletă franțuzească cu ciuperci și pâine integrală','bd',15,'oua:3,ciuperci:150,ulei:5,mozzarella:30,paineint:50','Taie ciupercile felii și gătește-le 6 minute în tigaie cu jumătate din ulei până scade apa. Sărează.|Bate ouăle cu sare și piper.|Încinge restul de ulei în altă tigaie și toarnă ouăle. Amestecă 1 minut cu o lingură.|Pune ciupercile și mozzarella pe jumătate și împătură omleta. Gătește 1 minut.|Servește cu pâinea integrală.');
+CU.fromletaciuperci='fr';
+r('frquichespanac','Quiche fără aluat cu spanac','ld',40,'oua:2,spanac:150,ricotta:80,mozzarella:30,ceapa:30,lapte:50,ulei:3','Încinge cuptorul la 180 de grade. Unge o formă mică cu ulei.|Dezgheață spanacul și stoarce-l bine. Călește ceapa tocată 3 minute și adaugă spanacul pentru 2 minute.|Bate ouăle cu laptele ricotta sare piper și nucșoară. Adaugă spanacul.|Toarnă în formă și presară mozzarella.|Coace 25-30 de minute la 180 de grade în cuptor până se prinde.');
+CU.frquichespanac='fr';
+r('itpastemozz','Paste cu sos de roșii și mozzarella','ld',25,'paste:80,passata:40,rosii:150,mozzarella:80,usturoi:4,ulei:6,rucola:20','Fierbe pastele 9 minute în apă cu sare și scurge-le.|Încinge uleiul și călește usturoiul 1 minut. Adaugă roșiile tăiate și pasta de roșii.|Gătește sosul 10 minute la foc mic cu busuioc sare și piper.|Amestecă pastele cu sosul și adaugă mozzarella tăiată cubulețe. Mai ține 1 minut pe foc.|Servește cu rucola deasupra.');
+CU.itpastemozz='it';
+r('itpuiparmigiana','Pui parmigiana light la cuptor cu cartofi','ld',45,'pui:140,passata:40,rosii:100,mozzarella:60,ulei:5,rucola:30,cartofi:150','Încinge cuptorul la 200 de grade. Taie cartofii bucăți și coace-i 15 minute cu jumătate din ulei.|Taie pieptul de pui în două felii subțiri și bate-l ușor. Sărează și piperează.|Amestecă pasta de roșii cu roșiile tocate și busuioc. Pune puțin sos într-o tavă și așază puiul.|Acoperă cu restul de sos și mozzarella.|Coace 20 de minute la 200 de grade în cuptor. Servește cu rucola și cartofii.');
+CU.itpuiparmigiana='it';
+r('itcaprese','Caprese cu pui la grătar','ld',25,'pui:120,rosii:200,mozzarella:60,ulei:8,rucola:30,paineint:50','Taie pieptul de pui în felii subțiri și condimentează cu sare piper și oregano.|Încinge jumătate din ulei într-o tigaie și gătește puiul 4 minute pe fiecare parte.|Taie roșiile și mozzarella felii.|Așază pe farfurie rucola roșiile mozzarella și puiul tăiat fâșii.|Stropește cu restul de ulei și busuioc. Servește cu pâinea integrală.');
+CU.itcaprese='it';
+r('itrisottociuperci','Risotto light cu ciuperci și pui','ld',40,'orez:70,ciuperci:150,ceapa:30,ricotta:60,pui:100,ulei:6','Taie puiul cubulețe și ciupercile felii. Fierbe separat 500 ml de apă cu sare.|Rumenește puiul 4 minute în ulei. Adaugă ciupercile și gătește 5 minute. Scoate-le într-un bol.|În aceeași oală călește ceapa tocată 2 minute. Adaugă orezul și amestecă 1 minut.|Adaugă apa fierbinte câte un polonic amestecând. Gătește 30 de minute.|Adaugă puiul și ciupercile și ia de pe foc. Amestecă cu ricotta și piper.');
+CU.itrisottociuperci='it';
+
+r('brmoqueca','Moqueca de pește cu lapte de cocos','ld',35,'peste:180,cocos:100,rosii:100,ardei:60,ceapa:50,usturoi:5,orez:60,ulei:5','Fierbe orezul 25-30 de minute în apă cu sare, până se înmoaie.|Călește ceapa, ardeiul tăiat fâșii și usturoiul 4 minute în ulei, într-o oală.|Adaugă roșiile tăiate cubulețe și laptele de cocos și fierbe 8 minute la foc mic.|Pune bucățile de pește, sare și piper și gătește acoperit 8-10 minute.|Servește peste orez, cu zeamă de lămâie după gust.');
+r('brfrango','Frango grelhado cu orez și fasole','ld',35,'pui:170,orez:60,fasole:100,ceapa:30,usturoi:5,ulei:8,rosii:80','Freacă pieptul de pui cu usturoi pisat, sare, piper și boia și las-l 10 minute.|Fierbe orezul 25-30 de minute în apă cu sare.|Călește ceapa în 3 ml de ulei, adaugă fasolea scursă și fierbe 8 minute la foc mic.|Coace puiul în tigaia grill cu restul de ulei, 6-7 minute pe fiecare parte.|Servește cu orez, fasole și roșii proaspete.');
+r('brarrozfeijao','Arroz e feijão cu ou','ld',35,'orez:70,fasole:150,oua:2,ceapa:30,usturoi:5,ulei:8,rosii:80','Fierbe orezul 25-30 de minute în apă cu sare.|Călește ceapa și usturoiul 3 minute în 5 ml de ulei.|Adaugă fasolea scursă, puțină apă, sare și piper și fierbe 8 minute.|Prăjește ouăle în restul de ulei, 3 minute, la foc mediu.|Servește orezul cu fasolea, ouăle deasupra și roșii tăiate.');
+r('brfeijoada','Feijoada light cu carne de porc slabă','ld',45,'fasole:200,spata:80,ceapa:50,usturoi:5,morcovi:60,varza:100,ulei:5','Taie spata cubulețe și rumenește-o 6 minute în ulei, într-o oală.|Adaugă ceapa, usturoiul și morcovii tăiați și călește 3 minute.|Pune 300 ml de apă, acoperă și fierbe 25 de minute la foc mic.|Adaugă fasolea scursă și fierbe încă 10 minute, cu sare, piper și foi de dafin.|Călește varza tăiată fin 4 minute în tigaie și servește alături.');
+r('brstrogonoff','Strogonoff de pui light cu iaurt','ld',30,'pui:170,ciuperci:100,ceapa:40,iaurtg:60,passata:20,orez:60,ulei:8','Fierbe orezul 25-30 de minute în apă cu sare.|Taie puiul fâșii și rumenește-l 6 minute în ulei, în tigaie.|Adaugă ceapa și ciupercile tăiate și gătește 6 minute.|Amestecă pasta de roșii cu o lingură de apă și adaug-o în tigaie.|Ia tigaia de pe foc, adaugă iaurtul grecesc, sare și piper și servește cu orezul.');
+r('brsaladarepolho','Salada de repolho cu pui','ld',20,'pui:160,varza:200,morcovi:60,lamaie:20,iaurtg:40,ulei:8,porumb:50','Fierbe pieptul de pui 15 minute în apă cu sare, apoi lasă-l să se răcească și rupe-l fâșii.|Taie varza fin și rade morcovul.|Amestecă iaurtul grecesc cu zeama de lămâie, uleiul, sare și piper.|Combină varza, morcovul, porumbul și puiul cu sosul.|Lasă 5 minute să se pătrundă și servește.');
+r('mxtacospui','Tacos cu pui în tortilla integrală','ld',25,'tortilla:2,pui:150,ardei:60,ceapa:30,rosii:80,iaurtg:40,ulei:8,iceberg:0.25','Taie puiul fâșii și condimenteaz-l cu chimen, boia, sare și piper.|Rumenește-l 7 minute în ulei, în tigaie, cu ceapa și ardeiul tăiat.|Încălzește tortilla 30 de secunde pe fiecare parte în tigaie uscată.|Taie roșiile cubulețe și salata fâșii.|Umple tortilla cu pui, legume și iaurt grecesc.');
+r('mxburritobowl','Burrito bowl cu pui, fasole și porumb','ld',35,'pui:150,orez:60,fasole:100,porumb:50,rosii:80,avocado:0.5,ulei:8,lamaie:15','Fierbe orezul 25-30 de minute în apă cu sare.|Condimentează puiul cu chimen, boia, sare și piper și rumenește-l 12 minute în ulei, în tigaie.|Încălzește fasolea scursă și porumbul 4 minute în oală.|Taie roșiile și avocado cubulețe și stropește cu zeamă de lămâie.|Așază orezul în bol și pune deasupra puiul tăiat, fasolea, porumbul, roșiile și avocado.');
+r('mxquesadilla','Quesadilla cu pui și mozzarella','ld',20,'tortilla:2,pui:120,mozzarella:60,ardei:50,ceapa:20,ulei:5,rosii:80','Fierbe sau rumenește puiul tăiat mărunt 8 minute în tigaie cu 3 ml de ulei, boia și chimen.|Adaugă ardeiul și ceapa tăiate mărunt și gătește 3 minute.|Pune pe o tortilla mozzarella, amestecul de pui și acoperă cu a doua tortilla.|Rumenește în tigaie cu restul de ulei, 3 minute pe fiecare parte.|Taie în felii și servește cu roșii proaspete.');
+r('mxouaranch','Ouă rancheros cu fasole','ld',20,'oua:2,tortilla:1,fasole:100,rosii:120,ceapa:30,ardei:40,ulei:8','Călește ceapa și ardeiul tăiate mărunt 3 minute în 5 ml de ulei.|Adaugă roșiile tăiate cubulețe, sare, piper și chimen și fierbe 8 minute.|Adaugă fasolea scursă și încălzește 3 minute.|Prăjește ouăle în restul de ulei, 3 minute.|Pune sosul peste tortilla încălzită și așază ouăle deasupra.');
+r('cnpuilegume','Pui cu legume în sos de soia','ld',25,'pui:160,brocoli:100,morcovi:60,ardei:60,ghimbir:5,usturoi:5,soia:12,ulei:8,orez:60','Fierbe orezul 25-30 de minute în apă cu sare.|Taie puiul fâșii subțiri, iar morcovul și ardeiul felii.|Rumenește puiul 5 minute în ulei bine încins, într-un wok sau o tigaie.|Adaugă ghimbirul ras, usturoiul, morcovul, broccoli și ardeiul și gătește 6 minute.|Adaugă sosul de soia cu 3 linguri de apă, fierbe 1 minut și servește cu orezul.');
+r('cnorezprajit','Orez prăjit cu ou și legume','ld',30,'orez:70,oua:2,mazare:60,morcovi:50,ceapa:30,usturoi:5,soia:10,ulei:10','Fierbe orezul 25-30 de minute în apă cu sare și lasă-l să se răcească 10 minute.|Călește ceapa, morcovul ras și usturoiul 4 minute în ulei, în tigaie.|Adaugă mazărea și gătește 3 minute.|Împinge legumele la margine, sparge ouăle în tigaie și amestecă 2 minute.|Adaugă orezul și sosul de soia și prăjește 4 minute, amestecând.');
+r('cnchowmein','Tăiței chow mein cu legume și pui','ld',25,'taitei:70,pui:130,varza:100,morcovi:60,ardei:50,usturoi:5,soia:12,ulei:8','Fierbe tăiții 4-5 minute în apă, apoi scurge-i.|Taie puiul fâșii și rumenește-l 5 minute în ulei, în tigaie mare.|Adaugă varza, morcovul și ardeiul tăiate fâșii și usturoiul și gătește 5 minute.|Adaugă tăiții și sosul de soia și amestecă 2-3 minute la foc mare.|Servește imediat.');
+r('cntofughimbir','Tofu cu ghimbir și legume','ld',25,'tofu:200,brocoli:100,ciuperci:80,morcovi:50,ghimbir:8,usturoi:5,soia:12,ulei:8,orez:55','Fierbe orezul 25-30 de minute în apă cu sare.|Taie tofu cuburi și rumenește-l 6 minute în ulei, în tigaie.|Adaugă ghimbirul ras și usturoiul și gătește 1 minut.|Adaugă ciupercile, morcovul felii și broccoli și gătește 7 minute.|Adaugă sosul de soia, amestecă și servește cu orezul.');
+r('cnsupaou','Supă cu ou și legume în stil chinezesc','ld',20,'oua:2,ciuperci:80,morcovi:50,varza:80,ghimbir:5,tofu:100,soia:8,ulei:5,paine:40','Pune 400 ml de apă la fiert cu ghimbirul ras și sosul de soia.|Adaugă morcovul tăiat fin, ciupercile și varza și fierbe 8 minute.|Adaugă tofu cuburi și fierbe 3 minute.|Bate ouăle și toarnă-le în subțire, amestecând, 1 minut.|Servește cu pâine prăjită, cu piper după gust.');
+r('ascurrycreveti','Curry de cocos cu creveți','ld',30,'creveti:170,cocos:120,dovlecei:100,ardei:60,ceapa:40,ghimbir:5,usturoi:5,orez:60,ulei:5','Fierbe orezul 25-30 de minute în apă cu sare.|Călește ceapa, ghimbirul și usturoiul 3 minute în ulei, apoi adaugă 1 lingură de curry.|Adaugă laptele de cocos, ardeiul și dovleceii tăiați și fierbe 8 minute.|Pune creveții dezghețați și gătește 4-5 minute, până se rumenesc.|Servește peste orez, cu zeamă de lămâie.');
+r('ascurrygalben','Curry galben de pui cu legume','ld',35,'pui:160,cocos:120,cartofi:100,morcovi:50,ceapa:40,usturoi:5,ghimbir:5,ulei:8,orez:50','Fierbe orezul 25-30 de minute în apă cu sare.|Rumenește puiul tăiat cubulețe 5 minute în ulei, într-o oală.|Adaugă ceapa, usturoiul, ghimbirul și 1 lingură de curry galben și turmeric și amestecă 1 minut.|Adaugă laptele de cocos, cartofii și morcovii tăiați cubulețe și 100 ml de apă.|Fierbe acoperit 15 minute la foc mic și servește cu orezul.');
+r('assomonbowl','Bowl cu somon glazurat în sos de soia','ld',30,'somon:150,orez:60,castraveti:80,morcovi:50,avocado:0.5,soia:10,ghimbir:5,lamaie:10,ulei:5','Fierbe orezul 25-30 de minute în apă cu sare.|Amestecă sosul de soia cu ghimbirul ras și zeama de lămâie și marinează somonul 10 minute.|Încinge uleiul într-o tigaie și rumenește somonul 4 minute pe fiecare parte.|Taie castraveții, morcovul și avocado felii.|Așază orezul în bol, adaugă legumele și somonul și toarnă marinada rămasă deasupra.');
+r('assalatapui','Salată asiatică cu pui','ld',25,'pui:150,varza:150,morcovi:60,castraveti:80,iceberg:0.25,soia:8,lamaie:20,ghimbir:4,ulei:8,nut:60','Fierbe pieptul de pui 15 minute în apă cu sare, răcește-l și rupe-l fâșii.|Taie varza fin și castraveții și morcovul fâșii subțiri.|Amestecă sosul de soia, zeama de lămâie, ghimbirul ras și uleiul.|Combină legumele, năutul scurs și puiul într-un bol.|Toarnă sosul deasupra, amestecă și servește.');
+r('astaiteilegume','Tăiței asiatici cu creveți și legume','ld',25,'taitei:70,creveti:150,brocoli:100,morcovi:60,ardei:50,usturoi:5,ghimbir:4,soia:12,ulei:8','Fierbe tăiții 4-5 minute în apă, apoi scurge-i.|Rumenește creveții dezghețați 3-4 minute în ulei, apoi scoate-i din tigaie.|Călește usturoiul, ghimbirul, broccoli, morcovul și ardeiul 6 minute în aceeași tigaie.|Adaugă tăiții, creveții și sosul de soia și amestecă 2 minute.|Servește imediat.');
+r('kribimbap','Bibimbap cu legume și ou','ld',35,'orez:70,oua:2,spanac:80,morcovi:60,ciuperci:80,dovlecei:80,ulei:8,soia:8,chilid:8,usturoi:3','Fierbe orezul 25-30 de minute în apă cu sare.|Călește separat în puțin ulei morcovul fâșii, ciupercile și dovleceii, câte 3-4 minute, cu usturoi.|Încălzește spanacul 3 minute în oală și stoarce-l.|Prăjește ouăle 3 minute în restul de ulei.|Așază orezul în bol, adaugă legumele și oul și amestecă sosul de soia cu chilid peste ele.');
+r('krpuidulce','Pui coreean în sos dulce-picant','ld',30,'pui:170,orez:60,brocoli:100,morcovi:50,chilid:12,soia:10,ghimbir:5,usturoi:5,ulei:8','Fierbe orezul 25-30 de minute în apă cu sare.|Amestecă chilid, soia, ghimbirul ras, usturoiul pisat și 3 linguri de apă.|Taie puiul cuburi și rumenește-l 7 minute în ulei, în tigaie.|Adaugă broccoli și morcovul tăiat felii și gătește 5 minute.|Toarnă sosul și fierbe 2-3 minute, până se îngroașă, apoi servește cu orezul.');
+r('krorezvarza','Orez prăjit cu varză murată și ou în stil kimchi','ld',30,'orez:70,varzam:100,oua:2,ceapa:30,tofu:80,chilid:5,soia:5,ulei:10','Fierbe orezul 25-30 de minute în apă cu sare și lasă-l să se răcească 10 minute.|Stoarce varza murată și taie-o mărunt.|Călește ceapa 3 minute în ulei, apoi varza 4 minute și tofu sfărâmat 3 minute.|Adaugă orezul, chilid și soia și prăjește 4 minute, amestecând.|Prăjește ouăle separat 3 minute și pune-le deasupra.');
+r('krsupatofu','Supă coreeană cu tofu și legume','ld',25,'tofu:200,dovlecei:100,ciuperci:80,ceapa:30,usturoi:5,chilid:8,soia:8,oua:1,orez:50,ulei:5','Fierbe orezul 25-30 de minute în apă cu sare.|Călește ceapa și usturoiul 2 minute în ulei, într-o oală.|Adaugă 400 ml de apă, chilid, soia, dovleceii și ciupercile și fierbe 8 minute.|Adaugă tofu cuburi și fierbe 4 minute.|Spargeți oul în supă, amestecă 1 minut și servește cu orezul.');
+r('innautspanac','Curry de năut cu spanac','ld',30,'nut:200,spanac:100,rosii:100,ceapa:50,usturoi:5,ghimbir:5,iaurtg:40,ulei:8,orez:50','Fierbe orezul 25-30 de minute în apă cu sare.|Călește ceapa, usturoiul și ghimbirul 4 minute în ulei, cu 1 lingură de curry și turmeric.|Adaugă roșiile tăiate și fierbe 6 minute.|Adaugă năutul scurs, spanacul și 100 ml de apă și fierbe 10 minute.|Ia de pe foc, amestecă iaurtul și servește cu orezul.');
+r('inpuitikka','Pui tikka la cuptor cu iaurt','ld',45,'pui:170,iaurtn:80,usturoi:5,ghimbir:5,lamaie:15,ardei:80,ceapa:50,orez:60,ulei:5','Amestecă iaurtul cu usturoiul pisat, ghimbirul ras, zeama de lămâie, curry, boia și sare.|Taie puiul cuburi, amestecă-l cu marinada și lasă-l 20 de minute.|Încinge cuptorul la 220 de grade și fierbe orezul 25-30 de minute.|Pune puiul, ardeiul și ceapa tăiate pe o tavă unsă cu ulei și coace 18-20 de minute la 220 de grade.|Servește cu orezul.');
+r('indalnaut','Dal de năut cu roșii și ghimbir','ld',30,'nut:200,rosii:120,ceapa:50,usturoi:5,ghimbir:5,morcovi:50,ulei:8,orez:55,iaurtn:50','Fierbe orezul 25-30 de minute în apă cu sare.|Călește ceapa, usturoiul și ghimbirul 4 minute în ulei, cu curry și turmeric.|Adaugă roșiile și morcovul ras și fierbe 6 minute.|Adaugă năutul scurs și 150 ml de apă și fierbe 10 minute, strivind jumătate din năut.|Servește cu orezul și iaurt natur.');
+CU.brmoqueca='br';CU.brfrango='br';CU.brarrozfeijao='br';CU.brfeijoada='br';CU.brstrogonoff='br';CU.brsaladarepolho='br';
+CU.mxtacospui='mx';CU.mxburritobowl='mx';CU.mxquesadilla='mx';CU.mxouaranch='mx';
+CU.cnpuilegume='cn';CU.cnorezprajit='cn';CU.cnchowmein='cn';CU.cntofughimbir='cn';CU.cnsupaou='cn';
+CU.ascurrycreveti='as';CU.ascurrygalben='as';CU.assomonbowl='as';CU.assalatapui='as';CU.astaiteilegume='as';
+CU.kribimbap='kr';CU.krpuidulce='kr';CU.krorezvarza='kr';CU.krsupatofu='kr';
+CU.innautspanac='in';CU.inpuitikka='in';CU.indalnaut='in';
+
+r('hjnuggetsovaz','Nuggets de pui cu crustă de ovăz la friteuza cu aer cald','ld',25,'pui:200,ovaz:30,oua:1,iaurtn:100,ulei:5','Taie pieptul de pui în bucăți de mărimea unei îmbucături și condimentează cu sare, piper și boia.|Macină ovăzul mărunt în blender și amestecă-l cu puțină boia.|Trece bucățile prin ou bătut, apoi prin ovăzul măcinat.|Unge ușor cu ulei și pune în friteuza cu aer cald, la 190 de grade, 12-14 minute, întorcând la jumătate.|Servește cu iaurt natur amestecat cu usturoi și lămâie.');
+CU.hjnuggetsovaz='hj';
+r('hjcartofidulci','Cartofi dulci wedges la friteuza cu aer cald cu iaurt grecesc','ld',30,'cartofid:250,ulei:7,iaurtg:120,usturoi:5,oua:2','Spală cartofii dulci și taie-i felii groase, fără să-i cureți.|Amestecă-i cu ulei, sare, piper și boia afumată.|Coace-i în friteuza cu aer cald la 200 de grade, 18-20 minute, scuturând coșul la jumătate.|Fierbe ouăle 9 minute în oală și taie-le felii.|Amestecă iaurtul grecesc cu usturoiul și servește alături de wedges și ouă.');
+CU.hjcartofidulci='hj';
+r('hjconopidaiaurt','Conopidă crocantă la friteuza cu aer cald cu sos de iaurt','ld',25,'conopida:250,ovaz:25,oua:1,iaurtg:150,tocpui:100,ulei:5','Împarte conopida în buchețele mici.|Bate oul, trece buchețelele prin ou, apoi prin ovăzul măcinat cu boia și sare.|Pune-le în friteuza cu aer cald la 200 de grade, 15 minute, scuturând coșul o dată.|Rumenește carnea tocată de pui în tigaie cu ulei, 8 minute, cu sare și piper.|Servește conopida cu carnea și sosul de iaurt grecesc cu usturoi.');
+CU.hjconopidaiaurt='hj';
+r('hjchiftelepui','Chiftele de pui la friteuza cu aer cald','ld',25,'tocpui:200,ovaz:20,oua:1,ceapa:30,iaurtn:100,castraveti:100,ulei:3','Amestecă carnea tocată cu ovăzul, oul, ceapa rasă, sare, piper și pătrunjel.|Formează 8 chiftele mici și unge-le ușor cu ulei.|Pune-le în friteuza cu aer cald la 190 de grade, 12-14 minute, întorcându-le la jumătate.|Amestecă iaurtul cu castraveții tăiați cubulețe și puțin usturoi.|Servește chiftelele cu sosul rece.');
+CU.hjchiftelepui='hj';
+r('hjsomoncrocant','Somon crocant la friteuza cu aer cald cu conopidă','ld',25,'somon:180,ovaz:15,conopida:200,ulei:5,lamaie:20,iaurtg:60','Dezgheață somonul și usucă-l bine cu un prosop de hârtie.|Presară sare, piper și ovăz măcinat pe față, apăsând ușor.|Pune somonul în friteuza cu aer cald la 190 de grade, 9-11 minute.|Adaugă în coș conopida în buchețele unse cu ulei pentru ultimele 8 minute de gătire.|Servește cu zeamă de lămâie și iaurt grecesc.');
+CU.hjsomoncrocant='hj';
+r('hjfalafel','Falafel de năut la friteuza cu aer cald','ld',30,'nut:200,ovaz:20,ceapa:30,usturoi:5,iaurtg:120,castraveti:100,oua:1','Scurge năutul, strivește-l cu furculița și amestecă-l cu ceapa rasă, usturoiul, ovăzul, oul, chimen, sare și piper.|Formează 8 bile și apasă-le ușor.|Unge bilele cu puțin ulei și pune-le în friteuza cu aer cald la 190 de grade, 14-16 minute, întorcându-le o dată.|Amestecă iaurtul grecesc cu castraveții tăiați mărunt.|Servește falafelul cu sosul.');
+CU.hjfalafel='hj';
+r('hjaripioare','Pulpe de pui crocante la friteuza cu aer cald','ld',40,'pulpe:300,ulei:5,iaurtn:100,morcovi:100,castraveti:100,usturoi:5','Condimentează pulpele cu sare, piper, boia și usturoi pisat, apoi unge-le cu ulei.|Pune-le în friteuza cu aer cald la 190 de grade, 25 de minute, întorcându-le la jumătate.|Mărește la 200 de grade și mai lasă 5 minute pentru crustă crocantă.|Taie morcovii și castraveții bețe.|Servește cu bețele de legume și iaurt natur cu usturoi.');
+CU.hjaripioare='hj';
+r('hjciupercium','Ciuperci umplute la friteuza cu aer cald','ld',25,'ciuperci:250,tocpui:120,mozzarella:50,ceapa:30,ulei:5,rosii:100','Scoate picioarele ciupercilor și toacă-le mărunt.|Călește ceapa cu picioarele tocate și carnea tocată de pui 6 minute în tigaie cu ulei, sare și piper.|Umple pălăriile cu compoziția și presară mozzarella rasă.|Coace în friteuza cu aer cald la 180 de grade, 10-12 minute.|Servește cu salată de roșii.');
+CU.hjciupercium='hj';
+r('hjlegumecrocante','Dovlecei și morcovi crocanți la friteuza cu aer cald','ld',25,'dovlecei:200,morcovi:150,ovaz:25,oua:1,iaurtg:150,pui:100','Taie dovleceii și morcovii bețe subțiri.|Trece-i prin ou bătut, apoi prin ovăz măcinat cu sare, piper și boia.|Coace în friteuza cu aer cald la 200 de grade, 12-15 minute, scuturând coșul la jumătate.|Taie pieptul de pui fâșii și gătește-l în aceeași friteuză 8 minute la 190 de grade.|Servește cu sos de iaurt grecesc, usturoi și mărar.');
+CU.hjlegumecrocante='hj';
+r('hjomletafriteuza','Omletă în friteuza cu aer cald cu legume și mozzarella','ld',20,'oua:3,ardei:60,ciuperci:60,mozzarella:40,spanac:50,iaurtn:80','Bate ouăle cu sare și piper.|Taie ardeiul și ciupercile cubulețe și amestecă-le cu spanacul dezghețat și stors.|Toarnă totul într-o formă mică termorezistentă și presară mozzarella.|Coace în friteuza cu aer cald la 170 de grade, 10-12 minute, până se întărește.|Servește cu iaurt natur.');
+CU.hjomletafriteuza='hj';
+r('jfburgervita','Burger de vită cu salată și pâine integrală','ld',25,'burger:150,paineint:60,iceberg:0.25,rosii:80,ceapa:20,ulei:3,iaurtn:30','Formează din carnea pentru burgeri o chiflă plată și condimentează cu sare și piper.|Încinge uleiul în tigaie și gătește burgerul 5 minute pe fiecare parte.|Prăjește feliile de pâine integrală 2 minute în tigaie uscată.|Amestecă iaurtul cu puțină muștar și usturoi pentru sos.|Asamblează cu salată, roșii, ceapă și sos.');
+CU.jfburgervita='jf';
+r('jfpizzatortilla','Pizza pe tortilla cu mozzarella light și ciuperci','ld',20,'tortilla:2,passata:60,mozzarella:90,ciuperci:100,pui:80,ulei:3','Încinge cuptorul la 220 de grade.|Întinde pasta de roșii cu oregano și sare pe tortilla.|Adaugă ciupercile felii, pieptul de pui fiert tăiat mărunt și mozzarella.|Coace la cuptor 8-10 minute, până se rumenește.|Lasă 2 minute să se odihnească și taie felii.');
+CU.jfpizzatortilla='jf';
+r('jfsandvispui','Sandviș cald cu pui și mozzarella','ld',20,'paineint:70,pui:150,mozzarella:50,rosii:80,iceberg:0.25,ulei:4','Taie pieptul de pui subțire și condimentează-l cu sare, piper și boia.|Gătește-l 5-6 minute în tigaie cu ulei, până se rumenește.|Pune puiul pe pâine, adaugă mozzarella și roșiile.|Coace sandvișul în tigaie acoperită sau la cuptor 3-4 minute, până se topește brânza.|Adaugă salata și servește cald.');
+CU.jfsandvispui='jf';
+r('jfnachos','Nachos de casă din tortilla coaptă cu fasole și mozzarella','ld',25,'tortilla:1,fasole:120,mozzarella:50,rosii:80,tocpui:100,ceapa:30,ulei:5','Încinge cuptorul la 200 de grade.|Taie tortilla triunghiuri, unge-le cu ulei și coace-le 6-8 minute, până devin crocante.|Călește ceapa și carnea tocată de pui 7 minute în tigaie, apoi adaugă fasolea scursă, boia și chimen.|Așază chipsurile într-o tavă, pune deasupra compoziția și mozzarella.|Coace încă 5 minute și servește cu roșii cubulețe.');
+CU.jfnachos='jf';
+r('jfcartofiiaurt','Cartofi la cuptor cu iaurt grecesc și brânză topită light','ld',45,'cartofi:300,iaurtg:120,mozzarella:60,tocpui:100,ulei:5,ceapa:20','Încinge cuptorul la 200 de grade și coace cartofii tăiați felii cu ulei, sare și piper 30 de minute.|Rumenește carnea tocată de pui cu ceapa 7 minute în tigaie.|Presară mozzarella peste cartofi și coace încă 5 minute, până se topește.|Adaugă carnea și o lingură de iaurt grecesc peste cartofi.|Servește cu restul de iaurt și arpagic.');
+CU.jfcartofiiaurt='jf';
+r('snhumusmorcovi','Humus cu morcovi și castraveți','s',5,'humus:60,morcovi:100,castraveti:100','Spală morcovii și castraveții.|Taie-i bețe lungi.|Servește-i cu humusul, ca sos pentru înmuiat.');
+CU.snhumusmorcovi='med';
+r('sniaurtnuci','Iaurt grecesc cu nuci','s',3,'iaurtg:150,nuci:15','Pune iaurtul grecesc într-un bol.|Toacă grosier nucile.|Presară nucile peste iaurt și servește.');
+CU.sniaurtnuci='med';
+r('snmarnuci','Măr cu nuci','s',4,'mar:150,nuci:20','Spală mărul și scoate cotorul.|Taie-l felii.|Servește-l cu nucile, cu puțină scorțișoară.');
+CU.snmarnuci='ro';
+r('snouarosii','Ou fiert cu roșii','s',10,'oua:2,rosii:120','Fierbe ouăle 8-9 minute în oală, apoi răcește-le în apă rece.|Curăță-le și taie-le jumătăți.|Taie roșiile felii și servește-le cu ouăle, sare și piper.');
+CU.snouarosii='ro';
+r('snbvcastraveti','Brânză de vaci cu castraveți','s',5,'branzavaci:150,castraveti:100','Taie castraveții cubulețe mici.|Amestecă-i cu brânza de vaci.|Condimentează cu mărar, sare și piper.');
+CU.snbvcastraveti='ro';
+r('snricottapere','Ricotta cu pere','s',5,'ricotta:100,pere:120','Taie para felii subțiri.|Pune ricotta într-un bol.|Adaugă perele deasupra și presară scorțișoară.');
+CU.snricottapere='med';
+r('snclementinemigdale','Clementine cu migdale','s',3,'clementine:200,migdale:20','Curăță clementinele și împarte-le în felii.|Măsoară migdalele.|Servește clementinele cu migdalele.');
+CU.snclementinemigdale='med';
+r('snsmoothiebanana','Smoothie de banană cu lapte vegetal','s',5,'banana:120,laptev:200,ovaz:20','Curăță banana și taie-o bucăți.|Pune banana, laptele vegetal și ovăzul în blender.|Mixează 1 minut, până devine cremos.');
+CU.snsmoothiebanana='med';
+r('snbudincachia','Budincă mini de chia','s',5,'chia:20,laptev:150,capsuni:50','Amestecă semințele de chia cu laptele vegetal într-un pahar.|Lasă 5 minute și amestecă din nou, ca să nu se încheguiască.|Adaugă căpșunile dezghețate deasupra.');
+CU.snbudincachia='med';
+r('snouaumplute','Ouă umplute','s',10,'oua:2,iaurtg:30,castraveti:40','Fierbe ouăle 9 minute, răcește-le și curăță-le.|Taie-le în jumătăți și scoate gălbenușurile.|Amestecă gălbenușurile cu iaurtul, sare și piper, apoi umple albușurile și servește cu castraveți.');
+CU.snouaumplute='ro';
+r('sntortillahumus','Tortilla cu humus și legume','s',8,'tortilla:1,humus:50,castraveti:60,morcovi:40,rucola:20','Întinde humusul pe tortilla.|Adaugă castraveții și morcovii rași și rucola.|Rulează strâns și taie în două.');
+CU.sntortillahumus='med';
+r('sncastravetiton','Rondele de castravete cu ton','s',7,'castraveti:150,ton:60,iaurtg:30,lamaie:10','Taie castraveții rondele groase.|Amestecă tonul scurs cu iaurtul grecesc, zeamă de lămâie și piper.|Pune câte o lingură de ton pe fiecare rondelă.');
+CU.sncastravetiton='med';
+r('sniaurtananas','Iaurt cu ananas','s',4,'iaurtn:150,ananas:100,chia:5','Taie ananasul cubulețe.|Pune iaurtul într-un bol.|Adaugă ananasul și semințele de chia.');
+CU.sniaurtananas='med';
+r('snkiwiiaurt','Kiwi cu iaurt','s',4,'kiwi:150,iaurtn:150','Curăță kiwi și taie-l felii.|Pune iaurtul în bol.|Așază kiwi deasupra și servește.');
+CU.snkiwiiaurt='med';
+r('snporumbusturoi','Porumb cu usturoi și lămâie','s',8,'porumb:120,ulei:3,usturoi:5,lamaie:10','Încălzește porumbul 3 minute în oală sau în tigaie.|Călește usturoiul pisat 30 de secunde în ulei.|Amestecă porumbul cu usturoiul și zeama de lămâie, sare și piper.');
+CU.snporumbusturoi='med';
+r('snkakiiaurt','Kaki cu iaurt grecesc','s',4,'kaki:150,iaurtg:120,nuci:10','Spală kaki și taie-l cubulețe.|Pune iaurtul grecesc într-un bol.|Adaugă kaki și nucile tocate.');
+CU.snkakiiaurt='med';
+
+
 RECIPES.forEach(function(x){RBY[x.id]=x;});
-var PRICES_DEFAULT={"date":"2026-12-14","source":"Lista zilnică de prețuri Lidl România","items":{"ovaz":{"p":4.98,"src":"l","lbl":"Crownfield Fulgi de ovaz integral 500g","pack":500},"lapte":{"p":5.29,"src":"l","lbl":"Pilos Lapte de consum 3,5% ESL 1l","pack":1000},"laptev":{"p":5.95,"src":"l","lbl":"Vemondo Bautura Bio Soia 1l","pack":1000},"banana":{"p":6.99,"src":"l","lbl":"Banane"},"mar":{"p":4.99,"src":"l","lbl":"Mere Golden kg"},"kiwi":{"p":8.99,"src":"l","lbl":"Kiwi caserola 1kg","pack":1000},"portocale":{"p":4.29,"src":"c","lbl":"Portocale"},"avocado":{"p":3.99,"src":"c","lbl":"Avocado buc 1buc","pack":1},"oua":{"p":1.1,"src":"l","lbl":"10 Oua M Sol 10buc","pack":10},"paine":{"p":8.56,"src":"l","lbl":"Tastino Paine cu maia 20% 700g","pack":700},"paineint":{"p":13.32,"src":"l","lbl":"Tastino Paine feliata integr.multicereale 600g","pack":600},"telemea":{"p":34.98,"src":"l","lbl":"Pilos Telemea de vaca 40% 400g","pack":400},"branzavaci":{"p":32.45,"src":"l","lbl":"Milbona Branza de vaci proteica 200g","pack":200},"iaurtg":{"p":12.07,"src":"l","lbl":"Pilos Iaurt in stil grecesc 2% 140g","pack":140},"smantana":{"p":11.45,"src":"l","lbl":"Pilos Smantana 12% 200g","pack":200},"rosii":{"p":12.49,"src":"l","lbl":"Rosii"},"castraveti":{"p":9.97,"src":"l","lbl":"Castraveti Fabio buc 1buc","pack":400},"ardei":{"p":13.99,"src":"l","lbl":"Ardei gras verde"},"iceberg":{"p":5.49,"src":"l","lbl":"Salata Iceberg 1buc","pack":1},"ceapa":{"p":1.79,"src":"c","lbl":"Ceapa galbena"},"usturoi":{"p":12.99,"src":"c","lbl":"Usturoi"},"cartofi":{"p":1.99,"src":"c","lbl":"Cartofi albi"},"morcovi":{"p":2.29,"src":"c","lbl":"Morcovi"},"varza":{"p":2.49,"src":"l","lbl":"Varza alba"},"dovlecei":{"p":12.99,"src":"l","lbl":"Dovlecei"},"spanac":{"p":9.98,"src":"l","lbl":"Chira Spanac 450g","pack":450},"ciuperci":{"p":13.98,"src":"l","lbl":"Ciuperci Champignon albe 500g","pack":500},"paste":{"p":7.58,"src":"l","lbl":"Combino Fusilli grau dur 500g","pack":500},"pastefg":{"p":9.98,"src":"l","lbl":"Combino Paste fara gluten sort. 3 500g","pack":500},"malai":{"p":1.99,"src":"l","lbl":"Belbake Malai, 1-KG 1kg","pack":1000},"fasole":{"p":14.96,"src":"l","lbl":"Freshona Fasole alba, bob lung ATG 240g 425ml","pack":240},"linte":{"p":10.59,"src":"l","lbl":"Campo Largo Linte verde 1kg","pack":1000},"nut":{"p":12.46,"src":"l","lbl":"Freshona Naut (ATG 240g) 425 ml","pack":240},"pui":{"p":26.9,"src":"c","lbl":"Piept de pui dezosat fara piele"},"pulpe":{"p":11.5,"src":"l","lbl":"Pulpe de pui intregi"},"tocata":{"p":19.9,"src":"c","lbl":"Carne tocata porc 15% grasime 500g","pack":500},"peste":{"p":32.9,"src":"c","lbl":"FRESH FISH TODAY Pastrav curcubeu proaspat eviscerat"},"ton":{"p":60.69,"src":"l","lbl":"Nixe MSC Ton bucati suc propriu ATG 102g 145g","pack":102},"ulei":{"p":7.99,"src":"l","lbl":"Vita D'or Ulei de rapita 1l","pack":1000},"passata":{"p":11.1,"src":"l","lbl":"Baresa Pasta de tomate 24 Brix 720g","pack":720},"tofu":{"p":27.72,"src":"l","lbl":"Vemondo Bio Tofu natur/afumat 180g","pack":180},"nuci":{"p":64.95,"src":"l","lbl":"Alesto Selection PM_Miez de nuca 200g","pack":200},"varzam":{"p":4.99,"src":"l","lbl":"Varza murata"},"spata":{"p":12.9,"src":"c","lbl":"Pulpa porc fara os"},"clementine":{"p":6.51,"src":"c","lbl":"Clementine cu frunze"},"kaki":{"p":9.99,"src":"c","lbl":"Kaki / Sharon 1kg","pack":1000},"brocoli":{"p":14.64,"src":"l","lbl":"Freshona Broccoli 450g","pack":450},"conopida":{"p":11.99,"src":"l","lbl":"Conopida"},"telina":{"p":4.99,"src":"l","lbl":"Telina"},"vinete":{"p":11.99,"src":"l","lbl":"Vinete"},"sfecla":{"p":2.49,"src":"l","lbl":"Sfecla rosie"},"mazare":{"p":8.87,"src":"l","lbl":"Freshona Mazare fina congelata 450g","pack":450},"fasolev":{"p":8.87,"src":"l","lbl":"Freshona Fasole verde taiata 450g","pack":450},"somon":{"p":87.96,"src":"l","lbl":"Ocean Sea File somon salbatic MSC 250g","pack":250},"macrou":{"p":41.12,"src":"l","lbl":"Nixe File macrou in sos tomat 170g","pack":170},"cartofid":{"p":8.99,"src":"l","lbl":"Cartofi dulci"},"ricotta":{"p":35.96,"src":"l","lbl":"Milbona Branza Ricotta 250g","pack":250},"iaurtn":{"p":4.93,"src":"l","lbl":"Pilos Iaurt natur 0,1% 140g","pack":140},"tocpui":{"p":23.98,"src":"l","lbl":"Carne tocata de pui 500g","pack":500},"chia":{"p":51.96,"src":"l","lbl":"Naturiva Chia 250g","pack":250},"dovleacs":{"p":59.9,"src":"l","lbl":"Alesto Seminte dovleac descojite 100g","pack":100},"migdale":{"p":79.95,"src":"l","lbl":"Alesto Selection Migdale crude 200g","pack":200},"lamaie":{"p":7.99,"src":"l","lbl":"Lamai"},"praz":{"p":15.98,"src":"l","lbl":"Praz 500g","pack":500},"rucola":{"p":39.92,"src":"l","lbl":"Rucola 125g","pack":125},"pere":{"p":5.99,"src":"l","lbl":"Pere Santa Maria"},"capsuni":{"p":18.65,"src":"l","lbl":"Capsuni congelate 750g","pack":750}}};
+var PRICES_DEFAULT={"date":"2026-12-14","source":"Lista zilnică de prețuri Lidl România","items":{"ovaz":{"p":4.98,"src":"l","lbl":"Crownfield Fulgi de ovaz integral 500g","pack":500},"lapte":{"p":5.29,"src":"l","lbl":"Pilos Lapte de consum 3,5% ESL 1l","pack":1000},"laptev":{"p":5.95,"src":"l","lbl":"Vemondo Bautura Bio Soia 1l","pack":1000},"banana":{"p":6.99,"src":"l","lbl":"Banane"},"mar":{"p":4.99,"src":"l","lbl":"Mere Golden kg"},"kiwi":{"p":8.99,"src":"l","lbl":"Kiwi caserola 1kg","pack":1000},"portocale":{"p":4.29,"src":"c","lbl":"Portocale"},"avocado":{"p":3.99,"src":"c","lbl":"Avocado buc 1buc","pack":1},"oua":{"p":1.1,"src":"l","lbl":"10 Oua M Sol 10buc","pack":10},"paine":{"p":8.56,"src":"l","lbl":"Tastino Paine cu maia 20% 700g","pack":700},"paineint":{"p":13.32,"src":"l","lbl":"Tastino Paine feliata integr.multicereale 600g","pack":600},"telemea":{"p":34.98,"src":"l","lbl":"Pilos Telemea de vaca 40% 400g","pack":400},"branzavaci":{"p":32.45,"src":"l","lbl":"Milbona Branza de vaci proteica 200g","pack":200},"iaurtg":{"p":12.07,"src":"l","lbl":"Pilos Iaurt in stil grecesc 2% 140g","pack":140},"smantana":{"p":11.45,"src":"l","lbl":"Pilos Smantana 12% 200g","pack":200},"rosii":{"p":12.49,"src":"l","lbl":"Rosii"},"castraveti":{"p":9.97,"src":"l","lbl":"Castraveti Fabio buc 1buc","pack":400},"ardei":{"p":13.99,"src":"l","lbl":"Ardei gras verde"},"iceberg":{"p":5.49,"src":"l","lbl":"Salata Iceberg 1buc","pack":1},"ceapa":{"p":1.79,"src":"c","lbl":"Ceapa galbena"},"usturoi":{"p":12.99,"src":"c","lbl":"Usturoi"},"cartofi":{"p":1.99,"src":"c","lbl":"Cartofi albi"},"morcovi":{"p":2.29,"src":"c","lbl":"Morcovi"},"varza":{"p":2.49,"src":"l","lbl":"Varza alba"},"dovlecei":{"p":12.99,"src":"l","lbl":"Dovlecei"},"spanac":{"p":9.98,"src":"l","lbl":"Chira Spanac 450g","pack":450},"ciuperci":{"p":13.98,"src":"l","lbl":"Ciuperci Champignon albe 500g","pack":500},"paste":{"p":7.58,"src":"l","lbl":"Combino Fusilli grau dur 500g","pack":500},"pastefg":{"p":9.98,"src":"l","lbl":"Combino Paste fara gluten sort. 3 500g","pack":500},"malai":{"p":1.99,"src":"l","lbl":"Belbake Malai, 1-KG 1kg","pack":1000},"fasole":{"p":14.96,"src":"l","lbl":"Freshona Fasole alba, bob lung ATG 240g 425ml","pack":240},"linte":{"p":10.59,"src":"l","lbl":"Campo Largo Linte verde 1kg","pack":1000},"nut":{"p":12.46,"src":"l","lbl":"Freshona Naut (ATG 240g) 425 ml","pack":240},"pui":{"p":26.9,"src":"c","lbl":"Piept de pui dezosat fara piele"},"pulpe":{"p":11.5,"src":"l","lbl":"Pulpe de pui intregi"},"tocata":{"p":19.9,"src":"c","lbl":"Carne tocata porc 15% grasime 500g","pack":500},"peste":{"p":32.9,"src":"c","lbl":"FRESH FISH TODAY Pastrav curcubeu proaspat eviscerat"},"ton":{"p":60.69,"src":"l","lbl":"Nixe MSC Ton bucati suc propriu ATG 102g 145g","pack":102},"ulei":{"p":7.99,"src":"l","lbl":"Vita D'or Ulei de rapita 1l","pack":1000},"passata":{"p":11.1,"src":"l","lbl":"Baresa Pasta de tomate 24 Brix 720g","pack":720},"tofu":{"p":27.72,"src":"l","lbl":"Vemondo Bio Tofu natur/afumat 180g","pack":180},"nuci":{"p":64.95,"src":"l","lbl":"Alesto Selection PM_Miez de nuca 200g","pack":200},"varzam":{"p":4.99,"src":"l","lbl":"Varza murata"},"spata":{"p":12.9,"src":"c","lbl":"Pulpa porc fara os"},"clementine":{"p":6.51,"src":"c","lbl":"Clementine cu frunze"},"kaki":{"p":9.99,"src":"c","lbl":"Kaki / Sharon 1kg","pack":1000},"brocoli":{"p":14.64,"src":"l","lbl":"Freshona Broccoli 450g","pack":450},"conopida":{"p":11.99,"src":"l","lbl":"Conopida"},"telina":{"p":4.99,"src":"l","lbl":"Telina"},"vinete":{"p":11.99,"src":"l","lbl":"Vinete"},"sfecla":{"p":2.49,"src":"l","lbl":"Sfecla rosie"},"mazare":{"p":8.87,"src":"l","lbl":"Freshona Mazare fina congelata 450g","pack":450},"fasolev":{"p":8.87,"src":"l","lbl":"Freshona Fasole verde taiata 450g","pack":450},"somon":{"p":87.96,"src":"l","lbl":"Ocean Sea File somon salbatic MSC 250g","pack":250},"macrou":{"p":41.12,"src":"l","lbl":"Nixe File macrou in sos tomat 170g","pack":170},"cartofid":{"p":8.99,"src":"l","lbl":"Cartofi dulci"},"ricotta":{"p":35.96,"src":"l","lbl":"Milbona Branza Ricotta 250g","pack":250},"iaurtn":{"p":4.93,"src":"l","lbl":"Pilos Iaurt natur 0,1% 140g","pack":140},"tocpui":{"p":23.98,"src":"l","lbl":"Carne tocata de pui 500g","pack":500},"chia":{"p":51.96,"src":"l","lbl":"Naturiva Chia 250g","pack":250},"dovleacs":{"p":59.9,"src":"l","lbl":"Alesto Seminte dovleac descojite 100g","pack":100},"migdale":{"p":79.95,"src":"l","lbl":"Alesto Selection Migdale crude 200g","pack":200},"lamaie":{"p":7.99,"src":"l","lbl":"Lamai"},"praz":{"p":15.98,"src":"l","lbl":"Praz 500g","pack":500},"rucola":{"p":39.92,"src":"l","lbl":"Rucola 125g","pack":125},"pere":{"p":5.99,"src":"l","lbl":"Pere Santa Maria"},"capsuni":{"p":18.65,"src":"l","lbl":"Capsuni congelate 750g","pack":750},"soia":{"p":29.93,"src":"l","lbl":"Kania Sos de soia 150ml","pack":150},"ghimbir":{"p":16.99,"src":"l","lbl":"Ghimbir","pack":100},"cocos":{"p":11.74,"src":"l","lbl":"Freshona Lapte de cocos light 425ml","pack":425},"taitei":{"p":21.96,"src":"l","lbl":"Combino Taitei Chow Mein 250g","pack":250},"tortilla":{"p":0.7,"src":"l","lbl":"Snack Day Tortilla Wraps Integrale 370g","pack":6},"mozzarella":{"p":35.92,"src":"l","lbl":"Lovilio Mozzarella Light 125g","pack":125},"masline":{"p":22.33,"src":"l","lbl":"Defne Masline intregi, ATG: 200g 210g","pack":210},"creveti":{"p":49.95,"src":"l","lbl":"Creveti prefierti 40/60 200g","pack":200},"humus":{"p":27.96,"src":"l","lbl":"chef select Hummus cu topping SK 250g","pack":250},"ananas":{"p":9.99,"src":"l","lbl":"Ananas kg"},"porumb":{"p":19.97,"src":"l","lbl":"Porumb fiert 400g","pack":400},"burger":{"p":32.58,"src":"l","lbl":"Hamburger vita 500g","pack":500},"chilid":{"p":17.13,"src":"l","lbl":"Vitasia Sos chili dulce 700ml","pack":700}}};
 /* Magazine, prețuri reale Lidl (prices.json) și estimări pentru celelalte lanțuri */
 var STORES=[['lidl','Lidl',1],['kaufland','Kaufland',1.02],['penny','Penny',1.04],['auchan','Auchan',1.05],['carrefour','Carrefour',1.08],['profi','Profi',1.1],['mega','Mega Image',1.15],['altul','Alt magazin',1.1]];
 var PRICES=null;
@@ -626,8 +816,15 @@ var HC=[['dia','Diabet zaharat','Carbohidrați moderați, repartizați pe mese, 
 ['col','Colesterol mărit','Puține grăsimi saturate, multe fibre, pește și leguminoase.'],
 ['hta','Tensiune mare sau boli de inimă','Puțin sodiu (sare), puține grăsimi saturate, multe legume și fibre.'],
 ['fic','Ficat gras','Stil mediteranean: puține zaharuri, puține grăsimi saturate, fibre, pește.']];
-function hActive(){return HC.filter(function(c){return S.health&&S.health[c[0]];}).map(function(c){return c[0];});}
-function hName(id){return HC.filter(function(c){return c[0]===id;})[0][1];}
+/* Stiluri de meniu (fără afecțiune): puțină sare, puțini carbohidrați, puține grăsimi, multe proteine și fibre */
+var HD=[['sare','Meniu cu puțină sare','Sub 1,5 g sodiu pe zi (≈ 3,75 g sare), fără mezeluri sărate.'],
+['carb','Meniu sărac în carbohidrați','Sub 25% din calorii din carbohidrați, mai multe proteine și legume.'],
+['gras','Meniu sărac în grăsimi','Sub 25% din calorii din grăsimi, puține grăsimi saturate.'],
+['prot','Meniu bogat în proteine și fibre','Cel puțin 27% din calorii din proteine și multe fibre.']];
+var HALL=HC.concat(HD);
+function hActive(){return HALL.filter(function(c){return S.health&&S.health[c[0]];}).map(function(c){return c[0];});}
+function hcActive(){return HC.filter(function(c){return S.health&&S.health[c[0]];}).map(function(c){return c[0];});}
+function hName(id){return HALL.filter(function(c){return c[0]===id;})[0][1];}
 /* Limite pe zi, la 2000 kcal (se scalează cu ținta de calorii și cu mesele din zi) */
 function hLimits(day){
   var act=hActive(),k=(S.kcal||2000)/2000,f=0,key,L={};
@@ -640,13 +837,18 @@ function hLimits(day){
     if(a==='col'){mx('sf',13*k*f);mn('fi',30*k*f);}
     if(a==='hta'){mx('na',1500*f);mx('sf',15*k*f);mn('fi',28*k*f);}
     if(a==='fic'){mx('su',45*k*f);mx('sf',15*k*f);mn('fi',28*k*f);}
+    if(a==='sare'){mx('na',1500*f);}
+    if(a==='carb'){mx('c',0.25*(S.kcal||2000)*f/4);}
+    if(a==='gras'){mx('f',0.25*(S.kcal||2000)*f/9);mx('sf',12*k*f);}
+    if(a==='prot'){mn('p',0.27*(S.kcal||2000)*f/4);mn('fi',35*k*f);}
   });
   return L;
 }
 function hDay(day){
-  var t={k:0,p:0,c:0,na:0,sf:0,fi:0,su:0,fish:0},k,n;
+  var t={k:0,p:0,c:0,na:0,sf:0,fi:0,su:0,f:0,fish:0},k,n;
   for(k in day){if(!day[k])continue;var rec=RBY[day[k]];n=nutr(rec,k);
     t.k+=n.k;t.p+=n.p;t.c+=n.c;t.na+=n.na;t.sf+=n.sf;t.fi+=n.fi;t.su+=n.su;
+    t.f+=Math.max(0,(n.k-4*n.p-4*n.c)/9);
     if(rec.ing.some(function(x){return x.id==='somon'||x.id==='peste'||x.id==='macrou'||x.id==='ton';}))t.fish=1;}
   return t;
 }
@@ -658,6 +860,8 @@ function healthPen(day){
   if(L.sf!==undefined)pen+=Math.max(0,t.sf-L.sf)*2;
   if(L.su!==undefined)pen+=Math.max(0,t.su-L.su)*0.3;
   if(L.fi!==undefined)pen+=Math.max(0,L.fi-t.fi)*0.6;
+  if(L.f!==undefined)pen+=Math.max(0,t.f-L.f)*0.5;
+  if(L.p!==undefined)pen+=Math.max(0,L.p-t.p)*0.35;
   if(S.health.dia)for(k in day){if(day[k]){var c=nutr(RBY[day[k]],k).c;if(c>55)pen+=(c-55)*0.3;}}
   if(t.fish&&(S.health.col||S.health.hta||S.health.fic))pen-=1.5;
   return pen*PF();
@@ -668,6 +872,10 @@ function hOK(rec){
   if(a.indexOf('col')>-1&&b.sf>9)return false;
   if(a.indexOf('hta')>-1&&(b.na>900||b.sf>10))return false;
   if(a.indexOf('fic')>-1&&(b.sf>10||b.su>22))return false;
+  if(a.indexOf('sare')>-1&&b.na>700)return false;
+  if(a.indexOf('carb')>-1&&b.c>55)return false;
+  if(a.indexOf('gras')>-1&&(b.k-4*b.p-4*b.c)>0.35*b.k)return false;
+  if(a.indexOf('prot')>-1&&b.p*4<0.2*b.k)return false;
   return true;
 }
 function healthPool(a){
@@ -684,19 +892,23 @@ function healthDayHtml(dn,day){
   if(L.na!==undefined)h+=chip('sodiu '+fmtG(dn.na/1000)+' g',dn.na<=L.na);
   if(L.sf!==undefined)h+=chip(fmtG(dn.sf)+' g grăsimi saturate',dn.sf<=L.sf);
   if(L.su!==undefined)h+=chip(Math.round(dn.su)+' g zaharuri',dn.su<=L.su);
+  if(L.f!==undefined)h+=chip(Math.round(dn.f)+' g grăsimi',dn.f<=L.f);
+  if(L.p!==undefined)h+=chip(Math.round(dn.p)+' g proteine',dn.p>=L.p);
   if(L.fi!==undefined)h+=chip(Math.round(dn.fi)+' g fibre',dn.fi>=L.fi);
   return '<p class="hint daym hcrow">'+h+'</p>';
 }
 var HDISC='Sunt orientări alimentare generale și nu înlocuiesc sfatul medicului sau al dieteticianului. Dacă ai diabet, mai ales dacă folosești insulină sau alte medicamente, discută planul cu medicul tău înainte să-l urmezi.';
 function healthBanner(){
   var a=hActive();if(!a.length)return '';
-  return '<div class="hbanner"><b>Plan pentru: '+a.map(hName).join(', ')+'</b><p>'+HC.filter(function(c){return a.indexOf(c[0])>-1;}).map(function(c){return c[2];}).join(' ')+' Gătește cu puțină sare sau fără.</p><p class="hint">'+HDISC+'</p></div>';
+  return '<div class="hbanner"><b>Plan pentru: '+a.map(hName).join(', ')+'</b><p>'+HALL.filter(function(c){return a.indexOf(c[0])>-1;}).map(function(c){return c[2];}).join(' ')+' Gătește cu puțină sare sau fără.</p>'+(hcActive().length?'<p class="hint">'+HDISC+'</p>':'')+'</div>';
 }
-function healthChips(attr){
-  return '<div class="chips">'+HC.map(function(c){return '<button type="button" class="chip" data-x="hc" data-c="'+c[0]+'" aria-pressed="'+(S.health[c[0]]?'true':'false')+'">'+c[1]+'</button>';}).join('')+'</div>';
+function healthChips(list){
+  return '<div class="chips">'+(list||HC).map(function(c){return '<button type="button" class="chip" data-x="hc" data-c="'+c[0]+'" aria-pressed="'+(S.health[c[0]]?'true':'false')+'">'+c[1]+'</button>';}).join('')+'</div>';
 }
 function settingsExtra(){
   return '<div class="grp"><h2>Afecțiuni medicale</h2><p class="hint" style="margin-top:0">Alege dacă ai o afecțiune și meniul se adaptează. Poți alege mai multe.</p>'+healthChips()+'<p class="hint">Pentru alte afecțiuni (de exemplu rinichi sau gută) nu avem reguli. Cere un meniu de la medic sau dietetician. Celiachia se setează la „Fără gluten”.</p><p class="hint">'+HDISC+'</p></div>'+
+  '<div class="grp"><h2>Stil de meniu</h2>'+healthChips(HD)+'</div>'+
+  '<div class="grp"><h2>Bucătării</h2><div class="chips">'+CUIS.map(function(c){return '<button type="button" class="chip" data-x="cu" data-c="'+c[0]+'" aria-pressed="'+(!S.cuisOff[c[0]])+'">'+c[1].replace(' (Thai, Japoneză)','')+'</button>';}).join('')+'</div><p class="hint">Se aplică prânzurilor și cinelor.</p></div>'+
   '<div class="grp"><h2>Magazinul tău</h2><div class="chips">'+STORES.map(function(x){return '<button type="button" class="chip" data-x="store" data-s="'+x[0]+'" aria-pressed="'+(S.store===x[0]?'true':'false')+'">'+x[1]+'</button>';}).join('')+'</div><p class="hint">Prețurile reale sunt de la Lidl. Pentru celelalte magazine sunt estimări (prețul Lidl × un coeficient), până adăugăm listele lor.</p></div>';
 }
 
@@ -864,9 +1076,9 @@ var PK={
 for(var pk_ in PK_MORE)PK[pk_]=PK_MORE[pk_];
 /* Stare */
 var EQUIP=[['aragaz','Aragaz'],['cuptor','Cuptor'],['micro','Cuptor cu microunde'],['aer','Friteuză cu aer cald'],['lenta','Oală lentă'],['presiune','Oală sub presiune'],['gratar','Grătar'],['blender','Blender']];
-var DEF={budget:250,persons:2,days:7,meals:{b:true,l:true,d:true},w:{b:20,l:45,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
-  onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,store:'lidl',health:{}};
-var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.25,l:0.4,d:0.35};
+var DEF={budget:250,persons:2,days:7,meals:{b:true,l:true,s:false,d:true},w:{b:20,l:45,s:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
+  onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,store:'lidl',health:{},cuisOff:{}};
+var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,d:0.3};
 function PF(){return S.pf>0?S.pf:S.persons;}
 function RM(){return S.rep==='var'?1.4:S.rep==='same'?0.25:0.5;}
 function el(id){return document.getElementById(id);}
@@ -874,7 +1086,7 @@ function money(x){return x.toFixed(2).replace('.',',');}
 function trim(n){return String(+n.toFixed(2)).replace('.',',');}
 function rnd(n){return Math.floor(Math.random()*n);}
 function clampInt(v,a,b,d){v=parseInt(v,10);return isFinite(v)?Math.min(b,Math.max(a,v)):d;}
-function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,S.days,S.kcal,S.prot,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health]);}
+function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,S.days,S.kcal,S.prot,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health,S.cuisOff]);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({S:S,plan:plan,locks:locks,sig:sig,checked:checked}));}catch(e){}if(typeof acctPush==='function')acctPush();}
 function validPlan(p){
   if(!Array.isArray(p)||!p.length||p.length>14)return false;
@@ -912,6 +1124,7 @@ function load(){
     S.rep=/^(var|mix|same)$/.test(s.rep)?s.rep:'mix';
     S.dayset=(Array.isArray(s.dayset)&&s.dayset.length===7&&s.dayset.some(function(v){return v;}))?s.dayset.map(function(v){return v?1:0;}):[1,1,1,1,1,1,1];
     S.startOff=clampInt(s.startOff,0,7,1);S.fast=!!s.fast;
+    S.cuisOff={};if(s.cuisOff&&typeof s.cuisOff==='object')CUIS.forEach(function(c){if(s.cuisOff[c[0]])S.cuisOff[c[0]]=1;});
     S.store=STORES.some(function(x){return x[0]===s.store;})?s.store:'lidl';
     S.health={};HC.forEach(function(c){if(s.health&&s.health[c[0]])S.health[c[0]]=1;});
     if(validPlan(d.plan)){
@@ -937,7 +1150,7 @@ function baseN(rec){
 /* Mărirea sau micșorarea porției unei mese ca să se atingă ținta de calorii pe zi. */
 function slotScale(rec,k){
   if(!S.kcal||!KSH[k])return 1;
-  var tot=(S.meals.b?KSH.b:0)+(S.meals.l?KSH.l:0)+(S.meals.d?KSH.d:0);
+  var tot=MEALS.reduce(function(a,m){return a+(S.meals[m.k]?KSH[m.k]:0);},0);
   var base=baseN(rec).k;if(base<=0||!tot)return 1;
   var sc=S.kcal*(KSH[k]/tot)/base;
   sc=Math.max(0.6,Math.min(2,sc));
@@ -980,7 +1193,8 @@ function allowed(rec){
   Object.keys(S.restr).forEach(function(k){if(S.restr[k])BAN[k].forEach(function(f){ban[f]=1;});});
   return eqOK(rec)&&!dislikeHit(rec)&&rec.ing.every(function(x){return !S.dislike[x.id]&&ING[x.id].f.every(function(f){return !ban[f];});});
 }
-function poolFor(k,d,ff){var f=ff||(d!=null&&isFast(d));return healthPool(RECIPES.filter(function(x){return x.meals.indexOf(k)>-1&&allowed(x)&&(!f||fastOK(x));}));}
+function cuisOK(x,k){if(k==='b'||k==='s')return true;return !S.cuisOff[CU[x.id]||'ro'];}
+function poolFor(k,d,ff){var f=ff||(d!=null&&isFast(d));var base=RECIPES.filter(function(x){return x.meals.indexOf(k)>-1&&allowed(x)&&(!f||fastOK(x));});var c=base.filter(function(x){return cuisOK(x,k);});return healthPool(c.length>=3?c:base);}
 function selMeals(){return MEALS.filter(function(m){return S.meals[m.k];});}
 function targets(){
   var sel=selMeals(),sw=sel.reduce(function(a,m){return a+S.w[m.k];},0)||1,usable=S.budget*0.9,t={};
@@ -1278,8 +1492,8 @@ function renderPlan(){
   h+='<p class="hint">Atinge o masă ca să vezi ingredientele și pașii. Poți alege rețeta dorită din listă la fiecare masă.</p>';
   plan.forEach(function(day,d){
     var ks=MEALS.filter(function(m){return Object.prototype.hasOwnProperty.call(day,m.k);});
-    var dc=0,dn={k:0,p:0,c:0,na:0,sf:0,fi:0,su:0};
-    ks.forEach(function(m){if(day[m.k]){var rr=RBY[day[m.k]],nn=nutr(rr,m.k);dc+=pcost(rr,m.k)*PF();dn.k+=nn.k;dn.p+=nn.p;dn.c+=nn.c;dn.na+=nn.na;dn.sf+=nn.sf;dn.fi+=nn.fi;dn.su+=nn.su;}});
+    var dc=0,dn={k:0,p:0,c:0,na:0,sf:0,fi:0,su:0,f:0};
+    ks.forEach(function(m){if(day[m.k]){var rr=RBY[day[m.k]],nn=nutr(rr,m.k);dc+=pcost(rr,m.k)*PF();dn.k+=nn.k;dn.p+=nn.p;dn.c+=nn.c;dn.na+=nn.na;dn.sf+=nn.sf;dn.fi+=nn.fi;dn.su+=nn.su;dn.f+=Math.max(0,(nn.k-4*nn.p-4*nn.c)/9);}});
     var di=dayInfo(d),fa=isFast(d),pok=!S.prot||dn.p>=S.prot*0.97;
     h+='<section class="day"><h3><span>'+di.name.charAt(0).toUpperCase()+di.name.slice(1)+(di.date?' <span class="dd">'+di.date+'</span>':'')+(fa?' <span class="own">post</span>':'')+'</span><small>≈ '+money(dc)+' lei</small></h3><p class="hint daym"><span class="dp '+(pok?'ok':'lo2')+'">'+Math.round(dn.p)+' g proteine'+(S.prot?(pok?' ✓':' · sub pragul de '+S.prot+' g'):'')+'</span> · '+Math.round(dn.k/10)*10+' kcal · '+Math.round(dn.c)+' g carbohidrați · pe persoană</p>';
     h+=healthDayHtml(dn,day);
@@ -1288,7 +1502,7 @@ function renderPlan(){
       if(!id){h+='<div class="meal"><div class="empty" style="padding:12px 0"><span class="mk">'+m.n+'</span> Nicio rețetă potrivită</div></div>';return;}
       var rec=RBY[id],pc=pcost(rec,m.k),key=d+'-'+m.k,open=keepOpen===key,own=locks[key]===id;
       h+='<details class="meal"'+(open?' open':'')+'><summary>'+art(rec,'sm')+'<span class="mt"><span class="mk">'+m.n+'</span><span class="mn">'+rec.name+(own?' <span class="own">alegerea ta</span>':'')+(cntR[id]>1?' <span class="own">×'+cntR[id]+'</span>':'')+'</span></span><span class="mc"><span class="tmin">'+clockSvg()+rec.min+' min</span>≈ '+money(pc*PF())+' lei</span><span class="more"></span></summary><div class="mb">'+art(rec,'lg');
-      h+='<p class="tmeta">'+clockSvg()+'Timp de gătire: <b>'+rec.min+' min</b></p>';h+=macros(rec,m.k);h+='<h4>Ingrediente pentru '+S.persons+(S.persons===1?' persoană':' persoane')+'</h4><ul class="ing">';
+      h+='<p class="tmeta">'+clockSvg()+'Timp de gătire: <b>'+rec.min+' min</b> · '+cuisName(rec)+'</p>';h+=macros(rec,m.k);h+='<h4>Ingrediente pentru '+S.persons+(S.persons===1?' persoană':' persoane')+'</h4><ul class="ing">';
       rec.ing.forEach(function(x){
         var g=ING[x.id];
         h+='<li><span>'+g.n+(S.pantry[x.id]?'<em>din casă</em>':'')+'</span><span>'+fmtAmt(x.q*PF()*slotScale(rec,m.k),g.u)+'</span></li>';
@@ -2297,6 +2511,516 @@ for(var k in M)PT_DATA[k]=M[k];
 ["se verifică…","Verificando…"],["ți-am trimis un email de confirmare. după ce apeși linkul din el, revino și intră.","Enviamos um e-mail de confirmação. Depois de tocar no link, volte e entre."],
 ["datele din cont au fost încărcate.","Os dados da conta foram carregados."],["datele din cont au fost șterse.","Os dados da conta foram apagados."]
 ].forEach(function(p){PT_PH.push(p);});
+/* Bucătării, aparatură, gustări, stiluri de meniu */
+(function(){
+if(typeof PT_UI==='undefined'||typeof PT_PH==='undefined')return;
+var U={
+"Ce bucătării vrei?":"Quais cozinhas você quer?",
+"Atinge o bucătărie ca să o stingi sau să o aprinzi. Prânzurile și cinele vin doar din cele aprinse.":"Toque em uma cozinha para apagá-la ou acendê-la. Almoços e jantares vêm apenas das acesas.",
+"Ce ai în bucătărie?":"O que você tem na cozinha?",
+"Atinge ce ai. Fiecare rețetă se potrivește cu asta.":"Toque no que você tem. Cada receita se adapta a isso.",
+"Gătești cu":"Você cozinha com",
+"Sau alege un stil de meniu":"Ou escolha um estilo de cardápio",
+"Nu cere o afecțiune. Poți alege mai multe.":"Não exige uma condição de saúde. Você pode escolher mais de uma.",
+"Stil de meniu":"Estilo de cardápio",
+"Bucătării":"Cozinhas",
+"Se aplică prânzurilor și cinelor.":"Vale para almoços e jantares.",
+"Toate bucătăriile":"Todas as cozinhas",
+"Gustare":"Lanche",
+"Românească":"Romena","Mediteraneană":"Mediterrânea","Italiană":"Italiana","Franțuzească":"Francesa","Braziliană":"Brasileira","Mexicană":"Mexicana","Chinezească":"Chinesa","Asiatică (Thai, Japoneză)":"Asiática (tailandesa, japonesa)","Asiatică":"Asiática","Coreeană":"Coreana","Indiană":"Indiana","Junk sănătos (friteuză)":"Junk food saudável (air fryer)","Junk food":"Junk food",
+"Meniu cu puțină sare":"Cardápio com pouco sal","Meniu sărac în carbohidrați":"Cardápio pobre em carboidratos","Meniu sărac în grăsimi":"Cardápio pobre em gorduras","Meniu bogat în proteine și fibre":"Cardápio rico em proteínas e fibras",
+"Sub {n} g sodiu pe zi (≈ {n} g sare), fără mezeluri sărate.":"Menos de {n} g de sódio por dia (≈ {n} g de sal), sem frios salgados.",
+"Sub {n}% din calorii din carbohidrați, mai multe proteine și legume.":"Menos de {n}% das calorias vindas de carboidratos, mais proteínas e legumes.",
+"Sub {n}% din calorii din grăsimi, puține grăsimi saturate.":"Menos de {n}% das calorias vindas de gorduras, pouca gordura saturada.",
+"Cel puțin {n}% din calorii din proteine și multe fibre.":"Pelo menos {n}% das calorias vindas de proteínas e muitas fibras.",
+"Cheltuiești mai puțin pe mâncare":"Você gasta menos com comida","Slăbești":"Você emagrece","Masă musculară":"Massa muscular","Mănânci mai sănătos":"Você come de forma mais saudável","Familie, fără stres":"Família, sem estresse",
+"Bucătăria românească":"Cozinha romena","Bucătăria mediteraneană":"Cozinha mediterrânea","Bucătăria italiană":"Cozinha italiana","Bucătăria franțuzească":"Cozinha francesa","Bucătăria braziliană":"Cozinha brasileira","Bucătăria mexicană":"Cozinha mexicana","Bucătăria chinezească":"Cozinha chinesa","Bucătăria asiatică":"Cozinha asiática","Bucătăria coreeană":"Cozinha coreana","Bucătăria indiană":"Cozinha indiana","Bucătăria junk sănătos (friteuză)":"Junk food saudável (air fryer)","Bucătăria junk food":"Junk food"
+};
+for(var k in U)PT_UI[k]=U[k];
+[["aprins:","aceso:"],["bucătăria românească","cozinha romena"],["bucătăria mediteraneană","cozinha mediterrânea"],["bucătăria italiană","cozinha italiana"],["bucătăria franțuzească","cozinha francesa"],["bucătăria braziliană","cozinha brasileira"],["bucătăria mexicană","cozinha mexicana"],["bucătăria chinezească","cozinha chinesa"],["bucătăria asiatică","cozinha asiática"],["bucătăria coreeană","cozinha coreana"],["bucătăria indiană","cozinha indiana"],["bucătăria junk food","junk food"],["bucătăria junk sănătos (friteuză)","junk food saudável (air fryer)"],
+["românească","romena"],["mediteraneană","mediterrânea"],["italiană","italiana"],["franțuzească","francesa"],["braziliană","brasileira"],["mexicană","mexicana"],["chinezească","chinesa"],["asiatică","asiática"],["coreeană","coreana"],["indiană","indiana"],["junk sănătos (friteuză)","junk food saudável (air fryer)"],["friteuză cu aer cald","air fryer"],["cuptor cu microunde","micro-ondas"],["oală sub presiune","panela de pressão"],["oală lentă","panela de cozimento lento"],["aragaz","fogão"],["cuptor","forno"],["grătar","grelha"],["blender","liquidificador"],["gustare","lanche"],["g grăsimi","g de gordura"],["g proteine","g de proteínas"]
+].forEach(function(p){PT_PH.push(p);});
+})();
+
+(function(){
+if(typeof PT_DATA==='undefined')return;
+var M={
+"Ciorbă de perișoare cu pui":"Sopa de almôndegas de frango",
+"Toacă mărunt ceapa și pune jumătate într-un bol cu carnea tocată de pui, orezul spălat, sare și piper. Frământă și formează perișoare mici.":"Toque finamente a cebola e coloque metade em uma tigela com a carne moída de frango, o arroz lavado, sal e pimenta. Amasse e modele almôndegas pequenas.",
+"Pune într-o oală 400 ml de apă cu morcovul, țelina, cartoful tăiat cubulețe și restul de ceapă. Fierbe 15 minute.":"Coloque em uma panela 400 ml de água com a cenoura, o aipo, a batata cortada em cubinhos e o restante da cebola. Cozinhe por 15 minutos.",
+"Adaugă pasta de roșii și uleiul. Pune perișoarele în oală una câte una.":"Acrescente a massa de tomate e o óleo. Coloque as almôndegas na panela uma a uma.",
+"Fierbe la foc mic 20 de minute până se întăresc perișoarele și legumele sunt moi.":"Cozinhe em fogo baixo por 20 minutos, até as almôndegas firmarem e os legumes ficarem macios.",
+"Gustă de sare și servește cu pătrunjel sau mărar.":"Acerte o sal e sirva com salsinha ou endro.",
+"Mămăligă cu telemea și ou ochi":"Polenta com queijo telemea e ovo frito",
+"Fierbe 250 ml de apă cu puțină sare. Toarnă mălaiul în ploaie și amestecă continuu 10 minute la foc mic.":"Ferva 250 ml de água com um pouco de sal. Despeje o fubá em chuva e mexa continuamente por 10 minutos em fogo baixo.",
+"Ia mămăliga de pe foc și lasă-o 3 minute să se așeze.":"Retire a polenta do fogo e deixe descansar por 3 minutos.",
+"Încinge uleiul într-o tigaie antiaderentă și fă ouăle ochiuri la foc mic 3-4 minute.":"Aqueça o óleo em uma frigideira antiaderente e frite os ovos em fogo baixo por 3 a 4 minutos.",
+"Servește mămăliga cu telemea mărunțită deasupra și ouăle alături.":"Sirva a polenta com o queijo telemea esfarelado por cima e os ovos ao lado.",
+"Adaugă iaurtul natur pe lângă, în loc de smântână.":"Acrescente o iogurte natural ao lado, no lugar do creme de leite.",
+"Sarmale light în foi de varză la cuptor":"Sarmale light de folhas de repolho no forno",
+"Încinge cuptorul la 180 de grade. Scoate frunzele de varză și opărește-le 3 minute în apă clocotită.":"Preaqueça o forno a 180 graus. Separe as folhas de repolho e escalde-as por 3 minutos em água fervente.",
+"Amestecă carnea tocată cu orezul crud spălat și ceapa tocată. Adaugă sare și piper.":"Misture a carne moída com o arroz cru lavado e a cebola picada. Tempere com sal e pimenta.",
+"Pune câte o lingură de compoziție pe fiecare foaie și rulează strâns.":"Coloque uma colher de sopa do recheio em cada folha e enrole bem firme.",
+"Așază sarmalele într-o tavă cu restul de varză tăiată fâșii. Adaugă pasta de roșii diluată cu 150 ml de apă și uleiul.":"Disponha os sarmale em um refratário com o restante do repolho cortado em tiras. Acrescente a massa de tomate diluída em 150 ml de água e o óleo.",
+"Acoperă cu folie și coace 50 de minute la 180 de grade în cuptor.":"Cubra com papel-alumínio e asse por 50 minutos a 180 graus no forno.",
+"Tocăniță de pui cu legume":"Ensopado de frango com legumes",
+"Taie puiul cuburi de 3 cm și legumele cubulețe.":"Corte o frango em cubos de 3 cm e os legumes em cubinhos.",
+"Încinge uleiul în oală și rumenește puiul 5 minute. Adaugă ceapa și călește 3 minute.":"Aqueça o óleo na panela e doure o frango por 5 minutos. Acrescente a cebola e refogue por 3 minutos.",
+"Adaugă morcovul, ardeiul, pasta de roșii, boia dulce și 200 ml de apă.":"Acrescente a cenoura, o pimentão, a massa de tomate, a páprica doce e 200 ml de água.",
+"Fierbe la foc mic 10 minute, apoi adaugă cartofii.":"Cozinhe em fogo baixo por 10 minutos e depois acrescente as batatas.",
+"Mai fierbe 15 minute până scade sosul. Gustă de sare și piper.":"Cozinhe por mais 15 minutos, até o molho reduzir. Acerte o sal e a pimenta.",
+"Ciorbă de fasole fără afumătură cu pui":"Sopa de feijão sem defumado com frango",
+"Taie puiul cubulețe și legumele mărunt.":"Corte o frango em cubinhos e os legumes bem miúdos.",
+"Pune în oală 400 ml de apă, puiul, ceapa, morcovul, țelina și ardeiul. Fierbe 15 minute.":"Coloque na panela 400 ml de água, o frango, a cebola, a cenoura, o aipo e o pimentão. Cozinhe por 15 minutos.",
+"Adaugă cartoful tăiat cubulețe, pasta de roșii și uleiul. Fierbe 10 minute.":"Acrescente a batata cortada em cubinhos, a massa de tomate e o óleo. Cozinhe por 10 minutos.",
+"Adaugă fasolea scursă și clătită. Fierbe încă 8 minute.":"Acrescente o feijão escorrido e enxaguado. Cozinhe por mais 8 minutos.",
+"Condimentează cu sare piper și cimbru. Servește cu leuștean proaspăt.":"Tempere com sal, pimenta e tomilho. Sirva com lovage fresco.",
+"Salată de vinete cu roșii și ouă fierte":"Salada de berinjela com tomate e ovos cozidos",
+"Coace vinetele întregi 35 de minute la 220 de grade în cuptor, întorcându-le o dată.":"Asse as berinjelas inteiras por 35 minutos a 220 graus no forno, virando-as uma vez.",
+"Fierbe ouăle 9 minute, răcește-le și curăță-le.":"Cozinhe os ovos por 9 minutos, esfrie e descasque.",
+"Curăță vinetele de coajă, scurge zeama amară și toacă-le cu un cuțit de lemn.":"Descasque as berinjelas, escorra o líquido amargo e pique com uma faca de madeira.",
+"Amestecă cu ceapa tocată mărunt, uleiul, sare și piper. Taie roșiile felii.":"Misture com a cebola picada bem miúda, o óleo, sal e pimenta. Corte os tomates em fatias.",
+"Servește salata cu roșii, ouăle tăiate și pâinea integrală.":"Sirva a salada com os tomates, os ovos cortados e o pão integral.",
+"Mâncare de legume cu ou și telemea":"Refogado de legumes com ovo e queijo telemea",
+"Taie cartofii cubulețe mici și fierbe-i 8 minute în apă cu sare. Scurge-i.":"Corte as batatas em cubinhos e cozinhe por 8 minutos em água com sal. Escorra.",
+"Călește ceapa în ulei 3 minute într-o tigaie mare. Adaugă ardeiul și dovleceii tăiați cubulețe.":"Refogue a cebola no óleo por 3 minutos em uma frigideira grande. Acrescente o pimentão e as abobrinhas cortados em cubinhos.",
+"Adaugă roșiile tăiate și cartofii. Gătește 10 minute acoperit la foc mic.":"Acrescente os tomates cortados e as batatas. Cozinhe por 10 minutos, tampado, em fogo baixo.",
+"Fă două adâncituri și sparge ouăle în ele. Acoperă și gătește 5 minute.":"Faça duas cavidades e quebre os ovos dentro delas. Tampe e cozinhe por 5 minutos.",
+"Presară telemeaua sfărâmată și servește.":"Polvilhe o queijo telemea esfarelado e sirva.",
+"Pui la cuptor cu cartofi și varză":"Frango assado com batatas e repolho",
+"Încinge cuptorul la 200 de grade.":"Preaqueça o forno a 200 graus.",
+"Taie cartofii felii groase și varza fâșii. Amestecă-le cu jumătate din ulei sare și piper într-o tavă.":"Corte as batatas em fatias grossas e o repolho em tiras. Misture-os com metade do óleo, sal e pimenta em uma assadeira.",
+"Freacă puiul cu restul de ulei boia și usturoi granulat. Așază-l peste legume.":"Esfregue o frango com o restante do óleo, a páprica e o alho granulado. Coloque-o sobre os legumes.",
+"Coace 40-45 de minute la 200 de grade, amestecând legumele la jumătate.":"Asse por 40 a 45 minutos a 200 graus, mexendo os legumes na metade do tempo.",
+"Lasă 5 minute înainte de servire.":"Deixe descansar por 5 minutos antes de servir.",
+"Supă de roșii cu orez și pui":"Sopa de tomate com arroz e frango",
+"Taie puiul cubulețe mici și morcovul mărunt. Încinge uleiul în oală.":"Corte o frango em cubinhos pequenos e a cenoura bem miúda. Aqueça o óleo na panela.",
+"Rumenește puiul 4 minute, apoi adaugă morcovul și roșiile tăiate. Gătește 5 minute.":"Doure o frango por 4 minutos e depois acrescente a cenoura e os tomates cortados. Cozinhe por 5 minutos.",
+"Adaugă pasta de roșii și 400 ml de apă. Fierbe 5 minute.":"Acrescente a massa de tomate e 400 ml de água. Cozinhe por 5 minutos.",
+"Adaugă orezul spălat și gătește 20 de minute la foc mic.":"Acrescente o arroz lavado e cozinhe por 20 minutos em fogo baixo.",
+"Servește cu ricotta sfărâmată deasupra și busuioc.":"Sirva com a ricota esfarelada por cima e manjericão.",
+"Plachie de păstrăv cu legume":"Plachie de truta com legumes",
+"Curăță păstrăvul și taie-l porții. Taie legumele felii subțiri.":"Limpe a truta e corte em porções. Corte os legumes em fatias finas.",
+"Încinge uleiul în tigaie adâncă și înmoaie ceapa 3 minute. Adaugă morcovul și cartoful.":"Aqueça o óleo em uma frigideira funda e amoleça a cebola por 3 minutos. Acrescente a cenoura e a batata.",
+"Adaugă ardeiul roșiile pasta de roșii și 200 ml de apă. Fierbe 12 minute.":"Acrescente o pimentão, os tomates, a massa de tomate e 200 ml de água. Cozinhe por 12 minutos.",
+"Așază peștele deasupra și presară sare piper și cimbru.":"Coloque o peixe por cima e polvilhe com sal, pimenta e tomilho.",
+"Acoperă și fierbe 12 minute la foc mic până se desface ușor.":"Tampe e cozinhe por 12 minutos em fogo baixo, até o peixe se desfazer facilmente.",
+"Pui cu măsline și roșii cu orez brun":"Frango com azeitonas e tomate com arroz integral",
+"Fierbe orezul 25 de minute în apă cu sare și scurge-l.":"Cozinhe o arroz por 25 minutos em água com sal e escorra.",
+"Taie puiul fâșii și rumenește-l 5 minute în ulei într-o tigaie.":"Corte o frango em tiras e doure por 5 minutos no óleo em uma frigideira.",
+"Adaugă ceapa tocată și usturoiul. Gătește 2 minute.":"Acrescente a cebola picada e o alho. Cozinhe por 2 minutos.",
+"Adaugă roșiile tăiate și măslinele. Gătește 12 minute la foc mic cu oregano.":"Acrescente os tomates cortados e as azeitonas. Cozinhe por 12 minutos em fogo baixo com orégano.",
+"Servește puiul cu sosul peste orez.":"Sirva o frango com o molho sobre o arroz.",
+"Salată grecească cu telemea năut și ou":"Salada grega com queijo telemea, grão-de-bico e ovo",
+"Fierbe oul 9 minute, răcește-l și taie-l în sferturi.":"Cozinhe o ovo por 9 minutos, esfrie e corte em quartos.",
+"Taie roșiile castraveții și ardeiul bucăți mari. Taie ceapa felii subțiri.":"Corte os tomates, os pepinos e o pimentão em pedaços grandes. Corte a cebola em fatias finas.",
+"Scurge năutul și clătește-l.":"Escorra o grão-de-bico e enxágue.",
+"Amestecă legumele cu năutul măslinele și uleiul. Adaugă oregano.":"Misture os legumes com o grão-de-bico, as azeitonas e o óleo. Acrescente orégano.",
+"Pune deasupra telemeaua în bucăți și oul.":"Coloque por cima o queijo telemea em pedaços e o ovo.",
+"Creveți cu usturoi și lămâie cu paste":"Camarão com alho e limão com macarrão",
+"Fierbe pastele 9 minute în apă cu sare și scurge-le.":"Cozinhe o macarrão por 9 minutos em água com sal e escorra.",
+"Dezgheață creveții și usciți-i bine.":"Descongele os camarões e seque bem.",
+"Încinge uleiul în tigaie și călește usturoiul 30 de secunde. Adaugă creveții și gătește 3 minute pe fiecare parte.":"Aqueça o óleo em uma frigideira e refogue o alho por 30 segundos. Acrescente os camarões e cozinhe por 3 minutos de cada lado.",
+"Adaugă roșiile tăiate și pastele. Amestecă 2 minute.":"Acrescente os tomates cortados e o macarrão. Misture por 2 minutos.",
+"Stropește cu zeamă de lămâie și adaugă rucola. Servește imediat.":"Regue com suco de limão e acrescente a rúcula. Sirva imediatamente.",
+"Paste cu ton roșii și măsline":"Macarrão com atum, tomate e azeitonas",
+"Încinge uleiul și călește usturoiul 1 minut.":"Aqueça o óleo e refogue o alho por 1 minuto.",
+"Adaugă roșiile tăiate pasta de roșii și măslinele. Gătește 8 minute.":"Acrescente os tomates cortados, a massa de tomate e as azeitonas. Cozinhe por 8 minutos.",
+"Adaugă tonul scurs și pastele. Amestecă 2 minute.":"Acrescente o atum escorrido e o macarrão. Misture por 2 minutos.",
+"Condimentează cu oregano și piper.":"Tempere com orégano e pimenta.",
+"Hummus bowl cu legume năut și ou":"Bowl de homus com legumes, grão-de-bico e ovo",
+"Fierbe ouăle 9 minute, răcește-le și taie-le jumătăți.":"Cozinhe os ovos por 9 minutos, esfrie e corte ao meio.",
+"Scurge năutul și rade morcovul.":"Escorra o grão-de-bico e rale a cenoura.",
+"Taie roșiile castraveții și ardeiul cubulețe.":"Corte os tomates, os pepinos e o pimentão em cubinhos.",
+"Pune hummusul în bol și așază în jur legumele năutul măslinele și ouăle.":"Coloque o homus na tigela e distribua ao redor os legumes, o grão-de-bico, as azeitonas e os ovos.",
+"Adaugă lămâie sare piper și boia afumată.":"Acrescente limão, sal, pimenta e páprica defumada.",
+"Pește la cuptor cu legume mediteraneene":"Peixe assado com legumes mediterrâneos",
+"Taie cartofii felii subțiri și coace-i singuri 15 minute într-o tavă cu jumătate din ulei.":"Corte as batatas em fatias finas e asse-as sozinhas por 15 minutos em uma assadeira com metade do óleo.",
+"Adaugă dovleceii ardeiul roșiile și ceapa tăiate. Presară sare piper și oregano.":"Acrescente as abobrinhas, o pimentão, os tomates e a cebola cortados. Polvilhe com sal, pimenta e orégano.",
+"Așază peștele deasupra și stropește cu lămâie și restul de ulei.":"Coloque o peixe por cima e regue com limão e o restante do óleo.",
+"Coace 20 de minute la 200 de grade în cuptor.":"Asse por 20 minutos a 200 graus no forno.",
+"Ratatouille cu ou și mozzarella":"Ratatouille com ovo e muçarela",
+"Taie dovleceii vinetele și ardeiul cubulețe. Taie ceapa și roșiile.":"Corte as abobrinhas, as berinjelas e o pimentão em cubinhos. Corte a cebola e os tomates.",
+"Încinge uleiul în oală și călește ceapa cu usturoiul 3 minute.":"Aqueça o óleo na panela e refogue a cebola com o alho por 3 minutos.",
+"Adaugă vinetele ardeiul și dovleceii. Gătește 10 minute. Adaugă roșiile cimbru sare și piper.":"Acrescente as berinjelas, o pimentão e as abobrinhas. Cozinhe por 10 minutos. Acrescente os tomates, o tomilho, sal e pimenta.",
+"Fierbe acoperit la foc mic 15 minute.":"Cozinhe tampado em fogo baixo por 15 minutos.",
+"Fă două adâncituri sparge ouăle și pune mozzarella. Acoperă 5 minute până se coc ouăle.":"Faça duas cavidades, quebre os ovos e coloque a muçarela. Tampe por 5 minutos, até os ovos cozinharem.",
+"Supă de ceapă light cu crutoane gratinate":"Sopa de cebola light com croutons gratinados",
+"Taie ceapa felii subțiri. Încinge uleiul în oală și gătește ceapa 20 de minute la foc mic până devine aurie.":"Corte a cebola em fatias finas. Aqueça o óleo na panela e cozinhe a cebola por 20 minutos em fogo baixo, até ficar dourada.",
+"Adaugă 400 ml de apă cimbru foi de dafin sare și piper. Fierbe 10 minute.":"Acrescente 400 ml de água, tomilho, folhas de louro, sal e pimenta. Cozinhe por 10 minutos.",
+"Încinge cuptorul la 220 de grade. Taie pâinea cubulețe.":"Preaqueça o forno a 220 graus. Corte o pão em cubinhos.",
+"Toarnă supa în vase termorezistente. Adaugă pâinea și mozzarella.":"Despeje a sopa em tigelas refratárias. Acrescente o pão e a muçarela.",
+"Gratinează 6-8 minute în cuptor. Servește cu oul fiert alături.":"Gratine por 6 a 8 minutos no forno. Sirva com o ovo cozido ao lado.",
+"Pui provençal cu cartofi":"Frango provençal com batatas",
+"Taie cartofii cuburi și pune-i în tavă cu jumătate din ulei. Coace 15 minute.":"Corte as batatas em cubos e coloque em uma assadeira com metade do óleo. Asse por 15 minutos.",
+"Taie puiul bucăți și rumenește-l 4 minute în tigaie cu restul de ulei.":"Corte o frango em pedaços e doure por 4 minutos em uma frigideira com o restante do óleo.",
+"Adaugă puiul roșiile tăiate ardeiul usturoiul și măslinele peste cartofi. Presară cimbru și rozmarin.":"Acrescente o frango, os tomates cortados, o pimentão, o alho e as azeitonas sobre as batatas. Polvilhe com tomilho e alecrim.",
+"Coace 25 de minute la 200 de grade.":"Asse por 25 minutos a 200 graus.",
+"Omletă franțuzească cu ciuperci și pâine integrală":"Omelete francesa com cogumelos e pão integral",
+"Taie ciupercile felii și gătește-le 6 minute în tigaie cu jumătate din ulei până scade apa. Sărează.":"Corte os cogumelos em fatias e cozinhe por 6 minutos em uma frigideira com metade do óleo, até secar a água. Tempere com sal.",
+"Bate ouăle cu sare și piper.":"Bata os ovos com sal e pimenta.",
+"Încinge restul de ulei în altă tigaie și toarnă ouăle. Amestecă 1 minut cu o lingură.":"Aqueça o restante do óleo em outra frigideira e despeje os ovos. Mexa por 1 minuto com uma colher.",
+"Pune ciupercile și mozzarella pe jumătate și împătură omleta. Gătește 1 minut.":"Coloque os cogumelos e a muçarela em uma metade e dobre a omelete. Cozinhe por 1 minuto.",
+"Servește cu pâinea integrală.":"Sirva com o pão integral.",
+"Quiche fără aluat cu spanac":"Quiche sem massa de espinafre",
+"Încinge cuptorul la 180 de grade. Unge o formă mică cu ulei.":"Preaqueça o forno a 180 graus. Unte uma forma pequena com óleo.",
+"Dezgheață spanacul și stoarce-l bine. Călește ceapa tocată 3 minute și adaugă spanacul pentru 2 minute.":"Descongele o espinafre e esprema bem. Refogue a cebola picada por 3 minutos e acrescente o espinafre por 2 minutos.",
+"Bate ouăle cu laptele ricotta sare piper și nucșoară. Adaugă spanacul.":"Bata os ovos com o leite, a ricota, sal, pimenta e noz-moscada. Acrescente o espinafre.",
+"Toarnă în formă și presară mozzarella.":"Despeje na forma e polvilhe com a muçarela.",
+"Coace 25-30 de minute la 180 de grade în cuptor până se prinde.":"Asse por 25 a 30 minutos a 180 graus no forno, até firmar.",
+"Paste cu sos de roșii și mozzarella":"Macarrão ao molho de tomate com muçarela",
+"Încinge uleiul și călește usturoiul 1 minut. Adaugă roșiile tăiate și pasta de roșii.":"Aqueça o óleo e refogue o alho por 1 minuto. Acrescente os tomates cortados e a massa de tomate.",
+"Gătește sosul 10 minute la foc mic cu busuioc sare și piper.":"Cozinhe o molho por 10 minutos em fogo baixo com manjericão, sal e pimenta.",
+"Amestecă pastele cu sosul și adaugă mozzarella tăiată cubulețe. Mai ține 1 minut pe foc.":"Misture o macarrão com o molho e acrescente a muçarela cortada em cubinhos. Deixe mais 1 minuto no fogo.",
+"Servește cu rucola deasupra.":"Sirva com rúcula por cima.",
+"Pui parmigiana light la cuptor cu cartofi":"Frango à parmegiana light no forno com batatas",
+"Încinge cuptorul la 200 de grade. Taie cartofii bucăți și coace-i 15 minute cu jumătate din ulei.":"Preaqueça o forno a 200 graus. Corte as batatas em pedaços e asse por 15 minutos com metade do óleo.",
+"Taie pieptul de pui în două felii subțiri și bate-l ușor. Sărează și piperează.":"Corte o peito de frango em duas fatias finas e bata de leve. Tempere com sal e pimenta.",
+"Amestecă pasta de roșii cu roșiile tocate și busuioc. Pune puțin sos într-o tavă și așază puiul.":"Misture a massa de tomate com os tomates picados e manjericão. Coloque um pouco de molho em um refratário e disponha o frango.",
+"Acoperă cu restul de sos și mozzarella.":"Cubra com o restante do molho e a muçarela.",
+"Coace 20 de minute la 200 de grade în cuptor. Servește cu rucola și cartofii.":"Asse por 20 minutos a 200 graus no forno. Sirva com rúcula e as batatas.",
+"Caprese cu pui la grătar":"Caprese com frango grelhado",
+"Taie pieptul de pui în felii subțiri și condimentează cu sare piper și oregano.":"Corte o peito de frango em fatias finas e tempere com sal, pimenta e orégano.",
+"Încinge jumătate din ulei într-o tigaie și gătește puiul 4 minute pe fiecare parte.":"Aqueça metade do óleo em uma frigideira e cozinhe o frango por 4 minutos de cada lado.",
+"Taie roșiile și mozzarella felii.":"Corte os tomates e a muçarela em fatias.",
+"Așază pe farfurie rucola roșiile mozzarella și puiul tăiat fâșii.":"Disponha no prato a rúcula, os tomates, a muçarela e o frango cortado em tiras.",
+"Stropește cu restul de ulei și busuioc. Servește cu pâinea integrală.":"Regue com o restante do óleo e o manjericão. Sirva com o pão integral.",
+"Risotto light cu ciuperci și pui":"Risoto light de cogumelos e frango",
+"Taie puiul cubulețe și ciupercile felii. Fierbe separat 500 ml de apă cu sare.":"Corte o frango em cubinhos e os cogumelos em fatias. Ferva separadamente 500 ml de água com sal.",
+"Rumenește puiul 4 minute în ulei. Adaugă ciupercile și gătește 5 minute. Scoate-le într-un bol.":"Doure o frango por 4 minutos no óleo. Acrescente os cogumelos e cozinhe por 5 minutos. Retire para uma tigela.",
+"În aceeași oală călește ceapa tocată 2 minute. Adaugă orezul și amestecă 1 minut.":"Na mesma panela, refogue a cebola picada por 2 minutos. Acrescente o arroz e mexa por 1 minuto.",
+"Adaugă apa fierbinte câte un polonic amestecând. Gătește 30 de minute.":"Acrescente a água quente, uma concha por vez, mexendo. Cozinhe por 30 minutos.",
+"Adaugă puiul și ciupercile și ia de pe foc. Amestecă cu ricotta și piper.":"Acrescente o frango e os cogumelos e tire do fogo. Misture com a ricota e pimenta.",
+"Sos de soia":"Molho de soja",
+"Ghimbir proaspăt":"Gengibre fresco",
+"Lapte de cocos light":"Leite de coco light",
+"Tăiței chow mein (uscați)":"Macarrão chow mein (seco)",
+"Tortilla integrală":"Tortilla integral",
+"Mozzarella light":"Muçarela light",
+"Măsline":"Azeitonas",
+"Creveți":"Camarões",
+"Humus":"Homus",
+"Ananas":"Abacaxi",
+"Porumb fiert":"Milho cozido",
+"Carne tocată pentru burgeri (vită)":"Carne moída para hambúrguer (bovina)",
+"Sos chili dulce":"Molho de pimenta doce"
+};
+for(var k in M)PT_DATA[k]=M[k];
+})();
+
+(function(){
+if(typeof PT_DATA==='undefined')return;
+var M={
+"Moqueca de pește cu lapte de cocos":"Moqueca de peixe com leite de coco",
+"Fierbe orezul 25-30 de minute în apă cu sare, până se înmoaie.":"Cozinhe o arroz por 25-30 minutos em água com sal, até ficar macio.",
+"Călește ceapa, ardeiul tăiat fâșii și usturoiul 4 minute în ulei, într-o oală.":"Refogue a cebola, a pimenta cortada em tiras e o alho por 4 minutos no óleo, em uma panela.",
+"Adaugă roșiile tăiate cubulețe și laptele de cocos și fierbe 8 minute la foc mic.":"Acrescente os tomates cortados em cubinhos e o leite de coco e cozinhe por 8 minutos em fogo baixo.",
+"Pune bucățile de pește, sare și piper și gătește acoperit 8-10 minute.":"Coloque os pedaços de peixe, sal e pimenta-do-reino e cozinhe tampado por 8-10 minutos.",
+"Servește peste orez, cu zeamă de lămâie după gust.":"Sirva sobre o arroz, com suco de limão a gosto.",
+"Frango grelhado cu orez și fasole":"Frango grelhado com arroz e feijão",
+"Freacă pieptul de pui cu usturoi pisat, sare, piper și boia și las-l 10 minute.":"Tempere o peito de frango com alho amassado, sal, pimenta-do-reino e páprica e deixe descansar por 10 minutos.",
+"Fierbe orezul 25-30 de minute în apă cu sare.":"Cozinhe o arroz por 25-30 minutos em água com sal.",
+"Călește ceapa în 3 ml de ulei, adaugă fasolea scursă și fierbe 8 minute la foc mic.":"Refogue a cebola em 3 ml de óleo, acrescente o feijão escorrido e cozinhe por 8 minutos em fogo baixo.",
+"Coace puiul în tigaia grill cu restul de ulei, 6-7 minute pe fiecare parte.":"Grelhe o frango na frigideira com o restante do óleo, por 6-7 minutos de cada lado.",
+"Servește cu orez, fasole și roșii proaspete.":"Sirva com o arroz, o feijão e tomates frescos.",
+"Arroz e feijão cu ou":"Arroz e feijão com ovo",
+"Călește ceapa și usturoiul 3 minute în 5 ml de ulei.":"Refogue a cebola e o alho por 3 minutos em 5 ml de óleo.",
+"Adaugă fasolea scursă, puțină apă, sare și piper și fierbe 8 minute.":"Acrescente o feijão escorrido, um pouco de água, sal e pimenta-do-reino e cozinhe por 8 minutos.",
+"Prăjește ouăle în restul de ulei, 3 minute, la foc mediu.":"Frite os ovos no restante do óleo, por 3 minutos, em fogo médio.",
+"Servește orezul cu fasolea, ouăle deasupra și roșii tăiate.":"Sirva o arroz com o feijão, os ovos por cima e tomates cortados.",
+"Feijoada light cu carne de porc slabă":"Feijoada light com lombo de porco magro",
+"Taie spata cubulețe și rumenește-o 6 minute în ulei, într-o oală.":"Corte a paleta em cubos e doure por 6 minutos no óleo, em uma panela.",
+"Adaugă ceapa, usturoiul și morcovii tăiați și călește 3 minute.":"Acrescente a cebola, o alho e as cenouras cortadas e refogue por 3 minutos.",
+"Pune 300 ml de apă, acoperă și fierbe 25 de minute la foc mic.":"Junte 300 ml de água, tampe e cozinhe por 25 minutos em fogo baixo.",
+"Adaugă fasolea scursă și fierbe încă 10 minute, cu sare, piper și foi de dafin.":"Acrescente o feijão escorrido e cozinhe por mais 10 minutos, com sal, pimenta-do-reino e folhas de louro.",
+"Călește varza tăiată fin 4 minute în tigaie și servește alături.":"Refogue a couve cortada bem fininha por 4 minutos na frigideira e sirva ao lado.",
+"Strogonoff de pui light cu iaurt":"Strogonoff de frango light com iogurte",
+"Taie puiul fâșii și rumenește-l 6 minute în ulei, în tigaie.":"Corte o frango em tiras e doure por 6 minutos no óleo, na frigideira.",
+"Adaugă ceapa și ciupercile tăiate și gătește 6 minute.":"Acrescente a cebola e os cogumelos cortados e cozinhe por 6 minutos.",
+"Amestecă pasta de roșii cu o lingură de apă și adaug-o în tigaie.":"Misture a pasta de tomate com uma colher de sopa de água e acrescente à frigideira.",
+"Ia tigaia de pe foc, adaugă iaurtul grecesc, sare și piper și servește cu orezul.":"Tire a frigideira do fogo, acrescente o iogurte grego, sal e pimenta-do-reino e sirva com o arroz.",
+"Salada de repolho cu pui":"Salada de repolho com frango",
+"Fierbe pieptul de pui 15 minute în apă cu sare, apoi lasă-l să se răcească și rupe-l fâșii.":"Cozinhe o peito de frango por 15 minutos em água com sal, deixe esfriar e desfie em tiras.",
+"Taie varza fin și rade morcovul.":"Corte o repolho bem fininho e rale a cenoura.",
+"Amestecă iaurtul grecesc cu zeama de lămâie, uleiul, sare și piper.":"Misture o iogurte grego com o suco de limão, o azeite, sal e pimenta-do-reino.",
+"Combină varza, morcovul, porumbul și puiul cu sosul.":"Combine o repolho, a cenoura, o milho e o frango com o molho.",
+"Lasă 5 minute să se pătrundă și servește.":"Deixe descansar por 5 minutos para pegar sabor e sirva.",
+"Tacos cu pui în tortilla integrală":"Tacos de frango na tortilha integral",
+"Taie puiul fâșii și condimenteaz-l cu chimen, boia, sare și piper.":"Corte o frango em tiras e tempere com cominho, páprica, sal e pimenta-do-reino.",
+"Rumenește-l 7 minute în ulei, în tigaie, cu ceapa și ardeiul tăiat.":"Doure por 7 minutos no óleo, na frigideira, com a cebola e a pimenta cortadas.",
+"Încălzește tortilla 30 de secunde pe fiecare parte în tigaie uscată.":"Aqueça a tortilha por 30 segundos de cada lado em uma frigideira seca.",
+"Taie roșiile cubulețe și salata fâșii.":"Corte os tomates em cubinhos e a alface em tiras.",
+"Umple tortilla cu pui, legume și iaurt grecesc.":"Recheie a tortilha com o frango, os legumes e o iogurte grego.",
+"Burrito bowl cu pui, fasole și porumb":"Burrito bowl com frango, feijão e milho",
+"Condimentează puiul cu chimen, boia, sare și piper și rumenește-l 12 minute în ulei, în tigaie.":"Tempere o frango com cominho, páprica, sal e pimenta-do-reino e doure por 12 minutos no óleo, na frigideira.",
+"Încălzește fasolea scursă și porumbul 4 minute în oală.":"Aqueça o feijão escorrido e o milho por 4 minutos em uma panela.",
+"Taie roșiile și avocado cubulețe și stropește cu zeamă de lămâie.":"Corte os tomates e o abacate em cubinhos e regue com suco de limão.",
+"Așază orezul în bol și pune deasupra puiul tăiat, fasolea, porumbul, roșiile și avocado.":"Coloque o arroz na tigela e distribua por cima o frango cortado, o feijão, o milho, os tomates e o abacate.",
+"Quesadilla cu pui și mozzarella":"Quesadilla de frango com muçarela",
+"Fierbe sau rumenește puiul tăiat mărunt 8 minute în tigaie cu 3 ml de ulei, boia și chimen.":"Cozinhe ou doure o frango picado miúdo por 8 minutos na frigideira com 3 ml de óleo, páprica e cominho.",
+"Adaugă ardeiul și ceapa tăiate mărunt și gătește 3 minute.":"Acrescente a pimenta e a cebola picadas e cozinhe por 3 minutos.",
+"Pune pe o tortilla mozzarella, amestecul de pui și acoperă cu a doua tortilla.":"Coloque a muçarela sobre uma tortilha, junte a mistura de frango e cubra com a segunda tortilha.",
+"Rumenește în tigaie cu restul de ulei, 3 minute pe fiecare parte.":"Doure na frigideira com o restante do óleo, por 3 minutos de cada lado.",
+"Taie în felii și servește cu roșii proaspete.":"Corte em fatias e sirva com tomates frescos.",
+"Ouă rancheros cu fasole":"Ovos rancheros com feijão",
+"Călește ceapa și ardeiul tăiate mărunt 3 minute în 5 ml de ulei.":"Refogue a cebola e a pimenta picadas por 3 minutos em 5 ml de óleo.",
+"Adaugă roșiile tăiate cubulețe, sare, piper și chimen și fierbe 8 minute.":"Acrescente os tomates cortados em cubinhos, sal, pimenta-do-reino e cominho e cozinhe por 8 minutos.",
+"Adaugă fasolea scursă și încălzește 3 minute.":"Junte o feijão escorrido e aqueça por 3 minutos.",
+"Prăjește ouăle în restul de ulei, 3 minute.":"Frite os ovos no restante do óleo, por 3 minutos.",
+"Pune sosul peste tortilla încălzită și așază ouăle deasupra.":"Coloque o molho sobre a tortilha aquecida e disponha os ovos por cima.",
+"Pui cu legume în sos de soia":"Frango com legumes ao molho de soja",
+"Taie puiul fâșii subțiri, iar morcovul și ardeiul felii.":"Corte o frango em tiras finas e a cenoura e a pimenta em fatias.",
+"Rumenește puiul 5 minute în ulei bine încins, într-un wok sau o tigaie.":"Doure o frango por 5 minutos no óleo bem quente, em uma wok ou frigideira.",
+"Adaugă ghimbirul ras, usturoiul, morcovul, broccoli și ardeiul și gătește 6 minute.":"Acrescente o gengibre ralado, o alho, a cenoura, o brócolis e a pimenta e cozinhe por 6 minutos.",
+"Adaugă sosul de soia cu 3 linguri de apă, fierbe 1 minut și servește cu orezul.":"Junte o molho de soja com 3 colheres de sopa de água, cozinhe por 1 minuto e sirva com o arroz.",
+"Orez prăjit cu ou și legume":"Arroz frito com ovo e legumes",
+"Fierbe orezul 25-30 de minute în apă cu sare și lasă-l să se răcească 10 minute.":"Cozinhe o arroz por 25-30 minutos em água com sal e deixe esfriar por 10 minutos.",
+"Călește ceapa, morcovul ras și usturoiul 4 minute în ulei, în tigaie.":"Refogue a cebola, a cenoura ralada e o alho por 4 minutos no óleo, na frigideira.",
+"Adaugă mazărea și gătește 3 minute.":"Acrescente a ervilha e cozinhe por 3 minutos.",
+"Împinge legumele la margine, sparge ouăle în tigaie și amestecă 2 minute.":"Empurre os legumes para a lateral, quebre os ovos na frigideira e mexa por 2 minutos.",
+"Adaugă orezul și sosul de soia și prăjește 4 minute, amestecând.":"Acrescente o arroz e o molho de soja e frite por 4 minutos, mexendo.",
+"Tăiței chow mein cu legume și pui":"Macarrão chow mein com legumes e frango",
+"Fierbe tăiții 4-5 minute în apă, apoi scurge-i.":"Cozinhe o macarrão por 4-5 minutos em água e escorra.",
+"Taie puiul fâșii și rumenește-l 5 minute în ulei, în tigaie mare.":"Corte o frango em tiras e doure por 5 minutos no óleo, em uma frigideira grande.",
+"Adaugă varza, morcovul și ardeiul tăiate fâșii și usturoiul și gătește 5 minute.":"Acrescente o repolho, a cenoura e a pimenta cortados em tiras e o alho e cozinhe por 5 minutos.",
+"Adaugă tăiții și sosul de soia și amestecă 2-3 minute la foc mare.":"Junte o macarrão e o molho de soja e mexa por 2-3 minutos em fogo alto.",
+"Servește imediat.":"Sirva imediatamente.",
+"Tofu cu ghimbir și legume":"Tofu com gengibre e legumes",
+"Taie tofu cuburi și rumenește-l 6 minute în ulei, în tigaie.":"Corte o tofu em cubos e doure por 6 minutos no óleo, na frigideira.",
+"Adaugă ghimbirul ras și usturoiul și gătește 1 minut.":"Acrescente o gengibre ralado e o alho e cozinhe por 1 minuto.",
+"Adaugă ciupercile, morcovul felii și broccoli și gătește 7 minute.":"Junte os cogumelos, a cenoura em fatias e o brócolis e cozinhe por 7 minutos.",
+"Adaugă sosul de soia, amestecă și servește cu orezul.":"Acrescente o molho de soja, misture e sirva com o arroz.",
+"Supă cu ou și legume în stil chinezesc":"Sopa de ovo e legumes à moda chinesa",
+"Pune 400 ml de apă la fiert cu ghimbirul ras și sosul de soia.":"Leve 400 ml de água para ferver com o gengibre ralado e o molho de soja.",
+"Adaugă morcovul tăiat fin, ciupercile și varza și fierbe 8 minute.":"Acrescente a cenoura cortada fininha, os cogumelos e o repolho e cozinhe por 8 minutos.",
+"Adaugă tofu cuburi și fierbe 3 minute.":"Junte o tofu em cubos e cozinhe por 3 minutos.",
+"Bate ouăle și toarnă-le în subțire, amestecând, 1 minut.":"Bata os ovos e despeje em fio, mexendo, por 1 minuto.",
+"Servește cu pâine prăjită, cu piper după gust.":"Sirva com torradas, com pimenta-do-reino a gosto.",
+"Curry de cocos cu creveți":"Curry de coco com camarão",
+"Călește ceapa, ghimbirul și usturoiul 3 minute în ulei, apoi adaugă 1 lingură de curry.":"Refogue a cebola, o gengibre e o alho por 3 minutos no óleo e depois acrescente 1 colher de sopa de curry.",
+"Adaugă laptele de cocos, ardeiul și dovleceii tăiați și fierbe 8 minute.":"Junte o leite de coco, a pimenta e a abobrinha cortadas e cozinhe por 8 minutos.",
+"Pune creveții dezghețați și gătește 4-5 minute, până se rumenesc.":"Coloque os camarões descongelados e cozinhe por 4-5 minutos, até dourarem.",
+"Servește peste orez, cu zeamă de lămâie.":"Sirva sobre o arroz, com suco de limão.",
+"Curry galben de pui cu legume":"Curry amarelo de frango com legumes",
+"Rumenește puiul tăiat cubulețe 5 minute în ulei, într-o oală.":"Doure o frango cortado em cubinhos por 5 minutos no óleo, em uma panela.",
+"Adaugă ceapa, usturoiul, ghimbirul și 1 lingură de curry galben și turmeric și amestecă 1 minut.":"Acrescente a cebola, o alho, o gengibre e 1 colher de sopa de curry amarelo e açafrão-da-terra e mexa por 1 minuto.",
+"Adaugă laptele de cocos, cartofii și morcovii tăiați cubulețe și 100 ml de apă.":"Junte o leite de coco, as batatas e as cenouras cortadas em cubinhos e 100 ml de água.",
+"Fierbe acoperit 15 minute la foc mic și servește cu orezul.":"Cozinhe tampado por 15 minutos em fogo baixo e sirva com o arroz.",
+"Bowl cu somon glazurat în sos de soia":"Bowl de salmão glaceado no molho de soja",
+"Amestecă sosul de soia cu ghimbirul ras și zeama de lămâie și marinează somonul 10 minute.":"Misture o molho de soja com o gengibre ralado e o suco de limão e marine o salmão por 10 minutos.",
+"Încinge uleiul într-o tigaie și rumenește somonul 4 minute pe fiecare parte.":"Aqueça o óleo em uma frigideira e doure o salmão por 4 minutos de cada lado.",
+"Taie castraveții, morcovul și avocado felii.":"Corte os pepinos, a cenoura e o abacate em fatias.",
+"Așază orezul în bol, adaugă legumele și somonul și toarnă marinada rămasă deasupra.":"Coloque o arroz na tigela, acrescente os legumes e o salmão e regue com a marinada restante.",
+"Salată asiatică cu pui":"Salada asiática com frango",
+"Fierbe pieptul de pui 15 minute în apă cu sare, răcește-l și rupe-l fâșii.":"Cozinhe o peito de frango por 15 minutos em água com sal, deixe esfriar e desfie em tiras.",
+"Taie varza fin și castraveții și morcovul fâșii subțiri.":"Corte o repolho bem fininho e os pepinos e a cenoura em tiras finas.",
+"Amestecă sosul de soia, zeama de lămâie, ghimbirul ras și uleiul.":"Misture o molho de soja, o suco de limão, o gengibre ralado e o óleo.",
+"Combină legumele, năutul scurs și puiul într-un bol.":"Combine os legumes, o grão-de-bico escorrido e o frango em uma tigela.",
+"Toarnă sosul deasupra, amestecă și servește.":"Regue com o molho, misture e sirva.",
+"Tăiței asiatici cu creveți și legume":"Macarrão asiático com camarão e legumes",
+"Rumenește creveții dezghețați 3-4 minute în ulei, apoi scoate-i din tigaie.":"Doure os camarões descongelados por 3-4 minutos no óleo e retire-os da frigideira.",
+"Călește usturoiul, ghimbirul, broccoli, morcovul și ardeiul 6 minute în aceeași tigaie.":"Refogue o alho, o gengibre, o brócolis, a cenoura e a pimenta por 6 minutos na mesma frigideira.",
+"Adaugă tăiții, creveții și sosul de soia și amestecă 2 minute.":"Acrescente o macarrão, os camarões e o molho de soja e mexa por 2 minutos.",
+"Bibimbap cu legume și ou":"Bibimbap com legumes e ovo",
+"Călește separat în puțin ulei morcovul fâșii, ciupercile și dovleceii, câte 3-4 minute, cu usturoi.":"Refogue separadamente em um pouco de óleo a cenoura em tiras, os cogumelos e a abobrinha, de 3-4 minutos cada, com alho.",
+"Încălzește spanacul 3 minute în oală și stoarce-l.":"Aqueça o espinafre por 3 minutos em uma panela e esprema bem.",
+"Prăjește ouăle 3 minute în restul de ulei.":"Frite os ovos por 3 minutos no restante do óleo.",
+"Așază orezul în bol, adaugă legumele și oul și amestecă sosul de soia cu chilid peste ele.":"Coloque o arroz na tigela, acrescente os legumes e o ovo e regue com o molho de soja misturado com pimenta chili.",
+"Pui coreean în sos dulce-picant":"Frango coreano ao molho agridoce picante",
+"Amestecă chilid, soia, ghimbirul ras, usturoiul pisat și 3 linguri de apă.":"Misture a pimenta chili, a soja, o gengibre ralado, o alho amassado e 3 colheres de sopa de água.",
+"Taie puiul cuburi și rumenește-l 7 minute în ulei, în tigaie.":"Corte o frango em cubos e doure por 7 minutos no óleo, na frigideira.",
+"Adaugă broccoli și morcovul tăiat felii și gătește 5 minute.":"Acrescente o brócolis e a cenoura cortada em fatias e cozinhe por 5 minutos.",
+"Toarnă sosul și fierbe 2-3 minute, până se îngroașă, apoi servește cu orezul.":"Despeje o molho e cozinhe por 2-3 minutos, até engrossar, e sirva com o arroz.",
+"Orez prăjit cu varză murată și ou în stil kimchi":"Arroz frito com chucrute e ovo ao estilo kimchi",
+"Stoarce varza murată și taie-o mărunt.":"Esprema o chucrute e pique miúdo.",
+"Călește ceapa 3 minute în ulei, apoi varza 4 minute și tofu sfărâmat 3 minute.":"Refogue a cebola por 3 minutos no óleo, depois o chucrute por 4 minutos e o tofu esfarelado por 3 minutos.",
+"Adaugă orezul, chilid și soia și prăjește 4 minute, amestecând.":"Acrescente o arroz, a pimenta chili e a soja e frite por 4 minutos, mexendo.",
+"Prăjește ouăle separat 3 minute și pune-le deasupra.":"Frite os ovos separadamente por 3 minutos e coloque por cima.",
+"Supă coreeană cu tofu și legume":"Sopa coreana com tofu e legumes",
+"Călește ceapa și usturoiul 2 minute în ulei, într-o oală.":"Refogue a cebola e o alho por 2 minutos no óleo, em uma panela.",
+"Adaugă 400 ml de apă, chilid, soia, dovleceii și ciupercile și fierbe 8 minute.":"Acrescente 400 ml de água, a pimenta chili, a soja, a abobrinha e os cogumelos e cozinhe por 8 minutos.",
+"Adaugă tofu cuburi și fierbe 4 minute.":"Junte o tofu em cubos e cozinhe por 4 minutos.",
+"Spargeți oul în supă, amestecă 1 minut și servește cu orezul.":"Quebre o ovo na sopa, mexa por 1 minuto e sirva com o arroz.",
+"Curry de năut cu spanac":"Curry de grão-de-bico com espinafre",
+"Călește ceapa, usturoiul și ghimbirul 4 minute în ulei, cu 1 lingură de curry și turmeric.":"Refogue a cebola, o alho e o gengibre por 4 minutos no óleo, com 1 colher de sopa de curry e açafrão-da-terra.",
+"Adaugă roșiile tăiate și fierbe 6 minute.":"Acrescente os tomates picados e cozinhe por 6 minutos.",
+"Adaugă năutul scurs, spanacul și 100 ml de apă și fierbe 10 minute.":"Junte o grão-de-bico escorrido, o espinafre e 100 ml de água e cozinhe por 10 minutos.",
+"Ia de pe foc, amestecă iaurtul și servește cu orezul.":"Tire do fogo, misture o iogurte e sirva com o arroz.",
+"Pui tikka la cuptor cu iaurt":"Frango tikka assado com iogurte",
+"Amestecă iaurtul cu usturoiul pisat, ghimbirul ras, zeama de lămâie, curry, boia și sare.":"Misture o iogurte com o alho amassado, o gengibre ralado, o suco de limão, o curry, a páprica e sal.",
+"Taie puiul cuburi, amestecă-l cu marinada și lasă-l 20 de minute.":"Corte o frango em cubos, misture com a marinada e deixe descansar por 20 minutos.",
+"Încinge cuptorul la 220 de grade și fierbe orezul 25-30 de minute.":"Preaqueça o forno a 220 graus e cozinhe o arroz por 25-30 minutos.",
+"Pune puiul, ardeiul și ceapa tăiate pe o tavă unsă cu ulei și coace 18-20 de minute la 220 de grade.":"Coloque o frango, a pimenta e a cebola cortados em uma assadeira untada com óleo e asse por 18-20 minutos a 220 graus.",
+"Servește cu orezul.":"Sirva com o arroz.",
+"Dal de năut cu roșii și ghimbir":"Dal de grão-de-bico com tomate e gengibre",
+"Călește ceapa, usturoiul și ghimbirul 4 minute în ulei, cu curry și turmeric.":"Refogue a cebola, o alho e o gengibre por 4 minutos no óleo, com curry e açafrão-da-terra.",
+"Adaugă roșiile și morcovul ras și fierbe 6 minute.":"Acrescente os tomates e a cenoura ralada e cozinhe por 6 minutos.",
+"Adaugă năutul scurs și 150 ml de apă și fierbe 10 minute, strivind jumătate din năut.":"Junte o grão-de-bico escorrido e 150 ml de água e cozinhe por 10 minutos, amassando metade do grão-de-bico.",
+"Servește cu orezul și iaurt natur.":"Sirva com o arroz e iogurte natural."
+};
+for(var k in M)PT_DATA[k]=M[k];
+})();
+
+(function(){
+if(typeof PT_DATA==='undefined')return;
+var M={
+"Nuggets de pui cu crustă de ovăz la friteuza cu aer cald":"Nuggets de frango com crosta de aveia na air fryer (fritadeira elétrica sem óleo)",
+"Taie pieptul de pui în bucăți de mărimea unei îmbucături și condimentează cu sare, piper și boia.":"Corte o peito de frango em pedaços do tamanho de uma mordida e tempere com sal, pimenta-do-reino e páprica.",
+"Macină ovăzul mărunt în blender și amestecă-l cu puțină boia.":"Triture a aveia bem fina no liquidificador e misture com um pouco de páprica.",
+"Trece bucățile prin ou bătut, apoi prin ovăzul măcinat.":"Passe os pedaços no ovo batido e depois na aveia triturada.",
+"Unge ușor cu ulei și pune în friteuza cu aer cald, la 190 de grade, 12-14 minute, întorcând la jumătate.":"Pincele levemente com óleo e coloque na air fryer (fritadeira elétrica sem óleo) a 190 graus, por 12 a 14 minutos, virando na metade do tempo.",
+"Servește cu iaurt natur amestecat cu usturoi și lămâie.":"Sirva com iogurte natural misturado com alho e limão.",
+"Cartofi dulci wedges la friteuza cu aer cald cu iaurt grecesc":"Batata-doce wedges na air fryer (fritadeira elétrica sem óleo) com iogurte grego",
+"Spală cartofii dulci și taie-i felii groase, fără să-i cureți.":"Lave as batatas-doces e corte em fatias grossas, sem descascar.",
+"Amestecă-i cu ulei, sare, piper și boia afumată.":"Misture com óleo, sal, pimenta-do-reino e páprica defumada.",
+"Coace-i în friteuza cu aer cald la 200 de grade, 18-20 minute, scuturând coșul la jumătate.":"Asse na air fryer (fritadeira elétrica sem óleo) a 200 graus, por 18 a 20 minutos, sacudindo a cesta na metade do tempo.",
+"Fierbe ouăle 9 minute în oală și taie-le felii.":"Cozinhe os ovos por 9 minutos em uma panela e corte em fatias.",
+"Amestecă iaurtul grecesc cu usturoiul și servește alături de wedges și ouă.":"Misture o iogurte grego com o alho e sirva junto com as batatas wedges e os ovos.",
+"Conopidă crocantă la friteuza cu aer cald cu sos de iaurt":"Couve-flor crocante na air fryer (fritadeira elétrica sem óleo) com molho de iogurte",
+"Împarte conopida în buchețele mici.":"Divida a couve-flor em buquês pequenos.",
+"Bate oul, trece buchețelele prin ou, apoi prin ovăzul măcinat cu boia și sare.":"Bata o ovo, passe os buquês no ovo e depois na aveia triturada com páprica e sal.",
+"Pune-le în friteuza cu aer cald la 200 de grade, 15 minute, scuturând coșul o dată.":"Coloque-os na air fryer (fritadeira elétrica sem óleo) a 200 graus, por 15 minutos, sacudindo a cesta uma vez.",
+"Rumenește carnea tocată de pui în tigaie cu ulei, 8 minute, cu sare și piper.":"Doure a carne moída de frango em uma frigideira com óleo, por 8 minutos, com sal e pimenta-do-reino.",
+"Servește conopida cu carnea și sosul de iaurt grecesc cu usturoi.":"Sirva a couve-flor com a carne e o molho de iogurte grego com alho.",
+"Chiftele de pui la friteuza cu aer cald":"Almôndegas de frango na air fryer (fritadeira elétrica sem óleo)",
+"Amestecă carnea tocată cu ovăzul, oul, ceapa rasă, sare, piper și pătrunjel.":"Misture a carne moída com a aveia, o ovo, a cebola ralada, sal, pimenta-do-reino e salsinha.",
+"Formează 8 chiftele mici și unge-le ușor cu ulei.":"Modele 8 almôndegas pequenas e pincele-as levemente com óleo.",
+"Pune-le în friteuza cu aer cald la 190 de grade, 12-14 minute, întorcându-le la jumătate.":"Coloque-as na air fryer (fritadeira elétrica sem óleo) a 190 graus, por 12 a 14 minutos, virando na metade do tempo.",
+"Amestecă iaurtul cu castraveții tăiați cubulețe și puțin usturoi.":"Misture o iogurte com os pepinos cortados em cubinhos e um pouco de alho.",
+"Servește chiftelele cu sosul rece.":"Sirva as almôndegas com o molho frio.",
+"Somon crocant la friteuza cu aer cald cu conopidă":"Salmão crocante na air fryer (fritadeira elétrica sem óleo) com couve-flor",
+"Dezgheață somonul și usucă-l bine cu un prosop de hârtie.":"Descongele o salmão e seque bem com papel toalha.",
+"Presară sare, piper și ovăz măcinat pe față, apăsând ușor.":"Polvilhe sal, pimenta-do-reino e aveia triturada por cima, pressionando levemente.",
+"Pune somonul în friteuza cu aer cald la 190 de grade, 9-11 minute.":"Coloque o salmão na air fryer (fritadeira elétrica sem óleo) a 190 graus, por 9 a 11 minutos.",
+"Adaugă în coș conopida în buchețele unse cu ulei pentru ultimele 8 minute de gătire.":"Adicione na cesta os buquês de couve-flor untados com óleo para os últimos 8 minutos de cozimento.",
+"Servește cu zeamă de lămâie și iaurt grecesc.":"Sirva com suco de limão e iogurte grego.",
+"Falafel de năut la friteuza cu aer cald":"Falafel de grão-de-bico na air fryer (fritadeira elétrica sem óleo)",
+"Scurge năutul, strivește-l cu furculița și amestecă-l cu ceapa rasă, usturoiul, ovăzul, oul, chimen, sare și piper.":"Escorra o grão-de-bico, amasse com um garfo e misture com a cebola ralada, o alho, a aveia, o ovo, cominho, sal e pimenta-do-reino.",
+"Formează 8 bile și apasă-le ușor.":"Modele 8 bolinhas e pressione-as levemente.",
+"Unge bilele cu puțin ulei și pune-le în friteuza cu aer cald la 190 de grade, 14-16 minute, întorcându-le o dată.":"Pincele as bolinhas com um pouco de óleo e coloque-as na air fryer (fritadeira elétrica sem óleo) a 190 graus, por 14 a 16 minutos, virando uma vez.",
+"Amestecă iaurtul grecesc cu castraveții tăiați mărunt.":"Misture o iogurte grego com os pepinos picados bem miúdos.",
+"Servește falafelul cu sosul.":"Sirva o falafel com o molho.",
+"Pulpe de pui crocante la friteuza cu aer cald":"Coxas de frango crocantes na air fryer (fritadeira elétrica sem óleo)",
+"Condimentează pulpele cu sare, piper, boia și usturoi pisat, apoi unge-le cu ulei.":"Tempere as coxas com sal, pimenta-do-reino, páprica e alho amassado, e depois pincele com óleo.",
+"Pune-le în friteuza cu aer cald la 190 de grade, 25 de minute, întorcându-le la jumătate.":"Coloque-as na air fryer (fritadeira elétrica sem óleo) a 190 graus, por 25 minutos, virando na metade do tempo.",
+"Mărește la 200 de grade și mai lasă 5 minute pentru crustă crocantă.":"Aumente para 200 graus e deixe mais 5 minutos para uma crosta crocante.",
+"Taie morcovii și castraveții bețe.":"Corte as cenouras e os pepinos em palitos.",
+"Servește cu bețele de legume și iaurt natur cu usturoi.":"Sirva com os palitos de legumes e iogurte natural com alho.",
+"Ciuperci umplute la friteuza cu aer cald":"Cogumelos recheados na air fryer (fritadeira elétrica sem óleo)",
+"Scoate picioarele ciupercilor și toacă-le mărunt.":"Retire os talos dos cogumelos e pique-os bem miúdos.",
+"Călește ceapa cu picioarele tocate și carnea tocată de pui 6 minute în tigaie cu ulei, sare și piper.":"Refogue a cebola com os talos picados e a carne moída de frango por 6 minutos em uma frigideira com óleo, sal e pimenta-do-reino.",
+"Umple pălăriile cu compoziția și presară mozzarella rasă.":"Recheie as capelas com a mistura e polvilhe a muçarela ralada.",
+"Coace în friteuza cu aer cald la 180 de grade, 10-12 minute.":"Asse na air fryer (fritadeira elétrica sem óleo) a 180 graus, por 10 a 12 minutos.",
+"Servește cu salată de roșii.":"Sirva com salada de tomate.",
+"Dovlecei și morcovi crocanți la friteuza cu aer cald":"Abobrinha e cenoura crocantes na air fryer (fritadeira elétrica sem óleo)",
+"Taie dovleceii și morcovii bețe subțiri.":"Corte as abobrinhas e as cenouras em palitos finos.",
+"Trece-i prin ou bătut, apoi prin ovăz măcinat cu sare, piper și boia.":"Passe-os no ovo batido e depois na aveia triturada com sal, pimenta-do-reino e páprica.",
+"Coace în friteuza cu aer cald la 200 de grade, 12-15 minute, scuturând coșul la jumătate.":"Asse na air fryer (fritadeira elétrica sem óleo) a 200 graus, por 12 a 15 minutos, sacudindo a cesta na metade do tempo.",
+"Taie pieptul de pui fâșii și gătește-l în aceeași friteuză 8 minute la 190 de grade.":"Corte o peito de frango em tiras e cozinhe na mesma air fryer por 8 minutos a 190 graus.",
+"Servește cu sos de iaurt grecesc, usturoi și mărar.":"Sirva com molho de iogurte grego, alho e endro.",
+"Omletă în friteuza cu aer cald cu legume și mozzarella":"Omelete na air fryer (fritadeira elétrica sem óleo) com legumes e muçarela",
+"Bate ouăle cu sare și piper.":"Bata os ovos com sal e pimenta-do-reino.",
+"Taie ardeiul și ciupercile cubulețe și amestecă-le cu spanacul dezghețat și stors.":"Corte o pimentão e os cogumelos em cubinhos e misture com o espinafre descongelado e espremido.",
+"Toarnă totul într-o formă mică termorezistentă și presară mozzarella.":"Despeje tudo em uma forma pequena resistente ao calor e polvilhe a muçarela.",
+"Coace în friteuza cu aer cald la 170 de grade, 10-12 minute, până se întărește.":"Asse na air fryer (fritadeira elétrica sem óleo) a 170 graus, por 10 a 12 minutos, até firmar.",
+"Servește cu iaurt natur.":"Sirva com iogurte natural.",
+"Burger de vită cu salată și pâine integrală":"Hambúrguer de carne bovina com salada e pão integral",
+"Formează din carnea pentru burgeri o chiflă plată și condimentează cu sare și piper.":"Modele a carne de hambúrguer em um disco achatado e tempere com sal e pimenta-do-reino.",
+"Încinge uleiul în tigaie și gătește burgerul 5 minute pe fiecare parte.":"Aqueça o óleo na frigideira e cozinhe o hambúrguer por 5 minutos de cada lado.",
+"Prăjește feliile de pâine integrală 2 minute în tigaie uscată.":"Torre as fatias de pão integral por 2 minutos em uma frigideira seca.",
+"Amestecă iaurtul cu puțină muștar și usturoi pentru sos.":"Misture o iogurte com um pouco de mostarda e alho para fazer o molho.",
+"Asamblează cu salată, roșii, ceapă și sos.":"Monte com salada, tomate, cebola e o molho.",
+"Pizza pe tortilla cu mozzarella light și ciuperci":"Pizza de tortilla com muçarela light e cogumelos",
+"Încinge cuptorul la 220 de grade.":"Preaqueça o forno a 220 graus.",
+"Întinde pasta de roșii cu oregano și sare pe tortilla.":"Espalhe a pasta de tomate com orégano e sal sobre a tortilla.",
+"Adaugă ciupercile felii, pieptul de pui fiert tăiat mărunt și mozzarella.":"Adicione os cogumelos fatiados, o peito de frango cozido picado bem miúdo e a muçarela.",
+"Coace la cuptor 8-10 minute, până se rumenește.":"Asse no forno por 8 a 10 minutos, até dourar.",
+"Lasă 2 minute să se odihnească și taie felii.":"Deixe descansar por 2 minutos e corte em fatias.",
+"Sandviș cald cu pui și mozzarella":"Sanduíche quente de frango e muçarela",
+"Taie pieptul de pui subțire și condimentează-l cu sare, piper și boia.":"Corte o peito de frango em fatias finas e tempere com sal, pimenta-do-reino e páprica.",
+"Gătește-l 5-6 minute în tigaie cu ulei, până se rumenește.":"Cozinhe por 5 a 6 minutos em uma frigideira com óleo, até dourar.",
+"Pune puiul pe pâine, adaugă mozzarella și roșiile.":"Coloque o frango sobre o pão, adicione a muçarela e os tomates.",
+"Coace sandvișul în tigaie acoperită sau la cuptor 3-4 minute, până se topește brânza.":"Leve o sanduíche para a frigideira tampada ou para o forno por 3 a 4 minutos, até o queijo derreter.",
+"Adaugă salata și servește cald.":"Adicione a salada e sirva quente.",
+"Nachos de casă din tortilla coaptă cu fasole și mozzarella":"Nachos caseiros de tortilla assada com feijão e muçarela",
+"Încinge cuptorul la 200 de grade.":"Preaqueça o forno a 200 graus.",
+"Taie tortilla triunghiuri, unge-le cu ulei și coace-le 6-8 minute, până devin crocante.":"Corte a tortilla em triângulos, pincele com óleo e asse por 6 a 8 minutos, até ficarem crocantes.",
+"Călește ceapa și carnea tocată de pui 7 minute în tigaie, apoi adaugă fasolea scursă, boia și chimen.":"Refogue a cebola e a carne moída de frango por 7 minutos em uma frigideira, depois adicione o feijão escorrido, a páprica e o cominho.",
+"Așază chipsurile într-o tavă, pune deasupra compoziția și mozzarella.":"Disponha os chips em uma assadeira, coloque a mistura por cima e a muçarela.",
+"Coace încă 5 minute și servește cu roșii cubulețe.":"Asse por mais 5 minutos e sirva com tomate em cubinhos.",
+"Cartofi la cuptor cu iaurt grecesc și brânză topită light":"Batatas assadas com iogurte grego e queijo derretido light",
+"Încinge cuptorul la 200 de grade și coace cartofii tăiați felii cu ulei, sare și piper 30 de minute.":"Preaqueça o forno a 200 graus e asse as batatas cortadas em fatias com óleo, sal e pimenta-do-reino por 30 minutos.",
+"Rumenește carnea tocată de pui cu ceapa 7 minute în tigaie.":"Doure a carne moída de frango com a cebola por 7 minutos em uma frigideira.",
+"Presară mozzarella peste cartofi și coace încă 5 minute, până se topește.":"Polvilhe a muçarela sobre as batatas e asse por mais 5 minutos, até derreter.",
+"Adaugă carnea și o lingură de iaurt grecesc peste cartofi.":"Adicione a carne e uma colher de sopa de iogurte grego sobre as batatas.",
+"Servește cu restul de iaurt și arpagic.":"Sirva com o restante do iogurte e cebolinha.",
+"Humus cu morcovi și castraveți":"Homus com cenoura e pepino",
+"Spală morcovii și castraveții.":"Lave as cenouras e os pepinos.",
+"Taie-i bețe lungi.":"Corte-os em palitos longos.",
+"Servește-i cu humusul, ca sos pentru înmuiat.":"Sirva com o homus, como molho para mergulhar.",
+"Iaurt grecesc cu nuci":"Iogurte grego com nozes",
+"Pune iaurtul grecesc într-un bol.":"Coloque o iogurte grego em uma tigela.",
+"Toacă grosier nucile.":"Pique as nozes grosseiramente.",
+"Presară nucile peste iaurt și servește.":"Polvilhe as nozes sobre o iogurte e sirva.",
+"Măr cu nuci":"Maçã com nozes",
+"Spală mărul și scoate cotorul.":"Lave a maçã e retire o miolo.",
+"Taie-l felii.":"Corte em fatias.",
+"Servește-l cu nucile, cu puțină scorțișoară.":"Sirva com as nozes e um pouco de canela.",
+"Ou fiert cu roșii":"Ovo cozido com tomate",
+"Fierbe ouăle 8-9 minute în oală, apoi răcește-le în apă rece.":"Cozinhe os ovos por 8 a 9 minutos em uma panela, depois esfrie-os em água fria.",
+"Curăță-le și taie-le jumătăți.":"Descasque e corte ao meio.",
+"Taie roșiile felii și servește-le cu ouăle, sare și piper.":"Corte os tomates em fatias e sirva com os ovos, sal e pimenta-do-reino.",
+"Brânză de vaci cu castraveți":"Queijo cottage com pepino",
+"Taie castraveții cubulețe mici.":"Corte os pepinos em cubinhos pequenos.",
+"Amestecă-i cu brânza de vaci.":"Misture com o queijo cottage.",
+"Condimentează cu mărar, sare și piper.":"Tempere com endro, sal e pimenta-do-reino.",
+"Ricotta cu pere":"Ricota com pera",
+"Taie para felii subțiri.":"Corte a pera em fatias finas.",
+"Pune ricotta într-un bol.":"Coloque a ricota em uma tigela.",
+"Adaugă perele deasupra și presară scorțișoară.":"Adicione as peras por cima e polvilhe canela.",
+"Clementine cu migdale":"Clementinas com amêndoas",
+"Curăță clementinele și împarte-le în felii.":"Descasque as clementinas e separe em gomos.",
+"Măsoară migdalele.":"Meça as amêndoas.",
+"Servește clementinele cu migdalele.":"Sirva as clementinas com as amêndoas.",
+"Smoothie de banană cu lapte vegetal":"Smoothie de banana com leite vegetal",
+"Curăță banana și taie-o bucăți.":"Descasque a banana e corte em pedaços.",
+"Pune banana, laptele vegetal și ovăzul în blender.":"Coloque a banana, o leite vegetal e a aveia no liquidificador.",
+"Mixează 1 minut, până devine cremos.":"Bata por 1 minuto, até ficar cremoso.",
+"Budincă mini de chia":"Mini pudim de chia",
+"Amestecă semințele de chia cu laptele vegetal într-un pahar.":"Misture as sementes de chia com o leite vegetal em um copo.",
+"Lasă 5 minute și amestecă din nou, ca să nu se încheguiască.":"Deixe descansar por 5 minutos e mexa novamente, para não empelotar.",
+"Adaugă căpșunile dezghețate deasupra.":"Adicione os morangos descongelados por cima.",
+"Ouă umplute":"Ovos recheados",
+"Fierbe ouăle 9 minute, răcește-le și curăță-le.":"Cozinhe os ovos por 9 minutos, esfrie e descasque.",
+"Taie-le în jumătăți și scoate gălbenușurile.":"Corte ao meio e retire as gemas.",
+"Amestecă gălbenușurile cu iaurtul, sare și piper, apoi umple albușurile și servește cu castraveți.":"Misture as gemas com o iogurte, sal e pimenta-do-reino, depois recheie as claras e sirva com pepino.",
+"Tortilla cu humus și legume":"Tortilla com homus e legumes",
+"Întinde humusul pe tortilla.":"Espalhe o homus sobre a tortilla.",
+"Adaugă castraveții și morcovii rași și rucola.":"Adicione o pepino, a cenoura ralada e a rúcula.",
+"Rulează strâns și taie în două.":"Enrole bem apertado e corte ao meio.",
+"Rondele de castravete cu ton":"Rodelas de pepino com atum",
+"Taie castraveții rondele groase.":"Corte os pepinos em rodelas grossas.",
+"Amestecă tonul scurs cu iaurtul grecesc, zeamă de lămâie și piper.":"Misture o atum escorrido com o iogurte grego, suco de limão e pimenta-do-reino.",
+"Pune câte o lingură de ton pe fiecare rondelă.":"Coloque uma colher de sopa de atum sobre cada rodela.",
+"Iaurt cu ananas":"Iogurte com abacaxi",
+"Taie ananasul cubulețe.":"Corte o abacaxi em cubinhos.",
+"Pune iaurtul într-un bol.":"Coloque o iogurte em uma tigela.",
+"Adaugă ananasul și semințele de chia.":"Adicione o abacaxi e as sementes de chia.",
+"Kiwi cu iaurt":"Kiwi com iogurte",
+"Curăță kiwi și taie-l felii.":"Descasque o kiwi e corte em fatias.",
+"Pune iaurtul în bol.":"Coloque o iogurte na tigela.",
+"Așază kiwi deasupra și servește.":"Disponha o kiwi por cima e sirva.",
+"Porumb cu usturoi și lămâie":"Milho com alho e limão",
+"Încălzește porumbul 3 minute în oală sau în tigaie.":"Aqueça o milho por 3 minutos em uma panela ou frigideira.",
+"Călește usturoiul pisat 30 de secunde în ulei.":"Refogue o alho amassado por 30 segundos no óleo.",
+"Amestecă porumbul cu usturoiul și zeama de lămâie, sare și piper.":"Misture o milho com o alho e o suco de limão, sal e pimenta-do-reino.",
+"Kaki cu iaurt grecesc":"Caqui com iogurte grego",
+"Spală kaki și taie-l cubulețe.":"Lave o caqui e corte em cubinhos.",
+"Adaugă kaki și nucile tocate.":"Adicione o caqui e as nozes picadas."
+};
+for(var k in M)PT_DATA[k]=M[k];
+})();
+
 
 /* Chestionar de început (Nutrimed) */
 var WSTEPS=['i1','i2','i3','goal','body','targ','meals','diet','avoid','taste','equip','who','days','budget','rep','start','final'];
@@ -2478,7 +3202,7 @@ var healthAsk=false;
 WSTEPS.splice(WSTEPS.indexOf('diet')+1,0,'health');
 WSTEPS.splice(WSTEPS.indexOf('budget'),0,'store');
 WB.health=function(){
-  var yes=healthAsk||hActive().length>0;
+  var yes=healthAsk||hcActive().length>0;
   return '<h1 class="wz-h">Ai o afecțiune medicală?</h1><p class="wz-p">Dacă da, adaptăm meniul: mai puțin sodiu, grăsimi saturate sau carbohidrați, după caz.</p>'+
    '<button type="button" class="wz-opt" data-x="hq" data-v="no" aria-pressed="'+(!yes)+'"><span><b>Nu am</b></span><span class="ck" aria-hidden="true"></span></button>'+
    '<button type="button" class="wz-opt" data-x="hq" data-v="yes" aria-pressed="'+yes+'"><span><b>Da, am</b><i>Alegi una sau mai multe</i></span><span class="ck" aria-hidden="true"></span></button>'+
@@ -2504,6 +3228,7 @@ WB.store=function(){
   syncSettings=function(){ss();syncExtra();};
 })();
 function syncExtra(){
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-x="cu"]'),function(x){x.setAttribute('aria-pressed',String(!S.cuisOff[x.dataset.c]));});
   Array.prototype.forEach.call(document.querySelectorAll('[data-x="hc"]'),function(x){x.setAttribute('aria-pressed',String(!!S.health[x.dataset.c]));});
   Array.prototype.forEach.call(document.querySelectorAll('[data-x="store"]'),function(x){x.setAttribute('aria-pressed',String(S.store===x.dataset.s));});
   renderFoodChips();
@@ -2515,7 +3240,7 @@ document.addEventListener('click',function(e){
   if(!t){var b=e.target.closest('.fres');if(!b){Array.prototype.forEach.call(document.querySelectorAll('.fres'),function(x){x.hidden=true;});}return;}
   var a=t.dataset.x;
   if(a==='hc'){S.health[t.dataset.c]=S.health[t.dataset.c]?0:1;if(!S.health[t.dataset.c])delete S.health[t.dataset.c];save();afterChange();}
-  else if(a==='hq'){healthAsk=t.dataset.v==='yes';if(!healthAsk)S.health={};save();wzRender(true);}
+  else if(a==='hq'){healthAsk=t.dataset.v==='yes';if(!healthAsk)HC.forEach(function(c){delete S.health[c[0]];});save();wzRender(true);}
   else if(a==='store'){S.store=t.dataset.s;applyStore();save();afterChange();}
   else if(a==='fadd'){foodToggle(t.dataset.k,t.dataset.l);var inp=el(t.dataset.p+'-fs');if(inp)inp.value='';var bx=el(t.dataset.p+'-fr');if(bx){bx.hidden=true;bx.innerHTML='';}if(inWiz()){wzRender(true);}else{syncSettings();refresh();}}
   else if(a==='fdel'){delete S.dislike[t.dataset.k];save();if(inWiz())wzRender(true);else{syncSettings();refresh();}}
@@ -2531,6 +3256,35 @@ document.addEventListener('keydown',function(e){
 });
 /* ilustrații pentru ingredientele noi */
 Object.assign(VIS,{brocoli:['#3F8F3A','round'],conopida:['#EFE8D0','round'],telina:['#E6DDB4','cube'],vinete:['#6B3F7A','cube'],sfecla:['#8E1B4A','cube'],mazare:['#6DB04A','round'],fasolev:['#4C9A3F','strip'],somon:['#F08A6B','cube'],macrou:['#8B6B4A','cube'],cartofid:['#E58A3A','cube'],ricotta:['#FAF7EC','blob'],iaurtn:['#F6F3EA','blob'],tocpui:['#C98F6B','blob'],chia:['#6D6760','grain'],dovleacs:['#7FA24B','grain'],migdale:['#C9A27A','grain'],lamaie:['#F2D64B','slice','#FAF0A0'],praz:['#8FBF6A','slice','#DDEFC0'],rucola:['#3E8E3E','leaf'],pere:['#D8D98A','cube'],capsuni:['#D83A4A','round']});
+/* Bucătării și aparatură: cartonașe care se aprind sau se sting */
+WB.taste=function(){
+  return '<h1 class="wz-h">Ce bucătării vrei?</h1><p class="wz-p">Atinge o bucătărie ca să o stingi sau să o aprinzi. Prânzurile și cinele vin doar din cele aprinse.</p>'+cuisGrid()+
+   '<div class="wz-card"><p class="hint" style="margin:0">Aprins: <b>'+cuisSummary()+'</b></p></div>';
+};
+WB.equip=function(){
+  var on=EQUIP.filter(function(x){return S.equip[x[0]];}).map(function(x){return x[1];});
+  return '<h1 class="wz-h">Ce ai în bucătărie?</h1><p class="wz-p">Atinge ce ai. Fiecare rețetă se potrivește cu asta.</p><div class="tg">'+EQUIP.map(function(x){var o=!!S.equip[x[0]];return '<button type="button" class="tile eqt" data-w="eq" data-e="'+x[0]+'" aria-pressed="'+o+'"><span class="ic"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+EQG[x[0]]+'</svg></span><img src="img/eq-'+x[0]+'.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="tl">'+x[1]+'</span><span class="dot" aria-hidden="true"></span></button>';}).join('')+
+   '<div class="tile tsum"><span class="tl2">Gătești cu</span><b>'+(on.join(', ')||'—')+'</b></div></div>';
+};
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-x="cu"]');if(!t)return;
+  var c=t.dataset.c;
+  if(S.cuisOff[c])delete S.cuisOff[c];else if(cuisOnCount()>1)S.cuisOff[c]=1;else return;
+  save();afterChange();
+});
+(function(){
+  var fin2=WB.final;
+  WB.final=function(){
+    var h=fin2(),x='<div class="frow" data-i="8"><span class="fk"></span><b>Bucătării</b><span>'+cuisSummary()+'</span></div>';
+    return h.replace('</div><p class="hint" id="wz-fm">',x+'</div><p class="hint" id="wz-fm">');
+  };
+  var hq=WB.health;
+  WB.health=function(){
+    var h=hq(),st='<h2 class="wz-h2">Sau alege un stil de meniu</h2><p class="hint" style="margin-top:0">Nu cere o afecțiune. Poți alege mai multe.</p>'+HD.map(function(c){return '<button type="button" class="wz-opt" data-x="hc" data-c="'+c[0]+'" aria-pressed="'+(S.health[c[0]]?'true':'false')+'"><span><b>'+c[1]+'</b><i>'+c[2]+'</i></span><span class="ck" aria-hidden="true"></span></button>';}).join('');
+    var i=h.lastIndexOf('<p class="hint">Pentru alte');
+    return i>-1?h.slice(0,i)+st+h.slice(i):h+st;
+  };
+})();
 
 applyPrices(PRICES_DEFAULT);load();applyStore();
 if(plan&&plan.some(function(day){return Object.keys(day).some(function(k){return day[k]&&!allowed(RBY[day[k]]);});})){plan=null;}

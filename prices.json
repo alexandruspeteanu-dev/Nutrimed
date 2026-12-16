@@ -379,6 +379,83 @@
    "src": "l",
    "lbl": "Capsuni congelate 750g",
    "pack": 750
+  },
+  "soia": {
+   "p": 29.93,
+   "src": "l",
+   "lbl": "Kania Sos de soia 150ml",
+   "pack": 150
+  },
+  "ghimbir": {
+   "p": 16.99,
+   "src": "l",
+   "lbl": "Ghimbir",
+   "pack": 100
+  },
+  "cocos": {
+   "p": 11.74,
+   "src": "l",
+   "lbl": "Freshona Lapte de cocos light 425ml",
+   "pack": 425
+  },
+  "taitei": {
+   "p": 21.96,
+   "src": "l",
+   "lbl": "Combino Taitei Chow Mein 250g",
+   "pack": 250
+  },
+  "tortilla": {
+   "p": 0.7,
+   "src": "l",
+   "lbl": "Snack Day Tortilla Wraps Integrale 370g",
+   "pack": 6
+  },
+  "mozzarella": {
+   "p": 35.92,
+   "src": "l",
+   "lbl": "Lovilio Mozzarella Light 125g",
+   "pack": 125
+  },
+  "masline": {
+   "p": 22.33,
+   "src": "l",
+   "lbl": "Defne Masline intregi, ATG: 200g 210g",
+   "pack": 210
+  },
+  "creveti": {
+   "p": 49.95,
+   "src": "l",
+   "lbl": "Creveti prefierti 40/60 200g",
+   "pack": 200
+  },
+  "humus": {
+   "p": 27.96,
+   "src": "l",
+   "lbl": "chef select Hummus cu topping SK 250g",
+   "pack": 250
+  },
+  "ananas": {
+   "p": 9.99,
+   "src": "l",
+   "lbl": "Ananas kg"
+  },
+  "porumb": {
+   "p": 19.97,
+   "src": "l",
+   "lbl": "Porumb fiert 400g",
+   "pack": 400
+  },
+  "burger": {
+   "p": 32.58,
+   "src": "l",
+   "lbl": "Hamburger vita 500g",
+   "pack": 500
+  },
+  "chilid": {
+   "p": 17.13,
+   "src": "l",
+   "lbl": "Vitasia Sos chili dulce 700ml",
+   "pack": 700
   }
  }
 }

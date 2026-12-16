@@ -3,8 +3,15 @@ var HC=[['dia','Diabet zaharat','Carbohidrați moderați, repartizați pe mese, 
 ['col','Colesterol mărit','Puține grăsimi saturate, multe fibre, pește și leguminoase.'],
 ['hta','Tensiune mare sau boli de inimă','Puțin sodiu (sare), puține grăsimi saturate, multe legume și fibre.'],
 ['fic','Ficat gras','Stil mediteranean: puține zaharuri, puține grăsimi saturate, fibre, pește.']];
-function hActive(){return HC.filter(function(c){return S.health&&S.health[c[0]];}).map(function(c){return c[0];});}
-function hName(id){return HC.filter(function(c){return c[0]===id;})[0][1];}
+/* Stiluri de meniu (fără afecțiune): puțină sare, puțini carbohidrați, puține grăsimi, multe proteine și fibre */
+var HD=[['sare','Meniu cu puțină sare','Sub 1,5 g sodiu pe zi (≈ 3,75 g sare), fără mezeluri sărate.'],
+['carb','Meniu sărac în carbohidrați','Sub 25% din calorii din carbohidrați, mai multe proteine și legume.'],
+['gras','Meniu sărac în grăsimi','Sub 25% din calorii din grăsimi, puține grăsimi saturate.'],
+['prot','Meniu bogat în proteine și fibre','Cel puțin 27% din calorii din proteine și multe fibre.']];
+var HALL=HC.concat(HD);
+function hActive(){return HALL.filter(function(c){return S.health&&S.health[c[0]];}).map(function(c){return c[0];});}
+function hcActive(){return HC.filter(function(c){return S.health&&S.health[c[0]];}).map(function(c){return c[0];});}
+function hName(id){return HALL.filter(function(c){return c[0]===id;})[0][1];}
 /* Limite pe zi, la 2000 kcal (se scalează cu ținta de calorii și cu mesele din zi) */
 function hLimits(day){
   var act=hActive(),k=(S.kcal||2000)/2000,f=0,key,L={};
@@ -17,13 +24,18 @@ function hLimits(day){
     if(a==='col'){mx('sf',13*k*f);mn('fi',30*k*f);}
     if(a==='hta'){mx('na',1500*f);mx('sf',15*k*f);mn('fi',28*k*f);}
     if(a==='fic'){mx('su',45*k*f);mx('sf',15*k*f);mn('fi',28*k*f);}
+    if(a==='sare'){mx('na',1500*f);}
+    if(a==='carb'){mx('c',0.25*(S.kcal||2000)*f/4);}
+    if(a==='gras'){mx('f',0.25*(S.kcal||2000)*f/9);mx('sf',12*k*f);}
+    if(a==='prot'){mn('p',0.27*(S.kcal||2000)*f/4);mn('fi',35*k*f);}
   });
   return L;
 }
 function hDay(day){
-  var t={k:0,p:0,c:0,na:0,sf:0,fi:0,su:0,fish:0},k,n;
+  var t={k:0,p:0,c:0,na:0,sf:0,fi:0,su:0,f:0,fish:0},k,n;
   for(k in day){if(!day[k])continue;var rec=RBY[day[k]];n=nutr(rec,k);
     t.k+=n.k;t.p+=n.p;t.c+=n.c;t.na+=n.na;t.sf+=n.sf;t.fi+=n.fi;t.su+=n.su;
+    t.f+=Math.max(0,(n.k-4*n.p-4*n.c)/9);
     if(rec.ing.some(function(x){return x.id==='somon'||x.id==='peste'||x.id==='macrou'||x.id==='ton';}))t.fish=1;}
   return t;
 }
@@ -35,6 +47,8 @@ function healthPen(day){
   if(L.sf!==undefined)pen+=Math.max(0,t.sf-L.sf)*2;
   if(L.su!==undefined)pen+=Math.max(0,t.su-L.su)*0.3;
   if(L.fi!==undefined)pen+=Math.max(0,L.fi-t.fi)*0.6;
+  if(L.f!==undefined)pen+=Math.max(0,t.f-L.f)*0.5;
+  if(L.p!==undefined)pen+=Math.max(0,L.p-t.p)*0.35;
   if(S.health.dia)for(k in day){if(day[k]){var c=nutr(RBY[day[k]],k).c;if(c>55)pen+=(c-55)*0.3;}}
   if(t.fish&&(S.health.col||S.health.hta||S.health.fic))pen-=1.5;
   return pen*PF();
@@ -45,6 +59,10 @@ function hOK(rec){
   if(a.indexOf('col')>-1&&b.sf>9)return false;
   if(a.indexOf('hta')>-1&&(b.na>900||b.sf>10))return false;
   if(a.indexOf('fic')>-1&&(b.sf>10||b.su>22))return false;
+  if(a.indexOf('sare')>-1&&b.na>700)return false;
+  if(a.indexOf('carb')>-1&&b.c>55)return false;
+  if(a.indexOf('gras')>-1&&(b.k-4*b.p-4*b.c)>0.35*b.k)return false;
+  if(a.indexOf('prot')>-1&&b.p*4<0.2*b.k)return false;
   return true;
 }
 function healthPool(a){
@@ -61,18 +79,22 @@ function healthDayHtml(dn,day){
   if(L.na!==undefined)h+=chip('sodiu '+fmtG(dn.na/1000)+' g',dn.na<=L.na);
   if(L.sf!==undefined)h+=chip(fmtG(dn.sf)+' g grăsimi saturate',dn.sf<=L.sf);
   if(L.su!==undefined)h+=chip(Math.round(dn.su)+' g zaharuri',dn.su<=L.su);
+  if(L.f!==undefined)h+=chip(Math.round(dn.f)+' g grăsimi',dn.f<=L.f);
+  if(L.p!==undefined)h+=chip(Math.round(dn.p)+' g proteine',dn.p>=L.p);
   if(L.fi!==undefined)h+=chip(Math.round(dn.fi)+' g fibre',dn.fi>=L.fi);
   return '<p class="hint daym hcrow">'+h+'</p>';
 }
 var HDISC='Sunt orientări alimentare generale și nu înlocuiesc sfatul medicului sau al dieteticianului. Dacă ai diabet, mai ales dacă folosești insulină sau alte medicamente, discută planul cu medicul tău înainte să-l urmezi.';
 function healthBanner(){
   var a=hActive();if(!a.length)return '';
-  return '<div class="hbanner"><b>Plan pentru: '+a.map(hName).join(', ')+'</b><p>'+HC.filter(function(c){return a.indexOf(c[0])>-1;}).map(function(c){return c[2];}).join(' ')+' Gătește cu puțină sare sau fără.</p><p class="hint">'+HDISC+'</p></div>';
+  return '<div class="hbanner"><b>Plan pentru: '+a.map(hName).join(', ')+'</b><p>'+HALL.filter(function(c){return a.indexOf(c[0])>-1;}).map(function(c){return c[2];}).join(' ')+' Gătește cu puțină sare sau fără.</p>'+(hcActive().length?'<p class="hint">'+HDISC+'</p>':'')+'</div>';
 }
-function healthChips(attr){
-  return '<div class="chips">'+HC.map(function(c){return '<button type="button" class="chip" data-x="hc" data-c="'+c[0]+'" aria-pressed="'+(S.health[c[0]]?'true':'false')+'">'+c[1]+'</button>';}).join('')+'</div>';
+function healthChips(list){
+  return '<div class="chips">'+(list||HC).map(function(c){return '<button type="button" class="chip" data-x="hc" data-c="'+c[0]+'" aria-pressed="'+(S.health[c[0]]?'true':'false')+'">'+c[1]+'</button>';}).join('')+'</div>';
 }
 function settingsExtra(){
   return '<div class="grp"><h2>Afecțiuni medicale</h2><p class="hint" style="margin-top:0">Alege dacă ai o afecțiune și meniul se adaptează. Poți alege mai multe.</p>'+healthChips()+'<p class="hint">Pentru alte afecțiuni (de exemplu rinichi sau gută) nu avem reguli. Cere un meniu de la medic sau dietetician. Celiachia se setează la „Fără gluten”.</p><p class="hint">'+HDISC+'</p></div>'+
+  '<div class="grp"><h2>Stil de meniu</h2>'+healthChips(HD)+'</div>'+
+  '<div class="grp"><h2>Bucătării</h2><div class="chips">'+CUIS.map(function(c){return '<button type="button" class="chip" data-x="cu" data-c="'+c[0]+'" aria-pressed="'+(!S.cuisOff[c[0]])+'">'+c[1].replace(' (Thai, Japoneză)','')+'</button>';}).join('')+'</div><p class="hint">Se aplică prânzurilor și cinelor.</p></div>'+
   '<div class="grp"><h2>Magazinul tău</h2><div class="chips">'+STORES.map(function(x){return '<button type="button" class="chip" data-x="store" data-s="'+x[0]+'" aria-pressed="'+(S.store===x[0]?'true':'false')+'">'+x[1]+'</button>';}).join('')+'</div><p class="hint">Prețurile reale sunt de la Lidl. Pentru celelalte magazine sunt estimări (prețul Lidl × un coeficient), până adăugăm listele lor.</p></div>';
 }

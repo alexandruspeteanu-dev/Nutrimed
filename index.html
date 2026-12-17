@@ -1387,13 +1387,13 @@ function acctSave(){
   if(!ACCT.user||!ACCT.sb)return Promise.resolve();
   return ACCT.sb.from('profiles').upsert({id:ACCT.user.id,data:acctPayload(),updated_at:new Date().toISOString()}).then(function(r){
     if(!r.error){var d=new Date();ACCT.ts=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
-    else ACCT.msg='Nu am putut salva în cont. Încearcă din nou.';
+    else ACCT.msg='Nu am putut salva în cont. Încearcă din nou. ('+(r.error.message||r.error.code||'eroare')+(r.error.code?' · '+r.error.code:'')+')';
     acctRender();
   });
 }
 function acctSync(){
   ACCT.sb.from('profiles').select('data,updated_at').eq('id',ACCT.user.id).maybeSingle().then(function(r){
-    if(r.error){ACCT.msg='Nu am putut citi contul. Verifică tabelul „profiles” din baza de date.';acctRender();return;}
+    if(r.error){ACCT.msg='Nu am putut citi contul. Verifică tabelul „profiles” din baza de date. ('+(r.error.message||'eroare')+')';acctRender();return;}
     if(!r.data||!r.data.data){acctSave();return;}
     var local=false;try{local=!!localStorage.getItem(KEY)&&S.onb;}catch(e){}
     if(!local){acctApply(r.data.data);return;}

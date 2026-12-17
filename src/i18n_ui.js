@@ -93,3 +93,4 @@ for(var k in U)PT_UI[k]=U[k];
 'Mă trezesc târziu: la prânz mănânc ceva ușor (ovăz cu fructe, iaurt), fără carne.':'Acordo tarde: no almoço como algo leve (aveia com frutas, iogurte), sem carne.',
 'Prânz ușor: ovăz cu fructe, iaurt, fără carne. Bun dacă te trezești târziu.':'Almoço leve: aveia com frutas, iogurte, sem carne. Bom se você acorda tarde.'};
 for(var k in U)PT_UI[k]=U[k];})();
+(function(){if(typeof PT_UI==='undefined')return;PT_UI['Gustare 2']='Lanche 2';})();

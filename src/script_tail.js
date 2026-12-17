@@ -11,9 +11,9 @@ var PK={
 for(var pk_ in PK_MORE)PK[pk_]=PK_MORE[pk_];
 /* Stare */
 var EQUIP=[['aragaz','Aragaz'],['cuptor','Cuptor'],['micro','Cuptor cu microunde'],['aer','Friteuză cu aer cald'],['lenta','Oală lentă'],['presiune','Oală sub presiune'],['gratar','Grătar'],['blender','Blender']];
-var DEF={budget:250,persons:2,days:7,meals:{b:true,l:true,s:true,d:true},w:{b:20,l:35,s:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
+var DEF={budget:250,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true},w:{b:20,l:35,s:10,t:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
   onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,meat:true,lightL:false,store:'lidl',health:{},cuis:{},like:{},dis:{},fav:{}};
-var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,d:0.3};
+var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,t:0.1,d:0.3};
 function PF(){return S.pf>0?S.pf:S.persons;}
 function RM(){return S.rep==='var'?1.4:S.rep==='same'?0.25:0.5;}
 function el(id){return document.getElementById(id);}
@@ -129,10 +129,11 @@ function allowed(rec){
   Object.keys(S.restr).forEach(function(k){if(S.restr[k])BAN[k].forEach(function(f){ban[f]=1;});});
   return eqOK(rec)&&!S.dis[rec.id]&&!dislikeHit(rec)&&rec.ing.every(function(x){return !S.dislike[x.id]&&ING[x.id].f.every(function(f){return !ban[f];});});
 }
-function cuisOK(x,k){var id=cuisId(x);if(id==='pt')return !!S.cuis.pt;if(k==='b'||k==='s'||!cuisAny())return true;return !!S.cuis[id];}
+function mk(k){return k==='t'?'s':k;}
+function cuisOK(x,k){var id=cuisId(x);if(id==='pt')return !!S.cuis.pt;if(k==='b'||k==='s'||k==='t'||!cuisAny())return true;return !!S.cuis[id];}
 function hasMeat(rec){return rec.ing.some(function(x){var f=ING[x.id].f;return f.indexOf('meat')>-1||f.indexOf('pork')>-1||f.indexOf('fish')>-1;});}
 function needMeat(k,f){return S.meat!==false&&!f&&(k==='d'||(k==='l'&&!S.lightL))&&!S.restr.veg&&!S.restr.vegan;}
-function poolFor(k,d,ff){var f=ff||(d!=null&&isFast(d));var nm=needMeat(k,f);var base=RECIPES.filter(function(x){return (x.meals.indexOf(k)>-1||(k==='l'&&S.lightL&&x.meals.indexOf('b')>-1&&!hasMeat(x)))&&allowed(x)&&(!f||fastOK(x))&&(cuisId(x)!=='pt'||S.cuis.pt);});if(nm){var mb=base.filter(hasMeat);if(mb.length>=3)base=mb;}var c=base.filter(function(x){return cuisOK(x,k);});return healthPool(c.length>=3?c:base);}
+function poolFor(k,d,ff){var f=ff||(d!=null&&isFast(d));var nm=needMeat(k,f);var base=RECIPES.filter(function(x){return (x.meals.indexOf(mk(k))>-1||(k==='l'&&S.lightL&&x.meals.indexOf('b')>-1&&!hasMeat(x)))&&allowed(x)&&(!f||fastOK(x))&&(cuisId(x)!=='pt'||S.cuis.pt);});if(nm){var mb=base.filter(hasMeat);if(mb.length>=3)base=mb;}var c=base.filter(function(x){return cuisOK(x,k);});return healthPool(c.length>=3?c:base);}
 function selMeals(){return MEALS.filter(function(m){return S.meals[m.k];});}
 function targets(){
   var sel=selMeals(),sw=sel.reduce(function(a,m){return a+S.w[m.k];},0)||1,usable=S.budget*0.9,t={};
@@ -534,7 +535,7 @@ function renderPick(){
   var q=(el('pq').value||'').trim().toLowerCase(),cur=plan[pick.d][pick.k],base=realCost(plan);
   var list=RECIPES.filter(function(x){
     if(!allowed(x))return false;
-    if(!pick.all&&x.meals.indexOf(pick.k)<0)return false;
+    if(!pick.all&&x.meals.indexOf(mk(pick.k))<0)return false;
     if(pick.fav&&!S.fav[x.id])return false;
     if(q){
       var hay=x.name.toLowerCase()+' '+x.ing.map(function(i){return ING[i.id].n.toLowerCase();}).join(' ');
@@ -545,7 +546,7 @@ function renderPick(){
     plan[pick.d][pick.k]=x.id;var dl=realCost(plan)-base;plan[pick.d][pick.k]=cur;
     return {r:x,dl:dl};
   });
-  list.forEach(function(it){it.fit=it.r.meals.indexOf(pick.k)>-1?0:1;});
+  list.forEach(function(it){it.fit=it.r.meals.indexOf(mk(pick.k))>-1?0:1;});
   list.sort(function(a,b){return pick.az?a.r.name.localeCompare(b.r.name,'ro'):(a.fit-b.fit||a.dl-b.dl||a.r.name.localeCompare(b.r.name,'ro'));});
   el('pchips').innerHTML='<button type="button" class="chip" data-a="pall" aria-pressed="'+pick.all+'">Toate rețetele</button><button type="button" class="chip" data-a="paz" aria-pressed="'+pick.az+'">Ordine A–Z</button><button type="button" class="chip" data-a="pfav" aria-pressed="'+!!pick.fav+'">Favorite</button>';
   var h='';

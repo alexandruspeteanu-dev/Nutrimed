@@ -68,3 +68,21 @@ for(var k in U)PT_UI[k]=U[k];
 ].forEach(function(p){PT_PH.push(p);});
 })();
 (function(){if(typeof PT_UI==='undefined')return;PT_UI['Toate rețetele']='Todas as receitas';PT_UI['Nicio rețetă nu se potrivește. Încearcă „Toate rețetele” sau altă căutare.']='Nenhuma receita combina. Tente „Todas as receitas” ou outra busca.';})();
+/* Apreciere, condimente, bucătării reorganizate */
+(function(){
+if(typeof PT_UI==='undefined'||typeof PT_PH==='undefined')return;
+var U={
+"Îmi place":"Gostei","Nu-mi place":"Não gostei","Favorită":"Favorita","Favorite":"Favoritas",
+"Nu o mai punem în plan.":"Não vamos mais colocá-la no plano.","Adăugată la favorite.":"Adicionada às favoritas.","Scoasă din favorite.":"Removida das favoritas.","Rețeta poate apărea din nou.":"A receita pode aparecer de novo.",
+"Rețete excluse":"Receitas excluídas","Scoate":"Remover",
+"Nicio rețetă exclusă. Apasă „Nu-mi place” într-o rețetă ca să nu mai apară.":"Nenhuma receita excluída. Toque em „Não gostei” em uma receita para que ela não apareça mais.",
+"Condimente":"Temperos","Sare":"Sal","Piper":"Pimenta-do-reino","Boia dulce":"Páprica doce","Paprika":"Páprica","Oregano":"Orégano","Busuioc":"Manjericão","Cimbru":"Tomilho","Chimen":"Cominho","Curry":"Curry","Turmeric":"Cúrcuma","Coriandru":"Coentro","Scorțișoară":"Canela","Fulgi de ardei iute":"Pimenta em flocos","Foi de dafin":"Folhas de louro","Pătrunjel":"Salsinha","Mărar":"Endro","Ierburi aromatice":"Ervas aromáticas","după gust":"a gosto","un smoc":"um punhado","{n}–{n} foi":"{n}–{n} folhas",
+"Ce bucătării preferi?":"Quais cozinhas você prefere?",
+"Atinge bucătăriile care îți plac. Dacă nu alegi niciuna, folosim toate. Deserturile apar doar dacă alegi „Patiserie”.":"Toque nas cozinhas de que você gosta. Se não escolher nenhuma, usamos todas. As sobremesas só aparecem se você escolher „Confeitaria”.",
+"Se aplică prânzurilor și cinelor. Dacă nu alegi nimic, folosim toate. Deserturile apar doar cu „Patiserie”.":"Vale para almoços e jantares. Se não escolher nada, usamos todas. As sobremesas só aparecem com „Confeitaria”.",
+"Alese:":"Escolhidas:","Nimic ales (folosim toate bucătăriile)":"Nada escolhido (usamos todas as cozinhas)",
+"Românească & Tradițională":"Romena e tradicional","Italiană":"Italiana","Asiatică":"Asiática","Mediteraneană & Grecească":"Mediterrânea e grega","Orientul Mijlociu & Libaneză":"Oriente Médio e libanesa","Americană & Burgeri":"Americana e hambúrgueres","Mexicană & Latino":"Mexicana e latina","Internațională / Fusion":"Internacional / Fusion","Patiserie & Deserturi":"Confeitaria e sobremesas"
+};
+for(var k in U)PT_UI[k]=U[k];
+[["lingurițe","colheres de chá"],["linguriță","colher de chá"],["linguri","colheres de sopa"],["lingură","colher de sopa"],["căței","dentes"],["cățel","dente"],["românească & tradițională","romena e tradicional"],["mediteraneană & grecească","mediterrânea e grega"],["orientul mijlociu & libaneză","Oriente Médio e libanesa"],["americană & burgeri","americana e hambúrgueres"],["mexicană & latino","mexicana e latina"],["internațională / fusion","internacional / fusion"],["patiserie & deserturi","confeitaria e sobremesas"]].forEach(function(p){PT_PH.push(p);});
+})();

@@ -16,3 +16,5 @@ var PK_CUIS={soia:[150,365],ghimbir:[100,14],cocos:[425,3],taitei:[250,365],tort
 Object.keys(PK_CUIS).forEach(function(k){PK_MORE[k]=PK_CUIS[k];});
 var NUT_CUIS={soia:[5500,0,0,0.5],ghimbir:[13,0.2,2,1.7],cocos:[15,6,0,1.5],taitei:[10,0.5,3,2],tortilla:[330,1,4,2],mozzarella:[400,6,0,1],masline:[1500,2,3,0.5],creveti:[200,0.2,0,0],humus:[380,2,5,0.5],ananas:[1,0,1.4,10],porumb:[15,0.3,2.4,4.5],burger:[90,7,0,0],chilid:[1000,0,0.5,45]};
 Object.keys(NUT_CUIS).forEach(function(k){NUT[k]=NUT_CUIS[k];});
+I('curmale','Curmale deshidratate','g',32.45,'',CM,'e',280,2.5,75);
+PK_MORE.curmale=[200,180];NUT.curmale=[2,0,7,63];

@@ -29,7 +29,8 @@ WB.store=function(){
   syncSettings=function(){ss();syncExtra();};
 })();
 function syncExtra(){
-  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-x="cu"]'),function(x){x.setAttribute('aria-pressed',String(!S.cuisOff[x.dataset.c]));});
+  if(typeof renderDis==='function')renderDis();
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-x="cu"]'),function(x){x.setAttribute('aria-pressed',String(!!S.cuis[x.dataset.c]));});
   Array.prototype.forEach.call(document.querySelectorAll('[data-x="hc"]'),function(x){x.setAttribute('aria-pressed',String(!!S.health[x.dataset.c]));});
   Array.prototype.forEach.call(document.querySelectorAll('[data-x="store"]'),function(x){x.setAttribute('aria-pressed',String(S.store===x.dataset.s));});
   renderFoodChips();
@@ -59,8 +60,8 @@ document.addEventListener('keydown',function(e){
 Object.assign(VIS,{brocoli:['#3F8F3A','round'],conopida:['#EFE8D0','round'],telina:['#E6DDB4','cube'],vinete:['#6B3F7A','cube'],sfecla:['#8E1B4A','cube'],mazare:['#6DB04A','round'],fasolev:['#4C9A3F','strip'],somon:['#F08A6B','cube'],macrou:['#8B6B4A','cube'],cartofid:['#E58A3A','cube'],ricotta:['#FAF7EC','blob'],iaurtn:['#F6F3EA','blob'],tocpui:['#C98F6B','blob'],chia:['#6D6760','grain'],dovleacs:['#7FA24B','grain'],migdale:['#C9A27A','grain'],lamaie:['#F2D64B','slice','#FAF0A0'],praz:['#8FBF6A','slice','#DDEFC0'],rucola:['#3E8E3E','leaf'],pere:['#D8D98A','cube'],capsuni:['#D83A4A','round']});
 /* Bucătării și aparatură: cartonașe care se aprind sau se sting */
 WB.taste=function(){
-  return '<h1 class="wz-h">Ce bucătării vrei?</h1><p class="wz-p">Atinge o bucătărie ca să o stingi sau să o aprinzi. Prânzurile și cinele vin doar din cele aprinse.</p>'+cuisGrid()+
-   '<div class="wz-card"><p class="hint" style="margin:0">Aprins: <b>'+cuisSummary()+'</b></p></div>';
+  return '<h1 class="wz-h">Ce bucătării preferi?</h1><p class="wz-p">Atinge bucătăriile care îți plac. Dacă nu alegi niciuna, folosim toate. Deserturile apar doar dacă alegi „Patiserie”.</p>'+cuisGrid()+
+   '<div class="wz-card"><p class="hint" style="margin:0">Alese: <b>'+cuisSummary()+'</b></p></div>';
 };
 WB.equip=function(){
   var on=EQUIP.filter(function(x){return S.equip[x[0]];}).map(function(x){return x[1];});
@@ -70,7 +71,7 @@ WB.equip=function(){
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-x="cu"]');if(!t)return;
   var c=t.dataset.c;
-  if(S.cuisOff[c])delete S.cuisOff[c];else if(cuisOnCount()>1)S.cuisOff[c]=1;else return;
+  if(S.cuis[c])delete S.cuis[c];else S.cuis[c]=1;
   save();afterChange();
 });
 (function(){

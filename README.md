@@ -23,3 +23,6 @@ Notă: numele „Nutrimed” sugerează un produs medical; verifică marca înai
 - Bucătării: `img/cuis-<cod>.jpg` cu codurile ro, med, it, fr, br, mx, cn, as, kr, in, hj, jf.
 - Aparatură: `img/eq-<cod>.jpg` cu codurile aragaz, cuptor, micro, aer, lenta, presiune, gratar, blender.
 - Formă pătrată, ~600 px. Aplicația le aprinde sau le stinge singură (alb-negru când sunt oprite).
+
+## Bucătării (coduri pentru poze `img/cuis-<cod>.jpg`)
+ro, it, as, med, om, us, lat, fus, pt

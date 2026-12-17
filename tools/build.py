@@ -6,10 +6,10 @@ rd=lambda n:open(D+n,encoding='utf-8').read()
 shell=rd('shell.html')
 tail=rd('script_tail.js')
 assert tail.count('//WIZARD')==1
-tail=tail.replace('//WIZARD',rd('i18n.js')+'\n'+rd('i18n_more.js')+'\n'+(rd('i18n_ui.js') if os.path.exists(D+'i18n_ui.js') else '')+'\n'+''.join(rd(n)+'\n' for n in ('i18n_cuis_a.js','i18n_cuis_b.js','i18n_cuis_c.js') if os.path.exists(D+n))+'\n'+rd('wizard.js')+'\n'+rd('wizard_ext.js'))
+tail=tail.replace('//WIZARD',rd('i18n.js')+'\n'+rd('i18n_more.js')+'\n'+(rd('i18n_ui.js') if os.path.exists(D+'i18n_ui.js') else '')+'\n'+''.join(rd(n)+'\n' for n in ('i18n_cuis_a.js','i18n_cuis_b.js','i18n_cuis_c.js','i18n_cuis_d.js') if os.path.exists(D+n))+'\n'+rd('wizard.js')+'\n'+rd('wizard_ext.js'))
 import json
 P=open(os.path.join(D,'..','prices.json'),encoding='utf-8').read()
-extra=rd('ingredients_more.js')+'\n'+rd('ingredients_cuis.js')+'\n'+rd('cuisines.js')+'\n'+rd('recipes_more.js')+'\n'+''.join(rd(n)+'\n' for n in ('recipes_cuis.js','recipes_cuis_a.js','recipes_cuis_b.js','recipes_cuis_c.js') if os.path.exists(os.path.join(D,n)) )+'\nRECIPES.forEach(function(x){RBY[x.id]=x;});\nvar PRICES_DEFAULT='+json.dumps(json.loads(P),ensure_ascii=False,separators=(',',':'))+';\n'+''.join(rd(n)+'\n' for n in ('stores.js','health.js','foods.js','account.js'))
+extra=rd('ingredients_more.js')+'\n'+rd('ingredients_cuis.js')+'\n'+rd('cuisines.js')+'\n'+rd('measures.js')+'\n'+rd('recipes_more.js')+'\n'+''.join(rd(n)+'\n' for n in ('recipes_cuis.js','recipes_cuis_a.js','recipes_cuis_b.js','recipes_cuis_c.js','recipes_cuis_d.js') if os.path.exists(os.path.join(D,n)) )+'\nRECIPES.forEach(function(x){RBY[x.id]=x;});\nvar PRICES_DEFAULT='+json.dumps(json.loads(P),ensure_ascii=False,separators=(',',':'))+';\n'+''.join(rd(n)+'\n' for n in ('stores.js','health.js','foods.js','account.js'))
 app=rd('head.js')+rd('new_block.js')+extra+tail
 if os.path.exists(D+'recipes_more.js'): app=app.replace('/*RECIPES_MORE*/',rd('recipes_more.js'))
 shell=shell.replace('/*APP*/',app)

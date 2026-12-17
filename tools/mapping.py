@@ -81,4 +81,5 @@ M={
  'porumb':('Porumb fiert 400g',400,400),
  'burger':('- Hamburger vita',500,500),
  'chilid':('Vitasia Sos chili dulce',700,700),
+ 'curmale':('Alesto Curmale deshidratate',200,200),
 }

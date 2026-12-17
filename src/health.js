@@ -94,7 +94,8 @@ function healthChips(list){
 }
 function settingsExtra(){
   return '<div class="grp"><h2>Afecțiuni medicale</h2><p class="hint" style="margin-top:0">Alege dacă ai o afecțiune și meniul se adaptează. Poți alege mai multe.</p>'+healthChips()+'<p class="hint">Pentru alte afecțiuni (de exemplu rinichi sau gută) nu avem reguli. Cere un meniu de la medic sau dietetician. Celiachia se setează la „Fără gluten”.</p><p class="hint">'+HDISC+'</p></div>'+
+  '<div class="grp"><h2>Rețete excluse</h2><div id="disl"></div></div>'+
   '<div class="grp"><h2>Stil de meniu</h2>'+healthChips(HD)+'</div>'+
-  '<div class="grp"><h2>Bucătării</h2><div class="chips">'+CUIS.map(function(c){return '<button type="button" class="chip" data-x="cu" data-c="'+c[0]+'" aria-pressed="'+(!S.cuisOff[c[0]])+'">'+c[1].replace(' (Thai, Japoneză)','')+'</button>';}).join('')+'</div><p class="hint">Se aplică prânzurilor și cinelor.</p></div>'+
+  '<div class="grp"><h2>Bucătării</h2><div class="chips">'+CUIS.map(function(c){return '<button type="button" class="chip" data-x="cu" data-c="'+c[0]+'" aria-pressed="'+(!!S.cuis[c[0]])+'">'+cuisShort(c[1])+'</button>';}).join('')+'</div><p class="hint">Se aplică prânzurilor și cinelor. Dacă nu alegi nimic, folosim toate. Deserturile apar doar cu „Patiserie”.</p></div>'+
   '<div class="grp"><h2>Magazinul tău</h2><div class="chips">'+STORES.map(function(x){return '<button type="button" class="chip" data-x="store" data-s="'+x[0]+'" aria-pressed="'+(S.store===x[0]?'true':'false')+'">'+x[1]+'</button>';}).join('')+'</div><p class="hint">Prețurile reale sunt de la Lidl. Pentru celelalte magazine sunt estimări (prețul Lidl × un coeficient), până adăugăm listele lor.</p></div>';
 }

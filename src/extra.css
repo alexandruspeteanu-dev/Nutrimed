@@ -38,3 +38,8 @@ body{overflow-x:clip}
 .tile.tsum{grid-column:3;background:#12301f;cursor:default;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:10px;font-weight:500;font-size:12px;overflow:hidden}
 .tile.tsum .tl2{opacity:.75;margin-bottom:4px}
 .tile.tsum b{font-size:12px;line-height:1.25;font-weight:700;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.rate{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.rb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1.5px solid var(--line,#dcd8e6);background:var(--card,#fff);color:inherit;border-radius:999px;font:600 13px var(--body);cursor:pointer}
+.rb[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+ul.ing.cond li span:first-child{color:inherit}
+.drow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.06)}

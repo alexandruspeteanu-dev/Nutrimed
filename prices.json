@@ -456,6 +456,12 @@
    "src": "l",
    "lbl": "Vitasia Sos chili dulce 700ml",
    "pack": 700
+  },
+  "curmale": {
+   "p": 32.45,
+   "src": "l",
+   "lbl": "Alesto Curmale deshidratate 200g",
+   "pack": 200
   }
  }
 }

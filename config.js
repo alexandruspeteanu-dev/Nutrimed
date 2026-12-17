@@ -1,3 +1,2 @@
-/* Configurare pentru conturi. Completează după ce creezi proiectul Supabase (vezi README).
-   Cheia „anon” este publică prin design; nu pune niciodată aici cheia „service_role”. */
-window.NUTRIMED_CONFIG={supabaseUrl:'',supabaseKey:''};
+/* Configurare pentru conturi (Supabase). Cheia „publishable” este publică prin design; nu pune niciodată aici cheia „secret” sau „service_role”. */
+window.NUTRIMED_CONFIG={supabaseUrl:'https://ogxcuxvbpkxcmuavckri.supabase.co',supabaseKey:'sb_publishable_wv7wvxxtBdGBihm679sAkw_mYbxCtLr'};

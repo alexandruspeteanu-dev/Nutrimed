@@ -373,6 +373,11 @@ ul.ing.cond li span:first-child{color:inherit}
 .drow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.06)}
 .lockbox{border:1px solid var(--line,#e6dde0);border-radius:14px;padding:18px;margin:14px 0;text-align:center}.lockbox h3{margin:0 0 8px}.lockbox p{margin:0 0 14px}
 .lockday .lkb{filter:blur(7px);-webkit-filter:blur(7px);user-select:none;pointer-events:none;opacity:.8}.lockday .lkn{font-weight:600}.lockdays{margin-top:6px}
+
+.tile.eqt[aria-pressed="false"]{filter:brightness(.8)}
+.tile.eqt .eqc{opacity:0}.tile.eqt .eqb{opacity:1}
+.tile.eqt[aria-pressed="true"] .eqc{opacity:1}.tile.eqt[aria-pressed="true"] .eqb{opacity:0}
+.tile.eqt img{transition:opacity .2s}
 </style></head><body>
 
 <div class="wrap">
@@ -5095,7 +5100,7 @@ WB.taste=function(){
 };
 WB.equip=function(){
   var on=EQUIP.filter(function(x){return S.equip[x[0]];}).map(function(x){return x[1];});
-  return '<h1 class="wz-h">Ce ai în bucătărie?</h1><p class="wz-p">Atinge ce ai. Fiecare rețetă se potrivește cu asta.</p><div class="tg">'+EQUIP.map(function(x){var o=!!S.equip[x[0]];return '<button type="button" class="tile eqt" data-w="eq" data-e="'+x[0]+'" aria-pressed="'+o+'"><span class="ic"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+EQG[x[0]]+'</svg></span><img src="img/eq-'+x[0]+'.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="tl">'+x[1]+'</span><span class="dot" aria-hidden="true"></span></button>';}).join('')+
+  return '<h1 class="wz-h">Ce ai în bucătărie?</h1><p class="wz-p">Atinge ce ai. Fiecare rețetă se potrivește cu asta.</p><div class="tg">'+EQUIP.map(function(x){var o=!!S.equip[x[0]];return '<button type="button" class="tile eqt" data-w="eq" data-e="'+x[0]+'" aria-pressed="'+o+'"><span class="ic"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+EQG[x[0]]+'</svg></span><img class="eqc" src="img/eq-'+x[0]+'.jpg" alt="" loading="lazy" onerror="this.remove()"><img class="eqb" src="img/eq-'+x[0]+'-bw.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="tl">'+x[1]+'</span><span class="dot" aria-hidden="true"></span></button>';}).join('')+
    '<div class="tile tsum"><span class="tl2">Gătești cu</span><b>'+(on.join(', ')||'—')+'</b></div></div>';
 };
 document.addEventListener('click',function(e){

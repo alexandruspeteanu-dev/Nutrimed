@@ -45,3 +45,8 @@ ul.ing.cond li span:first-child{color:inherit}
 .drow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.06)}
 .lockbox{border:1px solid var(--line,#e6dde0);border-radius:14px;padding:18px;margin:14px 0;text-align:center}.lockbox h3{margin:0 0 8px}.lockbox p{margin:0 0 14px}
 .lockday .lkb{filter:blur(7px);-webkit-filter:blur(7px);user-select:none;pointer-events:none;opacity:.8}.lockday .lkn{font-weight:600}.lockdays{margin-top:6px}
+
+.tile.eqt[aria-pressed="false"]{filter:brightness(.8)}
+.tile.eqt .eqc{opacity:0}.tile.eqt .eqb{opacity:1}
+.tile.eqt[aria-pressed="true"] .eqc{opacity:1}.tile.eqt[aria-pressed="true"] .eqb{opacity:0}
+.tile.eqt img{transition:opacity .2s}

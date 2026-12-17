@@ -67,7 +67,7 @@ WB.taste=function(){
 };
 WB.equip=function(){
   var on=EQUIP.filter(function(x){return S.equip[x[0]];}).map(function(x){return x[1];});
-  return '<h1 class="wz-h">Ce ai în bucătărie?</h1><p class="wz-p">Atinge ce ai. Fiecare rețetă se potrivește cu asta.</p><div class="tg">'+EQUIP.map(function(x){var o=!!S.equip[x[0]];return '<button type="button" class="tile eqt" data-w="eq" data-e="'+x[0]+'" aria-pressed="'+o+'"><span class="ic"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+EQG[x[0]]+'</svg></span><img src="img/eq-'+x[0]+'.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="tl">'+x[1]+'</span><span class="dot" aria-hidden="true"></span></button>';}).join('')+
+  return '<h1 class="wz-h">Ce ai în bucătărie?</h1><p class="wz-p">Atinge ce ai. Fiecare rețetă se potrivește cu asta.</p><div class="tg">'+EQUIP.map(function(x){var o=!!S.equip[x[0]];return '<button type="button" class="tile eqt" data-w="eq" data-e="'+x[0]+'" aria-pressed="'+o+'"><span class="ic"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+EQG[x[0]]+'</svg></span><img class="eqc" src="img/eq-'+x[0]+'.jpg" alt="" loading="lazy" onerror="this.remove()"><img class="eqb" src="img/eq-'+x[0]+'-bw.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="tl">'+x[1]+'</span><span class="dot" aria-hidden="true"></span></button>';}).join('')+
    '<div class="tile tsum"><span class="tl2">Gătești cu</span><b>'+(on.join(', ')||'—')+'</b></div></div>';
 };
 document.addEventListener('click',function(e){

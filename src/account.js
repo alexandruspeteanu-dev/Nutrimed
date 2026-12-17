@@ -70,7 +70,7 @@ function acctRender(){
   if(!acctCfg()){
     h+='<p>Conturile nu sunt active încă. Pentru a le porni, aplicația are nevoie de o bază de date conectată (instrucțiunile sunt în fișierul README din proiect).</p><p class="hint">Până atunci, planul tău rămâne salvat în acest telefon.</p>';
   }else if(ACCT.cloud){
-    h+='<p>Ai deja date salvate în cont, dar și în acest telefon. Pe care le păstrezi?</p><div class="acts"><button type="button" class="btn" data-x="acctcloud">Folosesc datele din cont</button><button type="button" class="btn ghost" data-x="acctlocal">Păstrez datele din telefon</button></div>';
+    h+='<p>Ai deja date salvate în cont, dar și un plan nou în acest telefon. Pe care îl păstrezi?</p><div class="acts"><button type="button" class="btn" data-x="acctlocal">Păstrez planul nou din telefon</button><button type="button" class="btn ghost" data-x="acctcloud">Folosesc datele din cont</button></div>';
   }else if(ACCT.user){
     h+='<p><b>'+ACCT.user.email+'</b></p><p class="hint">Preferințele și planul se salvează automat în cont'+(ACCT.ts?' (ultima salvare la '+ACCT.ts+')':'')+'. Le vezi și pe alt telefon, după ce te conectezi. Dacă ieși din cont, datele se șterg doar de pe acest telefon și rămân în cont.</p>'+(ACCT.msg?'<p class="hint">'+ACCT.msg+'</p>':'')+'<div class="acts"><button type="button" class="btn" data-x="acctsave">Salvează acum</button><button type="button" class="btn ghost" data-x="acctpull">Încarcă din cont</button><button type="button" class="btn ghost" data-x="acctout">Ieși</button></div><p class="hint">Contul păstrează și afecțiunile alese, care sunt date despre sănătate. Le poți șterge oricând.</p><button type="button" class="lnk" data-x="acctdel">Șterge datele din cont</button>';
   }else{
@@ -101,7 +101,7 @@ document.addEventListener('click',function(e){
     });
   }
   else if(a==='acctreset'&&ACCT.sb){var em2=el('ac-mail').value.trim();if(!em2){ACCT.msg='Scrie emailul, apoi apasă din nou.';acctRender();return;}ACCT.sb.auth.resetPasswordForEmail(em2).then(function(){ACCT.msg='Dacă există un cont cu acest email, ai primit un mesaj pentru parolă nouă.';acctRender();});}
-  else if(a==='acctout'&&ACCT.sb){clearTimeout(ACCT.timer);acctSave().then(function(){return ACCT.sb.auth.signOut();}).then(function(){ACCT.user=null;ACCT.msg='';try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-tab');}catch(e){}location.reload();});}
+  else if(a==='acctout'&&ACCT.sb){clearTimeout(ACCT.timer);acctSave().then(function(){return ACCT.sb.auth.signOut();}).then(function(){ACCT.user=null;ACCT.msg='';try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-tab');localStorage.removeItem(KEY+'-uid');localStorage.removeItem(KEY+'-ts');}catch(e){}location.reload();});}
   else if(a==='acctsave'){acctSave();}
   else if(a==='acctpull'&&ACCT.sb){ACCT.sb.from('profiles').select('data').eq('id',ACCT.user.id).maybeSingle().then(function(r){if(r.data&&r.data.data)acctApply(r.data.data);else{ACCT.msg='Nu există încă date în cont.';acctRender();}});}
   else if(a==='acctcloud'){acctApply(ACCT.cloud);acctMark();}

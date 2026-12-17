@@ -489,6 +489,16 @@ function renderPlan(){
     });
     h+='</section>';
   });
+  if(shopLocked()){
+    var sm=selMeals(),dd,mi,pl2,rc;
+    h+='<div class="lockdays" aria-hidden="true">';
+    for(dd=DN();dd<7;dd++){
+      h+='<section class="day lockday"><h3><span>'+dayInfo(dd).name.charAt(0).toUpperCase()+dayInfo(dd).name.slice(1)+(dayInfo(dd).date?' <span class="dd">'+dayInfo(dd).date+'</span>':'')+'</span><small>≈ ??? lei</small></h3><div class="lkb">';
+      for(mi=0;mi<sm.length;mi++){pl2=poolFor(sm[mi].k);rc=pl2.length?pl2[(dd*7+mi*3)%pl2.length]:null;h+='<div class="meal"><div class="mk">'+sm[mi].n+'</div><div class="lkn">'+(rc?rc.name:'Rețetă')+'</div></div>';}
+      h+='</div></section>';
+    }
+    h+='</div><div class="lockbox"><h3>Încă '+(7-DN())+' zile te așteaptă</h3><p>Cu un cont gratuit planifici toată săptămâna și primești lista de cumpărături.</p><button type="button" class="btn" data-x="acct">Creează cont gratuit</button></div>';
+  }
   h+='<div style="margin-top:28px"><button type="button" class="btn ghost" data-a="gen">Generează alt plan</button><p class="hint">Rețetele alese de tine rămân în plan, restul se refac.</p></div>';
   box.innerHTML=h;
   keepOpen=null;

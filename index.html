@@ -372,6 +372,7 @@ body{overflow-x:clip}
 ul.ing.cond li span:first-child{color:inherit}
 .drow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.06)}
 .lockbox{border:1px solid var(--line,#e6dde0);border-radius:14px;padding:18px;margin:14px 0;text-align:center}.lockbox h3{margin:0 0 8px}.lockbox p{margin:0 0 14px}
+.lockday .lkb{filter:blur(7px);-webkit-filter:blur(7px);user-select:none;pointer-events:none;opacity:.8}.lockday .lkn{font-weight:600}.lockdays{margin-top:6px}
 </style></head><body>
 
 <div class="wrap">
@@ -1956,6 +1957,16 @@ function renderPlan(){
     });
     h+='</section>';
   });
+  if(shopLocked()){
+    var sm=selMeals(),dd,mi,pl2,rc;
+    h+='<div class="lockdays" aria-hidden="true">';
+    for(dd=DN();dd<7;dd++){
+      h+='<section class="day lockday"><h3><span>'+dayInfo(dd).name.charAt(0).toUpperCase()+dayInfo(dd).name.slice(1)+(dayInfo(dd).date?' <span class="dd">'+dayInfo(dd).date+'</span>':'')+'</span><small>≈ ??? lei</small></h3><div class="lkb">';
+      for(mi=0;mi<sm.length;mi++){pl2=poolFor(sm[mi].k);rc=pl2.length?pl2[(dd*7+mi*3)%pl2.length]:null;h+='<div class="meal"><div class="mk">'+sm[mi].n+'</div><div class="lkn">'+(rc?rc.name:'Rețetă')+'</div></div>';}
+      h+='</div></section>';
+    }
+    h+='</div><div class="lockbox"><h3>Încă '+(7-DN())+' zile te așteaptă</h3><p>Cu un cont gratuit planifici toată săptămâna și primești lista de cumpărături.</p><button type="button" class="btn" data-x="acct">Creează cont gratuit</button></div>';
+  }
   h+='<div style="margin-top:28px"><button type="button" class="btn ghost" data-a="gen">Generează alt plan</button><p class="hint">Rețetele alese de tine rămân în plan, restul se refac.</p></div>';
   box.innerHTML=h;
   keepOpen=null;
@@ -3030,6 +3041,7 @@ for(var k in U)PT_UI[k]=U[k];})();
 (function(){if(typeof PT_UI==='undefined')return;PT_UI['Suma aleasă e mică pentru ținta ta. Am ales cele mai ieftine rețete (ouă, pui, cartofi, orez, fasole), ca să te apropii cât se poate de buget.']='O valor escolhido é baixo para a sua meta. Escolhemos as receitas mais baratas (ovos, frango, batatas, arroz, feijão) para chegar o mais perto possível do orçamento.';PT_UI['Suma aleasă e mică pentru ținta ta. Am ales cele mai ieftine rețete (ouă, pui, cartofi, orez, fasole), ca să te apropii cât se poate de buget. Tot nu încape: mărește suma, scade ținta de calorii sau treci unele mese pe ouă, fasole și orez.']='O valor escolhido é baixo para a sua meta. Escolhemos as receitas mais baratas (ovos, frango, batatas, arroz, feijão) para chegar o mais perto possível do orçamento. Ainda não cabe: aumente o valor, reduza a meta de calorias ou use ovos, feijão e arroz em algumas refeições.';})();
 (function(){if(typeof PT_UI==='undefined')return;var U={'Lista de cumpărături e pentru conturi':'A lista de compras é para contas','Creează un cont gratuit și primești lista completă de cumpărături, cu prețuri pe ambalaje întregi, plus planuri de până la 7 zile.':'Crie uma conta gratuita e receba a lista de compras completa, com preços por embalagem inteira, além de planos de até 7 dias.','Creează cont gratuit':'Criar conta gratuita','Fără cont se planifică primele 3 zile alese. Cu un cont gratuit poți planifica 7 zile.':'Sem conta, planejamos os 3 primeiros dias escolhidos. Com uma conta gratuita você planeja 7 dias.'};for(var k in U)PT_UI[k]=U[k];})();
 [["între mic dejun și prânz","entre o café da manhã e o almoço"],["între prânz și cină","entre o almoço e o jantar"]].forEach(function(p){if(typeof PT_PH!=='undefined')PT_PH.push(p);});
+(function(){if(typeof PT_UI==='undefined')return;PT_UI['Cu un cont gratuit planifici toată săptămâna și primești lista de cumpărături.']='Com uma conta gratuita você planeja a semana toda e recebe a lista de compras.';PT_UI['Încă {n} zile te așteaptă']='Mais {n} dias esperam por você';})();
 
 (function(){
 if(typeof PT_DATA==='undefined')return;

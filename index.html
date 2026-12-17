@@ -1477,7 +1477,7 @@ var DEF={budget:250,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true}
   onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,meat:true,lightL:false,store:'lidl',health:{},cuis:{},like:{},dis:{},fav:{}};
 var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,t:0.1,d:0.3};
 function PF(){return S.pf>0?S.pf:S.persons;}
-function RM(){return S.rep==='var'?1.4:S.rep==='same'?0.25:0.5;}
+function RM(){return (S.rep==='var'?1.4:S.rep==='same'?0.25:0.5)*(typeof ECON!=='undefined'&&ECON?0.4:1);}
 function el(id){return document.getElementById(id);}
 function money(x){return x.toFixed(2).replace('.',',');}
 function trim(n){return String(+n.toFixed(2)).replace('.',',');}
@@ -1518,7 +1518,7 @@ function load(){
     S.kids=(Array.isArray(s.kids)&&s.kids.length===3)?s.kids.map(function(v){return clampInt(v,0,6,0);}):[0,0,0];
     S.taste={};if(s.taste&&typeof s.taste==='object')Object.keys(s.taste).forEach(function(t){if(s.taste[t]===1||s.taste[t]===-1)S.taste[t]=s.taste[t];});
     S.equip={};EQUIP.forEach(function(x){if(s.equip&&s.equip[x[0]])S.equip[x[0]]=1;});
-    S.meat=s.meat!==false;S.lightL=false;
+    S.econ=!!s.econ;S.meat=s.meat!==false;S.lightL=false;
     S.rep=/^(var|mix|same)$/.test(s.rep)?s.rep:'mix';
     S.dayset=(Array.isArray(s.dayset)&&s.dayset.length===7&&s.dayset.some(function(v){return v;}))?s.dayset.map(function(v){return v?1:0;}):[1,1,1,1,1,1,1];
     S.startOff=clampInt(s.startOff,0,7,1);S.fast=!!s.fast;
@@ -1594,8 +1594,11 @@ function allowed(rec){
 function mk(k){return k==='t'?'s':k;}
 function cuisOK(x,k){var id=cuisId(x);if(id==='pt')return !!S.cuis.pt;if(k==='b'||k==='s'||k==='t'||!cuisAny())return true;return !!S.cuis[id];}
 function hasMeat(rec){return rec.ing.some(function(x){var f=ING[x.id].f;return f.indexOf('meat')>-1||f.indexOf('pork')>-1||f.indexOf('fish')>-1;});}
+var ECON=false;
+function hasProt(rec){return hasMeat(rec)||rec.ing.some(function(x){return x.id==='oua';});}
 function needMeat(k,f){return S.meat!==false&&!f&&(k==='d'||(k==='l'&&!S.lightL))&&!S.restr.veg&&!S.restr.vegan;}
-function poolFor(k,d,ff){var f=ff||(d!=null&&isFast(d));var nm=needMeat(k,f);var base=RECIPES.filter(function(x){return (x.meals.indexOf(mk(k))>-1||(k==='l'&&S.lightL&&x.meals.indexOf('b')>-1&&!hasMeat(x)))&&allowed(x)&&(!f||fastOK(x))&&(cuisId(x)!=='pt'||S.cuis.pt);});if(nm){var mb=base.filter(hasMeat);if(mb.length>=3)base=mb;}var c=base.filter(function(x){return cuisOK(x,k);});return healthPool(c.length>=3?c:base);}
+function poolFor(k,d,ff){var f=ff||(d!=null&&isFast(d));var nm=needMeat(k,f);var base=RECIPES.filter(function(x){return (x.meals.indexOf(mk(k))>-1||(k==='l'&&S.lightL&&x.meals.indexOf('b')>-1&&!hasMeat(x)))&&allowed(x)&&(!f||fastOK(x))&&(cuisId(x)!=='pt'||S.cuis.pt);});if(nm){var mb=base.filter(ECON?hasProt:hasMeat);if(mb.length>=3)base=mb;}
+  if(ECON&&(k==='l'||k==='d')&&base.length>8){var cs={};base.forEach(function(x){cs[x.id]=pcost(x,k);});base=base.slice().sort(function(a,b){return cs[a.id]-cs[b.id];}).slice(0,Math.max(8,Math.ceil(base.length*0.35)));}var c=base.filter(function(x){return cuisOK(x,k);});return healthPool(c.length>=3?c:base);}
 function selMeals(){return MEALS.filter(function(m){return S.meals[m.k];});}
 function targets(){
   var sel=selMeals(),sw=sel.reduce(function(a,m){return a+S.w[m.k];},0)||1,usable=S.budget*0.9,t={};
@@ -1637,7 +1640,7 @@ function evalPlan(p){
     mx=0;for(i=0;i<o.days.length;i++)if(o.days[i]>mx)mx=o.days[i];
     if(mx>=pk[1])pen+=(mx-pk[1]+1)*(pk[2]?0.4:2.5);
   }
-  if(cost>B90)pen+=(cost-B90)*3.5;
+  if(cost>B90)pen+=(cost-B90)*(ECON?12:3.5);
   for(d=0;d<p.length;d++){
     day=p[d];ksum=0;
     for(k in day)ksum+=KSH[k]||0;
@@ -1658,7 +1661,7 @@ function evalPlan(p){
     if(S.prot){var dpp=0;for(k in day){if(day[k])dpp+=nutr(RBY[day[k]],k).p;}if(dpp<S.prot)pen+=(S.prot-dpp)*0.12*PF();}
   }
   if(S.kcal&&p.length)pen+=Math.abs(wk/p.length-S.kcal)/S.kcal*10*PF();
-  return cost*0.5+pen;
+  return cost*(ECON?2.2:0.5)+pen;
 }
 /* Dacă o zi iese sub țintă, adaugă gustări (a doua doar dacă mai lipsește) ca să se atingă ținta de calorii. */
 function topUp(p){
@@ -1676,7 +1679,15 @@ function topUp(p){
   });
   return p;
 }
-function generate(lk){return topUp(generate0(lk));}
+function generate(lk){
+  ECON=false;var p=topUp(generate0(lk));S.econ=false;
+  if(S.budget>0&&realCost(p)>S.budget*0.9){
+    ECON=true;
+    for(var tr=0;tr<3;tr++){var p2=topUp(generate0(lk));if(realCost(p2)<realCost(p)){p=p2;S.econ=true;}}
+    ECON=false;
+  }
+  return p;
+}
 function cloneP(p){return p.map(function(d){var o={};for(var k in d)o[k]=d[k];return o;});}
 function lockedMap(){
   var N=S.days;
@@ -1891,7 +1902,8 @@ function renderPlan(){
   h+='<div class="budrow"><label for="budget2">Suma ta</label><input id="budget2" type="number" inputmode="decimal" step="any" min="1" value="'+S.budget+'" aria-label="Suma în lei"><span>lei</span><button type="button" class="btn" data-a="applybudget">Refă planul</button></div>';
   h+='<p class="hint">Totalul e calculat pe ambalaje întregi, așa cum le cumperi. Restul dintr-un ambalaj e refolosit în alte mese din plan. Neutilizat la final: ≈ '+money(waste)+' lei din produse care se strică.</p>';
   h+='<p class="hint">Linia marcată este limita de 90%. Ultimele 10% ('+money(B*0.1)+' lei) acoperă diferențele de preț din magazin.</p>';
-  if(cls==='bad')h+='<p class="hint">Bugetul e prea mic pentru aceste setări. Încearcă mai puține mese, mai puține zile sau mai puține restricții.</p>';
+  if(S.econ)h+='<p class="hint wn">Suma aleasă e mică pentru ținta ta. Am ales cele mai ieftine rețete (ouă, pui, cartofi, orez, fasole), ca să te apropii cât se poate de buget.'+(cls==='bad'?' Tot nu încape: mărește suma, scade ținta de calorii sau treci unele mese pe ouă, fasole și orez.':'')+'</p>';
+  if(cls==='bad'&&!S.econ)h+='<p class="hint">Bugetul e prea mic pentru aceste setări. Încearcă mai puține mese, mai puține zile sau mai puține restricții.</p>';
   var kt=0;plan.forEach(function(day){for(var k in day)if(day[k])kt+=nutr(RBY[day[k]],k).k;});
   var kd=kt/plan.length;
   if(S.kcal)h+='<p class="hint'+(cls==='bad'?' wn':'')+'">Țintă: '+S.kcal+' kcal pe zi pe persoană. Planul are ≈ '+Math.round(kd/10)*10+' kcal.'+(cls==='bad'?' Cu suma aleasă nu încape: mărește suma sau scade ținta.':'')+'</p>';
@@ -3004,6 +3016,7 @@ for(var k in U)PT_UI[k]=U[k];
 'Prânz ușor: ovăz cu fructe, iaurt, fără carne. Bun dacă te trezești târziu.':'Almoço leve: aveia com frutas, iogurte, sem carne. Bom se você acorda tarde.'};
 for(var k in U)PT_UI[k]=U[k];})();
 (function(){if(typeof PT_UI==='undefined')return;PT_UI['Gustare 2']='Lanche 2';})();
+(function(){if(typeof PT_UI==='undefined')return;PT_UI['Suma aleasă e mică pentru ținta ta. Am ales cele mai ieftine rețete (ouă, pui, cartofi, orez, fasole), ca să te apropii cât se poate de buget.']='O valor escolhido é baixo para a sua meta. Escolhemos as receitas mais baratas (ovos, frango, batatas, arroz, feijão) para chegar o mais perto possível do orçamento.';PT_UI['Suma aleasă e mică pentru ținta ta. Am ales cele mai ieftine rețete (ouă, pui, cartofi, orez, fasole), ca să te apropii cât se poate de buget. Tot nu încape: mărește suma, scade ținta de calorii sau treci unele mese pe ouă, fasole și orez.']='O valor escolhido é baixo para a sua meta. Escolhemos as receitas mais baratas (ovos, frango, batatas, arroz, feijão) para chegar o mais perto possível do orçamento. Ainda não cabe: aumente o valor, reduza a meta de calorias ou use ovos, feijão e arroz em algumas refeições.';})();
 
 (function(){
 if(typeof PT_DATA==='undefined')return;

@@ -1653,13 +1653,30 @@ function evalPlan(p){
       if(d>0&&p[d-1][k]===rid)pen+=4*PF()*RM();
     }
     if(day.l&&day.l===day.d)pen+=3*PF();
-    if(S.kcal){var dk=0;for(k in day){if(day[k])dk+=nutr(RBY[day[k]],k).k;}wk+=dk;pen+=Math.abs(dk-S.kcal)/S.kcal*2*PF();}
+    if(S.kcal){var dk=0;for(k in day){if(day[k])dk+=nutr(RBY[day[k]],k).k;}wk+=dk;pen+=Math.abs(dk-S.kcal)/S.kcal*3*PF();}
     pen+=healthPen(day);
     if(S.prot){var dpp=0;for(k in day){if(day[k])dpp+=nutr(RBY[day[k]],k).p;}if(dpp<S.prot)pen+=(S.prot-dpp)*0.12*PF();}
   }
   if(S.kcal&&p.length)pen+=Math.abs(wk/p.length-S.kcal)/S.kcal*10*PF();
   return cost*0.5+pen;
 }
+/* Dacă o zi iese sub țintă, adaugă gustări (a doua doar dacă mai lipsește) ca să se atingă ținta de calorii. */
+function topUp(p){
+  if(!S.kcal||!p)return p;
+  p.forEach(function(day,d){
+    ['s','t'].forEach(function(k){
+      var dk=0,x;for(x in day)if(day[x])dk+=nutr(RBY[day[x]],x).k;
+      var need=S.kcal-dk;if(need<S.kcal*0.04||day[k]||(k==='t'&&!day.s))return;
+      var pool=poolFor(k);if(!pool.length)return;
+      pool=pool.slice().sort(function(a,b){return Math.abs(nutr(a,k).k-need)-Math.abs(nutr(b,k).k-need);}).slice(0,4);
+      var used={};p.forEach(function(dd){for(var y in dd)used[dd[y]]=(used[dd[y]]||0)+1;});
+      pool.sort(function(a,b){return (used[a.id]||0)-(used[b.id]||0);});
+      day[k]=pool[0].id;
+    });
+  });
+  return p;
+}
+function generate(lk){return topUp(generate0(lk));}
 function cloneP(p){return p.map(function(d){var o={};for(var k in d)o[k]=d[k];return o;});}
 function lockedMap(){
   var N=S.days;
@@ -1669,7 +1686,7 @@ function lockedMap(){
   });
   return locks;
 }
-function generate(lk){
+function generate0(lk){
   if(S.rep!=='same'||!S.meals.l||S.days<2)return generateCore(lk,2500);
   var lp=poolFor('l',null,S.fast),cands=[],i,j,t;
   for(i=0;i<lp.length;i++){j=rnd(i+1);if(j!==i)cands[i]=cands[j];cands[j]=lp[i];}

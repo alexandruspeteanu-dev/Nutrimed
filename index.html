@@ -1448,7 +1448,7 @@ document.addEventListener('click',function(e){
     if(!em||pw.length<6){ACCT.msg='Scrie emailul și o parolă de cel puțin 6 caractere.';acctRender();return;}
     if(up&&!el('ac-ok').checked){ACCT.msg='Bifează acordul ca să creezi contul.';acctRender();return;}
     ACCT.msg='Se verifică…';acctRender();
-    var pr=up?ACCT.sb.auth.signUp({email:em,password:pw}):ACCT.sb.auth.signInWithPassword({email:em,password:pw});
+    var pr=up?ACCT.sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname}}):ACCT.sb.auth.signInWithPassword({email:em,password:pw});
     pr.then(function(r){
       if(r.error){ACCT.msg=acctErr(r.error.message);}
       else if(up&&!r.data.session){ACCT.msg='Ți-am trimis un email de confirmare. După ce apeși linkul din el, revino și intră.';ACCT.tab='in';}

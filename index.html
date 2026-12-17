@@ -1665,7 +1665,7 @@ function evalPlan(p){
       if(d>0&&p[d-1][k]===rid)pen+=4*PF()*RM();
     }
     if(day.l&&day.l===day.d)pen+=3*PF();
-    if(S.kcal){var dk=0;for(k in day){if(day[k])dk+=nutr(RBY[day[k]],k).k;}wk+=dk;pen+=Math.abs(dk-S.kcal)/S.kcal*3*PF();}
+    if(S.kcal){var dk=0;for(k in day){if(day[k])dk+=nutr(RBY[day[k]],k).k;}wk+=dk;pen+=Math.abs(dk-S.kcal)/S.kcal*6*PF();}
     pen+=healthPen(day);
     if(S.prot){var dpp=0;for(k in day){if(day[k])dpp+=nutr(RBY[day[k]],k).p;}if(dpp<S.prot)pen+=(S.prot-dpp)*0.12*PF();}
   }
@@ -1689,10 +1689,10 @@ function topUp(p){
   return p;
 }
 function generate(lk){
-  ECON=false;var p=topUp(generate0(lk));S.econ=false;
+  ECON=false;var p=generate0(lk);S.econ=false;
   if(S.budget>0&&realCost(p)>S.budget*0.9){
     ECON=true;
-    for(var tr=0;tr<3;tr++){var p2=topUp(generate0(lk));if(realCost(p2)<realCost(p)){p=p2;S.econ=true;}}
+    for(var tr=0;tr<3;tr++){var p2=generate0(lk);if(realCost(p2)<realCost(p)){p=p2;S.econ=true;}}
     ECON=false;
   }
   return p;
@@ -1938,7 +1938,7 @@ function renderPlan(){
     ks.forEach(function(m){if(day[m.k]){var rr=RBY[day[m.k]],nn=nutr(rr,m.k);dc+=pcost(rr,m.k)*PF();dn.k+=nn.k;dn.p+=nn.p;dn.c+=nn.c;dn.na+=nn.na;dn.sf+=nn.sf;dn.fi+=nn.fi;dn.su+=nn.su;dn.f+=Math.max(0,(nn.k-4*nn.p-4*nn.c)/9);}});
     var di=dayInfo(d),fa=isFast(d),pok=!S.prot||dn.p>=S.prot*0.97;
     h+='<section class="day"><h3><span>'+di.name.charAt(0).toUpperCase()+di.name.slice(1)+(di.date?' <span class="dd">'+di.date+'</span>':'')+(fa?' <span class="own">post</span>':'')+'</span><small>≈ '+money(dc)+' lei</small></h3><p class="hint daym"><span class="dp '+(pok?'ok':'lo2')+'">'+Math.round(dn.p)+' g proteine'+(S.prot?(pok?' ✓':' · sub pragul de '+S.prot+' g'):'')+'</span> · '+Math.round(dn.k/10)*10+' kcal · '+Math.round(dn.c)+' g carbohidrați · pe persoană</p>';
-    if(S.kcal&&dn.k<S.kcal*0.88)h+='<p class="hint daym">Îți mai lipsesc ≈ '+Math.round((S.kcal-dn.k)/10)*10+' kcal față de țintă. Poți adăuga o gustare (un pumn de semințe sau nuci ≈ 150–350 kcal) sau recuperezi în zilele următoare.</p>';
+    if(S.kcal&&dn.k<S.kcal*0.88)h+='<p class="hint daym">Îți mai lipsesc ≈ '+Math.round((S.kcal-dn.k)/10)*10+' kcal față de țintă. Poți adăuga o gustare (un pumn de semințe sau nuci ≈ 150–350 kcal) sau recuperezi în zilele următoare. <button type="button" class="lnk" data-a="addsnack" data-d="'+d+'">Adaugă o gustare</button></p>';
     h+=healthDayHtml(dn,day);
     ks.forEach(function(m){
       var id=day[m.k];
@@ -2115,6 +2115,7 @@ document.addEventListener('click',function(e){
     S[f]=Math.min(max,Math.max(1,S[f]+parseInt(t.dataset.d,10)));if(f==='persons')S.pf=0;
     save();syncSettings();refresh();
   }
+  else if(a==='addsnack'){var dd=parseInt(t.dataset.d,10),day=plan[dd];if(day){var kk=!day.s?'s':!day.t?'t':null;if(kk){var dk=0,x;for(x in day)if(day[x])dk+=nutr(RBY[day[x]],x).k;var need=S.kcal-dk,pl=poolFor(kk).slice().sort(function(a,b){return Math.abs(nutr(a,kk).k-need)-Math.abs(nutr(b,kk).k-need);}).slice(0,4);if(pl.length){day[kk]=pl[rnd(pl.length)].id;save();refresh();toast('Gustare adăugată');}}else toast('Ai deja două gustări în ziua asta.');}}
   else if(a==='meal'){S.meals[t.dataset.k]=!S.meals[t.dataset.k];save();syncSettings();refresh();}
   else if(a==='restr'){S.restr[t.dataset.r]=!S.restr[t.dataset.r];save();syncSettings();refresh();}
   else if(a==='pantry'){S.pantry[t.dataset.p]=!S.pantry[t.dataset.p];save();syncSettings();refresh();}

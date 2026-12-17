@@ -90,5 +90,5 @@ document.addEventListener('click',function(e){
   };
 })();
 
-/* Carne la prânz și cină, prânz ușor */
-(function(){var o=WB.meals;WB.meals=function(){return o()+'<h2 class="wz-h2">Prânz și cină</h2>'+opt('mf2','data-x="mf" data-c="meat"',S.meat!==false,'Cu carne sau pește','Prânzul și cina au mereu o sursă de proteine animale. Nu se aplică dacă ești vegetarian.')+opt('mf2','data-x="mf" data-c="light"',!!S.lightL,'Prânz ușor','Mă trezesc târziu: la prânz mănânc ceva ușor (ovăz cu fructe, iaurt), fără carne.');};})();
+/* Carne la prânz și cină */
+(function(){var o=WB.meals;WB.meals=function(){return o()+'<h2 class="wz-h2">Prânz și cină</h2>'+opt('mf2','data-x="mf" data-c="meat"',S.meat!==false,'Cu carne sau pește','Planul pune la prânz și cină rețete cu carne sau pește. Poți schimba oricând o masă cu orice rețetă dorești, de exemplu ovăz cu iaurt, mere și nuci.');};})();

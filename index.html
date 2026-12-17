@@ -371,6 +371,7 @@ body{overflow-x:clip}
 .rb[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 ul.ing.cond li span:first-child{color:inherit}
 .drow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+.lockbox{border:1px solid var(--line,#e6dde0);border-radius:14px;padding:18px;margin:14px 0;text-align:center}.lockbox h3{margin:0 0 8px}.lockbox p{margin:0 0 14px}
 </style></head><body>
 
 <div class="wrap">
@@ -1356,18 +1357,21 @@ function foodToggle(key,label){
 }
 
 /* Conturi (Supabase). Se activează când config.js conține adresa și cheia publică. */
-var ACCT={user:null,sb:null,timer:0,pulling:false,tab:'in',msg:'',cloud:null,ts:''};
+var ACCT={ready:false,user:null,sb:null,timer:0,pulling:false,tab:'in',msg:'',cloud:null,ts:''};
 function acctCfg(){var c=window.NUTRIMED_CONFIG||{};return c.supabaseUrl&&c.supabaseKey?c:null;}
 function acctInit(){
-  var c=acctCfg();if(!c){acctBtn();return;}
+  var c=acctCfg();if(!c){ACCT.ready=true;acctBtn();return;}
   var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
   s.onload=function(){
-    try{ACCT.sb=window.supabase.createClient(c.supabaseUrl,c.supabaseKey);}catch(e){return;}
-    ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;acctBtn();if(ACCT.user)acctSync();});
-    ACCT.sb.auth.onAuthStateChange(function(ev,ses){var u=ses?ses.user:null;var was=ACCT.user&&ACCT.user.id;ACCT.user=u;acctBtn();if(u&&u.id!==was)acctSync();});
+    try{ACCT.sb=window.supabase.createClient(c.supabaseUrl,c.supabaseKey);}catch(e){ACCT.ready=true;acctGate();return;}
+    ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;ACCT.ready=true;acctBtn();acctGate();if(ACCT.user)acctSync();});
+    ACCT.sb.auth.onAuthStateChange(function(ev,ses){var u=ses?ses.user:null;var was=ACCT.user&&ACCT.user.id;ACCT.user=u;ACCT.ready=true;acctBtn();acctGate();if(u&&u.id!==was)acctSync();});
   };
+  s.onerror=function(){ACCT.ready=true;acctGate();};
   document.head.appendChild(s);acctBtn();
 }
+/* Limite: fără cont 3 zile și fără listă de cumpărături; cu cont 7 zile și lista. */
+function acctGate(){try{if(plan&&plan.length!==DN()){TT=targets();plan=generate(lockedMap());sig=curSig();save();}refresh();}catch(e){}}
 function acctBtn(){
   var b=document.querySelector('[data-x="acct"]');if(!b)return;
   b.textContent=ACCT.user?'Cont ✓':'Cont';b.setAttribute('aria-label',ACCT.user?'Contul tău, conectat':'Cont');
@@ -1459,6 +1463,7 @@ document.addEventListener('click',function(e){
   else if(a==='acctlocal'){ACCT.cloud=null;acctSave();acctClose();}
   else if(a==='acctdel'&&ACCT.sb){ACCT.sb.from('profiles').delete().eq('id',ACCT.user.id).then(function(){ACCT.msg='Datele din cont au fost șterse.';acctRender();});}
 });
+if(window.__MPB_TEST)window.__MPB_ACCT={ACCT:ACCT,gate:acctGate,locked:shopLocked,DN:DN};
 
 /* Ambalaje: [mărime în g/ml/buc, zile cât se păstrează după cumpărare, se poate congela]. Cumperi doar ambalaje întregi. */
 var PK={
@@ -1476,6 +1481,9 @@ var EQUIP=[['aragaz','Aragaz'],['cuptor','Cuptor'],['micro','Cuptor cu microunde
 var DEF={budget:250,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true},w:{b:20,l:35,s:10,t:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
   onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,meat:true,lightL:false,store:'lidl',health:{},cuis:{},like:{},dis:{},fav:{}};
 var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,t:0.1,d:0.3};
+function capDays(){if(typeof acctCfg!=='function'||!acctCfg())return 14;if(typeof ACCT==='undefined'||!ACCT.ready||ACCT.user)return 7;return 3;}
+function DN(){return Math.min(S.days,capDays());}
+function shopLocked(){return typeof acctCfg==='function'&&!!acctCfg()&&ACCT.ready&&!ACCT.user;}
 function PF(){return S.pf>0?S.pf:S.persons;}
 function RM(){return (S.rep==='var'?1.4:S.rep==='same'?0.25:0.5)*(typeof ECON!=='undefined'&&ECON?0.4:1);}
 function el(id){return document.getElementById(id);}
@@ -1483,7 +1491,7 @@ function money(x){return x.toFixed(2).replace('.',',');}
 function trim(n){return String(+n.toFixed(2)).replace('.',',');}
 function rnd(n){return Math.floor(Math.random()*n);}
 function clampInt(v,a,b,d){v=parseInt(v,10);return isFinite(v)?Math.min(b,Math.max(a,v)):d;}
-function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,S.days,S.kcal,S.prot,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health,S.cuis,S.dis,S.meat,S.lightL]);}
+function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,DN(),S.kcal,S.prot,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health,S.cuis,S.dis,S.meat,S.lightL]);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({S:S,plan:plan,locks:locks,sig:sig,checked:checked}));}catch(e){}if(typeof acctPush==='function')acctPush();}
 function validPlan(p){
   if(!Array.isArray(p)||!p.length||p.length>14)return false;
@@ -1602,7 +1610,7 @@ function poolFor(k,d,ff){var f=ff||(d!=null&&isFast(d));var nm=needMeat(k,f);var
 function selMeals(){return MEALS.filter(function(m){return S.meals[m.k];});}
 function targets(){
   var sel=selMeals(),sw=sel.reduce(function(a,m){return a+S.w[m.k];},0)||1,usable=S.budget*0.9,t={};
-  sel.forEach(function(m){t[m.k]=usable*(S.w[m.k]/sw)/(S.days*PF());});
+  sel.forEach(function(m){t[m.k]=usable*(S.w[m.k]/sw)/(DN()*PF());});
   return t;
 }
 /* Cât din fiecare ingredient trebuie în tot planul și în ce zile se folosește. */
@@ -1690,7 +1698,7 @@ function generate(lk){
 }
 function cloneP(p){return p.map(function(d){var o={};for(var k in d)o[k]=d[k];return o;});}
 function lockedMap(){
-  var N=S.days;
+  var N=DN();
   Object.keys(locks).forEach(function(key){
     var a=key.split('-'),d=parseInt(a[0],10),rec=RBY[locks[key]];
     if(!(d<N&&S.meals[a[1]]&&rec&&allowed(rec)))delete locks[key];
@@ -1698,21 +1706,21 @@ function lockedMap(){
   return locks;
 }
 function generate0(lk){
-  if(S.rep!=='same'||!S.meals.l||S.days<2)return generateCore(lk,2500);
+  if(S.rep!=='same'||!S.meals.l||DN()<2)return generateCore(lk,2500);
   var lp=poolFor('l',null,S.fast),cands=[],i,j,t;
   for(i=0;i<lp.length;i++){j=rnd(i+1);if(j!==i)cands[i]=cands[j];cands[j]=lp[i];}
   cands=cands.slice(0,6);if(!cands.length)return generateCore(lk,2500);
   var bestP=null,bestS=1e12;
   cands.forEach(function(c){
     var l2={},d;for(var key in lk)l2[key]=lk[key];
-    for(d=0;d<S.days;d++)if(!l2[d+'-l'])l2[d+'-l']=c.id;
+    for(d=0;d<DN();d++)if(!l2[d+'-l'])l2[d+'-l']=c.id;
     var p=generateCore(l2,900),sc=evalPlan(p);
     if(sc<bestS){bestS=sc;bestP=p;}
   });
   return bestP;
 }
 function generateCore(lk,its){
-  var sel=selMeals(),N=S.days,pools={},fp={},slots=[],d,r;
+  var sel=selMeals(),N=DN(),pools={},fp={},slots=[],d,r;
   TT=targets();
   sel.forEach(function(m){pools[m.k]=poolFor(m.k);fp[m.k]=S.fast?poolFor(m.k,null,true):pools[m.k];});
   function PD(k,dd){return isFast(dd)?fp[k]:pools[k];}
@@ -1801,7 +1809,7 @@ function renderAlloc(){
   if(!sel.length){a.innerHTML='<div class="full mut">Alege cel puțin o masă.</div>';return;}
   var T=targets(),h='<div class="h">Masă</div><div class="h r">Alocat</div><div class="h r">Pe porție</div>';
   sel.forEach(function(m){
-    h+='<div>'+m.n+'</div><div class="r">'+money(T[m.k]*S.days*PF())+' lei</div><div class="r">'+money(T[m.k])+' lei</div>';
+    h+='<div>'+m.n+'</div><div class="r">'+money(T[m.k]*DN()*PF())+' lei</div><div class="r">'+money(T[m.k])+' lei</div>';
   });
   h+='<div class="mut">Rezervă 10%</div><div class="r mut">'+money(S.budget*0.1)+' lei</div><div></div>';
   a.innerHTML=h;
@@ -1809,8 +1817,8 @@ function renderAlloc(){
 function syncSettings(){
   var b=el('budget');if(document.activeElement!==b)b.value=S.budget;
   el('v-persons').textContent=S.persons;
-  el('v-days').textContent=S.days;
-  el('bhint').textContent='pentru '+S.days+(S.days===1?' zi':' zile')+', '+S.persons+(S.persons===1?' persoană':' persoane')+' · ≈ '+money(S.budget/S.days)+' lei pe zi';
+  el('v-days').textContent=DN();
+  el('bhint').textContent='pentru '+DN()+(DN()===1?' zi':' zile')+', '+S.persons+(S.persons===1?' persoană':' persoane')+' · ≈ '+money(S.budget/DN())+' lei pe zi';
   Array.prototype.forEach.call(document.querySelectorAll('[data-a="meal"]'),function(x){x.setAttribute('aria-pressed',String(!!S.meals[x.dataset.k]));});
   Array.prototype.forEach.call(document.querySelectorAll('[data-a="restr"]'),function(x){x.setAttribute('aria-pressed',String(!!S.restr[x.dataset.r]));});
   Array.prototype.forEach.call(document.querySelectorAll('[data-a="pantry"]'),function(x){x.setAttribute('aria-pressed',String(!!S.pantry[x.dataset.p]));});
@@ -1908,6 +1916,7 @@ function renderPlan(){
   var kd=kt/plan.length;
   if(S.kcal)h+='<p class="hint'+(cls==='bad'?' wn':'')+'">Țintă: '+S.kcal+' kcal pe zi pe persoană. Planul are ≈ '+Math.round(kd/10)*10+' kcal.'+(cls==='bad'?' Cu suma aleasă nu încape: mărește suma sau scade ținta.':'')+'</p>';
   else if(kd<1500)h+='<p class="hint wn">Planul are ≈ '+Math.round(kd/10)*10+' kcal pe zi pe persoană, sub nevoile obișnuite ale unui adult. Alege o țintă de calorii din Setări sau mărește bugetul.</p>';
+  if(shopLocked())h+='<p class="hint wn">Fără cont poți planifica până la 3 zile și nu vezi lista de cumpărături. <button type="button" class="lnk" data-x="acct">Creează cont gratuit</button> pentru 7 zile și lista completă.</p>';
   h+='</div>';
   if(sig!==curSig()){
     h+='<div class="note">Ai schimbat setările după ultimul plan.<button type="button" class="btn" data-a="gen">Regenerează planul</button></div>';
@@ -1965,6 +1974,7 @@ function ideasFor(id){
 }
 function renderShop(){
   var box=el('v-cump');
+  if(shopLocked()){box.innerHTML='<div class="lockbox"><h3>Lista de cumpărături e pentru conturi</h3><p>Creează un cont gratuit și primești lista completă de cumpărături, cu prețuri pe ambalaje întregi, plus planuri de până la 7 zile.</p><button type="button" class="btn" data-x="acct">Creează cont gratuit</button></div>';return;}
   if(!plan){box.innerHTML='<p class="empty">Lista apare după ce generezi un plan.</p>';return;}
   var items=shopping(plan),total=items.reduce(function(a,i){return a+i.cost;},0);
   var sh=function(t){return total>0?Math.round(items.reduce(function(a,i){return a+(i.src===t?i.cost:0);},0)/total*100):0;};var pc1=sh('c')+sh('l'),pc2=sh('o')+sh('a'),pc3=Math.max(0,100-pc1-pc2);
@@ -3017,6 +3027,7 @@ for(var k in U)PT_UI[k]=U[k];
 for(var k in U)PT_UI[k]=U[k];})();
 (function(){if(typeof PT_UI==='undefined')return;PT_UI['Gustare 2']='Lanche 2';})();
 (function(){if(typeof PT_UI==='undefined')return;PT_UI['Suma aleasă e mică pentru ținta ta. Am ales cele mai ieftine rețete (ouă, pui, cartofi, orez, fasole), ca să te apropii cât se poate de buget.']='O valor escolhido é baixo para a sua meta. Escolhemos as receitas mais baratas (ovos, frango, batatas, arroz, feijão) para chegar o mais perto possível do orçamento.';PT_UI['Suma aleasă e mică pentru ținta ta. Am ales cele mai ieftine rețete (ouă, pui, cartofi, orez, fasole), ca să te apropii cât se poate de buget. Tot nu încape: mărește suma, scade ținta de calorii sau treci unele mese pe ouă, fasole și orez.']='O valor escolhido é baixo para a sua meta. Escolhemos as receitas mais baratas (ovos, frango, batatas, arroz, feijão) para chegar o mais perto possível do orçamento. Ainda não cabe: aumente o valor, reduza a meta de calorias ou use ovos, feijão e arroz em algumas refeições.';})();
+(function(){if(typeof PT_UI==='undefined')return;var U={'Lista de cumpărături e pentru conturi':'A lista de compras é para contas','Creează un cont gratuit și primești lista completă de cumpărături, cu prețuri pe ambalaje întregi, plus planuri de până la 7 zile.':'Crie uma conta gratuita e receba a lista de compras completa, com preços por embalagem inteira, além de planos de até 7 dias.','Creează cont gratuit':'Criar conta gratuita','Fără cont se planifică primele 3 zile alese. Cu un cont gratuit poți planifica 7 zile.':'Sem conta, planejamos os 3 primeiros dias escolhidos. Com uma conta gratuita você planeja 7 dias.'};for(var k in U)PT_UI[k]=U[k];})();
 
 (function(){
 if(typeof PT_DATA==='undefined')return;
@@ -4592,8 +4603,8 @@ taste:function(){
   return '<h1 class="wz-h">Cum vrei să se simtă săptămâna?</h1><p class="wz-p">Glisează la dreapta ce ai mânca, la stânga ce n-ai mânca.</p><div class="tstack"><div class="tcard" id="tc" style="--c1:'+t[2]+';--c2:'+t[3]+'"><svg viewBox="0 0 200 200" aria-hidden="true" style="color:'+t[2]+'">'+TGLYPH[t[0]]+'</svg><span class="tl">'+t[1]+'</span><span class="tmark yes" id="tc-y">Îmi place</span><span class="tmark no" id="tc-n">Nu</span></div></div><div class="tbtn"><button type="button" data-w="tno" aria-label="Nu">✕</button><button type="button" data-w="tundo" aria-label="Înapoi la cardul de dinainte">↶</button><button type="button" data-w="tyes" aria-label="Îmi place">♥</button></div><p class="hint" style="text-align:center">'+(tIdx+1)+' din '+TASTES.length+'</p>';},
 equip:function(){return '<h1 class="wz-h">Ce ai în bucătărie?</h1><p class="wz-p">Atinge ce ai. Rețetele se potrivesc cu asta.</p><div class="eqg">'+EQUIP.map(function(x){var on=!!S.equip[x[0]];return '<button type="button" class="eq" data-w="eq" data-e="'+x[0]+'" aria-pressed="'+(on?'true':'false')+'"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+EQG[x[0]]+'</svg><span>'+x[1]+'</span></button>';}).join('')+'</div><p class="hint">Acum țin cont de cuptor, microunde și blender. Rețetele pentru friteuză, oală lentă, oală sub presiune și grătar le adaug în curând.</p>';},
 who:function(){var pf=S.adults+kidF();return '<h1 class="wz-h">Cine mănâncă?</h1><div class="wz-card"><div class="wz-cnt">'+stepper2('ad','a',S.adults,1,6,S.adults===1?'adult':'adulți')+'</div><p class="hint">Țintele tale nutriționale rămân ale tale, indiferent cine mai e la masă.</p></div>'+opt('kids','',kidsOpen||(S.kids[0]+S.kids[1]+S.kids[2])>0,'Am și copii')+(kidsOpen||(S.kids[0]+S.kids[1]+S.kids[2])>0?'<div class="wz-card"><div class="wz-row"><span>Copii 2–5</span>'+stepper2('kid','0',S.kids[0],0,6,'')+'</div><div class="wz-row"><span>Copii 6–12</span>'+stepper2('kid','1',S.kids[1],0,6,'')+'</div><div class="wz-row"><span>Adolescenți 13–17</span>'+stepper2('kid','2',S.kids[2],0,6,'')+'</div></div>':'')+'<p class="hint">Cantitățile se calculează pentru '+trim(pf)+' porții de adult pe masă.</p>';},
-days:function(){var n=S.dayset.reduce(function(a,b){return a+b;},0),nm=wMeals().length;var nmz=['luni','marți','miercuri','joi','vineri','sâmbătă','duminică'];return '<h1 class="wz-h">Ce zile planificăm?</h1><p class="wz-p">Sari peste zilele în care mănânci în oraș sau improvizezi.</p><div class="wz-days">'+nmz.map(function(d,i){return '<button type="button" class="wz-opt sm" data-w="day" data-i="'+i+'" aria-pressed="'+(S.dayset[i]?'true':'false')+'"><span><b>'+d+'</b></span><span class="ck" aria-hidden="true"></span></button>';}).join('')+'</div><div class="wz-card"><b>'+n+(n===1?' zi':' zile')+' · '+(n*nm)+' mese</b></div>';},
-budget:function(){var pf=S.adults+kidF(),n=S.days;return '<h1 class="wz-h">Bugetul pentru cumpărături</h1><p class="wz-p">Pentru toți cei de la masă, pe cele '+n+(n===1?' zi':' zile')+' alese.</p><label class="big"><input id="wz-budget" type="number" inputmode="decimal" min="1" step="any" value="'+S.budget+'" aria-label="Buget în lei"><span>lei</span></label><input id="wz-bsl" class="wz-sl" type="range" min="50" max="2500" step="10" value="'+Math.min(2500,Math.max(50,S.budget))+'" aria-label="Buget, glisor"><p class="hint" id="wz-bh"></p><div class="chips">'+[['Strâns',18],['Obișnuit',30],['Generos',45]].map(function(x){var v=Math.round(x[1]*pf*n/10)*10;return chipw('bpre','data-v="'+v+'"',S.budget===v,x[0]+' · '+v+' lei');}).join('')+'</div><p class="hint">Sumele de mai sus sunt orientative, pe baza prețurilor din Lidl.</p>';},
+days:function(){var n=S.dayset.reduce(function(a,b){return a+b;},0),nm=wMeals().length;var nmz=['luni','marți','miercuri','joi','vineri','sâmbătă','duminică'];return '<h1 class="wz-h">Ce zile planificăm?</h1>'+(shopLocked()?'<p class="hint wn">Fără cont se planifică primele 3 zile alese. Cu un cont gratuit poți planifica 7 zile.</p>':'')+'<p class="wz-p">Sari peste zilele în care mănânci în oraș sau improvizezi.</p><div class="wz-days">'+nmz.map(function(d,i){return '<button type="button" class="wz-opt sm" data-w="day" data-i="'+i+'" aria-pressed="'+(S.dayset[i]?'true':'false')+'"><span><b>'+d+'</b></span><span class="ck" aria-hidden="true"></span></button>';}).join('')+'</div><div class="wz-card"><b>'+n+(n===1?' zi':' zile')+' · '+(n*nm)+' mese</b></div>';},
+budget:function(){var pf=S.adults+kidF(),n=DN();return '<h1 class="wz-h">Bugetul pentru cumpărături</h1><p class="wz-p">Pentru toți cei de la masă, pe cele '+n+(n===1?' zi':' zile')+' alese.</p><label class="big"><input id="wz-budget" type="number" inputmode="decimal" min="1" step="any" value="'+S.budget+'" aria-label="Buget în lei"><span>lei</span></label><input id="wz-bsl" class="wz-sl" type="range" min="50" max="2500" step="10" value="'+Math.min(2500,Math.max(50,S.budget))+'" aria-label="Buget, glisor"><p class="hint" id="wz-bh"></p><div class="chips">'+[['Strâns',18],['Obișnuit',30],['Generos',45]].map(function(x){var v=Math.round(x[1]*pf*n/10)*10;return chipw('bpre','data-v="'+v+'"',S.budget===v,x[0]+' · '+v+' lei');}).join('')+'</div><p class="hint">Sumele de mai sus sunt orientative, pe baza prețurilor din Lidl.</p>';},
 rep:function(){function strip(c){return '<span class="strip">'+c.map(function(x){return '<i style="background:'+x+'"></i>';}).join('')+'</span>';}var A='#B4275A',B='#F2B632',C='#2F7D4F',D='#2A5C9E',E='#8A3A6E',F='#E8703A',G='#1F7A8C';return '<h1 class="wz-h">Câtă repetiție accepți?</h1><p class="wz-p">Gătit o dată și mâncat de mai multe ori, săptămâna rămâne rapidă și ieftină. Unora le place, altora nu.</p>'+
  opt('rep','data-v="var"',S.rep==='var','Ceva nou aproape în fiecare zi','Cât mai puține repetări. Cel mai mult gătit.')+strip([A,B,C,D,E,F,G])+
  opt('rep','data-v="mix"',S.rep==='mix','Câte puțin din amândouă','Unele mese se repetă de două-trei ori.')+strip([A,A,B,B,C,D,D])+
@@ -4613,7 +4624,7 @@ function wzRender(keep){
   if(st==='budget')budHint();
   if(fin)runFinal();
 }
-function budHint(){var pf=S.adults+kidF(),h=el('wz-bh');if(!h)return;var pd=S.budget/(S.days*Math.max(1,pf)),lab=pd<20?'Strâns':pd<38?'Obișnuit':'Generos';h.textContent='≈ '+money(S.budget/Math.max(1,S.adults))+' lei pe adult · ≈ '+money(pd)+' lei pe porție pe zi · '+lab;}
+function budHint(){var pf=S.adults+kidF(),h=el('wz-bh');if(!h)return;var pd=S.budget/(DN()*Math.max(1,pf)),lab=pd<20?'Strâns':pd<38?'Obișnuit':'Generos';h.textContent='≈ '+money(S.budget/Math.max(1,S.adults))+' lei pe adult · ≈ '+money(pd)+' lei pe porție pe zi · '+lab;}
 function openWiz(i){wi=i||0;tIdx=0;wiz().hidden=false;wizBody(true);wzRender();}
 function wizBody(on){try{document.body.style.overflow=on?'hidden':'';}catch(e){}}
 function wizInit(){

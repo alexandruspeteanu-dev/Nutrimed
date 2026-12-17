@@ -1,16 +1,19 @@
 /* Conturi (Supabase). Se activează când config.js conține adresa și cheia publică. */
-var ACCT={user:null,sb:null,timer:0,pulling:false,tab:'in',msg:'',cloud:null,ts:''};
+var ACCT={ready:false,user:null,sb:null,timer:0,pulling:false,tab:'in',msg:'',cloud:null,ts:''};
 function acctCfg(){var c=window.NUTRIMED_CONFIG||{};return c.supabaseUrl&&c.supabaseKey?c:null;}
 function acctInit(){
-  var c=acctCfg();if(!c){acctBtn();return;}
+  var c=acctCfg();if(!c){ACCT.ready=true;acctBtn();return;}
   var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
   s.onload=function(){
-    try{ACCT.sb=window.supabase.createClient(c.supabaseUrl,c.supabaseKey);}catch(e){return;}
-    ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;acctBtn();if(ACCT.user)acctSync();});
-    ACCT.sb.auth.onAuthStateChange(function(ev,ses){var u=ses?ses.user:null;var was=ACCT.user&&ACCT.user.id;ACCT.user=u;acctBtn();if(u&&u.id!==was)acctSync();});
+    try{ACCT.sb=window.supabase.createClient(c.supabaseUrl,c.supabaseKey);}catch(e){ACCT.ready=true;acctGate();return;}
+    ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;ACCT.ready=true;acctBtn();acctGate();if(ACCT.user)acctSync();});
+    ACCT.sb.auth.onAuthStateChange(function(ev,ses){var u=ses?ses.user:null;var was=ACCT.user&&ACCT.user.id;ACCT.user=u;ACCT.ready=true;acctBtn();acctGate();if(u&&u.id!==was)acctSync();});
   };
+  s.onerror=function(){ACCT.ready=true;acctGate();};
   document.head.appendChild(s);acctBtn();
 }
+/* Limite: fără cont 3 zile și fără listă de cumpărături; cu cont 7 zile și lista. */
+function acctGate(){try{if(plan&&plan.length!==DN()){TT=targets();plan=generate(lockedMap());sig=curSig();save();}refresh();}catch(e){}}
 function acctBtn(){
   var b=document.querySelector('[data-x="acct"]');if(!b)return;
   b.textContent=ACCT.user?'Cont ✓':'Cont';b.setAttribute('aria-label',ACCT.user?'Contul tău, conectat':'Cont');
@@ -102,3 +105,4 @@ document.addEventListener('click',function(e){
   else if(a==='acctlocal'){ACCT.cloud=null;acctSave();acctClose();}
   else if(a==='acctdel'&&ACCT.sb){ACCT.sb.from('profiles').delete().eq('id',ACCT.user.id).then(function(){ACCT.msg='Datele din cont au fost șterse.';acctRender();});}
 });
+if(window.__MPB_TEST)window.__MPB_ACCT={ACCT:ACCT,gate:acctGate,locked:shopLocked,DN:DN};

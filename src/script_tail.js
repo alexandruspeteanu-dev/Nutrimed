@@ -14,6 +14,9 @@ var EQUIP=[['aragaz','Aragaz'],['cuptor','Cuptor'],['micro','Cuptor cu microunde
 var DEF={budget:250,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true},w:{b:20,l:35,s:10,t:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
   onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,meat:true,lightL:false,store:'lidl',health:{},cuis:{},like:{},dis:{},fav:{}};
 var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,t:0.1,d:0.3};
+function capDays(){if(typeof acctCfg!=='function'||!acctCfg())return 14;if(typeof ACCT==='undefined'||!ACCT.ready||ACCT.user)return 7;return 3;}
+function DN(){return Math.min(S.days,capDays());}
+function shopLocked(){return typeof acctCfg==='function'&&!!acctCfg()&&ACCT.ready&&!ACCT.user;}
 function PF(){return S.pf>0?S.pf:S.persons;}
 function RM(){return (S.rep==='var'?1.4:S.rep==='same'?0.25:0.5)*(typeof ECON!=='undefined'&&ECON?0.4:1);}
 function el(id){return document.getElementById(id);}
@@ -21,7 +24,7 @@ function money(x){return x.toFixed(2).replace('.',',');}
 function trim(n){return String(+n.toFixed(2)).replace('.',',');}
 function rnd(n){return Math.floor(Math.random()*n);}
 function clampInt(v,a,b,d){v=parseInt(v,10);return isFinite(v)?Math.min(b,Math.max(a,v)):d;}
-function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,S.days,S.kcal,S.prot,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health,S.cuis,S.dis,S.meat,S.lightL]);}
+function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,DN(),S.kcal,S.prot,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health,S.cuis,S.dis,S.meat,S.lightL]);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({S:S,plan:plan,locks:locks,sig:sig,checked:checked}));}catch(e){}if(typeof acctPush==='function')acctPush();}
 function validPlan(p){
   if(!Array.isArray(p)||!p.length||p.length>14)return false;
@@ -140,7 +143,7 @@ function poolFor(k,d,ff){var f=ff||(d!=null&&isFast(d));var nm=needMeat(k,f);var
 function selMeals(){return MEALS.filter(function(m){return S.meals[m.k];});}
 function targets(){
   var sel=selMeals(),sw=sel.reduce(function(a,m){return a+S.w[m.k];},0)||1,usable=S.budget*0.9,t={};
-  sel.forEach(function(m){t[m.k]=usable*(S.w[m.k]/sw)/(S.days*PF());});
+  sel.forEach(function(m){t[m.k]=usable*(S.w[m.k]/sw)/(DN()*PF());});
   return t;
 }
 /* Cât din fiecare ingredient trebuie în tot planul și în ce zile se folosește. */
@@ -228,7 +231,7 @@ function generate(lk){
 }
 function cloneP(p){return p.map(function(d){var o={};for(var k in d)o[k]=d[k];return o;});}
 function lockedMap(){
-  var N=S.days;
+  var N=DN();
   Object.keys(locks).forEach(function(key){
     var a=key.split('-'),d=parseInt(a[0],10),rec=RBY[locks[key]];
     if(!(d<N&&S.meals[a[1]]&&rec&&allowed(rec)))delete locks[key];
@@ -236,21 +239,21 @@ function lockedMap(){
   return locks;
 }
 function generate0(lk){
-  if(S.rep!=='same'||!S.meals.l||S.days<2)return generateCore(lk,2500);
+  if(S.rep!=='same'||!S.meals.l||DN()<2)return generateCore(lk,2500);
   var lp=poolFor('l',null,S.fast),cands=[],i,j,t;
   for(i=0;i<lp.length;i++){j=rnd(i+1);if(j!==i)cands[i]=cands[j];cands[j]=lp[i];}
   cands=cands.slice(0,6);if(!cands.length)return generateCore(lk,2500);
   var bestP=null,bestS=1e12;
   cands.forEach(function(c){
     var l2={},d;for(var key in lk)l2[key]=lk[key];
-    for(d=0;d<S.days;d++)if(!l2[d+'-l'])l2[d+'-l']=c.id;
+    for(d=0;d<DN();d++)if(!l2[d+'-l'])l2[d+'-l']=c.id;
     var p=generateCore(l2,900),sc=evalPlan(p);
     if(sc<bestS){bestS=sc;bestP=p;}
   });
   return bestP;
 }
 function generateCore(lk,its){
-  var sel=selMeals(),N=S.days,pools={},fp={},slots=[],d,r;
+  var sel=selMeals(),N=DN(),pools={},fp={},slots=[],d,r;
   TT=targets();
   sel.forEach(function(m){pools[m.k]=poolFor(m.k);fp[m.k]=S.fast?poolFor(m.k,null,true):pools[m.k];});
   function PD(k,dd){return isFast(dd)?fp[k]:pools[k];}
@@ -339,7 +342,7 @@ function renderAlloc(){
   if(!sel.length){a.innerHTML='<div class="full mut">Alege cel puțin o masă.</div>';return;}
   var T=targets(),h='<div class="h">Masă</div><div class="h r">Alocat</div><div class="h r">Pe porție</div>';
   sel.forEach(function(m){
-    h+='<div>'+m.n+'</div><div class="r">'+money(T[m.k]*S.days*PF())+' lei</div><div class="r">'+money(T[m.k])+' lei</div>';
+    h+='<div>'+m.n+'</div><div class="r">'+money(T[m.k]*DN()*PF())+' lei</div><div class="r">'+money(T[m.k])+' lei</div>';
   });
   h+='<div class="mut">Rezervă 10%</div><div class="r mut">'+money(S.budget*0.1)+' lei</div><div></div>';
   a.innerHTML=h;
@@ -347,8 +350,8 @@ function renderAlloc(){
 function syncSettings(){
   var b=el('budget');if(document.activeElement!==b)b.value=S.budget;
   el('v-persons').textContent=S.persons;
-  el('v-days').textContent=S.days;
-  el('bhint').textContent='pentru '+S.days+(S.days===1?' zi':' zile')+', '+S.persons+(S.persons===1?' persoană':' persoane')+' · ≈ '+money(S.budget/S.days)+' lei pe zi';
+  el('v-days').textContent=DN();
+  el('bhint').textContent='pentru '+DN()+(DN()===1?' zi':' zile')+', '+S.persons+(S.persons===1?' persoană':' persoane')+' · ≈ '+money(S.budget/DN())+' lei pe zi';
   Array.prototype.forEach.call(document.querySelectorAll('[data-a="meal"]'),function(x){x.setAttribute('aria-pressed',String(!!S.meals[x.dataset.k]));});
   Array.prototype.forEach.call(document.querySelectorAll('[data-a="restr"]'),function(x){x.setAttribute('aria-pressed',String(!!S.restr[x.dataset.r]));});
   Array.prototype.forEach.call(document.querySelectorAll('[data-a="pantry"]'),function(x){x.setAttribute('aria-pressed',String(!!S.pantry[x.dataset.p]));});
@@ -446,6 +449,7 @@ function renderPlan(){
   var kd=kt/plan.length;
   if(S.kcal)h+='<p class="hint'+(cls==='bad'?' wn':'')+'">Țintă: '+S.kcal+' kcal pe zi pe persoană. Planul are ≈ '+Math.round(kd/10)*10+' kcal.'+(cls==='bad'?' Cu suma aleasă nu încape: mărește suma sau scade ținta.':'')+'</p>';
   else if(kd<1500)h+='<p class="hint wn">Planul are ≈ '+Math.round(kd/10)*10+' kcal pe zi pe persoană, sub nevoile obișnuite ale unui adult. Alege o țintă de calorii din Setări sau mărește bugetul.</p>';
+  if(shopLocked())h+='<p class="hint wn">Fără cont poți planifica până la 3 zile și nu vezi lista de cumpărături. <button type="button" class="lnk" data-x="acct">Creează cont gratuit</button> pentru 7 zile și lista completă.</p>';
   h+='</div>';
   if(sig!==curSig()){
     h+='<div class="note">Ai schimbat setările după ultimul plan.<button type="button" class="btn" data-a="gen">Regenerează planul</button></div>';
@@ -503,6 +507,7 @@ function ideasFor(id){
 }
 function renderShop(){
   var box=el('v-cump');
+  if(shopLocked()){box.innerHTML='<div class="lockbox"><h3>Lista de cumpărături e pentru conturi</h3><p>Creează un cont gratuit și primești lista completă de cumpărături, cu prețuri pe ambalaje întregi, plus planuri de până la 7 zile.</p><button type="button" class="btn" data-x="acct">Creează cont gratuit</button></div>';return;}
   if(!plan){box.innerHTML='<p class="empty">Lista apare după ce generezi un plan.</p>';return;}
   var items=shopping(plan),total=items.reduce(function(a,i){return a+i.cost;},0);
   var sh=function(t){return total>0?Math.round(items.reduce(function(a,i){return a+(i.src===t?i.cost:0);},0)/total*100):0;};var pc1=sh('c')+sh('l'),pc2=sh('o')+sh('a'),pc3=Math.max(0,100-pc1-pc2);

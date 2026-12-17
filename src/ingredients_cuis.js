@@ -18,3 +18,19 @@ var NUT_CUIS={soia:[5500,0,0,0.5],ghimbir:[13,0.2,2,1.7],cocos:[15,6,0,1.5],tait
 Object.keys(NUT_CUIS).forEach(function(k){NUT[k]=NUT_CUIS[k];});
 I('curmale','Curmale deshidratate','g',32.45,'',CM,'e',280,2.5,75);
 PK_MORE.curmale=[200,180];NUT.curmale=[2,0,7,63];
+/* Ingrediente noi: carne și altele (prețuri Lidl) */
+I('curcan','Piept de curcan','g',63.31,'meat',CP,'c',110,24,0);
+I('curcant','Carne tocată de curcan','g',31.98,'meat',CP,'c',160,19,0);
+I('cotlet','Cotlet de porc fără os','g',19.9,'meat pork',CP,'c',160,21,0);
+I('ceafa','Ceafă de porc fără os','g',23.9,'meat pork',CP,'c',230,18,0);
+I('musch','Mușchiuleț de porc','g',39.9,'meat pork',CP,'c',120,22,0);
+I('ficat','Ficat de pui','g',16.38,'meat',CP,'c',120,19,1);
+I('pulpede','Pulpe de pui dezosate','g',23.9,'meat',CP,'c',150,18,0);
+I('aripi','Aripioare de pui','g',32.52,'meat',CP,'c',215,18,0);
+I('basmati','Orez basmati','g',11.99,'',CM,'c',350,8,77);
+I('fenicul','Fenicul','g',9.99,'',LF,'c',31,1.2,7);
+I('cascaval','Cașcaval','g',38.3,'dairy',LO,'c',330,25,1);
+var PK_C2={curcan:[450,3],curcant:[500,2],cotlet:[500,3],ceafa:[500,3],musch:[500,3],ficat:[500,2],pulpede:[500,3],aripi:[750,60],basmati:[1000,365],fenicul:[300,7],cascaval:[300,20]};
+Object.keys(PK_C2).forEach(function(k){PK_MORE[k]=PK_C2[k];});
+var NUT_C2={curcan:[60,0.5,0,0],curcant:[75,4,0,0],cotlet:[60,2,0,0],ceafa:[65,7,0,0],musch:[55,1,0,0],ficat:[80,1.5,0,0],pulpede:[85,3,0,0],aripi:[80,5,0,0],basmati:[5,0.1,1,0],fenicul:[52,0,3,4],cascaval:[700,17,0,0.5]};
+Object.keys(NUT_C2).forEach(function(k){NUT[k]=NUT_C2[k];});

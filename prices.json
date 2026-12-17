@@ -462,6 +462,67 @@
    "src": "l",
    "lbl": "Alesto Curmale deshidratate 200g",
    "pack": 200
+  },
+  "curcan": {
+   "p": 63.31,
+   "src": "l",
+   "lbl": "Piept curcan dezosat feliat 450g",
+   "pack": 450
+  },
+  "curcant": {
+   "p": 31.98,
+   "src": "l",
+   "lbl": "Carne tocata de curcan 500g",
+   "pack": 500
+  },
+  "cotlet": {
+   "p": 19.9,
+   "src": "l",
+   "lbl": "Cotlet de porc fara os"
+  },
+  "ceafa": {
+   "p": 23.9,
+   "src": "l",
+   "lbl": "Ceafa de porc fara os"
+  },
+  "musch": {
+   "p": 39.9,
+   "src": "l",
+   "lbl": "Muschiulet de porc"
+  },
+  "ficat": {
+   "p": 16.38,
+   "src": "l",
+   "lbl": "Ficat de pui 500g",
+   "pack": 500
+  },
+  "pulpede": {
+   "p": 23.9,
+   "src": "l",
+   "lbl": "Pulpe de pui dezosate"
+  },
+  "aripi": {
+   "p": 32.52,
+   "src": "l",
+   "lbl": "Culinea Aripioare de pui sort. 750g",
+   "pack": 750
+  },
+  "basmati": {
+   "p": 11.99,
+   "src": "l",
+   "lbl": "Golden Sun Orez Basmati 1kg",
+   "pack": 1000
+  },
+  "fenicul": {
+   "p": 9.99,
+   "src": "l",
+   "lbl": "Fenicul"
+  },
+  "cascaval": {
+   "p": 38.3,
+   "src": "l",
+   "lbl": "Pilos Cascaval Dalia 300g",
+   "pack": 300
   }
  }
 }

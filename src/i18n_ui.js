@@ -86,3 +86,10 @@ var U={
 for(var k in U)PT_UI[k]=U[k];
 [["lingurițe","colheres de chá"],["linguriță","colher de chá"],["linguri","colheres de sopa"],["lingură","colher de sopa"],["căței","dentes"],["cățel","dente"],["românească & tradițională","romena e tradicional"],["mediteraneană & grecească","mediterrânea e grega"],["orientul mijlociu & libaneză","Oriente Médio e libanesa"],["americană & burgeri","americana e hambúrgueres"],["mexicană & latino","mexicana e latina"],["internațională / fusion","internacional / fusion"],["patiserie & deserturi","confeitaria e sobremesas"]].forEach(function(p){PT_PH.push(p);});
 })();
+(function(){if(typeof PT_UI==='undefined')return;var U={
+'Îți mai lipsesc ≈ {n} kcal față de țintă. Poți adăuga o gustare (un pumn de semințe sau nuci ≈ {n}–{n} kcal) sau recuperezi în zilele următoare.':'Faltam ≈ {n} kcal para a meta. Você pode adicionar um lanche (um punhado de sementes ou nozes ≈ {n}–{n} kcal) ou compensar nos dias seguintes.',
+'Prânz și cină':'Almoço e jantar','Cu carne sau pește':'Com carne ou peixe','Prânz ușor':'Almoço leve',
+'Prânzul și cina au mereu o sursă de proteine animale. Nu se aplică dacă ești vegetarian.':'Almoço e jantar sempre têm uma fonte de proteína animal. Não se aplica se você é vegetariano.',
+'Mă trezesc târziu: la prânz mănânc ceva ușor (ovăz cu fructe, iaurt), fără carne.':'Acordo tarde: no almoço como algo leve (aveia com frutas, iogurte), sem carne.',
+'Prânz ușor: ovăz cu fructe, iaurt, fără carne. Bun dacă te trezești târziu.':'Almoço leve: aveia com frutas, iogurte, sem carne. Bom se você acorda tarde.'};
+for(var k in U)PT_UI[k]=U[k];})();

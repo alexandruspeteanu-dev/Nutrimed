@@ -13,6 +13,7 @@ function houseAmt(id,q,u){
 var CONDS=[['Sare',/\bsare\b/i,'după gust'],['Piper',/\bpiper\b/i,'după gust'],['Boia dulce',/\bboia\b/i,1],['Paprika',/paprika/i,1],['Oregano',/oregano/i,1],['Busuioc',/busuioc/i,1],['Cimbru',/cimbru/i,1],['Chimen',/chimen/i,0.5],['Curry',/\bcurry\b/i,1],['Turmeric',/turmeric/i,0.5],['Coriandru',/coriandru/i,0.5],['Scorțișoară',/scor[țt]i[șs]oar/i,0.5],['Fulgi de ardei iute',/ardei iute|fulgi de chili|pudr[ăa] de chili/i,0.5],['Foi de dafin',/dafin/i,'1–2 foi'],['Pătrunjel',/pătrunjel/i,'un smoc'],['Mărar',/mărar/i,'un smoc'],['Ierburi aromatice',/ierburi/i,1]];
 function condHtml(rec){
   var txt=rec.steps.join(' '),out='';
+  if(rec.meals.indexOf('l')>-1||rec.meals.indexOf('d')>-1){if(!/\bsare\b/i.test(txt))txt+=' sare';if(!/\bpiper\b/i.test(txt))txt+=' piper';}
   CONDS.forEach(function(c){
     if(!c[1].test(txt))return;
     var a=c[2];

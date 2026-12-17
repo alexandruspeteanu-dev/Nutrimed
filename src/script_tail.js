@@ -11,8 +11,8 @@ var PK={
 for(var pk_ in PK_MORE)PK[pk_]=PK_MORE[pk_];
 /* Stare */
 var EQUIP=[['aragaz','Aragaz'],['cuptor','Cuptor'],['micro','Cuptor cu microunde'],['aer','Friteuză cu aer cald'],['lenta','Oală lentă'],['presiune','Oală sub presiune'],['gratar','Grătar'],['blender','Blender']];
-var DEF={budget:250,persons:2,days:7,meals:{b:true,l:true,s:false,d:true},w:{b:20,l:45,s:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
-  onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,store:'lidl',health:{},cuis:{},like:{},dis:{},fav:{}};
+var DEF={budget:250,persons:2,days:7,meals:{b:true,l:true,s:true,d:true},w:{b:20,l:35,s:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
+  onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,meat:true,lightL:false,store:'lidl',health:{},cuis:{},like:{},dis:{},fav:{}};
 var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,d:0.3};
 function PF(){return S.pf>0?S.pf:S.persons;}
 function RM(){return S.rep==='var'?1.4:S.rep==='same'?0.25:0.5;}
@@ -21,7 +21,7 @@ function money(x){return x.toFixed(2).replace('.',',');}
 function trim(n){return String(+n.toFixed(2)).replace('.',',');}
 function rnd(n){return Math.floor(Math.random()*n);}
 function clampInt(v,a,b,d){v=parseInt(v,10);return isFinite(v)?Math.min(b,Math.max(a,v)):d;}
-function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,S.days,S.kcal,S.prot,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health,S.cuis,S.dis]);}
+function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,S.days,S.kcal,S.prot,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health,S.cuis,S.dis,S.meat,S.lightL]);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({S:S,plan:plan,locks:locks,sig:sig,checked:checked}));}catch(e){}if(typeof acctPush==='function')acctPush();}
 function validPlan(p){
   if(!Array.isArray(p)||!p.length||p.length>14)return false;
@@ -56,6 +56,7 @@ function load(){
     S.kids=(Array.isArray(s.kids)&&s.kids.length===3)?s.kids.map(function(v){return clampInt(v,0,6,0);}):[0,0,0];
     S.taste={};if(s.taste&&typeof s.taste==='object')Object.keys(s.taste).forEach(function(t){if(s.taste[t]===1||s.taste[t]===-1)S.taste[t]=s.taste[t];});
     S.equip={};EQUIP.forEach(function(x){if(s.equip&&s.equip[x[0]])S.equip[x[0]]=1;});
+    S.meat=s.meat!==false;S.lightL=!!s.lightL;
     S.rep=/^(var|mix|same)$/.test(s.rep)?s.rep:'mix';
     S.dayset=(Array.isArray(s.dayset)&&s.dayset.length===7&&s.dayset.some(function(v){return v;}))?s.dayset.map(function(v){return v?1:0;}):[1,1,1,1,1,1,1];
     S.startOff=clampInt(s.startOff,0,7,1);S.fast=!!s.fast;
@@ -89,8 +90,7 @@ function slotScale(rec,k){
   var tot=MEALS.reduce(function(a,m){return a+(S.meals[m.k]?KSH[m.k]:0);},0);
   var base=baseN(rec).k;if(base<=0||!tot)return 1;
   var sc=S.kcal*(KSH[k]/tot)/base;
-  sc=Math.max(0.7,Math.min(1.4,sc));
-  return Math.round(sc*20)/20;
+  return 1;
 }
 function nutr(rec,k){
   var sc=k?slotScale(rec,k):1,key=rec.id+'|'+sc;
@@ -130,7 +130,9 @@ function allowed(rec){
   return eqOK(rec)&&!S.dis[rec.id]&&!dislikeHit(rec)&&rec.ing.every(function(x){return !S.dislike[x.id]&&ING[x.id].f.every(function(f){return !ban[f];});});
 }
 function cuisOK(x,k){var id=cuisId(x);if(id==='pt')return !!S.cuis.pt;if(k==='b'||k==='s'||!cuisAny())return true;return !!S.cuis[id];}
-function poolFor(k,d,ff){var f=ff||(d!=null&&isFast(d));var base=RECIPES.filter(function(x){return x.meals.indexOf(k)>-1&&allowed(x)&&(!f||fastOK(x))&&(cuisId(x)!=='pt'||S.cuis.pt);});var c=base.filter(function(x){return cuisOK(x,k);});return healthPool(c.length>=3?c:base);}
+function hasMeat(rec){return rec.ing.some(function(x){var f=ING[x.id].f;return f.indexOf('meat')>-1||f.indexOf('pork')>-1||f.indexOf('fish')>-1;});}
+function needMeat(k,f){return S.meat!==false&&!f&&(k==='d'||(k==='l'&&!S.lightL))&&!S.restr.veg&&!S.restr.vegan;}
+function poolFor(k,d,ff){var f=ff||(d!=null&&isFast(d));var nm=needMeat(k,f);var base=RECIPES.filter(function(x){return (x.meals.indexOf(k)>-1||(k==='l'&&S.lightL&&x.meals.indexOf('b')>-1&&!hasMeat(x)))&&allowed(x)&&(!f||fastOK(x))&&(cuisId(x)!=='pt'||S.cuis.pt);});if(nm){var mb=base.filter(hasMeat);if(mb.length>=3)base=mb;}var c=base.filter(function(x){return cuisOK(x,k);});return healthPool(c.length>=3?c:base);}
 function selMeals(){return MEALS.filter(function(m){return S.meals[m.k];});}
 function targets(){
   var sel=selMeals(),sw=sel.reduce(function(a,m){return a+S.w[m.k];},0)||1,usable=S.budget*0.9,t={};
@@ -162,7 +164,7 @@ function realCost(p){
 }
 /* Scorul planului: costul real pe ambalaje întregi plus penalizări (risipă, produse care se strică, repetări, puține proteine). Mai mic e mai bun. */
 function evalPlan(p){
-  var q=needs(p),id,o,pk,pp,packs,pen=0,cost=0,lv,mx,i,d,day,k,rid,nx,over,key,cnt={},B90=S.budget*0.9,ksum,tk;
+  var q=needs(p),id,o,pk,pp,packs,pen=0,cost=0,lv,mx,i,d,day,k,rid,nx,over,key,cnt={},B90=S.budget*0.9,ksum,tk,wk=0;
   for(id in q){
     o=q[id];pk=PK[id];pp=packPrice(id);packs=packsFor(id,o.q);
     cost+=packs*pp;
@@ -183,15 +185,16 @@ function evalPlan(p){
       pen-=tasteScore(RBY[rid])*1.2*PF();
       if(S.like[rid])pen-=1.5*PF();if(S.fav[rid])pen-=2.5*PF();
       pen+=Math.max(0,nx.c*4/Math.max(nx.k,1)-0.4)*10*PF();
-      if(S.kcal&&ksum){tk=S.kcal*(KSH[k]/ksum);pen+=Math.abs(nx.k-tk)/tk*4*PF();}
       over=pcost(RBY[rid],k)-(TT[k]||99);if(over>0)pen+=over*PF()*0.6;
       key=k+rid;cnt[key]=(cnt[key]||0)+1;if(cnt[key]>1)pen+=(cnt[key]-1)*2.2*PF()*RM();
       if(d>0&&p[d-1][k]===rid)pen+=4*PF()*RM();
     }
     if(day.l&&day.l===day.d)pen+=3*PF();
+    if(S.kcal){var dk=0;for(k in day){if(day[k])dk+=nutr(RBY[day[k]],k).k;}wk+=dk;pen+=Math.abs(dk-S.kcal)/S.kcal*2*PF();}
     pen+=healthPen(day);
     if(S.prot){var dpp=0;for(k in day){if(day[k])dpp+=nutr(RBY[day[k]],k).p;}if(dpp<S.prot)pen+=(S.prot-dpp)*0.12*PF();}
   }
+  if(S.kcal&&p.length)pen+=Math.abs(wk/p.length-S.kcal)/S.kcal*10*PF();
   return cost*0.5+pen;
 }
 function cloneP(p){return p.map(function(d){var o={};for(var k in d)o[k]=d[k];return o;});}
@@ -433,6 +436,7 @@ function renderPlan(){
     ks.forEach(function(m){if(day[m.k]){var rr=RBY[day[m.k]],nn=nutr(rr,m.k);dc+=pcost(rr,m.k)*PF();dn.k+=nn.k;dn.p+=nn.p;dn.c+=nn.c;dn.na+=nn.na;dn.sf+=nn.sf;dn.fi+=nn.fi;dn.su+=nn.su;dn.f+=Math.max(0,(nn.k-4*nn.p-4*nn.c)/9);}});
     var di=dayInfo(d),fa=isFast(d),pok=!S.prot||dn.p>=S.prot*0.97;
     h+='<section class="day"><h3><span>'+di.name.charAt(0).toUpperCase()+di.name.slice(1)+(di.date?' <span class="dd">'+di.date+'</span>':'')+(fa?' <span class="own">post</span>':'')+'</span><small>≈ '+money(dc)+' lei</small></h3><p class="hint daym"><span class="dp '+(pok?'ok':'lo2')+'">'+Math.round(dn.p)+' g proteine'+(S.prot?(pok?' ✓':' · sub pragul de '+S.prot+' g'):'')+'</span> · '+Math.round(dn.k/10)*10+' kcal · '+Math.round(dn.c)+' g carbohidrați · pe persoană</p>';
+    if(S.kcal&&dn.k<S.kcal*0.88)h+='<p class="hint daym">Îți mai lipsesc ≈ '+Math.round((S.kcal-dn.k)/10)*10+' kcal față de țintă. Poți adăuga o gustare (un pumn de semințe sau nuci ≈ 150–350 kcal) sau recuperezi în zilele următoare.</p>';
     h+=healthDayHtml(dn,day);
     ks.forEach(function(m){
       var id=day[m.k];

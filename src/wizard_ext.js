@@ -33,6 +33,7 @@ function syncExtra(){
   Array.prototype.forEach.call(document.querySelectorAll('.chip[data-x="cu"]'),function(x){x.setAttribute('aria-pressed',String(!!S.cuis[x.dataset.c]));});
   Array.prototype.forEach.call(document.querySelectorAll('[data-x="hc"]'),function(x){x.setAttribute('aria-pressed',String(!!S.health[x.dataset.c]));});
   Array.prototype.forEach.call(document.querySelectorAll('[data-x="store"]'),function(x){x.setAttribute('aria-pressed',String(S.store===x.dataset.s));});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-x="mf"]'),function(x){x.setAttribute('aria-pressed',String(x.dataset.c==='meat'?S.meat!==false:!!S.lightL));});
   renderFoodChips();
 }
 function inWiz(){return wiz()&&!wiz().hidden;}
@@ -43,6 +44,7 @@ document.addEventListener('click',function(e){
   var a=t.dataset.x;
   if(a==='hc'){S.health[t.dataset.c]=S.health[t.dataset.c]?0:1;if(!S.health[t.dataset.c])delete S.health[t.dataset.c];save();afterChange();}
   else if(a==='hq'){healthAsk=t.dataset.v==='yes';if(!healthAsk)HC.forEach(function(c){delete S.health[c[0]];});save();wzRender(true);}
+  else if(a==='mf'){if(t.dataset.c==='meat')S.meat=S.meat===false;else S.lightL=!S.lightL;save();afterChange();}
   else if(a==='store'){S.store=t.dataset.s;applyStore();save();afterChange();}
   else if(a==='fadd'){foodToggle(t.dataset.k,t.dataset.l);var inp=el(t.dataset.p+'-fs');if(inp)inp.value='';var bx=el(t.dataset.p+'-fr');if(bx){bx.hidden=true;bx.innerHTML='';}if(inWiz()){wzRender(true);}else{syncSettings();refresh();}}
   else if(a==='fdel'){delete S.dislike[t.dataset.k];save();if(inWiz())wzRender(true);else{syncSettings();refresh();}}
@@ -87,3 +89,6 @@ document.addEventListener('click',function(e){
     return i>-1?h.slice(0,i)+st+h.slice(i):h+st;
   };
 })();
+
+/* Carne la prânz și cină, prânz ușor */
+(function(){var o=WB.meals;WB.meals=function(){return o()+'<h2 class="wz-h2">Prânz și cină</h2>'+opt('mf2','data-x="mf" data-c="meat"',S.meat!==false,'Cu carne sau pește','Prânzul și cina au mereu o sursă de proteine animale. Nu se aplică dacă ești vegetarian.')+opt('mf2','data-x="mf" data-c="light"',!!S.lightL,'Prânz ușor','Mă trezesc târziu: la prânz mănânc ceva ușor (ovăz cu fructe, iaurt), fără carne.');};})();

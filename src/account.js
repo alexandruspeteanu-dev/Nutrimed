@@ -35,7 +35,7 @@ function acctSave(){
   return ACCT.sb.from('profiles').upsert({id:ACCT.user.id,data:acctPayload(),updated_at:new Date().toISOString()}).then(function(r){
     ACCT.ok=!r.error;
     if(!r.error){acctMark();acctClean();acctBtn();var d=new Date();ACCT.ts=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
-    else ACCT.msg='Nu am putut salva în cont. Încearcă din nou. ('+(r.error.message||r.error.code||'eroare')+(r.error.code?' · '+r.error.code:'')+')';
+    else {try{console.warn('save',r.error);}catch(e){}ACCT.msg='Nu am putut salva în cont. Încearcă din nou.';}
     acctRender();
   });
 }
@@ -47,7 +47,7 @@ function acctSync(){
   ACCT.syncing=true;clearTimeout(ACCT.timer);
   ACCT.sb.from('profiles').select('data,updated_at').eq('id',ACCT.user.id).maybeSingle().then(function(r){
     ACCT.syncing=false;
-    if(r.error){ACCT.msg='Nu am putut citi contul. Verifică tabelul „profiles” din baza de date. ('+(r.error.message||'eroare')+')';acctGate();acctRender();return;}
+    if(r.error){try{console.warn('read',r.error);}catch(e){}ACCT.msg='Nu am putut citi contul. Încearcă din nou.';acctGate();acctRender();return;}
     if(!r.data||!r.data.data){acctGate();acctSave();return;}
     var same=false,lts='';try{same=localStorage.getItem(KEY+'-uid')===ACCT.user.id;lts=localStorage.getItem(KEY+'-ts')||'';}catch(e){}
     if(same&&!(r.data.updated_at&&lts&&r.data.updated_at>lts)){var hb=false;try{hb=!!localStorage.getItem(KEY+'-base');}catch(e){}acctGate();acctBtn();return;}
@@ -67,7 +67,13 @@ function acctApply(d){
 }
 function acctErr(m){
   var t={'Invalid login credentials':'Email sau parolă greșite.','User already registered':'Există deja un cont cu acest email.','Email not confirmed':'Confirmă mai întâi emailul din mesajul primit.'};
-  return t[m]||(/password/i.test(m)?'Parola trebuie să aibă cel puțin 6 caractere.':'Nu a mers: '+m);
+  if(t[m])return t[m];
+  if(/password/i.test(m))return 'Parola trebuie să aibă cel puțin 6 caractere.';
+  if(/rate limit|too many|seconds/i.test(m))return 'Prea multe încercări. Așteaptă puțin și încearcă din nou.';
+  if(/valid email|invalid.*email|email.*invalid/i.test(m))return 'Emailul nu pare corect.';
+  if(/network|fetch/i.test(m))return 'Nu am putut contacta serverul. Verifică internetul.';
+  try{console.warn('auth',m);}catch(e){}
+  return 'Nu a mers. Încearcă din nou.';
 }
 function acctOpen(){
   var m=el('acct');if(!m){m=document.createElement('div');m.id='acct';m.className='sheet';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Cont');document.body.appendChild(m);}

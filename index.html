@@ -1492,7 +1492,7 @@ function acctSave(){
   return ACCT.sb.from('profiles').upsert({id:ACCT.user.id,data:acctPayload(),updated_at:new Date().toISOString()}).then(function(r){
     ACCT.ok=!r.error;
     if(!r.error){acctMark();acctClean();acctBtn();var d=new Date();ACCT.ts=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
-    else ACCT.msg='Nu am putut salva în cont. Încearcă din nou. ('+(r.error.message||r.error.code||'eroare')+(r.error.code?' · '+r.error.code:'')+')';
+    else {try{console.warn('save',r.error);}catch(e){}ACCT.msg='Nu am putut salva în cont. Încearcă din nou.';}
     acctRender();
   });
 }
@@ -1504,7 +1504,7 @@ function acctSync(){
   ACCT.syncing=true;clearTimeout(ACCT.timer);
   ACCT.sb.from('profiles').select('data,updated_at').eq('id',ACCT.user.id).maybeSingle().then(function(r){
     ACCT.syncing=false;
-    if(r.error){ACCT.msg='Nu am putut citi contul. Verifică tabelul „profiles” din baza de date. ('+(r.error.message||'eroare')+')';acctGate();acctRender();return;}
+    if(r.error){try{console.warn('read',r.error);}catch(e){}ACCT.msg='Nu am putut citi contul. Încearcă din nou.';acctGate();acctRender();return;}
     if(!r.data||!r.data.data){acctGate();acctSave();return;}
     var same=false,lts='';try{same=localStorage.getItem(KEY+'-uid')===ACCT.user.id;lts=localStorage.getItem(KEY+'-ts')||'';}catch(e){}
     if(same&&!(r.data.updated_at&&lts&&r.data.updated_at>lts)){var hb=false;try{hb=!!localStorage.getItem(KEY+'-base');}catch(e){}acctGate();acctBtn();return;}
@@ -1524,7 +1524,13 @@ function acctApply(d){
 }
 function acctErr(m){
   var t={'Invalid login credentials':'Email sau parolă greșite.','User already registered':'Există deja un cont cu acest email.','Email not confirmed':'Confirmă mai întâi emailul din mesajul primit.'};
-  return t[m]||(/password/i.test(m)?'Parola trebuie să aibă cel puțin 6 caractere.':'Nu a mers: '+m);
+  if(t[m])return t[m];
+  if(/password/i.test(m))return 'Parola trebuie să aibă cel puțin 6 caractere.';
+  if(/rate limit|too many|seconds/i.test(m))return 'Prea multe încercări. Așteaptă puțin și încearcă din nou.';
+  if(/valid email|invalid.*email|email.*invalid/i.test(m))return 'Emailul nu pare corect.';
+  if(/network|fetch/i.test(m))return 'Nu am putut contacta serverul. Verifică internetul.';
+  try{console.warn('auth',m);}catch(e){}
+  return 'Nu a mers. Încearcă din nou.';
 }
 function acctOpen(){
   var m=el('acct');if(!m){m=document.createElement('div');m.id='acct';m.className='sheet';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Cont');document.body.appendChild(m);}
@@ -5005,6 +5011,7 @@ Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0
 var A={'Evaluarea ta':['Your rating','Sua avaliação'],'{n} stele':['{n} stars','{n} estrelas'],'1 vot':['1 vote','1 voto'],'{n} voturi':['{n} votes','{n} votos'],'Media evaluărilor':['Average rating','Média das avaliações'],'Conectează-te în cont ca votul tău să conteze în media tuturor.':['Sign in so your vote counts toward the overall average.','Entre na conta para que seu voto conte na média de todos.'],'Nu o mai punem în planurile viitoare.':['We will not put it in future plans.','Não vamos mais colocá-la em planos futuros.'],'Nicio rețetă exclusă. Rețetele evaluate cu 1 sau 2 stele nu mai apar în planuri.':['No recipes excluded. Recipes you rate 1 or 2 stars will no longer appear in plans.','Nenhuma receita excluída. Receitas avaliadas com 1 ou 2 estrelas não aparecem mais nos planos.']};
 Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});
 })();
+(function(){var E={"Email sau parolă greșite.": "Wrong email or password.", "Există deja un cont cu acest email.": "An account with this email already exists.", "Confirmă mai întâi emailul din mesajul primit.": "First confirm your email using the message we sent you.", "Parola trebuie să aibă cel puțin 6 caractere.": "The password must have at least 6 characters.", "Prea multe încercări. Așteaptă puțin și încearcă din nou.": "Too many attempts. Wait a moment and try again.", "Emailul nu pare corect.": "The email doesn't look right.", "Nu am putut contacta serverul. Verifică internetul.": "Couldn't reach the server. Check your internet.", "Nu a mers. Încearcă din nou.": "That didn't work. Try again.", "Nu am putut salva în cont. Încearcă din nou.": "Couldn't save to your account. Try again.", "Nu am putut citi contul. Încearcă din nou.": "Couldn't read your account. Try again.", "Scrie emailul și o parolă de cel puțin 6 caractere.": "Enter your email and a password of at least 6 characters.", "Bifează acordul ca să creezi contul.": "Tick the agreement to create the account.", "Se verifică…": "Checking…", "Ți-am trimis un email de confirmare. După ce apeși linkul din el, revino și intră.": "We've sent you a confirmation email. After you tap the link in it, come back and sign in.", "Scrie emailul, apoi apasă din nou.": "Enter your email, then tap again.", "Dacă există un cont cu acest email, ai primit un mesaj pentru parolă nouă.": "If an account exists with this email, you have received a message to set a new password.", "Nu există încă date în cont.": "There is no data in the account yet.", "Nu am putut salva. Verifică internetul și încearcă din nou.": "Couldn't save. Check your internet and try again.", "Datele din cont au fost șterse.": "The account data has been deleted.", "Datele din cont au fost încărcate": "Account data loaded"},P={"Email sau parolă greșite.": "Email ou senha incorretos.", "Există deja un cont cu acest email.": "Já existe uma conta com este email.", "Confirmă mai întâi emailul din mesajul primit.": "Primeiro confirme seu email pela mensagem que enviamos.", "Parola trebuie să aibă cel puțin 6 caractere.": "A senha deve ter pelo menos 6 caracteres.", "Prea multe încercări. Așteaptă puțin și încearcă din nou.": "Muitas tentativas. Aguarde um pouco e tente novamente.", "Emailul nu pare corect.": "O email não parece correto.", "Nu am putut contacta serverul. Verifică internetul.": "Não foi possível contatar o servidor. Verifique a internet.", "Nu a mers. Încearcă din nou.": "Não funcionou. Tente novamente.", "Nu am putut salva în cont. Încearcă din nou.": "Não foi possível salvar na conta. Tente novamente.", "Nu am putut citi contul. Încearcă din nou.": "Não foi possível ler a conta. Tente novamente.", "Scrie emailul și o parolă de cel puțin 6 caractere.": "Digite seu email e uma senha com pelo menos 6 caracteres.", "Bifează acordul ca să creezi contul.": "Marque o consentimento para criar a conta.", "Se verifică…": "Verificando…", "Ți-am trimis un email de confirmare. După ce apeși linkul din el, revino și intră.": "Enviamos um email de confirmação. Depois de tocar no link, volte e entre.", "Scrie emailul, apoi apasă din nou.": "Digite seu email e toque novamente.", "Dacă există un cont cu acest email, ai primit un mesaj pentru parolă nouă.": "Se existir uma conta com este email, você recebeu uma mensagem para criar uma nova senha.", "Nu există încă date în cont.": "Ainda não há dados na conta.", "Nu am putut salva. Verifică internetul și încearcă din nou.": "Não foi possível salvar. Verifique a internet e tente novamente.", "Datele din cont au fost șterse.": "Os dados da conta foram apagados.", "Datele din cont au fost încărcate": "Dados da conta carregados"};Object.keys(E).forEach(function(k){if(typeof EN_UI!=='undefined'&&!EN_UI[k])EN_UI[k]=E[k];if(typeof PT_UI!=='undefined'&&!PT_UI[k])PT_UI[k]=P[k];});})();
 
 
 /* Chestionar de început (Nutrimed) */

@@ -2035,7 +2035,8 @@ function potHtml(id){
 }
 function mealName(k){return MEALS.filter(function(m){return m.k===k;})[0].n;}
 function renderPlan(){
-  var box=el('v-plan');
+  var box=el('v-plan'),sy=window.pageYOffset||0,wasOpen={};
+  [].forEach.call(box.querySelectorAll('details.meal[open][data-ok]'),function(x){wasOpen[x.getAttribute('data-ok')]=1;});
   if(!plan){box.innerHTML='<p class="empty">Nu există încă un plan. Deschide Setări și apasă „Generează planul”.</p>';return;}
   var items=shopping(plan),total=items.reduce(function(a,i){return a+i.cost;},0);
   var waste=items.reduce(function(a,i){return a+(i.life<60?i.leftVal:0);},0);
@@ -2082,8 +2083,8 @@ function renderPlan(){
     ks.forEach(function(m){
       var id=day[m.k];
       if(!id){h+='<div class="meal"><div class="empty" style="padding:12px 0"><span class="mk">'+m.n+'</span> Nicio rețetă potrivită</div></div>';return;}
-      var rec=RBY[id],pc=pcost(rec,m.k),key=d+'-'+m.k,open=keepOpen===key,own=locks[key]===id;
-      h+='<details class="meal"'+(open?' open':'')+'><summary>'+art(rec,'sm')+'<span class="mt"><span class="mk">'+m.n+'</span><span class="mn">'+rec.name+(own?' <span class="own">alegerea ta</span>':'')+(cntR[id]>1?' <span class="own">×'+cntR[id]+'</span>':'')+'</span></span><span class="mc"><span class="tmin">'+clockSvg()+rec.min+' min</span>≈ '+money(pc*PF())+' lei</span><span class="more"></span></summary><div class="mb">'+art(rec,'lg');
+      var rec=RBY[id],pc=pcost(rec,m.k),key=d+'-'+m.k,open=keepOpen===key||!!wasOpen[key+':'+id],own=locks[key]===id;
+      h+='<details class="meal" data-ok="'+key+':'+id+'"'+(open?' open':'')+'><summary>'+art(rec,'sm')+'<span class="mt"><span class="mk">'+m.n+'</span><span class="mn">'+rec.name+(own?' <span class="own">alegerea ta</span>':'')+(cntR[id]>1?' <span class="own">×'+cntR[id]+'</span>':'')+'</span></span><span class="mc"><span class="tmin">'+clockSvg()+rec.min+' min</span>≈ '+money(pc*PF())+' lei</span><span class="more"></span></summary><div class="mb">'+art(rec,'lg');
       h+='<p class="tmeta">'+clockSvg()+'<span>Timp de gătire: <b>'+rec.min+' min</b> · '+cuisName(rec)+'</span></p>';h+=macros(rec,m.k);h+=rateHtml(id,d,m.k);h+='<h4>Ingrediente pentru '+S.persons+(S.persons===1?' persoană':' persoane')+'</h4><ul class="ing">';
       rec.ing.forEach(function(x){
         var g=ING[x.id];
@@ -2109,6 +2110,7 @@ function renderPlan(){
   h+='<div style="margin-top:28px"><button type="button" class="btn ghost" data-a="gen">Generează alt plan</button><p class="hint">Rețetele alese de tine rămân în plan, restul se refac.</p><button type="button" class="btn ghost" data-w="redo" style="margin-top:10px">Refă chestionarul</button><p class="hint">Obiectiv, gusturi, bucătărie, zile și buget, de la capăt. Planul de acum rămâne salvat în „Planuri anterioare”.</p></div>'+histHtml();
   box.innerHTML=h;
   keepOpen=null;
+  if(sy>0){window.scrollTo(0,sy);}
 }
 
 /* Cumpărături */

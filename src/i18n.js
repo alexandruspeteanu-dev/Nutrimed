@@ -1,6 +1,6 @@
 /* Limbi: română (sursă) și portugheză braziliană. Traducerea se aplică pe text, după randare. */
 var LANG='ro';
-try{var sl=localStorage.getItem('spor-lang');if(sl==='pt'||sl==='ro')LANG=sl;else if(/^pt/i.test(navigator.language||''))LANG='pt';}catch(e){}
+try{var sl=localStorage.getItem('spor-lang');if(sl==='pt'||sl==='ro'||sl==='en')LANG=sl;else{var nl=(navigator.language||'en')+'';LANG=/^ro/i.test(nl)?'ro':/^pt/i.test(nl)?'pt':'en';}}catch(e){LANG='en';}
 var PT_UI={
 "Alege cel puțin o masă.":"Escolha pelo menos uma refeição.",
 "Alege între {n} și {n} kcal.":"Escolha entre {n} e {n} kcal.",
@@ -449,41 +449,44 @@ var PT_DATA={
 "Amestecă carnea cu orezul crud, ceapa și miezul tocat; umple dovleceii.":"Misture a carne com o arroz cru, a cebola e o miolo picado; recheie as abobrinhas.",
 "Coace 35 de minute la 190 de grade cu pasta de roșii și puțină apă în tavă.":"Asse por 35 minutos a 190 graus, com o extrato de tomate e um pouco de água na assadeira."
 };
-var _ptMap=null,_ptRx=null,_ptUI=null,_ptN=null;
+var _dc={};
 function nz(s){return s.replace(/\d+(?:[.,]\d+)?/g,'{n}');}
-function ptBuild(){
-  _ptMap={};PT_PH.forEach(function(p){_ptMap[p[0]]=p[1];});
-  _ptN={};
-  Object.keys(PT_DATA).forEach(function(k){
-    if(/\d/.test(k)){_ptN[nz(k)]=nz(PT_DATA[k]);}
-    else{_ptMap[k.toLowerCase()]=PT_DATA[k];_ptN[k]=PT_DATA[k];}
+function dictBuild(l){
+  var UI=l==='en'?(typeof EN_UI!=='undefined'?EN_UI:{}):PT_UI,PH=l==='en'?(typeof EN_PH!=='undefined'?EN_PH:[]):PT_PH,DATA=l==='en'?(typeof EN_DATA!=='undefined'?EN_DATA:{}):PT_DATA;
+  var D={map:{},n:{},ui:UI,rx:null};
+  PH.forEach(function(p){D.map[p[0]]=p[1];});
+  Object.keys(UI).forEach(function(k){if(/\d/.test(k)&&k.indexOf('{n}')<0){var nk=nz(k);if(UI[nk]===undefined)D.ui2=D.ui2||{},D.ui2[nk]=nz(UI[k]);}});
+  Object.keys(DATA).forEach(function(k){
+    if(/\d/.test(k)){D.n[nz(k)]=nz(DATA[k]);}
+    else{D.map[k.toLowerCase()]=DATA[k];D.n[k]=DATA[k];}
   });
-  var keys=Object.keys(_ptMap).sort(function(a,b){return b.length-a.length;});
-  function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
-  _ptRx=new RegExp('(?<![\\p{L}\\p{N}])(?:'+keys.map(esc).join('|')+')(?![\\p{L}\\p{N}])','giu');
-  _ptUI=PT_UI;
+  var keys=Object.keys(D.map).sort(function(a,b){return b.length-a.length;});
+  function esc(x){return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+  D.rx=keys.length?new RegExp('(?<![\\p{L}\\p{N}])(?:'+keys.map(esc).join('|')+')(?![\\p{L}\\p{N}])','giu'):null;
+  _dc[l]=D;return D;
 }
 function fillN(tpl,nums){var i=0;return tpl.replace(/\{n\}/g,function(){return i<nums.length?nums[i++]:'';});}
 function tx(s){
-  if(LANG!=='pt'||!s)return s;
-  if(!_ptMap)ptBuild();
+  if(LANG==='ro'||!s)return s;
+  var D=_dc[LANG]||dictBuild(LANG);
   var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s),lead=m[1],core=m[2],trail=m[3];
   if(!core)return s;
   if(core.indexOf('✓ ')===0)return lead+'✓ '+tx(core.slice(2))+trail;
-  var c=core.replace(/ /g,' '),nums=[];
-  var key=c.replace(/\d+(?:[.,]\d+)?/g,function(x){nums.push(x);return '{n}';});
+  var c=core.replace(/ /g,' '),nums=[];
+  var key=c.replace(/\d+(?:[.,]\d+)?/g,function(x){nums.push(LANG==='en'?x.replace(',','.'):x);return '{n}';});
   var out;
-  if(_ptUI[key]!==undefined)out=fillN(_ptUI[key],nums);
-  else if(_ptN[key]!==undefined)out=fillN(_ptN[key],nums);
+  if(D.ui[key]!==undefined)out=fillN(D.ui[key],nums);
+  else if(D.ui2&&D.ui2[key]!==undefined)out=fillN(D.ui2[key],nums);
+  else if(D.n[key]!==undefined)out=fillN(D.n[key],nums);
   else{
     var rx=/^Ziua ((?:\{n\}(?:, )?)+) · (.+)$/.exec(key);
     var many=false,pre='';
-    if(rx){many=rx[1].indexOf(',')>-1;key=rx[2];pre=(many?'Dias ':'Dia ')+rx[1]+' · ';}
-    var r=key.replace(_ptRx,function(w){
-      var o=_ptMap[w.toLowerCase()];
+    if(rx){many=rx[1].indexOf(',')>-1;key=rx[2];pre=(LANG==='en'?(many?'Days ':'Day '):(many?'Dias ':'Dia '))+rx[1]+' · ';}
+    var r=D.rx?key.replace(D.rx,function(w){
+      var o=D.map[w.toLowerCase()];
       if(o===undefined)return w;
       return (w.charAt(0)!==w.charAt(0).toLowerCase()&&o.charAt(0)===o.charAt(0).toLowerCase())?o.charAt(0).toUpperCase()+o.slice(1):o;
-    });
+    }):key;
     out=fillN(pre+r,nums);
   }
   return lead+out+trail;
@@ -531,9 +534,9 @@ function i18nStart(){
   I18N_OBS.disconnect();trTree(document.body);I18N_OBS.observe(document.body,I18N_CFG);
 }
 function setLang(l){
-  LANG=l==='pt'?'pt':'ro';
+  LANG=(l==='pt'||l==='en')?l:'ro';
   try{localStorage.setItem('spor-lang',LANG);}catch(e){}
-  try{document.documentElement.lang=LANG==='pt'?'pt-BR':'ro';}catch(e){}
+  try{document.documentElement.lang=LANG==='pt'?'pt-BR':LANG;}catch(e){}
   if(I18N_OBS)I18N_OBS.disconnect();
   trTree(document.body);
   if(I18N_OBS)I18N_OBS.observe(document.body,I18N_CFG);

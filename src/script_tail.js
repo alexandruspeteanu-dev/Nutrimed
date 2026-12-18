@@ -481,7 +481,7 @@ function renderPlan(){
       var id=day[m.k];
       if(!id){h+='<div class="meal"><div class="empty" style="padding:12px 0"><span class="mk">'+m.n+'</span> Nicio rețetă potrivită</div></div>';return;}
       var rec=RBY[id],pc=pcost(rec,m.k),key=d+'-'+m.k,open=keepOpen===key||!!wasOpen[key+':'+id],own=locks[key]===id;
-      h+='<details class="meal" data-ok="'+key+':'+id+'"'+(open?' open':'')+'><summary>'+art(rec,'sm')+'<span class="mt"><span class="mk">'+m.n+'</span><span class="mn">'+rec.name+(own?' <span class="own">alegerea ta</span>':'')+(cntR[id]>1?' <span class="own">×'+cntR[id]+'</span>':'')+'</span></span><span class="mc"><span class="tmin">'+clockSvg()+rec.min+' min</span>≈ '+money(pc*PF())+' lei</span><span class="more"></span></summary><div class="mb">'+art(rec,'lg');
+      h+='<details class="meal" data-ok="'+key+':'+id+'"'+(open?' open':'')+'><summary>'+art(rec,'sm')+'<span class="mt"><span class="mk">'+m.n+'</span><span class="mn">'+rec.name+(own?' <span class="own">alegerea ta</span>':'')+(cntR[id]>1?' <span class="own">×'+cntR[id]+'</span>':'')+'</span></span><span class="mc"><span class="tmin">'+clockSvg()+rec.min+' min</span>≈ '+money(pc*PF())+' lei</span><span class="more"><button type="button" class="rmx" data-a="rmmeal" data-d="'+d+'" data-k="'+m.k+'">Scoate din meniu</button></span></summary><div class="mb">'+art(rec,'lg');
       h+='<p class="tmeta">'+clockSvg()+'<span>Timp de gătire: <b>'+rec.min+' min</b> · '+cuisName(rec)+'</span></p>';h+=macros(rec,m.k);h+=rateHtml(id,d,m.k);h+='<h4>Ingrediente pentru '+S.persons+(S.persons===1?' persoană':' persoane')+'</h4><ul class="ing">';
       rec.ing.forEach(function(x){
         var g=ING[x.id];
@@ -707,6 +707,7 @@ document.addEventListener('click',function(e){
   else if(a==='restr'){S.restr[t.dataset.r]=!S.restr[t.dataset.r];save();syncSettings();refresh();}
   else if(a==='pantry'){S.pantry[t.dataset.p]=!S.pantry[t.dataset.p];save();syncSettings();refresh();}
   else if(a==='gen')gen();
+  else if(a==='rmmeal'){e.preventDefault();var rmd=t.dataset.d,rmk=t.dataset.k;if(plan[rmd]){delete plan[rmd][rmk];delete locks[rmd+'-'+rmk];keepOpen=null;save();refresh();toast('Masa a fost scoasă din meniu.');}}
   else if(a==='shshare')shopShare(false);
   else if(a==='shcopy')shopShare(true);
   else if(a==='histback')histBack(parseInt(t.dataset.i,10));

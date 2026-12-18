@@ -70,3 +70,5 @@ header h1{min-width:0;flex:0 1 auto}
 .hdr-r [data-x="acct"]{white-space:nowrap}
 @media (max-width:480px){.hdr-r .tag{display:none}}
 html,body{overflow-x:hidden}
+.more{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rmx{border:0;background:none;color:var(--muted);font:500 13px var(--body);text-decoration:underline;padding:8px 2px;min-height:36px;cursor:pointer;white-space:nowrap}

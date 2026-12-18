@@ -6,20 +6,24 @@ function acctInit(){
   var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
   s.onload=function(){
     try{ACCT.sb=window.supabase.createClient(c.supabaseUrl,c.supabaseKey);}catch(e){ACCT.ready=true;acctGate();return;}
-    ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;ACCT.ready=true;acctBtn();acctGate();if(ACCT.user)acctSync();});
-    ACCT.sb.auth.onAuthStateChange(function(ev,ses){var u=ses?ses.user:null;var was=ACCT.user&&ACCT.user.id;ACCT.user=u;ACCT.ready=true;acctBtn();acctGate();if(u&&u.id!==was)acctSync();});
+    ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;ACCT.ready=true;if(ACCT.user)ACCT.syncing=true;acctBtn();acctGate();if(ACCT.user)acctSync();});
+    ACCT.sb.auth.onAuthStateChange(function(ev,ses){var u=ses?ses.user:null;var was=ACCT.user&&ACCT.user.id;ACCT.user=u;ACCT.ready=true;if(u&&u.id!==was)ACCT.syncing=true;acctBtn();acctGate();if(u&&u.id!==was)acctSync();});
   };
   s.onerror=function(){ACCT.ready=true;acctGate();};
   document.head.appendChild(s);acctBtn();
 }
 /* Limite: fără cont 3 zile și fără listă de cumpărături; cu cont 7 zile și lista. */
-function acctGate(){try{if(plan&&plan.length!==DN()){TT=targets();plan=generate(lockedMap());sig=curSig();save();}refresh();}catch(e){}}
+function acctGate(){try{if(ACCT.syncing){refresh();return;}if(plan&&plan.length!==DN()){TT=targets();plan=generate(lockedMap());sig=curSig();save();}refresh();}catch(e){}}
 function acctBtn(){
   var b=document.querySelector('[data-x="acct"]');if(!b)return;
-  b.textContent=ACCT.user?'Cont ✓':'Cont';b.setAttribute('aria-label',ACCT.user?'Contul tău, conectat':'Cont');
+  b.textContent=ACCT.user?(acctDirty()?'Cont •':'Cont ✓'):'Cont';b.setAttribute('aria-label',ACCT.user?'Contul tău, conectat':'Cont');
 }
+function acctCanon(o){if(o===null||typeof o!=='object')return JSON.stringify(o);if(Array.isArray(o))return '['+o.map(acctCanon).join(',')+']';return '{'+Object.keys(o).sort().map(function(k){return JSON.stringify(k)+':'+acctCanon(o[k]);}).join(',')+'}';}
+function acctSetBase(){try{ACCT.base=acctCanon(acctPayload());localStorage.setItem(KEY+'-base',ACCT.base);}catch(e){}}
+function acctDirty(){if(!ACCT.user)return false;try{var b=ACCT.base||localStorage.getItem(KEY+'-base');if(!b)return false;return acctCanon(acctPayload())!==b;}catch(e){return false;}}
 function acctPayload(){return {S:S,plan:plan,locks:locks,sig:sig,checked:checked,hist:hist};}
 function acctPush(){
+  acctBtn();return;
   if(!ACCT.user||!ACCT.sb||ACCT.pulling||ACCT.cloud||ACCT.syncing)return;
   clearTimeout(ACCT.timer);
   ACCT.timer=setTimeout(function(){acctSave();},1800);
@@ -28,24 +32,25 @@ function acctSave(){
   if(!ACCT.user||!ACCT.sb)return Promise.resolve();
   return ACCT.sb.from('profiles').upsert({id:ACCT.user.id,data:acctPayload(),updated_at:new Date().toISOString()}).then(function(r){
     ACCT.ok=!r.error;
-    if(!r.error){acctMark();var d=new Date();ACCT.ts=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+    if(!r.error){acctMark();acctSetBase();acctBtn();var d=new Date();ACCT.ts=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
     else ACCT.msg='Nu am putut salva în cont. Încearcă din nou. ('+(r.error.message||r.error.code||'eroare')+(r.error.code?' · '+r.error.code:'')+')';
     acctRender();
   });
+}
+function acctDoOut(){
+  ACCT.sb.auth.signOut().then(function(){ACCT.user=null;ACCT.msg='';ACCT.askOut=false;try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-tab');localStorage.removeItem(KEY+'-uid');localStorage.removeItem(KEY+'-ts');localStorage.removeItem(KEY+'-base');}catch(e){}location.reload();}).catch(function(){});
 }
 function acctMark(){try{localStorage.setItem(KEY+'-uid',ACCT.user.id);localStorage.setItem(KEY+'-ts',new Date().toISOString());}catch(e){}}
 function acctSync(){
   ACCT.syncing=true;clearTimeout(ACCT.timer);
   ACCT.sb.from('profiles').select('data,updated_at').eq('id',ACCT.user.id).maybeSingle().then(function(r){
     ACCT.syncing=false;
-    if(r.error){ACCT.msg='Nu am putut citi contul. Verifică tabelul „profiles” din baza de date. ('+(r.error.message||'eroare')+')';acctRender();return;}
-    if(!r.data||!r.data.data){acctSave();return;}
+    if(r.error){ACCT.msg='Nu am putut citi contul. Verifică tabelul „profiles” din baza de date. ('+(r.error.message||'eroare')+')';acctGate();acctRender();return;}
+    if(!r.data||!r.data.data){acctGate();acctSave();return;}
     var same=false,lts='';try{same=localStorage.getItem(KEY+'-uid')===ACCT.user.id;lts=localStorage.getItem(KEY+'-ts')||'';}catch(e){}
-    if(same){if(r.data.updated_at&&lts&&r.data.updated_at>lts)acctApply(r.data.data);else acctPush();return;}
-    var local=false;try{local=!!localStorage.getItem(KEY)&&S.onb;}catch(e){}
-    if(!local){acctApply(r.data.data);return;}
-    ACCT.cloud=r.data.data;ACCT.msg='';acctOpen();
-  }).catch(function(){ACCT.syncing=false;});
+    if(same&&!(r.data.updated_at&&lts&&r.data.updated_at>lts)){var hb=false;try{hb=!!localStorage.getItem(KEY+'-base');}catch(e){}if(!hb)acctSetBase();acctGate();acctBtn();return;}
+    acctApply(r.data.data);
+  }).catch(function(){ACCT.syncing=false;acctGate();});
 }
 function acctApply(d){
   ACCT.pulling=true;ACCT.cloud=null;
@@ -56,7 +61,7 @@ function acctApply(d){
     buildSettings();syncSettings();refresh();
     localStorage.setItem(KEY,JSON.stringify(acctPayload()));
   }catch(e){}
-  ACCT.pulling=false;ACCT.msg='Datele din cont au fost încărcate.';acctRender();
+  ACCT.pulling=false;acctMark();acctSetBase();acctBtn();ACCT.msg='Datele din cont au fost încărcate.';acctRender();
 }
 function acctErr(m){
   var t={'Invalid login credentials':'Email sau parolă greșite.','User already registered':'Există deja un cont cu acest email.','Email not confirmed':'Confirmă mai întâi emailul din mesajul primit.'};
@@ -74,8 +79,10 @@ function acctRender(){
     h+='<p>Conturile nu sunt active încă. Pentru a le porni, aplicația are nevoie de o bază de date conectată (instrucțiunile sunt în fișierul README din proiect).</p><p class="hint">Până atunci, planul tău rămâne salvat în acest telefon.</p>';
   }else if(ACCT.cloud){
     h+='<p>Ai deja date salvate în cont, dar și un plan nou în acest telefon. Pe care îl păstrezi?</p><div class="acts"><button type="button" class="btn" data-x="acctlocal">Păstrez planul nou din telefon</button><button type="button" class="btn ghost" data-x="acctcloud">Folosesc datele din cont</button></div>';
+  }else if(ACCT.user&&ACCT.askOut){
+    h+='<p><b>Ai modificări nesalvate.</b></p><p>Vrei să le salvezi în cont înainte să ieși?</p><div class="acts"><button type="button" class="btn" data-x="acctoutsave">Salvează și ieși</button><button type="button" class="btn ghost" data-x="acctoutno">Ieși fără să salvez</button><button type="button" class="btn ghost" data-x="acctoutcancel">Rămân</button></div>'+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'');
   }else if(ACCT.user){
-    h+='<p><b>'+ACCT.user.email+'</b></p><p class="hint">Preferințele și planul se salvează automat în cont'+(ACCT.ts?' (ultima salvare la '+ACCT.ts+')':'')+'. Le vezi și pe alt telefon, după ce te conectezi. Dacă ieși din cont, datele se șterg doar de pe acest telefon și rămân în cont.</p>'+(ACCT.msg?'<p class="hint">'+ACCT.msg+'</p>':'')+'<div class="acts"><button type="button" class="btn" data-x="acctsave">Salvează acum</button><button type="button" class="btn ghost" data-x="acctpull">Încarcă din cont</button><button type="button" class="btn ghost" data-x="acctout">Ieși</button></div><p class="hint">Contul păstrează și afecțiunile alese, care sunt date despre sănătate. Le poți șterge oricând.</p><button type="button" class="lnk" data-x="acctdel">Șterge datele din cont</button>';
+    h+='<p><b>'+ACCT.user.email+'</b></p><p class="hint">Apasă „Salvează acum” ca să păstrezi în cont planul și preferințele'+(ACCT.ts?' (ultima salvare la '+ACCT.ts+')':'')+'. Le vezi și pe alt telefon, după ce te conectezi. Când intri în cont, se încarcă exact ce ai salvat. Dacă ieși din cont, datele se șterg doar de pe acest telefon și rămân în cont.</p>'+(acctDirty()?'<p class="hint wn">Ai modificări nesalvate în cont.</p>':'')+(ACCT.msg?'<p class="hint">'+ACCT.msg+'</p>':'')+'<div class="acts"><button type="button" class="btn" data-x="acctsave">Salvează acum</button><button type="button" class="btn ghost" data-x="acctpull">Încarcă din cont</button><button type="button" class="btn ghost" data-x="acctout">Ieși</button></div><p class="hint">Contul păstrează și afecțiunile alese, care sunt date despre sănătate. Le poți șterge oricând.</p><button type="button" class="lnk" data-x="acctdel">Șterge datele din cont</button>';
   }else{
     var up=ACCT.tab==='up';
     h+='<div class="wz-seg"><button type="button" class="chip" data-x="accttab" data-v="in" aria-pressed="'+!up+'">Intră</button><button type="button" class="chip" data-x="accttab" data-v="up" aria-pressed="'+up+'">Creează cont</button></div>'+
@@ -104,7 +111,14 @@ document.addEventListener('click',function(e){
     });
   }
   else if(a==='acctreset'&&ACCT.sb){var em2=el('ac-mail').value.trim();if(!em2){ACCT.msg='Scrie emailul, apoi apasă din nou.';acctRender();return;}ACCT.sb.auth.resetPasswordForEmail(em2).then(function(){ACCT.msg='Dacă există un cont cu acest email, ai primit un mesaj pentru parolă nouă.';acctRender();});}
-  else if(a==='acctout'&&ACCT.sb){clearTimeout(ACCT.timer);acctSave().then(function(){if(ACCT.ok===false){ACCT.msg='Nu am ieșit din cont, pentru că nu am putut salva planul. Verifică internetul și încearcă din nou.';acctRender();throw 0;}return ACCT.sb.auth.signOut();}).then(function(){ACCT.user=null;ACCT.msg='';try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-tab');localStorage.removeItem(KEY+'-uid');localStorage.removeItem(KEY+'-ts');}catch(e){}location.reload();}).catch(function(){});}
+  else if(a==='acctout'&&ACCT.sb){
+    if(acctDirty()){ACCT.askOut=true;acctRender();}else acctDoOut();
+  }
+  else if(a==='acctoutsave'&&ACCT.sb){
+    acctSave().then(function(){if(ACCT.ok===false){ACCT.askOut=false;ACCT.msg='Nu am ieșit din cont, pentru că nu am putut salva. Verifică internetul și încearcă din nou.';acctRender();return;}acctDoOut();});
+  }
+  else if(a==='acctoutno'&&ACCT.sb){acctDoOut();}
+  else if(a==='acctoutcancel'){ACCT.askOut=false;acctRender();}
   else if(a==='acctsave'){acctSave();}
   else if(a==='acctpull'&&ACCT.sb){ACCT.sb.from('profiles').select('data').eq('id',ACCT.user.id).maybeSingle().then(function(r){if(r.data&&r.data.data)acctApply(r.data.data);else{ACCT.msg='Nu există încă date în cont.';acctRender();}});}
   else if(a==='acctcloud'){acctApply(ACCT.cloud);acctMark();}
@@ -113,4 +127,3 @@ document.addEventListener('click',function(e){
 });
 if(window.__MPB_TEST)window.__MPB_ACCT={ACCT:ACCT,gate:acctGate,locked:shopLocked,DN:DN};
 
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&ACCT.user&&ACCT.sb&&!ACCT.cloud&&!ACCT.syncing&&!ACCT.pulling){clearTimeout(ACCT.timer);acctSave();}});

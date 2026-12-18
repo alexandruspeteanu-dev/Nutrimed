@@ -18,15 +18,16 @@ function acctBtn(){
   var b=document.querySelector('[data-x="acct"]');if(!b)return;
   b.textContent=ACCT.user?'Cont ✓':'Cont';b.setAttribute('aria-label',ACCT.user?'Contul tău, conectat':'Cont');
 }
-function acctPayload(){return {S:S,plan:plan,locks:locks,sig:sig,checked:checked};}
+function acctPayload(){return {S:S,plan:plan,locks:locks,sig:sig,checked:checked,hist:hist};}
 function acctPush(){
-  if(!ACCT.user||!ACCT.sb||ACCT.pulling||ACCT.cloud)return;
+  if(!ACCT.user||!ACCT.sb||ACCT.pulling||ACCT.cloud||ACCT.syncing)return;
   clearTimeout(ACCT.timer);
   ACCT.timer=setTimeout(function(){acctSave();},1800);
 }
 function acctSave(){
   if(!ACCT.user||!ACCT.sb)return Promise.resolve();
   return ACCT.sb.from('profiles').upsert({id:ACCT.user.id,data:acctPayload(),updated_at:new Date().toISOString()}).then(function(r){
+    ACCT.ok=!r.error;
     if(!r.error){acctMark();var d=new Date();ACCT.ts=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
     else ACCT.msg='Nu am putut salva în cont. Încearcă din nou. ('+(r.error.message||r.error.code||'eroare')+(r.error.code?' · '+r.error.code:'')+')';
     acctRender();
@@ -34,15 +35,17 @@ function acctSave(){
 }
 function acctMark(){try{localStorage.setItem(KEY+'-uid',ACCT.user.id);localStorage.setItem(KEY+'-ts',new Date().toISOString());}catch(e){}}
 function acctSync(){
+  ACCT.syncing=true;clearTimeout(ACCT.timer);
   ACCT.sb.from('profiles').select('data,updated_at').eq('id',ACCT.user.id).maybeSingle().then(function(r){
+    ACCT.syncing=false;
     if(r.error){ACCT.msg='Nu am putut citi contul. Verifică tabelul „profiles” din baza de date. ('+(r.error.message||'eroare')+')';acctRender();return;}
     if(!r.data||!r.data.data){acctSave();return;}
     var same=false,lts='';try{same=localStorage.getItem(KEY+'-uid')===ACCT.user.id;lts=localStorage.getItem(KEY+'-ts')||'';}catch(e){}
-    if(same){if(r.data.updated_at&&lts&&r.data.updated_at>lts)acctApply(r.data.data);return;}
+    if(same){if(r.data.updated_at&&lts&&r.data.updated_at>lts)acctApply(r.data.data);else acctPush();return;}
     var local=false;try{local=!!localStorage.getItem(KEY)&&S.onb;}catch(e){}
     if(!local){acctApply(r.data.data);return;}
     ACCT.cloud=r.data.data;ACCT.msg='';acctOpen();
-  });
+  }).catch(function(){ACCT.syncing=false;});
 }
 function acctApply(d){
   ACCT.pulling=true;ACCT.cloud=null;
@@ -101,7 +104,7 @@ document.addEventListener('click',function(e){
     });
   }
   else if(a==='acctreset'&&ACCT.sb){var em2=el('ac-mail').value.trim();if(!em2){ACCT.msg='Scrie emailul, apoi apasă din nou.';acctRender();return;}ACCT.sb.auth.resetPasswordForEmail(em2).then(function(){ACCT.msg='Dacă există un cont cu acest email, ai primit un mesaj pentru parolă nouă.';acctRender();});}
-  else if(a==='acctout'&&ACCT.sb){clearTimeout(ACCT.timer);acctSave().then(function(){return ACCT.sb.auth.signOut();}).then(function(){ACCT.user=null;ACCT.msg='';try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-tab');localStorage.removeItem(KEY+'-uid');localStorage.removeItem(KEY+'-ts');}catch(e){}location.reload();});}
+  else if(a==='acctout'&&ACCT.sb){clearTimeout(ACCT.timer);acctSave().then(function(){if(ACCT.ok===false){ACCT.msg='Nu am ieșit din cont, pentru că nu am putut salva planul. Verifică internetul și încearcă din nou.';acctRender();throw 0;}return ACCT.sb.auth.signOut();}).then(function(){ACCT.user=null;ACCT.msg='';try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-tab');localStorage.removeItem(KEY+'-uid');localStorage.removeItem(KEY+'-ts');}catch(e){}location.reload();}).catch(function(){});}
   else if(a==='acctsave'){acctSave();}
   else if(a==='acctpull'&&ACCT.sb){ACCT.sb.from('profiles').select('data').eq('id',ACCT.user.id).maybeSingle().then(function(r){if(r.data&&r.data.data)acctApply(r.data.data);else{ACCT.msg='Nu există încă date în cont.';acctRender();}});}
   else if(a==='acctcloud'){acctApply(ACCT.cloud);acctMark();}
@@ -109,3 +112,5 @@ document.addEventListener('click',function(e){
   else if(a==='acctdel'&&ACCT.sb){ACCT.sb.from('profiles').delete().eq('id',ACCT.user.id).then(function(){ACCT.msg='Datele din cont au fost șterse.';acctRender();});}
 });
 if(window.__MPB_TEST)window.__MPB_ACCT={ACCT:ACCT,gate:acctGate,locked:shopLocked,DN:DN};
+
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&ACCT.user&&ACCT.sb&&!ACCT.cloud&&!ACCT.syncing&&!ACCT.pulling){clearTimeout(ACCT.timer);acctSave();}});

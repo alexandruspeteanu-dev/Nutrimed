@@ -13,7 +13,7 @@ for(var pk_ in PK_MORE)PK[pk_]=PK_MORE[pk_];
 var EQUIP=[['aragaz','Aragaz'],['cuptor','Cuptor'],['micro','Cuptor cu microunde'],['aer','Friteuză cu aer cald'],['lenta','Oală lentă'],['presiune','Oală sub presiune'],['gratar','Grătar'],['blender','Blender']];
 var DEF={budget:250,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true},w:{b:20,l:35,s:10,t:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
   onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,meat:true,lightL:false,store:'lidl',health:{},cuis:{},like:{},dis:{},fav:{}};
-var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,t:0.1,d:0.3};
+var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},hist=[],keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,t:0.1,d:0.3};
 function capDays(){if(typeof acctCfg!=='function'||!acctCfg())return 14;if(typeof ACCT==='undefined'||!ACCT.ready||ACCT.user)return 7;return 3;}
 function DN(){return Math.min(S.days,capDays());}
 function shopLocked(){return typeof acctCfg==='function'&&!!acctCfg()&&ACCT.ready&&!ACCT.user;}
@@ -25,7 +25,7 @@ function trim(n){return String(+n.toFixed(2)).replace('.',',');}
 function rnd(n){return Math.floor(Math.random()*n);}
 function clampInt(v,a,b,d){v=parseInt(v,10);return isFinite(v)?Math.min(b,Math.max(a,v)):d;}
 function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,DN(),S.kcal,S.prot,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health,S.cuis,S.dis,S.meat,S.lightL]);}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({S:S,plan:plan,locks:locks,sig:sig,checked:checked}));}catch(e){}if(typeof acctPush==='function')acctPush();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({S:S,plan:plan,locks:locks,sig:sig,checked:checked,hist:hist}));}catch(e){}if(typeof acctPush==='function')acctPush();}
 function validPlan(p){
   if(!Array.isArray(p)||!p.length||p.length>14)return false;
   return p.every(function(day){
@@ -70,10 +70,11 @@ function load(){
     if(validPlan(d.plan)){
       plan=d.plan;sig=typeof d.sig==='string'?d.sig:'';
       if(d.locks&&typeof d.locks==='object')Object.keys(d.locks).forEach(function(key){
-        if(/^\d+-[bld]$/.test(key)&&RBY[d.locks[key]])locks[key]=d.locks[key];
+        if(/^\d+-[bldst]$/.test(key)&&RBY[d.locks[key]])locks[key]=d.locks[key];
       });
     }
     if(d.checked&&typeof d.checked==='object')checked=d.checked;
+    hist=[];if(Array.isArray(d.hist))d.hist.slice(0,8).forEach(function(e){if(e&&typeof e.t==='string'&&validPlan(e.plan))hist.push({t:e.t,plan:e.plan});});
   }catch(e){}
 }
 
@@ -499,7 +500,7 @@ function renderPlan(){
     }
     h+='</div><div class="lockbox"><h3>Încă '+(7-DN())+' zile te așteaptă</h3><p>Cu un cont gratuit planifici toată săptămâna și primești lista de cumpărături.</p><button type="button" class="btn" data-x="acct">Creează cont gratuit</button></div>';
   }
-  h+='<div style="margin-top:28px"><button type="button" class="btn ghost" data-a="gen">Generează alt plan</button><p class="hint">Rețetele alese de tine rămân în plan, restul se refac.</p></div>';
+  h+='<div style="margin-top:28px"><button type="button" class="btn ghost" data-a="gen">Generează alt plan</button><p class="hint">Rețetele alese de tine rămân în plan, restul se refac.</p><button type="button" class="btn ghost" data-w="redo" style="margin-top:10px">Refă chestionarul</button><p class="hint">Obiectiv, gusturi, bucătărie, zile și buget, de la capăt. Planul de acum rămâne salvat în „Planuri anterioare”.</p></div>'+histHtml();
   box.innerHTML=h;
   keepOpen=null;
 }
@@ -630,13 +631,39 @@ function swap(d,k){
   plan[d][k]=c[rnd(c.length)].id;delete locks[d+'-'+k];
   keepOpen=d+'-'+k;save();refresh();
 }
+function histSnap(){
+  if(!plan||!validPlan(plan))return;
+  var js=JSON.stringify(plan);
+  if(hist.length&&JSON.stringify(hist[0].plan)===js)return;
+  hist.unshift({t:new Date().toISOString(),plan:JSON.parse(js)});
+  if(hist.length>8)hist.length=8;
+}
+function histLabel(e){
+  var d=new Date(e.t),z=function(n){return ('0'+n).slice(-2);};
+  var p=e.plan[0]||{},nm=[];['b','l','d'].forEach(function(k){if(p[k]&&RBY[p[k]])nm.push(RBY[p[k]].name);});
+  return {when:z(d.getDate())+'.'+z(d.getMonth()+1)+' · '+z(d.getHours())+':'+z(d.getMinutes()),days:e.plan.length,first:nm.join(', ')};
+}
+function histHtml(){
+  if(!hist.length)return '';
+  var h='<div class="hist"><h3>Planuri anterioare</h3><p class="hint">Dacă ai făcut deja cumpărăturile pentru un plan, îl poți pune înapoi. Lista de cumpărături se actualizează.</p>';
+  hist.forEach(function(e,i){var L=histLabel(e);h+='<div class="hrow"><div class="ht"><b>'+L.when+'</b> · '+L.days+' zile<span>Ziua 1: '+L.first+'</span></div><button type="button" class="btn ghost" data-a="histback" data-i="'+i+'">Pune înapoi</button></div>';});
+  return h+'</div>';
+}
+function histBack(i){
+  var e=hist[i];if(!e)return;
+  var n=DN();
+  if(e.plan.length<n){toast('Planul acela are doar '+e.plan.length+' zile. Schimbă numărul de zile din Setări.');return;}
+  histSnap();
+  plan=JSON.parse(JSON.stringify(e.plan)).slice(0,n);locks={};sig=curSig();checked={};
+  save();refresh();window.scrollTo(0,0);toast('Planul a fost pus înapoi');
+}
 function gen(){
   if(!selMeals().length){toast('Alege cel puțin o masă.');show('setari');return;}
-  plan=generate(lockedMap());sig=curSig();checked={};save();refresh();show('plan');
+  histSnap();plan=generate(lockedMap());sig=curSig();checked={};save();refresh();show('plan');
 }
 function regenQuiet(){
   if(!selMeals().length){syncSettings();refresh();return;}
-  plan=generate(lockedMap());sig=curSig();checked={};save();syncSettings();refresh();pulse();
+  histSnap();plan=generate(lockedMap());sig=curSig();checked={};save();syncSettings();refresh();pulse();
 }
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-a]');if(!t)return;
@@ -652,6 +679,7 @@ document.addEventListener('click',function(e){
   else if(a==='restr'){S.restr[t.dataset.r]=!S.restr[t.dataset.r];save();syncSettings();refresh();}
   else if(a==='pantry'){S.pantry[t.dataset.p]=!S.pantry[t.dataset.p];save();syncSettings();refresh();}
   else if(a==='gen')gen();
+  else if(a==='histback')histBack(parseInt(t.dataset.i,10));
   else if(a==='kcal'){S.kcal=parseFloat(t.dataset.v);save();regenQuiet();toast(S.kcal?'Plan refăcut pentru '+S.kcal+' kcal pe zi':'Ținta de calorii a fost scoasă');}
   else if(a==='dis'){S.dislike[t.dataset.i]=!S.dislike[t.dataset.i];if(!S.dislike[t.dataset.i])delete S.dislike[t.dataset.i];save();syncSettings();refresh();}
   else if(a==='applybudget'){var b2=el('budget2');var v2=b2?parseFloat(b2.value):NaN;if(!isFinite(v2)||v2<=0){toast('Scrie o sumă mai mare ca 0.');return;}S.budget=v2;save();regenQuiet();toast('Plan refăcut pentru '+money(S.budget)+' lei');}

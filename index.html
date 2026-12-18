@@ -378,6 +378,8 @@ ul.ing.cond li span:first-child{color:inherit}
 .tile.eqt .eqc{opacity:0}.tile.eqt .eqb{opacity:1}
 .tile.eqt[aria-pressed="true"] .eqc{opacity:1}.tile.eqt[aria-pressed="true"] .eqb{opacity:0}
 .tile.eqt img{transition:opacity .2s}
+
+.hist{margin-top:28px}.hist h3{margin:0 0 4px;font-size:16px}.hrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line,#ddd)}.hrow .ht{min-width:0;font-size:13px}.hrow .ht span{display:block;opacity:.7;margin-top:2px;overflow-wrap:anywhere}.hrow .btn{flex:none}
 </style></head><body>
 
 <div class="wrap">
@@ -1451,15 +1453,16 @@ function acctBtn(){
   var b=document.querySelector('[data-x="acct"]');if(!b)return;
   b.textContent=ACCT.user?'Cont ✓':'Cont';b.setAttribute('aria-label',ACCT.user?'Contul tău, conectat':'Cont');
 }
-function acctPayload(){return {S:S,plan:plan,locks:locks,sig:sig,checked:checked};}
+function acctPayload(){return {S:S,plan:plan,locks:locks,sig:sig,checked:checked,hist:hist};}
 function acctPush(){
-  if(!ACCT.user||!ACCT.sb||ACCT.pulling||ACCT.cloud)return;
+  if(!ACCT.user||!ACCT.sb||ACCT.pulling||ACCT.cloud||ACCT.syncing)return;
   clearTimeout(ACCT.timer);
   ACCT.timer=setTimeout(function(){acctSave();},1800);
 }
 function acctSave(){
   if(!ACCT.user||!ACCT.sb)return Promise.resolve();
   return ACCT.sb.from('profiles').upsert({id:ACCT.user.id,data:acctPayload(),updated_at:new Date().toISOString()}).then(function(r){
+    ACCT.ok=!r.error;
     if(!r.error){acctMark();var d=new Date();ACCT.ts=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
     else ACCT.msg='Nu am putut salva în cont. Încearcă din nou. ('+(r.error.message||r.error.code||'eroare')+(r.error.code?' · '+r.error.code:'')+')';
     acctRender();
@@ -1467,15 +1470,17 @@ function acctSave(){
 }
 function acctMark(){try{localStorage.setItem(KEY+'-uid',ACCT.user.id);localStorage.setItem(KEY+'-ts',new Date().toISOString());}catch(e){}}
 function acctSync(){
+  ACCT.syncing=true;clearTimeout(ACCT.timer);
   ACCT.sb.from('profiles').select('data,updated_at').eq('id',ACCT.user.id).maybeSingle().then(function(r){
+    ACCT.syncing=false;
     if(r.error){ACCT.msg='Nu am putut citi contul. Verifică tabelul „profiles” din baza de date. ('+(r.error.message||'eroare')+')';acctRender();return;}
     if(!r.data||!r.data.data){acctSave();return;}
     var same=false,lts='';try{same=localStorage.getItem(KEY+'-uid')===ACCT.user.id;lts=localStorage.getItem(KEY+'-ts')||'';}catch(e){}
-    if(same){if(r.data.updated_at&&lts&&r.data.updated_at>lts)acctApply(r.data.data);return;}
+    if(same){if(r.data.updated_at&&lts&&r.data.updated_at>lts)acctApply(r.data.data);else acctPush();return;}
     var local=false;try{local=!!localStorage.getItem(KEY)&&S.onb;}catch(e){}
     if(!local){acctApply(r.data.data);return;}
     ACCT.cloud=r.data.data;ACCT.msg='';acctOpen();
-  });
+  }).catch(function(){ACCT.syncing=false;});
 }
 function acctApply(d){
   ACCT.pulling=true;ACCT.cloud=null;
@@ -1534,7 +1539,7 @@ document.addEventListener('click',function(e){
     });
   }
   else if(a==='acctreset'&&ACCT.sb){var em2=el('ac-mail').value.trim();if(!em2){ACCT.msg='Scrie emailul, apoi apasă din nou.';acctRender();return;}ACCT.sb.auth.resetPasswordForEmail(em2).then(function(){ACCT.msg='Dacă există un cont cu acest email, ai primit un mesaj pentru parolă nouă.';acctRender();});}
-  else if(a==='acctout'&&ACCT.sb){clearTimeout(ACCT.timer);acctSave().then(function(){return ACCT.sb.auth.signOut();}).then(function(){ACCT.user=null;ACCT.msg='';try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-tab');localStorage.removeItem(KEY+'-uid');localStorage.removeItem(KEY+'-ts');}catch(e){}location.reload();});}
+  else if(a==='acctout'&&ACCT.sb){clearTimeout(ACCT.timer);acctSave().then(function(){if(ACCT.ok===false){ACCT.msg='Nu am ieșit din cont, pentru că nu am putut salva planul. Verifică internetul și încearcă din nou.';acctRender();throw 0;}return ACCT.sb.auth.signOut();}).then(function(){ACCT.user=null;ACCT.msg='';try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-tab');localStorage.removeItem(KEY+'-uid');localStorage.removeItem(KEY+'-ts');}catch(e){}location.reload();}).catch(function(){});}
   else if(a==='acctsave'){acctSave();}
   else if(a==='acctpull'&&ACCT.sb){ACCT.sb.from('profiles').select('data').eq('id',ACCT.user.id).maybeSingle().then(function(r){if(r.data&&r.data.data)acctApply(r.data.data);else{ACCT.msg='Nu există încă date în cont.';acctRender();}});}
   else if(a==='acctcloud'){acctApply(ACCT.cloud);acctMark();}
@@ -1542,6 +1547,8 @@ document.addEventListener('click',function(e){
   else if(a==='acctdel'&&ACCT.sb){ACCT.sb.from('profiles').delete().eq('id',ACCT.user.id).then(function(){ACCT.msg='Datele din cont au fost șterse.';acctRender();});}
 });
 if(window.__MPB_TEST)window.__MPB_ACCT={ACCT:ACCT,gate:acctGate,locked:shopLocked,DN:DN};
+
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&ACCT.user&&ACCT.sb&&!ACCT.cloud&&!ACCT.syncing&&!ACCT.pulling){clearTimeout(ACCT.timer);acctSave();}});
 
 /* Ambalaje: [mărime în g/ml/buc, zile cât se păstrează după cumpărare, se poate congela]. Cumperi doar ambalaje întregi. */
 var PK={
@@ -1558,7 +1565,7 @@ for(var pk_ in PK_MORE)PK[pk_]=PK_MORE[pk_];
 var EQUIP=[['aragaz','Aragaz'],['cuptor','Cuptor'],['micro','Cuptor cu microunde'],['aer','Friteuză cu aer cald'],['lenta','Oală lentă'],['presiune','Oală sub presiune'],['gratar','Grătar'],['blender','Blender']];
 var DEF={budget:250,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true},w:{b:20,l:35,s:10,t:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
   onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,meat:true,lightL:false,store:'lidl',health:{},cuis:{},like:{},dis:{},fav:{}};
-var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,t:0.1,d:0.3};
+var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},hist=[],keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,t:0.1,d:0.3};
 function capDays(){if(typeof acctCfg!=='function'||!acctCfg())return 14;if(typeof ACCT==='undefined'||!ACCT.ready||ACCT.user)return 7;return 3;}
 function DN(){return Math.min(S.days,capDays());}
 function shopLocked(){return typeof acctCfg==='function'&&!!acctCfg()&&ACCT.ready&&!ACCT.user;}
@@ -1570,7 +1577,7 @@ function trim(n){return String(+n.toFixed(2)).replace('.',',');}
 function rnd(n){return Math.floor(Math.random()*n);}
 function clampInt(v,a,b,d){v=parseInt(v,10);return isFinite(v)?Math.min(b,Math.max(a,v)):d;}
 function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,DN(),S.kcal,S.prot,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health,S.cuis,S.dis,S.meat,S.lightL]);}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({S:S,plan:plan,locks:locks,sig:sig,checked:checked}));}catch(e){}if(typeof acctPush==='function')acctPush();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({S:S,plan:plan,locks:locks,sig:sig,checked:checked,hist:hist}));}catch(e){}if(typeof acctPush==='function')acctPush();}
 function validPlan(p){
   if(!Array.isArray(p)||!p.length||p.length>14)return false;
   return p.every(function(day){
@@ -1615,10 +1622,11 @@ function load(){
     if(validPlan(d.plan)){
       plan=d.plan;sig=typeof d.sig==='string'?d.sig:'';
       if(d.locks&&typeof d.locks==='object')Object.keys(d.locks).forEach(function(key){
-        if(/^\d+-[bld]$/.test(key)&&RBY[d.locks[key]])locks[key]=d.locks[key];
+        if(/^\d+-[bldst]$/.test(key)&&RBY[d.locks[key]])locks[key]=d.locks[key];
       });
     }
     if(d.checked&&typeof d.checked==='object')checked=d.checked;
+    hist=[];if(Array.isArray(d.hist))d.hist.slice(0,8).forEach(function(e){if(e&&typeof e.t==='string'&&validPlan(e.plan))hist.push({t:e.t,plan:e.plan});});
   }catch(e){}
 }
 
@@ -2044,7 +2052,7 @@ function renderPlan(){
     }
     h+='</div><div class="lockbox"><h3>Încă '+(7-DN())+' zile te așteaptă</h3><p>Cu un cont gratuit planifici toată săptămâna și primești lista de cumpărături.</p><button type="button" class="btn" data-x="acct">Creează cont gratuit</button></div>';
   }
-  h+='<div style="margin-top:28px"><button type="button" class="btn ghost" data-a="gen">Generează alt plan</button><p class="hint">Rețetele alese de tine rămân în plan, restul se refac.</p></div>';
+  h+='<div style="margin-top:28px"><button type="button" class="btn ghost" data-a="gen">Generează alt plan</button><p class="hint">Rețetele alese de tine rămân în plan, restul se refac.</p><button type="button" class="btn ghost" data-w="redo" style="margin-top:10px">Refă chestionarul</button><p class="hint">Obiectiv, gusturi, bucătărie, zile și buget, de la capăt. Planul de acum rămâne salvat în „Planuri anterioare”.</p></div>'+histHtml();
   box.innerHTML=h;
   keepOpen=null;
 }
@@ -2175,13 +2183,39 @@ function swap(d,k){
   plan[d][k]=c[rnd(c.length)].id;delete locks[d+'-'+k];
   keepOpen=d+'-'+k;save();refresh();
 }
+function histSnap(){
+  if(!plan||!validPlan(plan))return;
+  var js=JSON.stringify(plan);
+  if(hist.length&&JSON.stringify(hist[0].plan)===js)return;
+  hist.unshift({t:new Date().toISOString(),plan:JSON.parse(js)});
+  if(hist.length>8)hist.length=8;
+}
+function histLabel(e){
+  var d=new Date(e.t),z=function(n){return ('0'+n).slice(-2);};
+  var p=e.plan[0]||{},nm=[];['b','l','d'].forEach(function(k){if(p[k]&&RBY[p[k]])nm.push(RBY[p[k]].name);});
+  return {when:z(d.getDate())+'.'+z(d.getMonth()+1)+' · '+z(d.getHours())+':'+z(d.getMinutes()),days:e.plan.length,first:nm.join(', ')};
+}
+function histHtml(){
+  if(!hist.length)return '';
+  var h='<div class="hist"><h3>Planuri anterioare</h3><p class="hint">Dacă ai făcut deja cumpărăturile pentru un plan, îl poți pune înapoi. Lista de cumpărături se actualizează.</p>';
+  hist.forEach(function(e,i){var L=histLabel(e);h+='<div class="hrow"><div class="ht"><b>'+L.when+'</b> · '+L.days+' zile<span>Ziua 1: '+L.first+'</span></div><button type="button" class="btn ghost" data-a="histback" data-i="'+i+'">Pune înapoi</button></div>';});
+  return h+'</div>';
+}
+function histBack(i){
+  var e=hist[i];if(!e)return;
+  var n=DN();
+  if(e.plan.length<n){toast('Planul acela are doar '+e.plan.length+' zile. Schimbă numărul de zile din Setări.');return;}
+  histSnap();
+  plan=JSON.parse(JSON.stringify(e.plan)).slice(0,n);locks={};sig=curSig();checked={};
+  save();refresh();window.scrollTo(0,0);toast('Planul a fost pus înapoi');
+}
 function gen(){
   if(!selMeals().length){toast('Alege cel puțin o masă.');show('setari');return;}
-  plan=generate(lockedMap());sig=curSig();checked={};save();refresh();show('plan');
+  histSnap();plan=generate(lockedMap());sig=curSig();checked={};save();refresh();show('plan');
 }
 function regenQuiet(){
   if(!selMeals().length){syncSettings();refresh();return;}
-  plan=generate(lockedMap());sig=curSig();checked={};save();syncSettings();refresh();pulse();
+  histSnap();plan=generate(lockedMap());sig=curSig();checked={};save();syncSettings();refresh();pulse();
 }
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-a]');if(!t)return;
@@ -2197,6 +2231,7 @@ document.addEventListener('click',function(e){
   else if(a==='restr'){S.restr[t.dataset.r]=!S.restr[t.dataset.r];save();syncSettings();refresh();}
   else if(a==='pantry'){S.pantry[t.dataset.p]=!S.pantry[t.dataset.p];save();syncSettings();refresh();}
   else if(a==='gen')gen();
+  else if(a==='histback')histBack(parseInt(t.dataset.i,10));
   else if(a==='kcal'){S.kcal=parseFloat(t.dataset.v);save();regenQuiet();toast(S.kcal?'Plan refăcut pentru '+S.kcal+' kcal pe zi':'Ținta de calorii a fost scoasă');}
   else if(a==='dis'){S.dislike[t.dataset.i]=!S.dislike[t.dataset.i];if(!S.dislike[t.dataset.i])delete S.dislike[t.dataset.i];save();syncSettings();refresh();}
   else if(a==='applybudget'){var b2=el('budget2');var v2=b2?parseFloat(b2.value):NaN;if(!isFinite(v2)||v2<=0){toast('Scrie o sumă mai mare ca 0.');return;}S.budget=v2;save();regenQuiet();toast('Plan refăcut pentru '+money(S.budget)+' lei');}
@@ -3122,6 +3157,8 @@ for(var k in U)PT_UI[k]=U[k];})();
 (function(){if(typeof PT_UI==='undefined')return;PT_UI['Cu un cont gratuit planifici toată săptămâna și primești lista de cumpărături.']='Com uma conta gratuita você planeja a semana toda e recebe a lista de compras.';PT_UI['Încă {n} zile te așteaptă']='Mais {n} dias esperam por você';})();
 (function(){if(typeof PT_UI==='undefined')return;PT_UI['Ai deja date salvate în cont, dar și un plan nou în acest telefon. Pe care îl păstrezi?']='Você já tem dados salvos na conta, mas também um plano novo neste telefone. Qual deseja manter?';PT_UI['Păstrez planul nou din telefon']='Manter o plano novo do telefone';})();
 (function(){if(typeof PT_UI==='undefined')return;PT_UI['Fără cont poți planifica până la 3 zile și nu vezi lista de cumpărături.']='Sem conta você planeja até 3 dias e não vê a lista de compras.';PT_UI['pentru 7 zile și lista completă.']='para 7 dias e a lista completa.';})();
+
+(function(){if(typeof PT_UI==='undefined')return;var U={'Planuri anterioare':'Planos anteriores','Dacă ai făcut deja cumpărăturile pentru un plan, îl poți pune înapoi. Lista de cumpărături se actualizează.':'Se você já fez as compras de um plano, pode colocá-lo de volta. A lista de compras é atualizada.','Pune înapoi':'Colocar de volta','Planul a fost pus înapoi':'O plano foi colocado de volta','Obiectiv, gusturi, bucătărie, zile și buget, de la capăt. Planul de acum rămâne salvat în „Planuri anterioare”.':'Objetivo, gostos, cozinha, dias e orçamento, do zero. O plano atual fica salvo em “Planos anteriores”.','Nu am ieșit din cont, pentru că nu am putut salva planul. Verifică internetul și încearcă din nou.':'Não saí da conta porque não consegui salvar o plano. Verifique a internet e tente de novo.'};Object.keys(U).forEach(function(k){PT_UI[k]=U[k];});})();
 
 (function(){
 if(typeof PT_DATA==='undefined')return;
@@ -4974,7 +5011,7 @@ function runFinal(){
   wTimers.push(setTimeout(function(){
     var m=el('wz-fm');if(m)m.textContent='Alegem mesele…';
     S.onb=true;
-    plan=generate(lockedMap());sig=curSig();checked={};keepOpen=null;save();syncSettings();refresh();
+    histSnap();plan=generate(lockedMap());sig=curSig();checked={};keepOpen=null;save();syncSettings();refresh();
     wTimers.push(setTimeout(function(){closeWiz();show('plan');toast('Planul tău e gata');},500));
   },350*(rows.length+1)));
 }

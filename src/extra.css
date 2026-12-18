@@ -50,3 +50,5 @@ ul.ing.cond li span:first-child{color:inherit}
 .tile.eqt .eqc{opacity:0}.tile.eqt .eqb{opacity:1}
 .tile.eqt[aria-pressed="true"] .eqc{opacity:1}.tile.eqt[aria-pressed="true"] .eqb{opacity:0}
 .tile.eqt img{transition:opacity .2s}
+
+.hist{margin-top:28px}.hist h3{margin:0 0 4px;font-size:16px}.hrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line,#ddd)}.hrow .ht{min-width:0;font-size:13px}.hrow .ht span{display:block;opacity:.7;margin-top:2px;overflow-wrap:anywhere}.hrow .btn{flex:none}

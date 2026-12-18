@@ -116,7 +116,7 @@ function runFinal(){
   wTimers.push(setTimeout(function(){
     var m=el('wz-fm');if(m)m.textContent='Alegem mesele…';
     S.onb=true;
-    plan=generate(lockedMap());sig=curSig();checked={};keepOpen=null;save();syncSettings();refresh();
+    histSnap();plan=generate(lockedMap());sig=curSig();checked={};keepOpen=null;save();syncSettings();refresh();
     wTimers.push(setTimeout(function(){closeWiz();show('plan');toast('Planul tău e gata');},500));
   },350*(rows.length+1)));
 }

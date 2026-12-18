@@ -1,12 +1,19 @@
 /* Conturi (Supabase). Se activează când config.js conține adresa și cheia publică. */
 var ACCT={ready:false,user:null,sb:null,timer:0,pulling:false,tab:'in',msg:'',cloud:null,ts:''};
 function acctCfg(){var c=window.NUTRIMED_CONFIG||{};return c.supabaseUrl&&c.supabaseKey?c:null;}
+function acctUrlErr(){
+  try{
+    var q=(location.hash||'').replace(/^#/,'')+'&'+(location.search||'').replace(/^\?/,''),m=/(?:^|&)error_description=([^&]*)/.exec(q);
+    if(m){var d=decodeURIComponent(m[1].replace(/\+/g,' '));console.warn('oauth',d);ACCT.msg='Conectarea cu Google nu a reușit. ('+d+')';try{history.replaceState(null,'',location.pathname);}catch(e){}ACCT.openErr=true;}
+  }catch(e){}
+}
 function acctInit(){
+  acctUrlErr();
   var c=acctCfg();if(!c){ACCT.ready=true;acctBtn();return;}
   var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
   s.onload=function(){
     try{ACCT.sb=window.supabase.createClient(c.supabaseUrl,c.supabaseKey);}catch(e){ACCT.ready=true;acctGate();return;}
-    ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;ACCT.ready=true;if(ACCT.user)ACCT.syncing=true;acctBtn();acctGate();if(ACCT.user)acctSync();acctRatings();});
+    ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;ACCT.ready=true;if(ACCT.user)ACCT.syncing=true;acctBtn();acctGate();if(ACCT.openErr&&!ACCT.user){ACCT.openErr=false;acctOpen();}if(ACCT.user)acctSync();acctRatings();});
     ACCT.sb.auth.onAuthStateChange(function(ev,ses){var u=ses?ses.user:null;var was=ACCT.user&&ACCT.user.id;ACCT.user=u;ACCT.ready=true;if(u&&u.id!==was)ACCT.syncing=true;acctBtn();acctGate();if(u&&u.id!==was)acctSync();});
   };
   s.onerror=function(){ACCT.ready=true;acctGate();};

@@ -70,3 +70,5 @@ r('imigdaleclementine','Migdale cu clementine','s',3,'migdale:20,clementine:150'
 CU.imigdaleclementine='ro';
 r('ismoothiebanane','Smoothie de banane și căpșuni cu iaurt','s',5,'banana:100,capsuni:100,iaurtn:150,lapte:100','Curăță banana și taie-o bucăți.|Pune în blender banana căpșunile iaurtul și laptele.|Mixează 1 minut până devine neted și servește imediat.');
 CU.ismoothiebanane='ro';
+r('iomletaspanac','Omletă cu ciuperci, spanac și ardei roșu','bl',15,'oua:3,ciuperci:80,spanac:40,ardei:50,ceapa:20,ulei:5,paineint:40','Taie ceapa și ardeiul gras roșu fâșii subțiri, iar ciupercile felii.|Încinge uleiul într-o tigaie și călește ceapa și ardeiul 3 minute.|Adaugă ciupercile cu un praf de sare și piper și gătește 5 minute, apoi spanacul încă 1 minut până se înmoaie. Scoate legumele din tigaie.|Bate ouăle cu un praf de sare și toarnă-le în aceeași tigaie, la foc mic, 2-3 minute.|Pune legumele pe jumătate din omletă, împătură-o și servește-o cu pâinea integrală.');
+CU.iomletaspanac='ro';

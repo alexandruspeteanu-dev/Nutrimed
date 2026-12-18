@@ -23,7 +23,7 @@ function acctSetBase(){try{ACCT.base=acctCanon(acctPayload());localStorage.setIt
 function acctDirty(){if(!ACCT.user)return false;try{var b=ACCT.base||localStorage.getItem(KEY+'-base');if(!b)return false;return acctCanon(acctPayload())!==b;}catch(e){return false;}}
 function acctPayload(){return {S:S,plan:plan,locks:locks,sig:sig,checked:checked,hist:hist};}
 function acctPush(){
-  acctBtn();
+  acctBtn();return;
   if(!ACCT.user||!ACCT.sb||ACCT.pulling||ACCT.cloud||ACCT.syncing)return;
   clearTimeout(ACCT.timer);
   ACCT.timer=setTimeout(function(){acctSave();},1200);
@@ -80,9 +80,9 @@ function acctRender(){
   }else if(ACCT.cloud){
     h+='<p>Ai deja date salvate în cont, dar și un plan nou în acest telefon. Pe care îl păstrezi?</p><div class="acts"><button type="button" class="btn" data-x="acctlocal">Păstrez planul nou din telefon</button><button type="button" class="btn ghost" data-x="acctcloud">Folosesc datele din cont</button></div>';
   }else if(ACCT.user&&ACCT.askOut){
-    h+='<p><b>Ultimele modificări nu s-au putut salva.</b></p><p>Poți încerca din nou sau poți ieși oricum.</p><div class="acts"><button type="button" class="btn" data-x="acctoutsave">Încearcă din nou</button><button type="button" class="btn ghost" data-x="acctoutno">Ieși oricum</button><button type="button" class="btn ghost" data-x="acctoutcancel">Rămân</button></div>'+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'');
+    h+='<p><b>Ai modificări nesalvate.</b></p><p>Vrei să le salvezi în cont înainte să ieși?</p><div class="acts"><button type="button" class="btn" data-x="acctoutsave">Salvează și ieși</button><button type="button" class="btn ghost" data-x="acctoutno">Ieși fără să salvez</button><button type="button" class="btn ghost" data-x="acctoutcancel">Rămân</button></div>'+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'');
   }else if(ACCT.user){
-    h+='<p><b>'+ACCT.user.email+'</b></p><p class="hint">'+(acctDirty()?'Se salvează…':'Planul și preferințele se salvează automat'+(ACCT.ts?' (ultima salvare la '+ACCT.ts+')':'')+'.')+'</p>'+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+'<div class="acts"><button type="button" class="btn ghost" data-x="acctout">Ieși</button></div><button type="button" class="lnk" data-x="acctdel">Șterge datele din cont</button>';
+    h+='<p><b>'+ACCT.user.email+'</b></p>'+(acctDirty()?'<p class="hint wn">Ai modificări nesalvate.</p>':'<p class="hint">'+(ACCT.ts?'Salvat în cont la '+ACCT.ts+'.':'Totul e salvat în cont.')+'</p>')+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+'<div class="acts"><button type="button" class="btn" data-x="acctsave">Salvează acum</button><button type="button" class="btn ghost" data-x="acctout">Ieși</button></div><button type="button" class="lnk" data-x="acctdel">Șterge datele din cont</button>';
   }else{
     var up=ACCT.tab==='up';
     h+='<div class="wz-seg"><button type="button" class="chip" data-x="accttab" data-v="in" aria-pressed="'+!up+'">Intră</button><button type="button" class="chip" data-x="accttab" data-v="up" aria-pressed="'+up+'">Creează cont</button></div>'+
@@ -112,11 +112,10 @@ document.addEventListener('click',function(e){
   }
   else if(a==='acctreset'&&ACCT.sb){var em2=el('ac-mail').value.trim();if(!em2){ACCT.msg='Scrie emailul, apoi apasă din nou.';acctRender();return;}ACCT.sb.auth.resetPasswordForEmail(em2).then(function(){ACCT.msg='Dacă există un cont cu acest email, ai primit un mesaj pentru parolă nouă.';acctRender();});}
   else if(a==='acctout'&&ACCT.sb){
-    if(!acctDirty()){acctDoOut();return;}
-    acctSave().then(function(){if(ACCT.ok===false){ACCT.askOut=true;ACCT.msg='';acctRender();}else acctDoOut();});
+    if(acctDirty()){ACCT.askOut=true;ACCT.msg='';acctRender();}else acctDoOut();
   }
   else if(a==='acctoutsave'&&ACCT.sb){
-    acctSave().then(function(){if(ACCT.ok===false){ACCT.askOut=true;acctRender();return;}acctDoOut();});
+    acctSave().then(function(){if(ACCT.ok===false){ACCT.askOut=true;ACCT.msg='Nu am putut salva. Verifică internetul și încearcă din nou.';acctRender();return;}acctDoOut();});
   }
   else if(a==='acctoutno'&&ACCT.sb){acctDoOut();}
   else if(a==='acctoutcancel'){ACCT.askOut=false;acctRender();}
@@ -129,4 +128,3 @@ document.addEventListener('click',function(e){
 if(window.__MPB_TEST)window.__MPB_ACCT={ACCT:ACCT,gate:acctGate,locked:shopLocked,DN:DN};
 
 
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&ACCT.user&&ACCT.sb&&!ACCT.syncing&&!ACCT.pulling&&acctDirty()){clearTimeout(ACCT.timer);acctSave();}});

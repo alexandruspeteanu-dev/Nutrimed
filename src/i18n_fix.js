@@ -25,3 +25,8 @@ var K={a:'Planul și preferințele se salvează automat (ultima salvare la {n}:{
 if(typeof EN_UI!=='undefined'){EN_UI[K.a]='Your plan and preferences are saved automatically (last saved at {n}:{n}).';EN_UI[K.b]='Your plan and preferences are saved automatically.';EN_UI[K.c]='Saving…';EN_UI[K.d]='Your latest changes could not be saved.';EN_UI[K.e]='You can try again or sign out anyway.';EN_UI[K.f]='Try again';EN_UI[K.g]='Sign out anyway';EN_UI[K.h]='Your account data has been loaded';}
 if(typeof PT_UI!=='undefined'){PT_UI[K.a]='O plano e as preferências são salvos automaticamente (último salvamento às {n}:{n}).';PT_UI[K.b]='O plano e as preferências são salvos automaticamente.';PT_UI[K.c]='Salvando…';PT_UI[K.d]='Não foi possível salvar as últimas alterações.';PT_UI[K.e]='Você pode tentar de novo ou sair mesmo assim.';PT_UI[K.f]='Tentar de novo';PT_UI[K.g]='Sair mesmo assim';PT_UI[K.h]='Os dados da conta foram carregados';}
 })();
+
+(function(){
+var A={'Salvat în cont la {n}:{n}.':['Saved to your account at {n}:{n}.','Salvo na conta às {n}:{n}.'],'Totul e salvat în cont.':['Everything is saved to your account.','Tudo está salvo na conta.'],'Nu am putut salva. Verifică internetul și încearcă din nou.':['Could not save. Check your internet and try again.','Não foi possível salvar. Verifique a internet e tente de novo.']};
+Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});
+})();

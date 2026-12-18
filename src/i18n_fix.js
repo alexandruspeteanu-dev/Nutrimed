@@ -30,3 +30,8 @@ if(typeof PT_UI!=='undefined'){PT_UI[K.a]='O plano e as preferências são salvo
 var A={'Salvat în cont la {n}:{n}.':['Saved to your account at {n}:{n}.','Salvo na conta às {n}:{n}.'],'Totul e salvat în cont.':['Everything is saved to your account.','Tudo está salvo na conta.'],'Nu am putut salva. Verifică internetul și încearcă din nou.':['Could not save. Check your internet and try again.','Não foi possível salvar. Verifique a internet e tente de novo.']};
 Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});
 })();
+
+(function(){
+var A={'Ești sigur că vrei să ieși?':['Are you sure you want to sign out?','Tem certeza de que quer sair?'],'Ai modificări nesalvate. Dacă ieși fără să salvezi, se pierd.':['You have unsaved changes. If you sign out without saving, they will be lost.','Você tem alterações não salvas. Se sair sem salvar, elas serão perdidas.']};
+Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});
+})();

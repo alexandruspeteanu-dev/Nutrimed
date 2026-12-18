@@ -35,3 +35,8 @@ Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0
 var A={'Ești sigur că vrei să ieși?':['Are you sure you want to sign out?','Tem certeza de que quer sair?'],'Ai modificări nesalvate. Dacă ieși fără să salvezi, se pierd.':['You have unsaved changes. If you sign out without saving, they will be lost.','Você tem alterações não salvas. Se sair sem salvar, elas serão perdidas.']};
 Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});
 })();
+
+(function(){
+var A={'Evaluarea ta':['Your rating','Sua avaliação'],'{n} stele':['{n} stars','{n} estrelas'],'1 vot':['1 vote','1 voto'],'{n} voturi':['{n} votes','{n} votos'],'Media evaluărilor':['Average rating','Média das avaliações'],'Conectează-te în cont ca votul tău să conteze în media tuturor.':['Sign in so your vote counts toward the overall average.','Entre na conta para que seu voto conte na média de todos.'],'Nu o mai punem în planurile viitoare.':['We will not put it in future plans.','Não vamos mais colocá-la em planos futuros.'],'Nicio rețetă exclusă. Rețetele evaluate cu 1 sau 2 stele nu mai apar în planuri.':['No recipes excluded. Recipes you rate 1 or 2 stars will no longer appear in plans.','Nenhuma receita excluída. Receitas avaliadas com 1 ou 2 estrelas não aparecem mais nos planos.']};
+Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});
+})();

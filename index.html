@@ -380,6 +380,13 @@ ul.ing.cond li span:first-child{color:inherit}
 .tile.eqt img{transition:opacity .2s}
 
 .hist{margin-top:28px}.hist h3{margin:0 0 4px;font-size:16px}.hist .hrow{display:block;padding:12px 0;border-top:1px solid var(--line,#ddd)}.hist .hrow .ht{display:block;width:100%;font-size:13px;line-height:1.35}.hist .hrow .ht span{display:block;opacity:.7;margin-top:3px;overflow-wrap:anywhere}.hist .hrow .btn{display:inline-block;width:auto;margin-top:8px;padding:8px 16px}
+
+.rate{align-items:center;gap:8px 14px}
+.rate .rr{display:flex;align-items:center;gap:8px}.rate .rl{font:600 13px var(--body);opacity:.8}
+.rate .stars{display:inline-flex}.rate .st{background:none;border:0;padding:5px 2px;min-width:30px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;-webkit-tap-highlight-color:transparent}
+.rate .st:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.rate .avg{display:inline-flex;align-items:center;gap:2px;font-size:13px}.rate .avg b{margin-left:5px}.rate .avg span{opacity:.7;margin-left:6px}
+.rg{flex-basis:100%;margin:0;font-size:12px}
 </style></head><body>
 
 <div class="wrap">
@@ -641,14 +648,29 @@ function condHtml(rec){
 }
 var THUMB_UP='<path d="M7 10v10H4V10h3zm3 10h7.5a2 2 0 0 0 1.95-1.55l1.3-6A2 2 0 0 0 18.8 10H14l.7-3.4a1.9 1.9 0 0 0-3.4-1.5L8 10v10z"/>';
 var THUMB_DN='<path d="M17 14V4h3v10h-3zm-3-10H6.5a2 2 0 0 0-1.95 1.55l-1.3 6A2 2 0 0 0 5.2 14H10l-.7 3.4a1.9 1.9 0 0 0 3.4 1.5L16 14V4z"/>';
+var RATE_AVG={};
+var STAR_P='M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8L3.5 9.7l5.9-.8L12 3.5z';
+try{document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hstar" x1="0" x2="1" y1="0" y2="0"><stop offset="50%" stop-color="#f5b942"/><stop offset="50%" stop-color="#8a879c" stop-opacity=".35"/></linearGradient></defs></svg>');}catch(e){}
+function starSvg(fill,size){return '<svg viewBox="0 0 24 24" width="'+size+'" height="'+size+'" aria-hidden="true"><path d="'+STAR_P+'" fill="'+(fill==='full'?'#f5b942':fill==='half'?'url(#hstar)':'#8a879c')+'"'+(fill==='empty'?' fill-opacity=".35"':'')+' stroke="'+(fill==='empty'?'#8a879c':'#f5b942')+'" stroke-opacity="'+(fill==='empty'?'.6':'1')+'" stroke-width="1.2" stroke-linejoin="round"/></svg>';}
+function avgHtml(id){
+  var a=RATE_AVG[id];if(!a||!a.n)return '';
+  var v=Math.round(a.avg*2)/2,h='';
+  for(var i=1;i<=5;i++)h+=starSvg(v>=i?'full':(v>=i-0.5?'half':'empty'),14);
+  var txt=String(v).replace('.',',');
+  return '<span class="avg" title="Media evaluărilor">'+h+'<b>'+txt+'</b><span>'+(a.n===1?'1 vot':a.n+' voturi')+'</span></span>';
+}
 function rateHtml(id,d,k){
-  function b(v,svg,lab,on){return '<button type="button" class="rb" data-a="'+(v==='fav'?'rfav':'rate')+'" data-v="'+v+'" data-id="'+id+'" data-d="'+d+'" data-k="'+k+'" aria-pressed="'+(!!on)+'"><svg viewBox="0 0 24 24" width="18" height="18" fill="'+(v==='fav'&&on?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">'+svg+'</svg>'+lab+'</button>';}
-  return '<div class="rate">'+b('up',THUMB_UP,'Îmi place',S.like[id])+b('down',THUMB_DN,'Nu-mi place',S.dis[id])+b('fav','<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8L3.5 9.7l5.9-.8L12 3.5z"/>','Favorită',S.fav[id])+'</div>';
+  var r=S.rate[id]||0,st='';
+  for(var i=1;i<=5;i++)st+='<button type="button" class="st" data-a="star" data-n="'+i+'" data-id="'+id+'" data-d="'+d+'" data-k="'+k+'" aria-label="'+i+' stele" aria-pressed="'+(i<=r)+'">'+starSvg(i<=r?'full':'empty',22)+'</button>';
+  var fv=S.fav[id];
+  var fb='<button type="button" class="rb" data-a="rfav" data-v="fav" data-id="'+id+'" data-d="'+d+'" data-k="'+k+'" aria-pressed="'+(!!fv)+'"><svg viewBox="0 0 24 24" width="18" height="18" fill="'+(fv?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg>Favorită</button>';
+  var guest=(typeof ACCT!=='undefined'&&ACCT.ready&&!ACCT.user&&ACCT.sb)?'<p class="hint rg">Conectează-te în cont ca votul tău să conteze în media tuturor.</p>':'';
+  return '<div class="rate"><div class="rr"><span class="rl">Evaluarea ta</span><span class="stars" role="group" aria-label="Evaluarea ta">'+st+'</span></div>'+avgHtml(id)+fb+'</div>'+guest;
 }
 function renderDis(){
   var e=document.getElementById('disl');if(!e)return;
   var ids=Object.keys(S.dis).filter(function(i){return RBY[i];});
-  e.innerHTML=ids.length?ids.map(function(i){return '<div class="drow"><span>'+RBY[i].name+'</span><button type="button" class="chip" data-a="undis" data-id="'+i+'">Scoate</button></div>';}).join(''):'<p class="hint" style="margin:0">Nicio rețetă exclusă. Apasă „Nu-mi place” într-o rețetă ca să nu mai apară.</p>';
+  e.innerHTML=ids.length?ids.map(function(i){return '<div class="drow"><span>'+RBY[i].name+'</span><button type="button" class="chip" data-a="undis" data-id="'+i+'">Scoate</button></div>';}).join(''):'<p class="hint" style="margin:0">Nicio rețetă exclusă. Rețetele evaluate cu 1 sau 2 stele nu mai apar în planuri.</p>';
 }
 
 r('chiaiaurt','Budincă de chia cu iaurt, ricotta și căpșuni','b',10,'iaurtn:170,chia:20,ricotta:60,capsuni:80,migdale:10','Amestecă iaurtul cu semințele de chia și ricotta.|Lasă la frigider minimum 30 de minute (sau peste noapte), până se îngroașă.|Dezgheață căpșunile 5 minute și pune-le deasupra.|Presară migdalele tocate.');
@@ -1441,7 +1463,7 @@ function acctInit(){
   var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
   s.onload=function(){
     try{ACCT.sb=window.supabase.createClient(c.supabaseUrl,c.supabaseKey);}catch(e){ACCT.ready=true;acctGate();return;}
-    ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;ACCT.ready=true;if(ACCT.user)ACCT.syncing=true;acctBtn();acctGate();if(ACCT.user)acctSync();});
+    ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;ACCT.ready=true;if(ACCT.user)ACCT.syncing=true;acctBtn();acctGate();if(ACCT.user)acctSync();acctRatings();});
     ACCT.sb.auth.onAuthStateChange(function(ev,ses){var u=ses?ses.user:null;var was=ACCT.user&&ACCT.user.id;ACCT.user=u;ACCT.ready=true;if(u&&u.id!==was)ACCT.syncing=true;acctBtn();acctGate();if(u&&u.id!==was)acctSync();});
   };
   s.onerror=function(){ACCT.ready=true;acctGate();};
@@ -1566,6 +1588,20 @@ if(window.__MPB_TEST)window.__MPB_ACCT={ACCT:ACCT,gate:acctGate,locked:shopLocke
 
 
 
+function acctRatings(){
+  if(!ACCT.sb)return;
+  try{ACCT.sb.from('recipe_ratings').select('recipe_id,avg,n').then(function(r){
+    if(!r||r.error||!r.data)return;
+    var m={};r.data.forEach(function(x){var a=parseFloat(x.avg),n=parseInt(x.n,10);if(RBY[x.recipe_id]&&n>0&&a>=1)m[x.recipe_id]={avg:a,n:n};});
+    RATE_AVG=m;try{refresh();}catch(e){}
+  }).catch(function(){});}catch(e){}
+}
+function acctVote(id,stars){
+  if(!ACCT.sb||!ACCT.user)return;
+  var q=stars>0?ACCT.sb.from('ratings').upsert({user_id:ACCT.user.id,recipe_id:id,stars:stars}):ACCT.sb.from('ratings').delete().eq('user_id',ACCT.user.id).eq('recipe_id',id);
+  try{q.then(function(){setTimeout(acctRatings,500);}).catch(function(){});}catch(e){}
+}
+
 /* Ambalaje: [mărime în g/ml/buc, zile cât se păstrează după cumpărare, se poate congela]. Cumperi doar ambalaje întregi. */
 var PK={
   ovaz:[500,90],lapte:[1000,5],laptev:[1000,6],banana:[120,4],mar:[150,14],kiwi:[1000,10],portocale:[250,14],avocado:[1,4],
@@ -1580,7 +1616,7 @@ for(var pk_ in PK_MORE)PK[pk_]=PK_MORE[pk_];
 /* Stare */
 var EQUIP=[['aragaz','Aragaz'],['cuptor','Cuptor'],['micro','Cuptor cu microunde'],['aer','Friteuză cu aer cald'],['lenta','Oală lentă'],['presiune','Oală sub presiune'],['gratar','Grătar'],['blender','Blender']];
 var DEF={budget:250,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true},w:{b:20,l:35,s:10,t:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
-  onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,meat:true,lightL:false,store:'lidl',health:{},cuis:{},like:{},dis:{},fav:{}};
+  onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,meat:true,lightL:false,store:'lidl',health:{},cuis:{},like:{},dis:{},fav:{},rate:{}};
 var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},hist=[],keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,t:0.1,d:0.3};
 function capDays(){if(typeof acctCfg!=='function'||!acctCfg())return 14;if(typeof ACCT==='undefined'||!ACCT.ready||ACCT.user)return 7;return 3;}
 function DN(){return Math.min(S.days,capDays());}
@@ -1633,6 +1669,8 @@ function load(){
     S.startOff=clampInt(s.startOff,0,7,1);S.fast=!!s.fast;
     S.cuis={};if(s.cuis&&typeof s.cuis==='object')CUIS.forEach(function(c){if(s.cuis[c[0]])S.cuis[c[0]]=1;});
     ['like','dis','fav'].forEach(function(f){S[f]={};if(s[f]&&typeof s[f]==='object')Object.keys(s[f]).forEach(function(id){if(RBY[id]&&s[f][id])S[f][id]=1;});});
+    S.rate={};if(s.rate&&typeof s.rate==='object')Object.keys(s.rate).forEach(function(id){var v=parseInt(s.rate[id],10);if(RBY[id]&&v>=1&&v<=5)S.rate[id]=v;});
+    Object.keys(S.like).forEach(function(id){if(!S.rate[id])S.rate[id]=5;});Object.keys(S.dis).forEach(function(id){if(!S.rate[id])S.rate[id]=1;});
     S.store=STORES.some(function(x){return x[0]===s.store;})?s.store:'lidl';
     S.health={};HC.forEach(function(c){if(s.health&&s.health[c[0]])S.health[c[0]]=1;});
     if(validPlan(d.plan)){
@@ -2260,6 +2298,12 @@ document.addEventListener('click',function(e){
   else if(a==='pall'){pick.all=!pick.all;renderPick();}
   else if(a==='paz'){pick.az=!pick.az;renderPick();}
   else if(a==='pfav'){pick.fav=!pick.fav;renderPick();}
+  else if(a==='star'){
+    var sid=t.dataset.id,sn=parseInt(t.dataset.n,10),scur=S.rate[sid]||0;
+    if(scur===sn){delete S.rate[sid];delete S.like[sid];delete S.dis[sid];sn=0;}
+    else{S.rate[sid]=sn;if(sn>=4){S.like[sid]=1;delete S.dis[sid];}else if(sn<=2){S.dis[sid]=1;delete S.like[sid];delete S.fav[sid];toast('Nu o mai punem în planurile viitoare.');}else{delete S.like[sid];delete S.dis[sid];}}
+    keepOpen=t.dataset.d+'-'+t.dataset.k;save();refresh();renderDis();if(typeof acctVote==='function')acctVote(sid,sn);
+  }
   else if(a==='rate'){
     var rid=t.dataset.id,rd=parseInt(t.dataset.d,10),rk=t.dataset.k;
     if(t.dataset.v==='up'){if(S.like[rid])delete S.like[rid];else{S.like[rid]=1;delete S.dis[rid];}keepOpen=rd+'-'+rk;save();refresh();}
@@ -2271,7 +2315,7 @@ document.addEventListener('click',function(e){
     }
   }
   else if(a==='rfav'){var fid=t.dataset.id;if(S.fav[fid])delete S.fav[fid];else{S.fav[fid]=1;delete S.dis[fid];}keepOpen=t.dataset.d+'-'+t.dataset.k;save();refresh();renderDis();toast(S.fav[fid]?'Adăugată la favorite.':'Scoasă din favorite.');}
-  else if(a==='undis'){delete S.dis[t.dataset.id];save();renderDis();toast('Rețeta poate apărea din nou.');}
+  else if(a==='undis'){delete S.dis[t.dataset.id];delete S.rate[t.dataset.id];save();renderDis();toast('Rețeta poate apărea din nou.');}
   else if(a==='choose')choose(t.dataset.id);
 });
 document.addEventListener('input',function(e){
@@ -4952,6 +4996,11 @@ Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0
 
 (function(){
 var A={'Ești sigur că vrei să ieși?':['Are you sure you want to sign out?','Tem certeza de que quer sair?'],'Ai modificări nesalvate. Dacă ieși fără să salvezi, se pierd.':['You have unsaved changes. If you sign out without saving, they will be lost.','Você tem alterações não salvas. Se sair sem salvar, elas serão perdidas.']};
+Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});
+})();
+
+(function(){
+var A={'Evaluarea ta':['Your rating','Sua avaliação'],'{n} stele':['{n} stars','{n} estrelas'],'1 vot':['1 vote','1 voto'],'{n} voturi':['{n} votes','{n} votos'],'Media evaluărilor':['Average rating','Média das avaliações'],'Conectează-te în cont ca votul tău să conteze în media tuturor.':['Sign in so your vote counts toward the overall average.','Entre na conta para que seu voto conte na média de todos.'],'Nu o mai punem în planurile viitoare.':['We will not put it in future plans.','Não vamos mais colocá-la em planos futuros.'],'Nicio rețetă exclusă. Rețetele evaluate cu 1 sau 2 stele nu mai apar în planuri.':['No recipes excluded. Recipes you rate 1 or 2 stars will no longer appear in plans.','Nenhuma receita excluída. Receitas avaliadas com 1 ou 2 estrelas não aparecem mais nos planos.']};
 Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});
 })();
 

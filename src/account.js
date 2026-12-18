@@ -6,7 +6,7 @@ function acctInit(){
   var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
   s.onload=function(){
     try{ACCT.sb=window.supabase.createClient(c.supabaseUrl,c.supabaseKey);}catch(e){ACCT.ready=true;acctGate();return;}
-    ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;ACCT.ready=true;if(ACCT.user)ACCT.syncing=true;acctBtn();acctGate();if(ACCT.user)acctSync();});
+    ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;ACCT.ready=true;if(ACCT.user)ACCT.syncing=true;acctBtn();acctGate();if(ACCT.user)acctSync();acctRatings();});
     ACCT.sb.auth.onAuthStateChange(function(ev,ses){var u=ses?ses.user:null;var was=ACCT.user&&ACCT.user.id;ACCT.user=u;ACCT.ready=true;if(u&&u.id!==was)ACCT.syncing=true;acctBtn();acctGate();if(u&&u.id!==was)acctSync();});
   };
   s.onerror=function(){ACCT.ready=true;acctGate();};
@@ -130,3 +130,17 @@ document.addEventListener('click',function(e){
 if(window.__MPB_TEST)window.__MPB_ACCT={ACCT:ACCT,gate:acctGate,locked:shopLocked,DN:DN};
 
 
+
+function acctRatings(){
+  if(!ACCT.sb)return;
+  try{ACCT.sb.from('recipe_ratings').select('recipe_id,avg,n').then(function(r){
+    if(!r||r.error||!r.data)return;
+    var m={};r.data.forEach(function(x){var a=parseFloat(x.avg),n=parseInt(x.n,10);if(RBY[x.recipe_id]&&n>0&&a>=1)m[x.recipe_id]={avg:a,n:n};});
+    RATE_AVG=m;try{refresh();}catch(e){}
+  }).catch(function(){});}catch(e){}
+}
+function acctVote(id,stars){
+  if(!ACCT.sb||!ACCT.user)return;
+  var q=stars>0?ACCT.sb.from('ratings').upsert({user_id:ACCT.user.id,recipe_id:id,stars:stars}):ACCT.sb.from('ratings').delete().eq('user_id',ACCT.user.id).eq('recipe_id',id);
+  try{q.then(function(){setTimeout(acctRatings,500);}).catch(function(){});}catch(e){}
+}

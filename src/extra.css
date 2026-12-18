@@ -52,3 +52,10 @@ ul.ing.cond li span:first-child{color:inherit}
 .tile.eqt img{transition:opacity .2s}
 
 .hist{margin-top:28px}.hist h3{margin:0 0 4px;font-size:16px}.hist .hrow{display:block;padding:12px 0;border-top:1px solid var(--line,#ddd)}.hist .hrow .ht{display:block;width:100%;font-size:13px;line-height:1.35}.hist .hrow .ht span{display:block;opacity:.7;margin-top:3px;overflow-wrap:anywhere}.hist .hrow .btn{display:inline-block;width:auto;margin-top:8px;padding:8px 16px}
+
+.rate{align-items:center;gap:8px 14px}
+.rate .rr{display:flex;align-items:center;gap:8px}.rate .rl{font:600 13px var(--body);opacity:.8}
+.rate .stars{display:inline-flex}.rate .st{background:none;border:0;padding:5px 2px;min-width:30px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;-webkit-tap-highlight-color:transparent}
+.rate .st:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.rate .avg{display:inline-flex;align-items:center;gap:2px;font-size:13px}.rate .avg b{margin-left:5px}.rate .avg span{opacity:.7;margin-left:6px}
+.rg{flex-basis:100%;margin:0;font-size:12px}

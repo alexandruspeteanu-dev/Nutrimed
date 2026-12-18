@@ -24,12 +24,27 @@ function condHtml(rec){
 }
 var THUMB_UP='<path d="M7 10v10H4V10h3zm3 10h7.5a2 2 0 0 0 1.95-1.55l1.3-6A2 2 0 0 0 18.8 10H14l.7-3.4a1.9 1.9 0 0 0-3.4-1.5L8 10v10z"/>';
 var THUMB_DN='<path d="M17 14V4h3v10h-3zm-3-10H6.5a2 2 0 0 0-1.95 1.55l-1.3 6A2 2 0 0 0 5.2 14H10l-.7 3.4a1.9 1.9 0 0 0 3.4 1.5L16 14V4z"/>';
+var RATE_AVG={};
+var STAR_P='M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8L3.5 9.7l5.9-.8L12 3.5z';
+try{document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hstar" x1="0" x2="1" y1="0" y2="0"><stop offset="50%" stop-color="#f5b942"/><stop offset="50%" stop-color="#8a879c" stop-opacity=".35"/></linearGradient></defs></svg>');}catch(e){}
+function starSvg(fill,size){return '<svg viewBox="0 0 24 24" width="'+size+'" height="'+size+'" aria-hidden="true"><path d="'+STAR_P+'" fill="'+(fill==='full'?'#f5b942':fill==='half'?'url(#hstar)':'#8a879c')+'"'+(fill==='empty'?' fill-opacity=".35"':'')+' stroke="'+(fill==='empty'?'#8a879c':'#f5b942')+'" stroke-opacity="'+(fill==='empty'?'.6':'1')+'" stroke-width="1.2" stroke-linejoin="round"/></svg>';}
+function avgHtml(id){
+  var a=RATE_AVG[id];if(!a||!a.n)return '';
+  var v=Math.round(a.avg*2)/2,h='';
+  for(var i=1;i<=5;i++)h+=starSvg(v>=i?'full':(v>=i-0.5?'half':'empty'),14);
+  var txt=String(v).replace('.',',');
+  return '<span class="avg" title="Media evaluărilor">'+h+'<b>'+txt+'</b><span>'+(a.n===1?'1 vot':a.n+' voturi')+'</span></span>';
+}
 function rateHtml(id,d,k){
-  function b(v,svg,lab,on){return '<button type="button" class="rb" data-a="'+(v==='fav'?'rfav':'rate')+'" data-v="'+v+'" data-id="'+id+'" data-d="'+d+'" data-k="'+k+'" aria-pressed="'+(!!on)+'"><svg viewBox="0 0 24 24" width="18" height="18" fill="'+(v==='fav'&&on?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">'+svg+'</svg>'+lab+'</button>';}
-  return '<div class="rate">'+b('up',THUMB_UP,'Îmi place',S.like[id])+b('down',THUMB_DN,'Nu-mi place',S.dis[id])+b('fav','<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8L3.5 9.7l5.9-.8L12 3.5z"/>','Favorită',S.fav[id])+'</div>';
+  var r=S.rate[id]||0,st='';
+  for(var i=1;i<=5;i++)st+='<button type="button" class="st" data-a="star" data-n="'+i+'" data-id="'+id+'" data-d="'+d+'" data-k="'+k+'" aria-label="'+i+' stele" aria-pressed="'+(i<=r)+'">'+starSvg(i<=r?'full':'empty',22)+'</button>';
+  var fv=S.fav[id];
+  var fb='<button type="button" class="rb" data-a="rfav" data-v="fav" data-id="'+id+'" data-d="'+d+'" data-k="'+k+'" aria-pressed="'+(!!fv)+'"><svg viewBox="0 0 24 24" width="18" height="18" fill="'+(fv?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg>Favorită</button>';
+  var guest=(typeof ACCT!=='undefined'&&ACCT.ready&&!ACCT.user&&ACCT.sb)?'<p class="hint rg">Conectează-te în cont ca votul tău să conteze în media tuturor.</p>':'';
+  return '<div class="rate"><div class="rr"><span class="rl">Evaluarea ta</span><span class="stars" role="group" aria-label="Evaluarea ta">'+st+'</span></div>'+avgHtml(id)+fb+'</div>'+guest;
 }
 function renderDis(){
   var e=document.getElementById('disl');if(!e)return;
   var ids=Object.keys(S.dis).filter(function(i){return RBY[i];});
-  e.innerHTML=ids.length?ids.map(function(i){return '<div class="drow"><span>'+RBY[i].name+'</span><button type="button" class="chip" data-a="undis" data-id="'+i+'">Scoate</button></div>';}).join(''):'<p class="hint" style="margin:0">Nicio rețetă exclusă. Apasă „Nu-mi place” într-o rețetă ca să nu mai apară.</p>';
+  e.innerHTML=ids.length?ids.map(function(i){return '<div class="drow"><span>'+RBY[i].name+'</span><button type="button" class="chip" data-a="undis" data-id="'+i+'">Scoate</button></div>';}).join(''):'<p class="hint" style="margin:0">Nicio rețetă exclusă. Rețetele evaluate cu 1 sau 2 stele nu mai apar în planuri.</p>';
 }

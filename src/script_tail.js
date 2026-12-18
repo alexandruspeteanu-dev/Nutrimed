@@ -12,7 +12,7 @@ for(var pk_ in PK_MORE)PK[pk_]=PK_MORE[pk_];
 /* Stare */
 var EQUIP=[['aragaz','Aragaz'],['cuptor','Cuptor'],['micro','Cuptor cu microunde'],['aer','Friteuză cu aer cald'],['lenta','Oală lentă'],['presiune','Oală sub presiune'],['gratar','Grătar'],['blender','Blender']];
 var DEF={budget:250,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true},w:{b:20,l:35,s:10,t:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
-  onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,meat:true,lightL:false,store:'lidl',health:{},cuis:{},like:{},dis:{},fav:{}};
+  onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,meat:true,lightL:false,store:'lidl',health:{},cuis:{},like:{},dis:{},fav:{},rate:{}};
 var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},hist=[],keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,t:0.1,d:0.3};
 function capDays(){if(typeof acctCfg!=='function'||!acctCfg())return 14;if(typeof ACCT==='undefined'||!ACCT.ready||ACCT.user)return 7;return 3;}
 function DN(){return Math.min(S.days,capDays());}
@@ -65,6 +65,8 @@ function load(){
     S.startOff=clampInt(s.startOff,0,7,1);S.fast=!!s.fast;
     S.cuis={};if(s.cuis&&typeof s.cuis==='object')CUIS.forEach(function(c){if(s.cuis[c[0]])S.cuis[c[0]]=1;});
     ['like','dis','fav'].forEach(function(f){S[f]={};if(s[f]&&typeof s[f]==='object')Object.keys(s[f]).forEach(function(id){if(RBY[id]&&s[f][id])S[f][id]=1;});});
+    S.rate={};if(s.rate&&typeof s.rate==='object')Object.keys(s.rate).forEach(function(id){var v=parseInt(s.rate[id],10);if(RBY[id]&&v>=1&&v<=5)S.rate[id]=v;});
+    Object.keys(S.like).forEach(function(id){if(!S.rate[id])S.rate[id]=5;});Object.keys(S.dis).forEach(function(id){if(!S.rate[id])S.rate[id]=1;});
     S.store=STORES.some(function(x){return x[0]===s.store;})?s.store:'lidl';
     S.health={};HC.forEach(function(c){if(s.health&&s.health[c[0]])S.health[c[0]]=1;});
     if(validPlan(d.plan)){
@@ -692,6 +694,12 @@ document.addEventListener('click',function(e){
   else if(a==='pall'){pick.all=!pick.all;renderPick();}
   else if(a==='paz'){pick.az=!pick.az;renderPick();}
   else if(a==='pfav'){pick.fav=!pick.fav;renderPick();}
+  else if(a==='star'){
+    var sid=t.dataset.id,sn=parseInt(t.dataset.n,10),scur=S.rate[sid]||0;
+    if(scur===sn){delete S.rate[sid];delete S.like[sid];delete S.dis[sid];sn=0;}
+    else{S.rate[sid]=sn;if(sn>=4){S.like[sid]=1;delete S.dis[sid];}else if(sn<=2){S.dis[sid]=1;delete S.like[sid];delete S.fav[sid];toast('Nu o mai punem în planurile viitoare.');}else{delete S.like[sid];delete S.dis[sid];}}
+    keepOpen=t.dataset.d+'-'+t.dataset.k;save();refresh();renderDis();if(typeof acctVote==='function')acctVote(sid,sn);
+  }
   else if(a==='rate'){
     var rid=t.dataset.id,rd=parseInt(t.dataset.d,10),rk=t.dataset.k;
     if(t.dataset.v==='up'){if(S.like[rid])delete S.like[rid];else{S.like[rid]=1;delete S.dis[rid];}keepOpen=rd+'-'+rk;save();refresh();}
@@ -703,7 +711,7 @@ document.addEventListener('click',function(e){
     }
   }
   else if(a==='rfav'){var fid=t.dataset.id;if(S.fav[fid])delete S.fav[fid];else{S.fav[fid]=1;delete S.dis[fid];}keepOpen=t.dataset.d+'-'+t.dataset.k;save();refresh();renderDis();toast(S.fav[fid]?'Adăugată la favorite.':'Scoasă din favorite.');}
-  else if(a==='undis'){delete S.dis[t.dataset.id];save();renderDis();toast('Rețeta poate apărea din nou.');}
+  else if(a==='undis'){delete S.dis[t.dataset.id];delete S.rate[t.dataset.id];save();renderDis();toast('Rețeta poate apărea din nou.');}
   else if(a==='choose')choose(t.dataset.id);
 });
 document.addEventListener('input',function(e){

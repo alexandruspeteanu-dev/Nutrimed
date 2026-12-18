@@ -1,4 +1,4 @@
-/* Chestionar de început (Nutrimed) */
+/* Chestionar de început (CosmoBite Budget) */
 var WSTEPS=['i1','i2','i3','goal','body','targ','meals','diet','avoid','taste','equip','who','days','budget','rep','start','final'];
 var wi=0,tIdx=0,wTimers=[],kidsOpen=false;
 var TASTES=[['asiatic','Asiatic','#B4521E','#F2A33A'],['mexican','Mexican','#B3261E','#F08A3C'],['mediteranean','Mediteranean','#1F6F8B','#7FC4B8'],['acasa','Ca acasă','#7A4A2B','#D9A15B'],['picant','Picant','#A31D3D','#F0644D'],['latino','Latino','#1F7A5C','#E9C34A'],['rapid','Rapid și ușor','#5B3FA8','#E58AB8'],['lot','Gătit în lot','#2A5C9E','#6FB4E8'],['familie','Pentru familie','#8A3A6E','#F0A06B']];
@@ -44,7 +44,7 @@ function kidF(){return S.kids[0]*0.5+S.kids[1]*0.7+S.kids[2]*1;}
 function wMeals(){return MEALS.filter(function(m){return S.meals[m.k];});}
 function stepper2(act,id,v,min,max,unit){return '<div class="wz-st"><button type="button" data-w="'+act+'" data-id="'+id+'" data-d="-1" aria-label="Mai puțin">−</button><span><b>'+v+'</b>'+(unit?'<i>'+unit+'</i>':'')+'</span><button type="button" data-w="'+act+'" data-id="'+id+'" data-d="1" aria-label="Mai mult">+</button></div>';}
 var WB={
-i1:function(){return '<div class="wz-lang" role="group" aria-label="Limba"><button type="button" data-l="ro" aria-pressed="'+(LANG==='ro')+'">Română</button><button type="button" data-l="pt" aria-pressed="'+(LANG==='pt')+'">Português</button><button type="button" data-l="en" aria-pressed="'+(LANG==='en')+'">English</button></div>'+heroSvg(0)+'<h1 class="wz-h">O săptămână de mâncare, pe bugetul tău</h1><p class="wz-p">Spui câți lei ai. Nutrimed alege mesele și face lista de cumpărături, cu prețuri din cataloagele Lidl.</p>';},
+i1:function(){return '<div class="wz-lang" role="group" aria-label="Limba"><button type="button" data-l="ro" aria-pressed="'+(LANG==='ro')+'">Română</button><button type="button" data-l="pt" aria-pressed="'+(LANG==='pt')+'">Português</button><button type="button" data-l="en" aria-pressed="'+(LANG==='en')+'">English</button></div>'+heroSvg(0)+'<h1 class="wz-h">O săptămână de mâncare, pe bugetul tău</h1><p class="wz-p">Spui câți lei ai. CosmoBite Budget alege mesele și face lista de cumpărături, cu prețuri din cataloagele Lidl.</p>';},
 i2:function(){return heroSvg(1)+'<h1 class="wz-h">Proteine și calorii, zi de zi</h1><p class="wz-p">Fiecare zi se verifică față de ținta ta. Vezi imediat dacă planul acoperă ce ai nevoie.</p>';},
 i3:function(){return heroSvg(2)+'<h1 class="wz-h">Ce rămâne dintr-un ambalaj se mănâncă a doua zi</h1><p class="wz-p">Cumperi ambalaje întregi, iar resturile intră în alte mese. Nu aruncăm nimic.</p>';},
 goal:function(){var g=S.prof.goal;return '<h1 class="wz-h">Ce vrei să obții?</h1><p class="wz-p">Alege ce contează cel mai mult acum.</p>'+
@@ -91,7 +91,7 @@ function budHint(){var pf=S.adults+kidF(),h=el('wz-bh');if(!h)return;var pd=S.bu
 function openWiz(i){wi=i||0;tIdx=0;wiz().hidden=false;wizBody(true);wzRender();}
 function wizBody(on){try{document.body.style.overflow=on?'hidden':'';}catch(e){}}
 function wizInit(){
-  var w=document.createElement('div');w.id='wiz';w.className='wiz';w.hidden=true;w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Chestionar Nutrimed');
+  var w=document.createElement('div');w.id='wiz';w.className='wiz';w.hidden=true;w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Chestionar CosmoBite Budget');
   document.body.appendChild(w);
   var sv=document.createElement('div');sv.style.display='none';sv.innerHTML='<svg xmlns="http://www.w3.org/2000/svg"><symbol id="lg" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="var(--accent)"/><path d="M12 19v-7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 13c0-3.6 2.6-5.6 6.4-5.6 0 3.6-2.6 5.6-6.4 5.6zM12 15c0-3-2-4.8-5.4-4.8 0 3 2 4.8 5.4 4.8z" fill="#fff"/></symbol></svg>';document.body.appendChild(sv);
   el('v-setari').insertAdjacentHTML('afterbegin','<div class="redo"><button type="button" class="btn ghost" data-w="redo">Refă chestionarul</button><p class="hint">Obiectiv, date personale, gusturi, bucătărie, zile și buget, pas cu pas.</p></div>');

@@ -64,3 +64,9 @@ ul.ing.cond li span:first-child{color:inherit}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#1f1f1f;font:600 15px var(--body);cursor:pointer}
 .gbtn svg{flex:none}.orsep{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.orsep:before,.orsep:after{content:'';flex:1;border-top:1px solid var(--line)}
 .shshare{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.shshare .btn{flex:1;min-width:140px}
+header{flex-wrap:wrap;row-gap:8px}
+header h1{min-width:0;flex:0 1 auto}
+.hdr-r{flex-wrap:wrap;justify-content:flex-end;min-width:0;max-width:100%;gap:6px 8px}
+.hdr-r [data-x="acct"]{white-space:nowrap}
+@media (max-width:480px){.hdr-r .tag{display:none}}
+html,body{overflow-x:hidden}

@@ -89,6 +89,7 @@ function acctOpen(){
 function acctClose(){var m=el('acct');if(m)m.hidden=true;}
 function acctRender(){
   var m=el('acct');if(!m||m.hidden)return;
+  var full=false,keepM=el('ac-mail')?el('ac-mail').value:'',keepP=el('ac-pass')?el('ac-pass').value:'';
   var h='<div class="sh-back" data-x="acctx"></div><div class="sh-box acct-box"><div class="sh-head"><h3>Cont</h3><button type="button" class="x" data-x="acctx" aria-label="Închide">×</button></div>';
   if(!acctCfg()){
     h+='<p>Conturile nu sunt active încă. Pentru a le porni, aplicația are nevoie de o bază de date conectată (instrucțiunile sunt în fișierul README din proiect).</p><p class="hint">Până atunci, planul tău rămâne salvat în acest telefon.</p>';
@@ -99,13 +100,20 @@ function acctRender(){
   }else if(ACCT.user){
     h+='<p><b>'+ACCT.user.email+'</b></p>'+(acctDirty()?'<p class="hint wn">Ai modificări nesalvate.</p>':'<p class="hint">'+(ACCT.ts?'Salvat în cont la '+ACCT.ts+'.':'Totul e salvat în cont.')+'</p>')+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+'<div class="acts"><button type="button" class="btn" data-x="acctsave">Salvează acum</button><button type="button" class="btn ghost" data-x="acctout">Ieși</button></div><button type="button" class="lnk" data-x="acctdel">Șterge datele din cont</button><button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button>';
   }else{
-    var up=ACCT.tab==='up';var GG='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
-    h+='<div class="wz-seg"><button type="button" class="chip" data-x="accttab" data-v="in" aria-pressed="'+!up+'">Intră</button><button type="button" class="chip" data-x="accttab" data-v="up" aria-pressed="'+up+'">Creează cont</button></div>'+'<button type="button" class="gbtn" data-x="acctgoogle">'+GG+'<span>Continuă cu Google</span></button><div class="orsep">sau cu email</div>'+
-     '<label class="lbl2">Email<input id="ac-mail" type="email" autocomplete="email" inputmode="email"></label><label class="lbl2">Parolă<input id="ac-pass" type="password" autocomplete="'+(up?'new-password':'current-password')+'" minlength="6"></label>'+
-     (up?'<label class="cons"><input id="ac-ok" type="checkbox"> Sunt de acord să se salveze în cont preferințele mele alimentare, inclusiv afecțiunile pe care le aleg (date despre sănătate), ca să le văd pe orice telefon. <button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button></label>':'')+(up?'':'<p class="hint">Dacă intri prima dată cu Google, ești de acord cu <button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button> și cu salvarea în cont a preferințelor tale, inclusiv a afecțiunilor alese.</p>')+
-     (ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+'<div class="acts"><button type="button" class="btn" data-x="acctgo">'+(up?'Creează cont':'Intră')+'</button></div>'+(up?'':'<button type="button" class="lnk" data-x="acctreset">Am uitat parola</button>');
+    var up=ACCT.tab==='up';var GG='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';full=true;
+    h='<div class="acf"><button type="button" class="x acf-x" data-x="acctx" aria-label="Închide">×</button>'+
+     '<h2>'+(up?'Creează-ți contul':'Bine ai revenit')+'</h2>'+
+     '<p class="acf-sub">'+(up?'Cont gratuit: planuri pe 7 zile, lista de cumpărături și salvare pe orice telefon.':'Conectează-te și planurile tale te așteaptă exact unde le-ai lăsat.')+'</p>'+
+     '<button type="button" class="gbtn" data-x="acctgoogle">'+GG+'<span>Continuă cu Google</span></button><div class="orsep">sau</div>'+
+     '<input id="ac-mail" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email"><input id="ac-pass" type="password" autocomplete="'+(up?'new-password':'current-password')+'" minlength="6" placeholder="Parolă (minim 6 caractere)" aria-label="Parolă">'+
+     (up?'<label class="cons"><input id="ac-ok" type="checkbox"><span>Sunt de acord să se salveze în cont preferințele mele alimentare, inclusiv afecțiunile pe care le aleg (date despre sănătate), ca să le văd pe orice telefon. <button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button></span></label>':'<button type="button" class="lnk acf-fp" data-x="acctreset">Am uitat parola</button>')+
+     (ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+
+     '<button type="button" class="btn" data-x="acctgo">'+(up?'Creează cont':'Intră')+'</button>'+
+     '<button type="button" class="lnk acf-sw" data-x="accttab" data-v="'+(up?'in':'up')+'">'+(up?'Ai deja cont? Intră':'Prima dată aici? Creează un cont')+'</button>'+
+     (up?'':'<p class="hint acf-note">Dacă intri prima dată cu Google, ești de acord cu <button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button> și cu salvarea în cont a preferințelor tale, inclusiv a afecțiunilor alese.</p>')+'</div>';
   }
-  m.innerHTML=h+'</div>';
+  m.className='sheet'+(full?' full':'');m.innerHTML=full?h:h+'</div>';
+  if(full){if(el('ac-mail')&&keepM)el('ac-mail').value=keepM;if(el('ac-pass')&&keepP)el('ac-pass').value=keepP;}
 }
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-x]');if(!t)return;var a=t.dataset.x;

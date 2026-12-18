@@ -72,3 +72,17 @@ header h1{min-width:0;flex:0 1 auto}
 html,body{overflow-x:hidden}
 .more{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .rmx{border:0;background:none;color:var(--muted);font:500 13px var(--body);text-decoration:underline;padding:8px 2px;min-height:36px;cursor:pointer;white-space:nowrap}
+
+.sheet.full{align-items:stretch;justify-content:center;background:var(--bg);overflow-y:auto;z-index:30}
+.acf{position:relative;width:100%;max-width:480px;margin:0 auto;padding:72px max(20px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
+.acf-x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));border-radius:50%}
+.acf h2{margin:24px 0 0;font-size:30px;line-height:1.1}
+.acf-sub{margin:0 0 6px;color:var(--muted);font-size:16px;line-height:1.4}
+.acf input[type=email],.acf input[type=password]{width:100%;height:54px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:0 18px;font:inherit;font-size:16px}
+.acf .gbtn{min-height:54px;border-radius:999px;font-size:16px}
+.acf>.btn{width:100%;min-height:54px;border-radius:999px;font-size:17px;margin-top:6px}
+.acf-fp{align-self:flex-end;margin-top:-4px}
+.acf-sw{align-self:center;font-size:15px;padding:12px 6px}
+.acf-note{margin:4px 0 0;text-align:center}
+.acf h2{text-transform:none;letter-spacing:normal;color:var(--ink);font:700 30px/1.1 var(--display)}
+.acf .cons{font-size:13px;line-height:1.45}

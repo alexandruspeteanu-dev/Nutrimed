@@ -90,12 +90,12 @@ function acctRender(){
   }else if(ACCT.user&&ACCT.askOut){
     h+='<p><b>Ești sigur că vrei să ieși?</b></p><p>Ai modificări nesalvate. Dacă ieși fără să salvezi, se pierd.</p><div class="acts"><button type="button" class="btn" data-x="acctoutsave">Salvează și ieși</button><button type="button" class="btn ghost" data-x="acctoutno">Ieși fără să salvez</button><button type="button" class="btn ghost" data-x="acctoutcancel">Rămân</button></div>'+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'');
   }else if(ACCT.user){
-    h+='<p><b>'+ACCT.user.email+'</b></p>'+(acctDirty()?'<p class="hint wn">Ai modificări nesalvate.</p>':'<p class="hint">'+(ACCT.ts?'Salvat în cont la '+ACCT.ts+'.':'Totul e salvat în cont.')+'</p>')+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+'<div class="acts"><button type="button" class="btn" data-x="acctsave">Salvează acum</button><button type="button" class="btn ghost" data-x="acctout">Ieși</button></div><button type="button" class="lnk" data-x="acctdel">Șterge datele din cont</button>';
+    h+='<p><b>'+ACCT.user.email+'</b></p>'+(acctDirty()?'<p class="hint wn">Ai modificări nesalvate.</p>':'<p class="hint">'+(ACCT.ts?'Salvat în cont la '+ACCT.ts+'.':'Totul e salvat în cont.')+'</p>')+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+'<div class="acts"><button type="button" class="btn" data-x="acctsave">Salvează acum</button><button type="button" class="btn ghost" data-x="acctout">Ieși</button></div><button type="button" class="lnk" data-x="acctdel">Șterge datele din cont</button><button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button>';
   }else{
-    var up=ACCT.tab==='up';
-    h+='<div class="wz-seg"><button type="button" class="chip" data-x="accttab" data-v="in" aria-pressed="'+!up+'">Intră</button><button type="button" class="chip" data-x="accttab" data-v="up" aria-pressed="'+up+'">Creează cont</button></div>'+
+    var up=ACCT.tab==='up';var GG='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
+    h+='<div class="wz-seg"><button type="button" class="chip" data-x="accttab" data-v="in" aria-pressed="'+!up+'">Intră</button><button type="button" class="chip" data-x="accttab" data-v="up" aria-pressed="'+up+'">Creează cont</button></div>'+'<button type="button" class="gbtn" data-x="acctgoogle">'+GG+'<span>Continuă cu Google</span></button><div class="orsep">sau cu email</div>'+
      '<label class="lbl2">Email<input id="ac-mail" type="email" autocomplete="email" inputmode="email"></label><label class="lbl2">Parolă<input id="ac-pass" type="password" autocomplete="'+(up?'new-password':'current-password')+'" minlength="6"></label>'+
-     (up?'<label class="cons"><input id="ac-ok" type="checkbox"> Sunt de acord să se salveze în cont preferințele mele alimentare, inclusiv afecțiunile pe care le aleg (date despre sănătate), ca să le văd pe orice telefon.</label>':'')+
+     (up?'<label class="cons"><input id="ac-ok" type="checkbox"> Sunt de acord să se salveze în cont preferințele mele alimentare, inclusiv afecțiunile pe care le aleg (date despre sănătate), ca să le văd pe orice telefon. <button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button></label>':'')+(up?'':'<p class="hint">Dacă intri prima dată cu Google, ești de acord cu <button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button> și cu salvarea în cont a preferințelor tale, inclusiv a afecțiunilor alese.</p>')+
      (ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+'<div class="acts"><button type="button" class="btn" data-x="acctgo">'+(up?'Creează cont':'Intră')+'</button></div>'+(up?'':'<button type="button" class="lnk" data-x="acctreset">Am uitat parola</button>');
   }
   m.innerHTML=h+'</div>';
@@ -105,6 +105,10 @@ document.addEventListener('click',function(e){
   if(a==='acct'){ACCT.msg='';acctOpen();}
   else if(a==='acctx'){acctClose();}
   else if(a==='accttab'){ACCT.tab=t.dataset.v;ACCT.msg='';acctRender();}
+  else if(a==='acctgoogle'&&ACCT.sb){
+    if(ACCT.tab==='up'&&el('ac-ok')&&!el('ac-ok').checked){ACCT.msg='Bifează acordul ca să creezi contul.';acctRender();return;}
+    ACCT.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}}).then(function(r){if(r&&r.error){ACCT.msg='Nu am putut porni conectarea cu Google.';acctRender();}});
+  }
   else if(a==='acctgo'&&ACCT.sb){
     var em=el('ac-mail').value.trim(),pw=el('ac-pass').value,up=ACCT.tab==='up';
     if(!em||pw.length<6){ACCT.msg='Scrie emailul și o parolă de cel puțin 6 caractere.';acctRender();return;}

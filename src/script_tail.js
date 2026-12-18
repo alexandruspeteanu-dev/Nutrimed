@@ -333,6 +333,7 @@ function buildSettings(){
   h+='<div class="grp"><h2>Restricții alimentare</h2><div class="chips">'+RESTR.map(function(x){return '<button type="button" class="chip" data-a="restr" data-r="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>';}).join('')+'</div><p class="hint">Pentru alergii serioase, verifică și etichetele produselor.</p><p class="hint">Rețetele sunt orientate spre proteine și carbohidrați din legume, leguminoase și cereale integrale. Valorile nutriționale sunt orientative.</p></div>';
   h+='<div class="grp"><h2>Am deja în casă</h2><div class="chips">'+PANTRY.map(function(id){return '<button type="button" class="chip" data-a="pantry" data-p="'+id+'" aria-pressed="false">'+ING[id].n+'</button>';}).join('')+'</div><p class="hint">Aceste produse nu intră în cost și nu apar pe lista de cumpărături. Sarea, piperul și condimentele sunt presupuse din casă.</p></div>';
   h+='<div class="grp"><button type="button" class="btn" id="genbtn" data-a="gen">Generează planul</button><p class="hint">Rețetele alese de tine din listă rămân în plan. Prototip: o parte din prețuri sunt din oferta Lidl 14–20 decembrie, restul sunt estimări.</p></div>';
+  h+='<div class="grp"><button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button></div>';
   el('v-setari').innerHTML=h;
 }
 function renderAlloc(){
@@ -520,13 +521,36 @@ function ideasFor(id){
   });
   return l.slice(0,2).map(function(x){return x.name;});
 }
+function shopText(){
+  var items=shopping(plan),total=items.reduce(function(a,i){return a+i.cost;},0),L=[tx('Lista de cumpărături'),''],any=false;
+  CATS.forEach(function(c){
+    var list=items.filter(function(i){return i.c===c;}).sort(function(a,b){return a.n.localeCompare(b.n,'ro');});
+    if(!list.length)return;
+    L.push(tx(c).toUpperCase());
+    list.forEach(function(i){L.push('☐ '+tx(i.n)+' · '+tx(packLabel(i).replace(/\u00a0/g,' '))+' · '+money(i.cost)+' lei');any=true;});
+    L.push('');
+  });
+  L.push(tx('Total estimat')+': ≈ '+money(total)+' lei');
+  var t=L.join('\n');
+  return LANG==='en'?t.replace(/(\d),(\d)/g,'$1.$2'):t;
+}
+function shopShare(copyOnly){
+  if(!plan)return;var t=shopText();
+  function cp(){
+    function ok(){toast('Lista a fost copiată.');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fb();});}else fb();
+    function fb(){var x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(x);}
+  }
+  if(copyOnly||!navigator.share){if(!copyOnly&&!navigator.share){window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');}else cp();return;}
+  navigator.share({title:'Lista de cumpărături',text:t}).catch(function(){});
+}
 function renderShop(){
   var box=el('v-cump');
   if(shopLocked()){box.innerHTML='<div class="lockbox"><h3>Lista de cumpărături e pentru conturi</h3><p>Creează un cont gratuit și primești lista completă de cumpărături, cu prețuri pe ambalaje întregi, plus planuri de până la 7 zile.</p><button type="button" class="btn" data-x="acct">Creează cont gratuit</button></div>';return;}
   if(!plan){box.innerHTML='<p class="empty">Lista apare după ce generezi un plan.</p>';return;}
   var items=shopping(plan),total=items.reduce(function(a,i){return a+i.cost;},0);
   var sh=function(t){return total>0?Math.round(items.reduce(function(a,i){return a+(i.src===t?i.cost:0);},0)/total*100):0;};var pc1=sh('c')+sh('l'),pc2=sh('o')+sh('a'),pc3=Math.max(0,100-pc1-pc2);
-  var h='<p class="hint" style="margin-top:0">Bifează ce ai pus în coș. Cumperi ambalaje întregi, iar sub fiecare produs vezi în ce zile îl folosești.</p>';
+  var h='<div class="shshare"><button type="button" class="btn" data-a="shshare">Trimite lista</button><button type="button" class="btn ghost" data-a="shcopy">Copiază lista</button></div><p class="hint" style="margin-top:0">Bifează ce ai pus în coș. Cumperi ambalaje întregi, iar sub fiecare produs vezi în ce zile îl folosești.</p>';
   h+=S.store==='lidl'?'<p class="hint">Prețuri reale Lidl, din lista zilnică de pe '+priceDate()+' și din catalog: '+(pc1+pc2)+'% din cost. Estimări: '+pc3+'%.</p>':'<p class="hint">Prețuri estimate pentru '+storeName()+', calculate din prețurile Lidl. Listele oficiale ale acestui lanț nu sunt încă în aplicație.</p>';
   CATS.forEach(function(c){
     var list=items.filter(function(i){return i.c===c;}).sort(function(a,b){return a.n.localeCompare(b.n,'ro');});
@@ -683,6 +707,8 @@ document.addEventListener('click',function(e){
   else if(a==='restr'){S.restr[t.dataset.r]=!S.restr[t.dataset.r];save();syncSettings();refresh();}
   else if(a==='pantry'){S.pantry[t.dataset.p]=!S.pantry[t.dataset.p];save();syncSettings();refresh();}
   else if(a==='gen')gen();
+  else if(a==='shshare')shopShare(false);
+  else if(a==='shcopy')shopShare(true);
   else if(a==='histback')histBack(parseInt(t.dataset.i,10));
   else if(a==='kcal'){S.kcal=parseFloat(t.dataset.v);save();regenQuiet();toast(S.kcal?'Plan refăcut pentru '+S.kcal+' kcal pe zi':'Ținta de calorii a fost scoasă');}
   else if(a==='dis'){S.dislike[t.dataset.i]=!S.dislike[t.dataset.i];if(!S.dislike[t.dataset.i])delete S.dislike[t.dataset.i];save();syncSettings();refresh();}

@@ -387,6 +387,11 @@ ul.ing.cond li span:first-child{color:inherit}
 .rate .st:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .rate .avg{display:inline-flex;align-items:center;gap:2px;font-size:13px}.rate .avg b{margin-left:5px}.rate .avg span{opacity:.7;margin-left:6px}
 .rg{flex-basis:100%;margin:0;font-size:12px}
+
+.pv{overflow-y:auto;font-size:14px;line-height:1.5;padding-bottom:8px}.pv h4{margin:16px 0 4px;font-size:15px}.pv p,.pv ul{margin:4px 0}.pv ul{padding-left:20px}.pv li{margin:4px 0}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#1f1f1f;font:600 15px var(--body);cursor:pointer}
+.gbtn svg{flex:none}.orsep{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.orsep:before,.orsep:after{content:'';flex:1;border-top:1px solid var(--line)}
+.shshare{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.shshare .btn{flex:1;min-width:140px}
 </style></head><body>
 
 <div class="wrap">
@@ -1547,12 +1552,12 @@ function acctRender(){
   }else if(ACCT.user&&ACCT.askOut){
     h+='<p><b>Ești sigur că vrei să ieși?</b></p><p>Ai modificări nesalvate. Dacă ieși fără să salvezi, se pierd.</p><div class="acts"><button type="button" class="btn" data-x="acctoutsave">Salvează și ieși</button><button type="button" class="btn ghost" data-x="acctoutno">Ieși fără să salvez</button><button type="button" class="btn ghost" data-x="acctoutcancel">Rămân</button></div>'+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'');
   }else if(ACCT.user){
-    h+='<p><b>'+ACCT.user.email+'</b></p>'+(acctDirty()?'<p class="hint wn">Ai modificări nesalvate.</p>':'<p class="hint">'+(ACCT.ts?'Salvat în cont la '+ACCT.ts+'.':'Totul e salvat în cont.')+'</p>')+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+'<div class="acts"><button type="button" class="btn" data-x="acctsave">Salvează acum</button><button type="button" class="btn ghost" data-x="acctout">Ieși</button></div><button type="button" class="lnk" data-x="acctdel">Șterge datele din cont</button>';
+    h+='<p><b>'+ACCT.user.email+'</b></p>'+(acctDirty()?'<p class="hint wn">Ai modificări nesalvate.</p>':'<p class="hint">'+(ACCT.ts?'Salvat în cont la '+ACCT.ts+'.':'Totul e salvat în cont.')+'</p>')+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+'<div class="acts"><button type="button" class="btn" data-x="acctsave">Salvează acum</button><button type="button" class="btn ghost" data-x="acctout">Ieși</button></div><button type="button" class="lnk" data-x="acctdel">Șterge datele din cont</button><button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button>';
   }else{
-    var up=ACCT.tab==='up';
-    h+='<div class="wz-seg"><button type="button" class="chip" data-x="accttab" data-v="in" aria-pressed="'+!up+'">Intră</button><button type="button" class="chip" data-x="accttab" data-v="up" aria-pressed="'+up+'">Creează cont</button></div>'+
+    var up=ACCT.tab==='up';var GG='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
+    h+='<div class="wz-seg"><button type="button" class="chip" data-x="accttab" data-v="in" aria-pressed="'+!up+'">Intră</button><button type="button" class="chip" data-x="accttab" data-v="up" aria-pressed="'+up+'">Creează cont</button></div>'+'<button type="button" class="gbtn" data-x="acctgoogle">'+GG+'<span>Continuă cu Google</span></button><div class="orsep">sau cu email</div>'+
      '<label class="lbl2">Email<input id="ac-mail" type="email" autocomplete="email" inputmode="email"></label><label class="lbl2">Parolă<input id="ac-pass" type="password" autocomplete="'+(up?'new-password':'current-password')+'" minlength="6"></label>'+
-     (up?'<label class="cons"><input id="ac-ok" type="checkbox"> Sunt de acord să se salveze în cont preferințele mele alimentare, inclusiv afecțiunile pe care le aleg (date despre sănătate), ca să le văd pe orice telefon.</label>':'')+
+     (up?'<label class="cons"><input id="ac-ok" type="checkbox"> Sunt de acord să se salveze în cont preferințele mele alimentare, inclusiv afecțiunile pe care le aleg (date despre sănătate), ca să le văd pe orice telefon. <button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button></label>':'')+(up?'':'<p class="hint">Dacă intri prima dată cu Google, ești de acord cu <button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button> și cu salvarea în cont a preferințelor tale, inclusiv a afecțiunilor alese.</p>')+
      (ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+'<div class="acts"><button type="button" class="btn" data-x="acctgo">'+(up?'Creează cont':'Intră')+'</button></div>'+(up?'':'<button type="button" class="lnk" data-x="acctreset">Am uitat parola</button>');
   }
   m.innerHTML=h+'</div>';
@@ -1562,6 +1567,10 @@ document.addEventListener('click',function(e){
   if(a==='acct'){ACCT.msg='';acctOpen();}
   else if(a==='acctx'){acctClose();}
   else if(a==='accttab'){ACCT.tab=t.dataset.v;ACCT.msg='';acctRender();}
+  else if(a==='acctgoogle'&&ACCT.sb){
+    if(ACCT.tab==='up'&&el('ac-ok')&&!el('ac-ok').checked){ACCT.msg='Bifează acordul ca să creezi contul.';acctRender();return;}
+    ACCT.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}}).then(function(r){if(r&&r.error){ACCT.msg='Nu am putut porni conectarea cu Google.';acctRender();}});
+  }
   else if(a==='acctgo'&&ACCT.sb){
     var em=el('ac-mail').value.trim(),pw=el('ac-pass').value,up=ACCT.tab==='up';
     if(!em||pw.length<6){ACCT.msg='Scrie emailul și o parolă de cel puțin 6 caractere.';acctRender();return;}
@@ -1607,6 +1616,41 @@ function acctVote(id,stars){
   var q=stars>0?ACCT.sb.from('ratings').upsert({user_id:ACCT.user.id,recipe_id:id,stars:stars}):ACCT.sb.from('ratings').delete().eq('user_id',ACCT.user.id).eq('recipe_id',id);
   try{q.then(function(){setTimeout(acctRatings,500);}).catch(function(){});}catch(e){}
 }
+
+/* Politica de confidențialitate (doar în română). Completează PRIV_OP și PRIV_MAIL înainte de lansare. */
+var PRIV_OP='[numele și prenumele tău]',PRIV_MAIL='contact@cosmobitebudget.ro',PRIV_DATE='18 decembrie 2026';
+function privHtml(){
+  return '<p class="hint">Ultima actualizare: '+PRIV_DATE+'</p>'+
+  '<h4>1. Cine răspunde de datele tale</h4><p>Operatorul datelor este '+PRIV_OP+', persoană fizică, România (denumit mai departe „noi”). Ne poți scrie la '+PRIV_MAIL+'.</p>'+
+  '<h4>2. Ce date folosim</h4><ul>'+
+  '<li><b>Contul:</b> adresa de email și parola (parola e păstrată de furnizorul de autentificare doar sub formă criptată). Dacă intri cu Google, primim de la Google adresa de email și numele contului.</li>'+
+  '<li><b>Preferințele alimentare:</b> numărul de persoane, bugetul, mesele alese, alimentele excluse, ce ai în casă, ținta de calorii și, dacă le completezi, datele personale din chestionar (de exemplu vârstă, înălțime, greutate).</li>'+
+  '<li><b>Date despre sănătate:</b> afecțiunile pe care le alegi în aplicație (de exemplu diabet, tensiune, colesterol). Sunt date sensibile și le salvăm în cont doar dacă ești de acord.</li>'+
+  '<li><b>Planurile și evaluările:</b> meniurile generate, istoricul lor, rețetele favorite și notele pe care le dai rețetelor (1–5 stele).</li>'+
+  '<li><b>În telefonul tău:</b> aplicația păstrează local limba, planul curent și setările, ca să funcționeze și fără cont.</li></ul>'+
+  '<h4>3. De ce le folosim și pe ce bază</h4><ul>'+
+  '<li>Ca să generăm planul de mese și lista de cumpărături: executarea serviciului cerut de tine.</li>'+
+  '<li>Ca să îți salvăm datele în cont și să le vezi pe orice telefon: executarea serviciului (contractul cu tine).</li>'+
+  '<li>Ca să salvăm în cont afecțiunile alese de tine: consimțământul tău explicit, pe care îl poți retrage oricând.</li>'+
+  '<li>Ca să calculăm media notelor rețetelor: interesul nostru legitim de a îmbunătăți aplicația. În medie apare doar nota, nu și cine a dat-o.</li></ul>'+
+  '<h4>4. Cu cine le împărțim</h4><p>Nu vindem datele și nu le folosim pentru reclame. Folosim furnizori care ne ajută să rulăm aplicația: Supabase (autentificare și bază de date), GitHub Pages (găzduirea paginii), iar pentru „Intră cu Google”, Google. Aceștia prelucrează datele doar pentru a-și presta serviciul. Unii pot fi în afara Uniunii Europene; în acest caz transferul se face cu garanțiile prevăzute de lege, de exemplu clauze contractuale standard.</p>'+
+  '<h4>5. Cât timp le păstrăm</h4><p>Cât timp ai cont. Dacă apeși „Șterge datele din cont”, ștergem planul, preferințele și afecțiunile salvate. Pentru ștergerea completă a contului (inclusiv emailul), scrie-ne la '+PRIV_MAIL+' și o facem în cel mult 30 de zile.</p>'+
+  '<h4>6. Drepturile tale</h4><p>Ai dreptul la acces, rectificare, ștergere, restricționarea prelucrării, portabilitatea datelor și opoziție, precum și dreptul de a-ți retrage consimțământul oricând, fără să afecteze ce s-a întâmplat înainte. Ne poți scrie la '+PRIV_MAIL+'. Ai și dreptul de a face plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP), www.dataprotection.ro.</p>'+
+  '<h4>7. Securitate</h4><p>Conexiunea este criptată (HTTPS), iar fiecare cont poate vedea doar propriile date. Niciun sistem nu e însă sută la sută sigur, de aceea îți recomandăm o parolă unică.</p>'+
+  '<h4>8. Vârsta</h4><p>Aplicația este pentru persoane de cel puțin 16 ani.</p>'+
+  '<h4>9. Nu este sfat medical</h4><p>Meniurile și valorile nutriționale sunt orientative. Aplicația nu înlocuiește medicul sau dieteticianul. Dacă ai o afecțiune sau urmezi un tratament, discută cu medicul tău înainte să schimbi alimentația.</p>'+
+  '<h4>10. Modificări</h4><p>Dacă schimbăm această politică, actualizăm data de sus și, la schimbări importante, te anunțăm în aplicație.</p>';
+}
+function privOpen(){
+  var m=el('priv');if(!m){m=document.createElement('div');m.id='priv';m.className='sheet';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Confidențialitate');document.body.appendChild(m);}
+  m.innerHTML='<div class="sh-back" data-x="privx"></div><div class="sh-box"><div class="sh-head"><h3>Politica de confidențialitate</h3><button type="button" class="x" data-x="privx" aria-label="Închide">×</button></div><div class="pv" lang="ro">'+privHtml()+'</div></div>';
+  m.hidden=false;
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-x]');if(!t)return;
+  if(t.dataset.x==='priv'){e.preventDefault();privOpen();}
+  else if(t.dataset.x==='privx'){var m=el('priv');if(m)m.hidden=true;}
+});
 
 /* Ambalaje: [mărime în g/ml/buc, zile cât se păstrează după cumpărare, se poate congela]. Cumperi doar ambalaje întregi. */
 var PK={
@@ -1943,6 +1987,7 @@ function buildSettings(){
   h+='<div class="grp"><h2>Restricții alimentare</h2><div class="chips">'+RESTR.map(function(x){return '<button type="button" class="chip" data-a="restr" data-r="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>';}).join('')+'</div><p class="hint">Pentru alergii serioase, verifică și etichetele produselor.</p><p class="hint">Rețetele sunt orientate spre proteine și carbohidrați din legume, leguminoase și cereale integrale. Valorile nutriționale sunt orientative.</p></div>';
   h+='<div class="grp"><h2>Am deja în casă</h2><div class="chips">'+PANTRY.map(function(id){return '<button type="button" class="chip" data-a="pantry" data-p="'+id+'" aria-pressed="false">'+ING[id].n+'</button>';}).join('')+'</div><p class="hint">Aceste produse nu intră în cost și nu apar pe lista de cumpărături. Sarea, piperul și condimentele sunt presupuse din casă.</p></div>';
   h+='<div class="grp"><button type="button" class="btn" id="genbtn" data-a="gen">Generează planul</button><p class="hint">Rețetele alese de tine din listă rămân în plan. Prototip: o parte din prețuri sunt din oferta Lidl 14–20 decembrie, restul sunt estimări.</p></div>';
+  h+='<div class="grp"><button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button></div>';
   el('v-setari').innerHTML=h;
 }
 function renderAlloc(){
@@ -2130,13 +2175,36 @@ function ideasFor(id){
   });
   return l.slice(0,2).map(function(x){return x.name;});
 }
+function shopText(){
+  var items=shopping(plan),total=items.reduce(function(a,i){return a+i.cost;},0),L=[tx('Lista de cumpărături'),''],any=false;
+  CATS.forEach(function(c){
+    var list=items.filter(function(i){return i.c===c;}).sort(function(a,b){return a.n.localeCompare(b.n,'ro');});
+    if(!list.length)return;
+    L.push(tx(c).toUpperCase());
+    list.forEach(function(i){L.push('☐ '+tx(i.n)+' · '+tx(packLabel(i).replace(/\u00a0/g,' '))+' · '+money(i.cost)+' lei');any=true;});
+    L.push('');
+  });
+  L.push(tx('Total estimat')+': ≈ '+money(total)+' lei');
+  var t=L.join('\n');
+  return LANG==='en'?t.replace(/(\d),(\d)/g,'$1.$2'):t;
+}
+function shopShare(copyOnly){
+  if(!plan)return;var t=shopText();
+  function cp(){
+    function ok(){toast('Lista a fost copiată.');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fb();});}else fb();
+    function fb(){var x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(x);}
+  }
+  if(copyOnly||!navigator.share){if(!copyOnly&&!navigator.share){window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');}else cp();return;}
+  navigator.share({title:'Lista de cumpărături',text:t}).catch(function(){});
+}
 function renderShop(){
   var box=el('v-cump');
   if(shopLocked()){box.innerHTML='<div class="lockbox"><h3>Lista de cumpărături e pentru conturi</h3><p>Creează un cont gratuit și primești lista completă de cumpărături, cu prețuri pe ambalaje întregi, plus planuri de până la 7 zile.</p><button type="button" class="btn" data-x="acct">Creează cont gratuit</button></div>';return;}
   if(!plan){box.innerHTML='<p class="empty">Lista apare după ce generezi un plan.</p>';return;}
   var items=shopping(plan),total=items.reduce(function(a,i){return a+i.cost;},0);
   var sh=function(t){return total>0?Math.round(items.reduce(function(a,i){return a+(i.src===t?i.cost:0);},0)/total*100):0;};var pc1=sh('c')+sh('l'),pc2=sh('o')+sh('a'),pc3=Math.max(0,100-pc1-pc2);
-  var h='<p class="hint" style="margin-top:0">Bifează ce ai pus în coș. Cumperi ambalaje întregi, iar sub fiecare produs vezi în ce zile îl folosești.</p>';
+  var h='<div class="shshare"><button type="button" class="btn" data-a="shshare">Trimite lista</button><button type="button" class="btn ghost" data-a="shcopy">Copiază lista</button></div><p class="hint" style="margin-top:0">Bifează ce ai pus în coș. Cumperi ambalaje întregi, iar sub fiecare produs vezi în ce zile îl folosești.</p>';
   h+=S.store==='lidl'?'<p class="hint">Prețuri reale Lidl, din lista zilnică de pe '+priceDate()+' și din catalog: '+(pc1+pc2)+'% din cost. Estimări: '+pc3+'%.</p>':'<p class="hint">Prețuri estimate pentru '+storeName()+', calculate din prețurile Lidl. Listele oficiale ale acestui lanț nu sunt încă în aplicație.</p>';
   CATS.forEach(function(c){
     var list=items.filter(function(i){return i.c===c;}).sort(function(a,b){return a.n.localeCompare(b.n,'ro');});
@@ -2293,6 +2361,8 @@ document.addEventListener('click',function(e){
   else if(a==='restr'){S.restr[t.dataset.r]=!S.restr[t.dataset.r];save();syncSettings();refresh();}
   else if(a==='pantry'){S.pantry[t.dataset.p]=!S.pantry[t.dataset.p];save();syncSettings();refresh();}
   else if(a==='gen')gen();
+  else if(a==='shshare')shopShare(false);
+  else if(a==='shcopy')shopShare(true);
   else if(a==='histback')histBack(parseInt(t.dataset.i,10));
   else if(a==='kcal'){S.kcal=parseFloat(t.dataset.v);save();regenQuiet();toast(S.kcal?'Plan refăcut pentru '+S.kcal+' kcal pe zi':'Ținta de calorii a fost scoasă');}
   else if(a==='dis'){S.dislike[t.dataset.i]=!S.dislike[t.dataset.i];if(!S.dislike[t.dataset.i])delete S.dislike[t.dataset.i];save();syncSettings();refresh();}
@@ -2847,6 +2917,7 @@ function tx(s){
 }
 var I18N_ATTR=['placeholder','aria-label','title'];
 function trNode(n){
+  if(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('.pv'))return;
   if(n._o===undefined)n._o=n.nodeValue;
   var v=LANG==='ro'?n._o:tx(n._o);
   if(n.nodeValue!==v)n.nodeValue=v;
@@ -5012,6 +5083,7 @@ var A={'Evaluarea ta':['Your rating','Sua avaliação'],'{n} stele':['{n} stars'
 Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});
 })();
 (function(){var E={"Email sau parolă greșite.": "Wrong email or password.", "Există deja un cont cu acest email.": "An account with this email already exists.", "Confirmă mai întâi emailul din mesajul primit.": "First confirm your email using the message we sent you.", "Parola trebuie să aibă cel puțin 6 caractere.": "The password must have at least 6 characters.", "Prea multe încercări. Așteaptă puțin și încearcă din nou.": "Too many attempts. Wait a moment and try again.", "Emailul nu pare corect.": "The email doesn't look right.", "Nu am putut contacta serverul. Verifică internetul.": "Couldn't reach the server. Check your internet.", "Nu a mers. Încearcă din nou.": "That didn't work. Try again.", "Nu am putut salva în cont. Încearcă din nou.": "Couldn't save to your account. Try again.", "Nu am putut citi contul. Încearcă din nou.": "Couldn't read your account. Try again.", "Scrie emailul și o parolă de cel puțin 6 caractere.": "Enter your email and a password of at least 6 characters.", "Bifează acordul ca să creezi contul.": "Tick the agreement to create the account.", "Se verifică…": "Checking…", "Ți-am trimis un email de confirmare. După ce apeși linkul din el, revino și intră.": "We've sent you a confirmation email. After you tap the link in it, come back and sign in.", "Scrie emailul, apoi apasă din nou.": "Enter your email, then tap again.", "Dacă există un cont cu acest email, ai primit un mesaj pentru parolă nouă.": "If an account exists with this email, you have received a message to set a new password.", "Nu există încă date în cont.": "There is no data in the account yet.", "Nu am putut salva. Verifică internetul și încearcă din nou.": "Couldn't save. Check your internet and try again.", "Datele din cont au fost șterse.": "The account data has been deleted.", "Datele din cont au fost încărcate": "Account data loaded"},P={"Email sau parolă greșite.": "Email ou senha incorretos.", "Există deja un cont cu acest email.": "Já existe uma conta com este email.", "Confirmă mai întâi emailul din mesajul primit.": "Primeiro confirme seu email pela mensagem que enviamos.", "Parola trebuie să aibă cel puțin 6 caractere.": "A senha deve ter pelo menos 6 caracteres.", "Prea multe încercări. Așteaptă puțin și încearcă din nou.": "Muitas tentativas. Aguarde um pouco e tente novamente.", "Emailul nu pare corect.": "O email não parece correto.", "Nu am putut contacta serverul. Verifică internetul.": "Não foi possível contatar o servidor. Verifique a internet.", "Nu a mers. Încearcă din nou.": "Não funcionou. Tente novamente.", "Nu am putut salva în cont. Încearcă din nou.": "Não foi possível salvar na conta. Tente novamente.", "Nu am putut citi contul. Încearcă din nou.": "Não foi possível ler a conta. Tente novamente.", "Scrie emailul și o parolă de cel puțin 6 caractere.": "Digite seu email e uma senha com pelo menos 6 caracteres.", "Bifează acordul ca să creezi contul.": "Marque o consentimento para criar a conta.", "Se verifică…": "Verificando…", "Ți-am trimis un email de confirmare. După ce apeși linkul din el, revino și intră.": "Enviamos um email de confirmação. Depois de tocar no link, volte e entre.", "Scrie emailul, apoi apasă din nou.": "Digite seu email e toque novamente.", "Dacă există un cont cu acest email, ai primit un mesaj pentru parolă nouă.": "Se existir uma conta com este email, você recebeu uma mensagem para criar uma nova senha.", "Nu există încă date în cont.": "Ainda não há dados na conta.", "Nu am putut salva. Verifică internetul și încearcă din nou.": "Não foi possível salvar. Verifique a internet e tente novamente.", "Datele din cont au fost șterse.": "Os dados da conta foram apagados.", "Datele din cont au fost încărcate": "Dados da conta carregados"};Object.keys(E).forEach(function(k){if(typeof EN_UI!=='undefined'&&!EN_UI[k])EN_UI[k]=E[k];if(typeof PT_UI!=='undefined'&&!PT_UI[k])PT_UI[k]=P[k];});})();
+(function(){var E={"Trimite lista": "Send list", "Copiază lista": "Copy list", "Lista a fost copiată.": "The list has been copied.", "Lista de cumpărături": "Shopping list", "Continuă cu Google": "Continue with Google", "sau cu email": "or with email", "Politica de confidențialitate": "Privacy policy", "Nu am putut porni conectarea cu Google.": "Couldn't start Google sign-in.", "Sunt de acord să se salveze în cont preferințele mele alimentare, inclusiv afecțiunile pe care le aleg (date despre sănătate), ca să le văd pe orice telefon.": "I agree to my food preferences, including the health conditions I choose (health data), being saved to my account so I can see them on any phone.", "Dacă intri prima dată cu Google, ești de acord cu": "If you sign in with Google for the first time, you agree to the", "și cu salvarea în cont a preferințelor tale, inclusiv a afecțiunilor alese.": "and to your preferences, including the conditions you chose, being saved to your account."},P={"Trimite lista": "Enviar lista", "Copiază lista": "Copiar lista", "Lista a fost copiată.": "A lista foi copiada.", "Lista de cumpărături": "Lista de compras", "Continuă cu Google": "Continuar com o Google", "sau cu email": "ou com email", "Politica de confidențialitate": "Política de privacidade", "Nu am putut porni conectarea cu Google.": "Não foi possível iniciar o login com o Google.", "Sunt de acord să se salveze în cont preferințele mele alimentare, inclusiv afecțiunile pe care le aleg (date despre sănătate), ca să le văd pe orice telefon.": "Concordo que minhas preferências alimentares, incluindo as condições de saúde que eu escolher (dados de saúde), sejam salvas na minha conta para eu vê-las em qualquer celular.", "Dacă intri prima dată cu Google, ești de acord cu": "Se você entrar com o Google pela primeira vez, concorda com a", "și cu salvarea în cont a preferințelor tale, inclusiv a afecțiunilor alese.": "e com o salvamento na conta das suas preferências, incluindo as condições escolhidas."};Object.keys(E).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=E[k];if(typeof PT_UI!=='undefined')PT_UI[k]=P[k];});})();
 
 
 /* Chestionar de început (Nutrimed) */

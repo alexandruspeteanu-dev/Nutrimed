@@ -493,6 +493,7 @@ function tx(s){
 }
 var I18N_ATTR=['placeholder','aria-label','title'];
 function trNode(n){
+  if(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('.pv'))return;
   if(n._o===undefined)n._o=n.nodeValue;
   var v=LANG==='ro'?n._o:tx(n._o);
   if(n.nodeValue!==v)n.nodeValue=v;

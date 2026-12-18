@@ -19,3 +19,9 @@ PT_UI[K3]='sem custo extra';
 PT_UI[K4]='Metabolismo basal (fórmula de Mifflin-St Jeor): {n} × {n} + {n} × {n} − {n} × {n} − {n} =';
 PT_PH.push(['zile','dias']);}
 })();
+
+(function(){
+var K={a:'Planul și preferințele se salvează automat (ultima salvare la {n}:{n}).',b:'Planul și preferințele se salvează automat.',c:'Se salvează…',d:'Ultimele modificări nu s-au putut salva.',e:'Poți încerca din nou sau poți ieși oricum.',f:'Încearcă din nou',g:'Ieși oricum',h:'Datele din cont au fost încărcate'};
+if(typeof EN_UI!=='undefined'){EN_UI[K.a]='Your plan and preferences are saved automatically (last saved at {n}:{n}).';EN_UI[K.b]='Your plan and preferences are saved automatically.';EN_UI[K.c]='Saving…';EN_UI[K.d]='Your latest changes could not be saved.';EN_UI[K.e]='You can try again or sign out anyway.';EN_UI[K.f]='Try again';EN_UI[K.g]='Sign out anyway';EN_UI[K.h]='Your account data has been loaded';}
+if(typeof PT_UI!=='undefined'){PT_UI[K.a]='O plano e as preferências são salvos automaticamente (último salvamento às {n}:{n}).';PT_UI[K.b]='O plano e as preferências são salvos automaticamente.';PT_UI[K.c]='Salvando…';PT_UI[K.d]='Não foi possível salvar as últimas alterações.';PT_UI[K.e]='Você pode tentar de novo ou sair mesmo assim.';PT_UI[K.f]='Tentar de novo';PT_UI[K.g]='Sair mesmo assim';PT_UI[K.h]='Os dados da conta foram carregados';}
+})();

@@ -1,7 +1,7 @@
 <title>CosmoBite Budget</title>
 <meta name="claude:search" content="CosmoBite Budget, planificator de meniu pe buget, în limba română. Un chestionar pas cu pas (obiectiv, calorii și proteine, gusturi, bucătărie, zile, buget) duce la un plan pe zile cu rețete, cost estimat din cataloagele Lidl și listă de cumpărături fără risipă. Tonuri de sfeclă și gutuie, făcut pentru telefon.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: o singură coloană îngustă, trei vederi (setări, plan, cumpărături) comutate din bara de jos. */
 :root{
@@ -329,9 +329,9 @@ header h1{display:flex;align-items:center}
 </style>
 
 <div class="wrap">
-  <header>
-    <h1><svg class="lg" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><use href="#lg"/></svg>CosmoBite Budget</h1>
-    <span class="hdr-r"><span class="langsw" role="group" aria-label="Limba"><button type="button" data-l="ro" aria-pressed="true">RO</button><button type="button" data-l="pt" aria-pressed="false">PT</button><button type="button" data-l="en" aria-pressed="false">EN</button></span><span class="tag">Prototip</span></span>
+  <header class="cbhdr">
+    <h1><svg class="lg" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><use href="#lg"/></svg><span class="cbname">CosmoBite</span></h1>
+    <span class="hdr-r" id="hdrR"><button type="button" class="flagbtn" id="cbLangBtn" aria-haspopup="dialog" aria-label="Limba"><span id="cbLangFlag"></span><span class="pv" id="cbLangCode">RO</span></button><button type="button" class="cbav" id="cbUserBtn" aria-haspopup="dialog" aria-label="Meniu"><span id="cbAvTxt"></span></button></span>
   </header>
   <main>
     <section id="v-setari" hidden></section>

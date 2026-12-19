@@ -124,6 +124,7 @@ function tasteScore(rec){var t=0;tagsOf(rec).forEach(function(g){t+=S.taste[g]||
 function eqNeed(rec){var o=rec._e;if(o)return o;var tx=(rec.name+' '+rec.steps.join(' ')).toLowerCase();o=[];if(/cuptor|coace|tavă|\d{3} de grade/.test(tx))o.push('cuptor');if(/blender/.test(tx))o.push('blender');if(/microunde/.test(tx))o.push('micro');if(/friteuz/.test(tx))o.push('aer');rec._e=o;return o;}
 function eqOK(rec){return eqNeed(rec).every(function(e){return S.equip[e];});}
 var WD=['duminică','luni','marți','miercuri','joi','vineri','sâmbătă'];
+var WDS=['DUM','LUN','MAR','MIE','JOI','VIN','SÂM'];
 var MON=['ian.','feb.','mar.','apr.','mai','iun.','iul.','aug.','sep.','oct.','nov.','dec.'];
 function dayInfo(d){
   var base=new Date();base.setHours(12,0,0,0);base.setDate(base.getDate()+(S.startOff||0));
@@ -542,7 +543,9 @@ function renderPlan(){
     var dc=0,dn={k:0,p:0,c:0,na:0,sf:0,fi:0,su:0,f:0};
     ks.forEach(function(m){if(day[m.k]){var rr=RBY[day[m.k]],nn=nutr(rr,m.k);dc+=pcost(rr,m.k)*PF();dn.k+=nn.k;dn.p+=nn.p;dn.c+=nn.c;dn.na+=nn.na;dn.sf+=nn.sf;dn.fi+=nn.fi;dn.su+=nn.su;dn.f+=Math.max(0,(nn.k-4*nn.p-4*nn.c)/9);}});
     var di=dayInfo(d),fa=isFast(d),pok=!S.prot||dn.p>=S.prot*0.97;
-    h+='<section class="day"><h3><span>'+di.name.charAt(0).toUpperCase()+di.name.slice(1)+(di.date?' <span class="dd">'+di.date+'</span>':'')+(fa?' <span class="own">post</span>':'')+'</span><small>≈ '+money(dc)+' lei</small></h3><p class="hint daym"><span class="dp '+(pok?'ok':'lo2')+'">'+Math.round(dn.p)+' g proteine'+(S.prot?(pok?' ✓':' · sub pragul de '+S.prot+' g'):'')+'</span> · '+Math.round(dn.k/10)*10+' kcal · '+Math.round(dn.c)+' g carbohidrați'+((S.carb||S.fat)?' · '+Math.round(dn.f)+' g lipide':'')+' · pe persoană</p>';
+    var tdy=new Date(),isT=di.wd===tdy.getDay()&&di.date===tdy.getDate()+' '+MON[tdy.getMonth()];
+    var mainId=day.l||day.d||day.b||day.s||day.t,heroRec=mainId?RBY[mainId]:null;
+    h+='<section class="day cbday'+(isT?' today':'')+'"'+(isT?' aria-current="date"':'')+'><div class="dhero">'+(heroRec?art(heroRec,'hero'):'')+'<span class="dbadge"><b>'+(di.wd>=0?WDS[di.wd]:String(d+1))+'</b><small>'+(di.date?di.date.split(' ')[0]:'')+'</small></span>'+(isT?'<span class="dtoday">Azi</span>':'')+'</div><h3><span>'+di.name.charAt(0).toUpperCase()+di.name.slice(1)+(di.date?' <span class="dd">'+di.date+'</span>':'')+(fa?' <span class="own">post</span>':'')+'</span><small>≈ '+money(dc)+' lei</small></h3><p class="hint daym"><span class="dp '+(pok?'ok':'lo2')+'">'+Math.round(dn.p)+' g proteine'+(S.prot?(pok?' ✓':' · sub pragul de '+S.prot+' g'):'')+'</span> · '+Math.round(dn.k/10)*10+' kcal · '+Math.round(dn.c)+' g carbohidrați'+((S.carb||S.fat)?' · '+Math.round(dn.f)+' g lipide':'')+' · pe persoană</p>';
     if(S.kcal&&dn.k<S.kcal*0.88)h+='<p class="hint daym">Îți mai lipsesc ≈ '+Math.round((S.kcal-dn.k)/10)*10+' kcal față de țintă. Poți adăuga o gustare (un pumn de semințe sau nuci ≈ 150–350 kcal) sau recuperezi în zilele următoare. <button type="button" class="lnk" data-a="addsnack" data-d="'+d+'">Adaugă o gustare</button></p>';
     h+=healthDayHtml(dn,day);
     ks.forEach(function(m){
@@ -576,6 +579,7 @@ function renderPlan(){
   box.innerHTML=h;
   keepOpen=null;
   if(sy>0){window.scrollTo(0,sy);}
+  if(typeof cbFocus==='function')setTimeout(cbFocus,0);
 }
 
 /* Cumpărături */

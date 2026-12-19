@@ -2817,7 +2817,7 @@ for(var pk_ in PK_MORE)PK[pk_]=PK_MORE[pk_];
 /* Stare */
 var EQUIP=[['aragaz','Aragaz'],['cuptor','Cuptor'],['micro','Cuptor cu microunde'],['aer','Friteuză cu aer cald'],['lenta','Oală lentă'],['presiune','Oală sub presiune'],['gratar','Grătar'],['blender','Blender']];
 var pfEdit=null;
-var DEF={up:{},recent:[],carb:0,fat:0,mu:'g',maint:0,adj:0,budget:360,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true},w:{b:20,l:35,s:10,t:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
+var DEF={up:{},recent:[],carb:0,fat:0,mu:'g',budget:360,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true},w:{b:20,l:35,s:10,t:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
   onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,meat:true,lightL:false,store:'lidl',health:{},cuis:{},like:{},dis:{},fav:{},rate:{}};
 var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},hist=[],keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,t:0.1,d:0.3};
 function capDays(){if(typeof acctCfg!=='function'||!acctCfg())return 14;if(typeof ACCT==='undefined'||!ACCT.ready||ACCT.user)return 7;return 3;}
@@ -2864,7 +2864,7 @@ function load(){
     if(s.prof&&typeof s.prof==='object'){var pr=s.prof;S.prof={goal:/^(buget|slab|masa|sanat|familie)$/.test(pr.goal)?pr.goal:'buget',sex:pr.sex==='m'?'m':'f',age:clampInt(pr.age,14,90,30),h:clampInt(pr.h,120,220,165),w:clampInt(pr.w,35,200,65),act:[1.2,1.375,1.55,1.725].indexOf(+pr.act)>-1?+pr.act:1.375};}
     var pt=parseFloat(s.prot);S.prot=(pt>=20&&pt<=300)?Math.round(pt):0;
     var cb0=parseFloat(s.carb);S.carb=(cb0>=20&&cb0<=800)?Math.round(cb0):0;var ft0=parseFloat(s.fat);S.fat=(ft0>=15&&ft0<=300)?Math.round(ft0):0;
-    S.mu=s.mu==='pct'?'pct':'g';var mt0=parseFloat(s.maint);S.maint=(mt0>=1000&&mt0<=6000)?Math.round(mt0):0;var ad0=parseFloat(s.adj);S.adj=(ad0>=-1000&&ad0<=1500)?Math.round(ad0):0;
+    S.mu=s.mu==='pct'?'pct':'g';
     S.adults=clampInt(s.adults,1,6,DEF.adults);
     S.kids=(Array.isArray(s.kids)&&s.kids.length===3)?s.kids.map(function(v){return clampInt(v,0,6,0);}):[0,0,0];
     S.taste={};if(s.taste&&typeof s.taste==='object')Object.keys(s.taste).forEach(function(t){if(s.taste[t]===1||s.taste[t]===-1)S.taste[t]=s.taste[t];});
@@ -3186,7 +3186,6 @@ function buildSettings(){
   h+='<div class="weights">'+MEALS.map(function(m){return '<label class="wt" id="wt-'+m.k+'"><span>'+m.n+'</span><input type="range" id="w-'+m.k+'" min="10" max="60" step="5" aria-label="Ponderea bugetului pentru '+m.n+'"><output id="o-'+m.k+'"></output></label>';}).join('')+'</div>';
   h+='<div id="alloc" class="alloc"></div></div>';
   h+='<div class="grp"><h2>Calorii pe zi</h2><div class="chips">'+[[0,'Fără țintă'],[1500,'1500 kcal'],[1800,'1800 kcal'],[2000,'2000 kcal'],[2500,'2500 kcal']].map(function(x){return '<button type="button" class="chip" data-a="kcal" data-v="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>';}).join('')+'</div><label class="big small" style="margin-top:12px"><input id="kcal" type="number" inputmode="numeric" min="800" max="4500" step="any" placeholder="Altă valoare" aria-label="Calorii pe zi pentru fiecare persoană"><span>kcal</span></label><p class="hint">Calorii pe zi pentru fiecare persoană. Porțiile fiecărei mese se măresc sau se micșorează ca să ajungi la țintă, în limita bugetului.</p></div>';
-  h+='<div class="grp"><h2>Pornește de la consumul tău</h2><label class="big small"><input id="maint" type="number" inputmode="numeric" min="1000" max="6000" step="any" placeholder="Consumul tău zilnic obișnuit" aria-label="Consumul tău zilnic obișnuit în kcal"><span>kcal</span></label><div class="chips" style="margin-top:12px">'+[[-500,'Slăbesc −500'],[-300,'Slăbesc −300'],[0,'Menținere'],[300,'Masă +300'],[500,'Masă +500']].map(function(x){return '<button type="button" class="chip" data-a="adj" data-v="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>';}).join('')+'</div><p class="hint">Scrie câte calorii consumi într-o zi fără să slăbești sau să te îngrași. Apoi alege cât scazi sau adaugi. Ținta de calorii se calculează singură.</p><p class="hint" id="mainthint"></p></div>';
   h+='<div class="grp"><h2>Macronutrienți pe zi</h2><div class="chips"><button type="button" class="chip" data-a="mu" data-v="g" aria-pressed="false">Grame</button><button type="button" class="chip" data-a="mu" data-v="pct" aria-pressed="false">Procente</button></div>'+[['macc','Carbohidrați'],['macp','Proteine'],['macf','Lipide']].map(function(x){return '<label class="big small" style="margin-top:12px"><input id="'+x[0]+'" type="number" inputmode="decimal" min="0" step="any" placeholder="'+x[1]+'" aria-label="'+x[1]+'"><span class="mu"></span></label>';}).join('')+'<p class="hint">Lasă câmpul gol dacă nu vrei țintă. Planul se apropie în fiecare zi de valorile tale, pe persoană. La procente, valorile se calculează din ținta de calorii.</p><p class="hint" id="machint"></p></div>';
   h+=settingsExtra();
   h+='<div class="grp"><h2>Alimente pe care nu le vreau</h2>'+foodSearchHtml('set')+CATS.map(function(c){var ids=Object.keys(ING).filter(function(id){return ING[id].c===c&&id!=='ulei';}).sort(function(a,b){return ING[a].n.localeCompare(ING[b].n,'ro');});return '<h4 class="sub">'+c+'</h4><div class="chips">'+ids.map(function(id){return '<button type="button" class="chip sm" data-a="dis" data-i="'+id+'" aria-pressed="false">'+ING[id].n+'</button>';}).join('')+'</div>';}).join('')+'<p class="hint">Rețetele care conțin aceste alimente nu apar în plan și nici în lista de rețete.</p></div>';
@@ -3223,10 +3222,7 @@ function syncSettings(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-a="dis"]'),function(x){x.setAttribute('aria-pressed',String(!!S.dislike[x.dataset.i]));});
   var kb=el('kcal');if(document.activeElement!==kb)kb.value=S.kcal||'';
   (function(){
-    var mb=el('maint');if(mb&&document.activeElement!==mb)mb.value=S.maint||'';
-    Array.prototype.forEach.call(document.querySelectorAll('[data-a="adj"]'),function(x){x.setAttribute('aria-pressed',String(!!S.maint&&parseFloat(x.dataset.v)===S.adj));});
     Array.prototype.forEach.call(document.querySelectorAll('[data-a="mu"]'),function(x){x.setAttribute('aria-pressed',String(x.dataset.v===S.mu));});
-    var mh=el('mainthint');if(mh)mh.textContent=(S.maint&&S.kcal===S.maint+S.adj)?'Țintă calculată: '+S.kcal+' kcal pe zi.':'';
     var pc=S.mu==='pct'&&S.kcal,vals={macc:S.carb,macp:S.prot,macf:S.fat},fc={macc:4,macp:4,macf:9};
     Object.keys(vals).forEach(function(id){var inp=el(id);if(!inp)return;var sp=inp.parentNode.querySelector('.mu');if(sp)sp.textContent=pc?'%':'g';if(document.activeElement===inp)return;var g=vals[id];inp.value=g?(pc?Math.round(g*fc[id]/S.kcal*100):g):'';});
     var mc=el('machint');if(mc){var ps=S.mu==='pct'&&!S.kcal;mc.textContent=ps?'Alege mai întâi o țintă de calorii ca să folosești procente.':(S.carb||S.prot||S.fat)&&S.kcal?'Împreună: '+Math.round(((S.carb||0)*4+(S.prot||0)*4+(S.fat||0)*9)/S.kcal*100)+'% din calorii.':'';}
@@ -3584,7 +3580,6 @@ document.addEventListener('click',function(e){
   else if(a==='shcopy')shopShare(true);
   else if(a==='histback')histBack(parseInt(t.dataset.i,10));
   else if(a==='kcal'){S.kcal=parseFloat(t.dataset.v);save();regenQuiet();toast(S.kcal?'Plan refăcut pentru '+S.kcal+' kcal pe zi':'Ținta de calorii a fost scoasă');}
-  else if(a==='adj'){S.adj=parseFloat(t.dataset.v);if(S.maint){S.kcal=Math.max(800,Math.min(4500,S.maint+S.adj));save();regenQuiet();toast('Plan refăcut pentru '+S.kcal+' kcal pe zi');}else{save();toast('Scrie mai întâi consumul tău zilnic.');}}
   else if(a==='mu'){S.mu=t.dataset.v==='pct'?'pct':'g';save();syncSettings();}
   else if(a==='dis'){S.dislike[t.dataset.i]=!S.dislike[t.dataset.i];if(!S.dislike[t.dataset.i])delete S.dislike[t.dataset.i];save();syncSettings();refresh();}
   else if(a==='applybudget'){var b2=el('budget2');var v2=b2?parseFloat(b2.value):NaN;if(!isFinite(v2)||v2<=0){toast('Scrie o sumă mai mare ca 0.');return;}S.budget=v2;save();regenAll();toast('Plan refăcut pentru '+money(S.budget)+' lei');}
@@ -3637,7 +3632,6 @@ document.addEventListener('input',function(e){
 document.addEventListener('change',function(e){
   var t=e.target;
   if(t.id==='budget'||t.id==='budget2'){var v5=parseFloat(t.value);if(!isFinite(v5)||v5<=0){toast('Scrie o sumă mai mare ca 0.');return;}S.budget=v5;save();regenAll();toast('Plan refăcut pentru '+money(S.budget)+' lei');return;}
-  if(t.id==='maint'){var vm=parseFloat(t.value);if(t.value===''){S.maint=0;save();syncSettings();return;}if(!isFinite(vm)||vm<1000||vm>6000){toast('Alege între 1000 și 6000 kcal.');return;}S.maint=Math.round(vm);S.kcal=Math.max(800,Math.min(4500,S.maint+S.adj));save();regenQuiet();toast('Plan refăcut pentru '+S.kcal+' kcal pe zi');return;}
   if(t.id==='macc'||t.id==='macp'||t.id==='macf'){var vv=parseFloat(t.value),kf=t.id==='macf'?9:4,key2=t.id==='macc'?'carb':t.id==='macp'?'prot':'fat',g2=0;if(t.value===''||!isFinite(vv)||vv<=0)g2=0;else if(S.mu==='pct'){if(!S.kcal){toast('Alege mai întâi o țintă de calorii.');return;}g2=Math.round(S.kcal*vv/100/kf);}else g2=Math.round(vv);var lim={carb:[20,800],prot:[20,300],fat:[15,300]}[key2];if(g2&&(g2<lim[0]||g2>lim[1])){toast('Alege între '+lim[0]+' și '+lim[1]+' g.');return;}S[key2]=g2;save();regenQuiet();toast('Plan refăcut pentru ținta ta de macronutrienți');return;}
   if(t.id==='kcal'){var v6=parseFloat(t.value);if(t.value===''){S.kcal=0;save();regenQuiet();return;}if(!isFinite(v6)||v6<800||v6>4500){toast('Alege între 800 și 4500 kcal.');return;}S.kcal=Math.round(v6);save();regenQuiet();toast('Plan refăcut pentru '+S.kcal+' kcal pe zi');return;}
   if(t.classList&&t.classList.contains('chk')){
@@ -6353,6 +6347,8 @@ P={
 'Media planului pe zi, pe persoană: {n} g carbohidrați, {n} g proteine, {n} g lipide.':'Média do plano por dia, por pessoa: {n} g de carboidratos, {n} g de proteínas, {n} g de gorduras.',
 '· {n} kcal · {n} g carbohidrați · {n} g lipide · pe persoană':'· {n} kcal · {n} g de carboidratos · {n} g de gorduras · por pessoa'};
 Object.keys(E).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=E[k];if(typeof PT_UI!=='undefined')PT_UI[k]=P[k];});})();
+
+(function(){var E={'Carbohidrați pe zi (opțional)':'Carbohydrates per day (optional)','Lipide pe zi (opțional)':'Fat per day (optional)','Meniul se calculează ca să se apropie de aceste valori. Procente poți alege din Setări.':'The menu is calculated to get close to these values. You can choose percentages in Settings.'},P={'Carbohidrați pe zi (opțional)':'Carboidratos por dia (opcional)','Lipide pe zi (opțional)':'Gorduras por dia (opcional)','Meniul se calculează ca să se apropie de aceste valori. Procente poți alege din Setări.':'O cardápio é calculado para chegar perto destes valores. Você pode escolher percentagens em Definições.'};Object.keys(E).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=E[k];if(typeof PT_UI!=='undefined')PT_UI[k]=P[k];});})();
 
 (function(){
 var P={
@@ -10375,7 +10371,7 @@ body:function(){var p=S.prof;return '<h1 class="wz-h">Câteva date despre tine</
  '<div class="wz-grid"><label>Vârstă<input id="wz-age" type="number" inputmode="numeric" min="14" max="90" value="'+p.age+'"></label><label>Înălțime (cm)<input id="wz-h" type="number" inputmode="numeric" min="120" max="220" value="'+p.h+'"></label><label>Greutate (kg)<input id="wz-w" type="number" inputmode="numeric" min="35" max="200" value="'+p.w+'"></label></div>'+
  '<h2 class="wz-h2">Cât de activ ești?</h2>'+opt('act','data-v="1.2"',p.act===1.2,'Sedentar','Muncă de birou, puțină mișcare')+opt('act','data-v="1.375"',p.act===1.375,'Ușor activ','Plimbări sau 1–3 antrenamente pe săptămână')+opt('act','data-v="1.55"',p.act===1.55,'Activ','3–5 antrenamente pe săptămână')+opt('act','data-v="1.725"',p.act===1.725,'Foarte activ','Antrenamente zilnice sau muncă fizică');},
 targ:function(){var t=calcT(),p=S.prof,adjT=t.adj?(t.adj>0?' + ':' − ')+Math.abs(Math.round(t.adj*100))+'%':'';return '<h1 class="wz-h">Țintele tale zilnice</h1><p class="wz-p">Le poți schimba oricând. Sunt estimări orientative, nu sfat medical.</p>'+
- '<div class="wz-card"><label class="wz-big">Calorii pe zi<span><input id="wz-kcal" type="number" inputmode="numeric" min="800" max="4500" value="'+S.kcal+'"> kcal</span></label><label class="wz-big">Proteine minime pe zi<span><input id="wz-prot" type="number" inputmode="numeric" min="20" max="300" value="'+S.prot+'"> g</span></label></div>'+
+ '<div class="wz-card"><label class="wz-big">Calorii pe zi<span><input id="wz-kcal" type="number" inputmode="numeric" min="800" max="4500" value="'+S.kcal+'"> kcal</span></label><label class="wz-big">Proteine minime pe zi<span><input id="wz-prot" type="number" inputmode="numeric" min="20" max="300" value="'+S.prot+'"> g</span></label><label class="wz-big">Carbohidrați pe zi (opțional)<span><input id="wz-carb" type="number" inputmode="numeric" min="20" max="800" placeholder="Fără țintă" value="'+(S.carb||'')+'"> g</span></label><label class="wz-big">Lipide pe zi (opțional)<span><input id="wz-fat" type="number" inputmode="numeric" min="15" max="300" placeholder="Fără țintă" value="'+(S.fat||'')+'"> g</span></label></div><p class="wz-p">Meniul se calculează ca să se apropie de aceste valori. Procente poți alege din Setări.</p>'+
  '<details class="wz-how"><summary>Cum calculăm asta</summary><p>Metabolism de bază (formula Mifflin-St Jeor): 10 × '+p.w+' + 6,25 × '+p.h+' − 5 × '+p.age+(p.sex==='m'?' + 5':' − 161')+' = <b>'+t.bmr+' kcal</b>.</p><p>Înmulțit cu activitatea ('+String(p.act).replace('.',',')+') = <b>'+t.tdee+' kcal</b>'+(adjT?', apoi'+adjT+' pentru obiectiv':'')+'.</p><p>Proteine: 1,8 g pentru fiecare kg ('+p.w+' kg) = <b>'+t.p+' g</b>.</p></details>';},
 meals:function(){var sel=wMeals(),tot=sel.reduce(function(a,m){return a+KSH[m.k];},0)||1;return '<h1 class="wz-h">Ce mese vrei în plan?</h1><p class="wz-p">Dacă nu mănânci dimineața sau îți faci singur ceva, lasă masa nebifată.</p>'+MEALS.map(function(m){var on=!!S.meals[m.k],sub=(on?'≈ '+Math.round(S.kcal*KSH[m.k]/tot/10)*10+' kcal · '+Math.round(S.prot*KSH[m.k]/tot)+' g proteine':'Nu intră în plan')+(m.k==='s'?' · între mic dejun și prânz':m.k==='t'?' · între prânz și cină':'');return opt('meal','data-k="'+m.k+'"',on,m.n,sub);}).join('');},
 diet:function(){function rc(k){return chipw('restr','data-r="'+k+'"',!!S.restr[k],RESTR.filter(function(x){return x[0]===k;})[0][1]);}return '<h1 class="wz-h">Cum mănânci?</h1><p class="wz-p">Aceste alegeri sunt reguli: nicio rețetă nu le încalcă.</p><h2 class="wz-h2">Mod de alimentație</h2><div class="chips">'+rc('veg')+rc('vegan')+rc('porc')+'</div><h2 class="wz-h2">Alergii și intoleranțe</h2><div class="chips">'+rc('gluten')+rc('lact')+rc('ou')+rc('nuci')+rc('peste')+'</div><h2 class="wz-h2">Post</h2>'+opt('fast','',S.fast,'Post ortodox miercuri și vineri','În aceste zile mesele sunt fără carne, pește, ouă și lactate');},
@@ -10481,6 +10477,8 @@ document.addEventListener('input',function(e){
   else if(id==='wz-w'&&v>=35&&v<=200)S.prof.w=Math.round(v);
   else if(id==='wz-kcal'&&v>=800&&v<=4500)S.kcal=Math.round(v);
   else if(id==='wz-prot'&&v>=20&&v<=300)S.prot=Math.round(v);
+  else if(id==='wz-carb'){S.carb=(v>=20&&v<=800)?Math.round(v):(t.value===''?0:S.carb);}
+  else if(id==='wz-fat'){S.fat=(v>=15&&v<=300)?Math.round(v):(t.value===''?0:S.fat);}
   else if(id==='wz-budget'&&v>0){S.budget=v;var sl=el('wz-bsl');if(sl)sl.value=Math.min(2500,Math.max(50,v));budHint();}
   else if(id==='wz-bsl'){S.budget=v;var b=el('wz-budget');if(b)b.value=v;budHint();}
   else if(id==='wz-find'){var q=t.value.trim().toLowerCase();Array.prototype.forEach.call(document.querySelectorAll('#wz-chips .chip'),function(c){c.hidden=q&&c.dataset.n.indexOf(q)<0;});}

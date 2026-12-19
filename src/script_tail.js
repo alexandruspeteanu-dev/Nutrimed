@@ -174,6 +174,8 @@ function realCost(p){
 }
 /* Scorul planului: costul real pe ambalaje întregi plus penalizări (risipă, produse care se strică, repetări, puține proteine). Mai mic e mai bun. */
 var RICH=false,PGM={pui:'pui',tocpui:'pui',pulpe:'pulpe',pulpede:'pulpe',aripi:'aripi',ficat:'ficat',tocata:'tocata',burger:'burger',curcan:'curcan',curcant:'curcan',somon:'somon',peste:'peste',ton:'ton',tonsteak:'ton',creveti:'creveti',macrou:'macrou',spata:'porc',cotlet:'porc',ceafa:'porc',musch:'porc',antricot:'vita',muschivita:'vita',rata:'rata',biban:'biban',tofu:'tofu'};
+var PFAM={pui:'pasare',pulpe:'pasare',aripi:'pasare',ficat:'pasare',curcan:'pasare',rata:'pasare',somon:'peste',peste:'peste',ton:'peste',creveti:'peste',macrou:'peste',biban:'peste',vita:'rosie',tocata:'rosie',burger:'rosie',porc:'rosie',tofu:'veg'};
+function pfam(rid){var g=pgrp(rid);return g?PFAM[g]||g:null;}
 function pgrp(rid){
   var rec=RBY[rid];if(!rec)return null;if(rec._pg!==undefined)return rec._pg;
   var g=null,i,x;for(i=0;i<rec.ing.length&&!g;i++){x=rec.ing[i].id;if(PGM[x]&&x!=='tofu')g=PGM[x];}
@@ -210,6 +212,7 @@ function evalPlan(p){
     }
     (function(){var seen={},kk;for(kk in day){if(!day[kk])continue;if(seen[day[kk]])pen+=500;seen[day[kk]]=1;}})();
     if(day.l&&day.d){var g1=pgrp(day.l),g2=pgrp(day.d);if(g1&&g1===g2)pen+=(RICH?70:30);}
+    if(day.l&&day.d){var f1=pfam(day.l),f2=pfam(day.d);if(f1&&f1===f2)pen+=(RICH?60:25);}
     if(d>0){['l','d'].forEach(function(mk2){var a1=p[d-1][mk2],a2=day[mk2];if(a1&&a2){var h1=pgrp(a1);if(h1&&h1===pgrp(a2))pen+=(RICH?8:3);}});}
     if(S.kcal){var dk=0;for(k in day){if(day[k])dk+=nutr(RBY[day[k]],k).k;}wk+=dk;pen+=Math.abs(dk-S.kcal)/S.kcal*6*PF();}
     pen+=healthPen(day);
@@ -218,7 +221,7 @@ function evalPlan(p){
   if(S.kcal&&p.length)pen+=Math.abs(wk/p.length-S.kcal)/S.kcal*10*PF();
   (function(){var gc={},tot=0,gk;p.forEach(function(day){['l','d'].forEach(function(mk2){if(!day[mk2])return;gk=pgrp(day[mk2]);if(gk){gc[gk]=(gc[gk]||0)+1;tot++;}});});
     var cap=Math.max(2,Math.ceil(tot*0.34));for(gk in gc)if(gc[gk]>cap)pen+=(gc[gk]-cap)*(RICH?10:5);})();
-  if(RICH){var tgt=S.budget*0.8;if(cost<tgt)pen+=(tgt-cost)*0.35;return pen;}
+  if(RICH){var tgt=S.budget*0.88;if(cost<tgt)pen+=(tgt-cost)*0.55;return pen;}
   return cost*(ECON?2.2:0.5)+pen;
 }
 /* Dacă o zi iese sub țintă, adaugă gustări (a doua doar dacă mai lipsește) ca să se atingă ținta de calorii. */

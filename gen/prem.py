@@ -7,6 +7,9 @@ ING=[
 ('muschivita','Mușchi de vită','Filé mignon bovino','Beef tenderloin',175,'meat','CP',150,21,0,200,90,1,[55,2,0,0]),
 ('tonsteak','Steak de ton (congelat)','Posta de atum (congelada)','Tuna steak (frozen)',105,'fish','CP',130,25,0,250,120,1,[45,0.5,0,0]),
 ('rata','Piept de rață','Peito de pato','Duck breast',79,'meat','CP',210,19,0,350,90,1,[70,3,0,0]),
+('somonaf','Somon afumat','Salmão defumado','Smoked salmon',145,'fish','CP',180,22,0,100,21,1,[1100,1.5,0,0]),
+('prosciutto','Șuncă crudă (prosciutto)','Presunto cru (prosciutto)','Cured ham (prosciutto)',130,'meat pork','CP',230,26,0,80,21,1,[2200,4,0,0]),
+('afine','Fructe de pădure congelate','Frutas vermelhas congeladas','Frozen mixed berries',38,'','LF',45,0.9,9,300,180,1,[2,0,3,5]),
 ('biban','File de biban de mare (congelat)','Filé de robalo (congelado)','Sea bass fillet (frozen)',85,'fish','CP',100,19,0,300,120,1,[75,0.6,0,0]),
 ]
 # rețete: id, ro, pt, en, minute, cuisină, ingrediente, [(ro,pt,en)...] pași
@@ -76,18 +79,49 @@ R=[
  ('Taie mușchiul medalioane groase de 3 cm și rumenește-le în restul de ulei 3 minute pe fiecare parte.','Corte o filé em medalhões grossos de 3 cm e doure no restante do óleo por 3 minutos de cada lado.','Cut the tenderloin into 3 cm thick medallions and sear them in the remaining oil 3 minutes per side.'),
  ('Lasă medalioanele 5 minute și servește-le cu piureul și salata.','Deixe os medalhões descansarem 5 minutos e sirva com o purê e a salada.','Rest the medallions 5 minutes and serve with the mash and the salad.')]),
 ]
+
+RB=[
+('pbsomonavocado',('Pâine integrală cu somon afumat, avocado și ou poșat','Pão integral com salmão defumado, abacate e ovo poché','Wholegrain toast with smoked salmon, avocado and poached egg'),15,'med',
+ 'paineint:60,somonaf:70,avocado:80,oua:1,lamaie:10',[
+ ('Pisează avocado cu o furculiță, adaugă zeamă de lămâie, sare și piper.','Amasse o abacate com um garfo, acrescente suco de limão, sal e pimenta.','Mash the avocado with a fork and add lemon juice, salt and pepper.'),
+ ('Prăjește feliile de pâine integrală.','Torre as fatias de pão integral.','Toast the slices of wholegrain bread.'),
+ ('Fierbe apă cu puțină sare, amestec-o în cerc și toarnă oul în mijloc. Gătește-l 3 minute și scoate-l cu o lingură cu găuri.','Ferva água com um pouco de sal, mexa em círculo e coloque o ovo no meio. Cozinhe por 3 minutos e retire com uma escumadeira.','Boil water with a little salt, stir it in a circle and slide the egg into the middle. Cook it 3 minutes and lift it out with a slotted spoon.'),
+ ('Întinde avocado pe pâine, adaugă somonul afumat și oul poșat deasupra.','Espalhe o abacate no pão, acrescente o salmão defumado e o ovo poché por cima.','Spread the avocado on the bread and top with the smoked salmon and the poached egg.')]),
+('pbomletasomon',('Omletă cu somon afumat, spanac și ricotta','Omelete com salmão defumado, espinafre e ricota','Omelette with smoked salmon, spinach and ricotta'),12,'med',
+ 'oua:3,somonaf:60,spanac:80,ricotta:40,ulei:5,paineint:40',[
+ ('Încălzește uleiul într-o tigaie și călește spanacul dezghețat 3 minute, apoi scoate-l.','Aqueça o óleo em uma frigideira e refogue o espinafre descongelado por 3 minutos, depois retire.','Heat the oil in a pan and cook the thawed spinach 3 minutes, then take it out.'),
+ ('Bate ouăle cu sare și piper și toarnă-le în tigaie. Gătește la foc mic 3 minute.','Bata os ovos com sal e pimenta e coloque na frigideira. Cozinhe em fogo baixo por 3 minutos.','Beat the eggs with salt and pepper and pour them into the pan. Cook on low heat 3 minutes.'),
+ ('Adaugă pe jumătate din omletă spanacul, ricotta și somonul afumat, apoi îndoaie-o.','Acrescente em metade da omelete o espinafre, a ricota e o salmão defumado e dobre.','Put the spinach, ricotta and smoked salmon on half of the omelette, then fold it.'),
+ ('Servește cu pâinea integrală.','Sirva com o pão integral.','Serve with the wholegrain bread.')]),
+('pbprosciutto',('Toast cu avocado, prosciutto și ou ochi','Torrada com abacate, presunto cru e ovo frito','Avocado toast with prosciutto and fried egg'),12,'med',
+ 'paineint:60,avocado:80,prosciutto:40,oua:2,ulei:5,rosii:60',[
+ ('Prăjește pâinea și pisează avocado cu sare și piper.','Torre o pão e amasse o abacate com sal e pimenta.','Toast the bread and mash the avocado with salt and pepper.'),
+ ('Prăjește ouăle în ulei, 2-3 minute, să rămână gălbenușul moale.','Frite os ovos no óleo por 2 a 3 minutos, deixando a gema mole.','Fry the eggs in the oil 2-3 minutes so the yolk stays soft.'),
+ ('Întinde avocado pe pâine, adaugă prosciutto, roșiile felii și ouăle.','Espalhe o abacate no pão e acrescente o presunto cru, os tomates fatiados e os ovos.','Spread the avocado on the bread and add the prosciutto, the sliced tomatoes and the eggs.')]),
+('pbiaurtpadure',('Bol de iaurt grecesc cu fructe de pădure, migdale și nuci','Tigela de iogurte grego com frutas vermelhas, amêndoas e nozes','Greek yogurt bowl with berries, almonds and walnuts'),5,'med',
+ 'iaurtg:200,afine:100,migdale:20,nuci:15,ovaz:30',[
+ ('Dezgheață fructele de pădure 10 minute la temperatura camerei.','Descongele as frutas vermelhas por 10 minutos em temperatura ambiente.','Thaw the berries 10 minutes at room temperature.'),
+ ('Pune iaurtul într-un bol și adaugă ovăzul.','Coloque o iogurte em uma tigela e acrescente a aveia.','Put the yogurt in a bowl and add the oats.'),
+ ('Adaugă fructele de pădure, migdalele și nucile sparte.','Acrescente as frutas vermelhas, as amêndoas e as nozes quebradas.','Add the berries, the almonds and the chopped walnuts.')]),
+('pbomletacreveti',('Omletă cu creveți, avocado și ceapă verde','Omelete com camarão, abacate e cebolinha','Omelette with shrimp, avocado and spring onion'),15,'med',
+ 'oua:3,creveti:80,avocado:60,ceapa:20,ulei:6,paineint:40',[
+ ('Dezgheață creveții și usucă-i cu un prosop de hârtie.','Descongele os camarões e seque com papel toalha.','Thaw the shrimp and pat them dry with a paper towel.'),
+ ('Căliște ceapa tocată și creveții în ulei 3 minute, cu sare și piper.','Refogue a cebola picada e os camarões no óleo por 3 minutos, com sal e pimenta.','Fry the chopped onion and the shrimp in the oil 3 minutes, with salt and pepper.'),
+ ('Toarnă ouăle bătute peste creveți și gătește la foc mic 3 minute.','Coloque os ovos batidos sobre os camarões e cozinhe em fogo baixo por 3 minutos.','Pour the beaten eggs over the shrimp and cook on low heat 3 minutes.'),
+ ('Servește omleta cu avocado feliat și pâinea integrală.','Sirva a omelete com abacate fatiado e o pão integral.','Serve the omelette with sliced avocado and the wholegrain bread.')]),
+]
 ROMAP={}
 js=['/* Rețete premium (prețuri estimate) — generat de gen/prem.py */']
 for (i,ro,pt,en,pr,fl,cat,k,p,c,pk,zl,fr,nut) in ING:
     js.append("I('%s','%s','g',%s,'%s',%s,'e',%s,%s,%s);"%(i,ro,pr,fl,cat,k,p,c))
     js.append("PK_MORE.%s=[%s,%s%s];NUT.%s=[%s];"%(i,pk,zl,',1' if fr else '',i,','.join(str(x) for x in nut)))
-for (rid,names,mn,cu,ing,steps) in R:
-    js.append("r('%s','%s','ld',%s,'%s','%s');"%(rid,names[0],mn,ing,'|'.join(s[0] for s in steps)))
+for (rid,names,mn,cu,ing,steps) in R+RB:
+    js.append("r('%s','%s','%s',%s,'%s','%s');"%(rid,names[0],'b' if rid in [x[0] for x in RB] else 'ld',mn,ing,'|'.join(s[0] for s in steps)))
     js.append("CU.%s='%s';"%(rid,cu))
 open(D+'recipes_prem.js','w',encoding='utf-8').write('\n'.join(js)+'\n')
 PT={};EN={}
 for (i,ro,pt,en,*_) in ING: PT[ro]=pt;EN[ro]=en
-for (rid,names,mn,cu,ing,steps) in R:
+for (rid,names,mn,cu,ing,steps) in R+RB:
     PT[names[0]]=names[1];EN[names[0]]=names[2]
     for s in steps: PT[s[0]]=s[1];EN[s[0]]=s[2]
 out='(function(){\nvar P=%s;\nvar E=%s;\nObject.keys(P).forEach(function(k){if(typeof PT_DATA!==\'undefined\')PT_DATA[k]=P[k];if(typeof EN_DATA!==\'undefined\')EN_DATA[k]=E[k];});\n})();\n'%(json.dumps(PT,ensure_ascii=False,indent=0),json.dumps(EN,ensure_ascii=False,indent=0))

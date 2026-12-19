@@ -1305,6 +1305,12 @@ I('tonsteak','Steak de ton (congelat)','g',105,'fish',CP,'e',130,25,0);
 PK_MORE.tonsteak=[250,120,1];NUT.tonsteak=[45,0.5,0,0];
 I('rata','Piept de rață','g',79,'meat',CP,'e',210,19,0);
 PK_MORE.rata=[350,90,1];NUT.rata=[70,3,0,0];
+I('somonaf','Somon afumat','g',145,'fish',CP,'e',180,22,0);
+PK_MORE.somonaf=[100,21,1];NUT.somonaf=[1100,1.5,0,0];
+I('prosciutto','Șuncă crudă (prosciutto)','g',130,'meat pork',CP,'e',230,26,0);
+PK_MORE.prosciutto=[80,21,1];NUT.prosciutto=[2200,4,0,0];
+I('afine','Fructe de pădure congelate','g',38,'',LF,'e',45,0.9,9);
+PK_MORE.afine=[300,180,1];NUT.afine=[2,0,3,5];
 I('biban','File de biban de mare (congelat)','g',85,'fish',CP,'e',100,19,0);
 PK_MORE.biban=[300,120,1];NUT.biban=[75,0.6,0,0];
 r('pantricotcartofi','Antricot de vită la tigaie cu cartofi la cuptor și broccoli','ld',40,'antricot:200,cartofi:200,brocoli:150,ulei:10,usturoi:5','Încinge cuptorul la 200 de grade.|Taie cartofii felii groase, amestecă-i cu jumătate din ulei, sare și piper și coace-i 25 de minute.|Scoate carnea din frigider cu 20 de minute înainte și usucă-o cu un prosop de hârtie.|Încinge bine tigaia cu restul de ulei și rumenește antricotul 3 minute pe fiecare parte pentru o friptură medie.|Adaugă usturoiul zdrobit în ultimul minut și lasă carnea să se odihnească 5 minute înainte de tăiat.|Fierbe broccoliul 4 minute în apă cu sare și servește totul împreună.');
@@ -1325,6 +1331,16 @@ r('pbibancuptor','Biban de mare la cuptor cu cartofi și fenicul','ld',40,'biban
 CU.pbibancuptor='med';
 r('pvitamedalioane','Medalioane de vită cu piure de cartofi și salată de varză','ld',35,'muschivita:160,cartofi:250,varza:150,morcovi:50,lamaie:15,ulei:10','Curăță cartofii, taie-i cuburi și fierbe-i 15 minute în apă cu sare.|Scurge-i și pisează-i cu puțin lapte sau apă de la fiert, sare și piper.|Rade varza și morcovul subțire și amestecă-le cu zeama de lămâie, o lingură de ulei și sare.|Taie mușchiul medalioane groase de 3 cm și rumenește-le în restul de ulei 3 minute pe fiecare parte.|Lasă medalioanele 5 minute și servește-le cu piureul și salata.');
 CU.pvitamedalioane='ro';
+r('pbsomonavocado','Pâine integrală cu somon afumat, avocado și ou poșat','b',15,'paineint:60,somonaf:70,avocado:80,oua:1,lamaie:10','Pisează avocado cu o furculiță, adaugă zeamă de lămâie, sare și piper.|Prăjește feliile de pâine integrală.|Fierbe apă cu puțină sare, amestec-o în cerc și toarnă oul în mijloc. Gătește-l 3 minute și scoate-l cu o lingură cu găuri.|Întinde avocado pe pâine, adaugă somonul afumat și oul poșat deasupra.');
+CU.pbsomonavocado='med';
+r('pbomletasomon','Omletă cu somon afumat, spanac și ricotta','b',12,'oua:3,somonaf:60,spanac:80,ricotta:40,ulei:5,paineint:40','Încălzește uleiul într-o tigaie și călește spanacul dezghețat 3 minute, apoi scoate-l.|Bate ouăle cu sare și piper și toarnă-le în tigaie. Gătește la foc mic 3 minute.|Adaugă pe jumătate din omletă spanacul, ricotta și somonul afumat, apoi îndoaie-o.|Servește cu pâinea integrală.');
+CU.pbomletasomon='med';
+r('pbprosciutto','Toast cu avocado, prosciutto și ou ochi','b',12,'paineint:60,avocado:80,prosciutto:40,oua:2,ulei:5,rosii:60','Prăjește pâinea și pisează avocado cu sare și piper.|Prăjește ouăle în ulei, 2-3 minute, să rămână gălbenușul moale.|Întinde avocado pe pâine, adaugă prosciutto, roșiile felii și ouăle.');
+CU.pbprosciutto='med';
+r('pbiaurtpadure','Bol de iaurt grecesc cu fructe de pădure, migdale și nuci','b',5,'iaurtg:200,afine:100,migdale:20,nuci:15,ovaz:30','Dezgheață fructele de pădure 10 minute la temperatura camerei.|Pune iaurtul într-un bol și adaugă ovăzul.|Adaugă fructele de pădure, migdalele și nucile sparte.');
+CU.pbiaurtpadure='med';
+r('pbomletacreveti','Omletă cu creveți, avocado și ceapă verde','b',15,'oua:3,creveti:80,avocado:60,ceapa:20,ulei:6,paineint:40','Dezgheață creveții și usucă-i cu un prosop de hârtie.|Căliște ceapa tocată și creveții în ulei 3 minute, cu sare și piper.|Toarnă ouăle bătute peste creveți și gătește la foc mic 3 minute.|Servește omleta cu avocado feliat și pâinea integrală.');
+CU.pbomletacreveti='med';
 
 
 RECIPES.forEach(function(x){RBY[x.id]=x;});
@@ -1895,6 +1911,8 @@ function realCost(p){
 }
 /* Scorul planului: costul real pe ambalaje întregi plus penalizări (risipă, produse care se strică, repetări, puține proteine). Mai mic e mai bun. */
 var RICH=false,PGM={pui:'pui',tocpui:'pui',pulpe:'pulpe',pulpede:'pulpe',aripi:'aripi',ficat:'ficat',tocata:'tocata',burger:'burger',curcan:'curcan',curcant:'curcan',somon:'somon',peste:'peste',ton:'ton',tonsteak:'ton',creveti:'creveti',macrou:'macrou',spata:'porc',cotlet:'porc',ceafa:'porc',musch:'porc',antricot:'vita',muschivita:'vita',rata:'rata',biban:'biban',tofu:'tofu'};
+var PFAM={pui:'pasare',pulpe:'pasare',aripi:'pasare',ficat:'pasare',curcan:'pasare',rata:'pasare',somon:'peste',peste:'peste',ton:'peste',creveti:'peste',macrou:'peste',biban:'peste',vita:'rosie',tocata:'rosie',burger:'rosie',porc:'rosie',tofu:'veg'};
+function pfam(rid){var g=pgrp(rid);return g?PFAM[g]||g:null;}
 function pgrp(rid){
   var rec=RBY[rid];if(!rec)return null;if(rec._pg!==undefined)return rec._pg;
   var g=null,i,x;for(i=0;i<rec.ing.length&&!g;i++){x=rec.ing[i].id;if(PGM[x]&&x!=='tofu')g=PGM[x];}
@@ -1931,6 +1949,7 @@ function evalPlan(p){
     }
     (function(){var seen={},kk;for(kk in day){if(!day[kk])continue;if(seen[day[kk]])pen+=500;seen[day[kk]]=1;}})();
     if(day.l&&day.d){var g1=pgrp(day.l),g2=pgrp(day.d);if(g1&&g1===g2)pen+=(RICH?70:30);}
+    if(day.l&&day.d){var f1=pfam(day.l),f2=pfam(day.d);if(f1&&f1===f2)pen+=(RICH?60:25);}
     if(d>0){['l','d'].forEach(function(mk2){var a1=p[d-1][mk2],a2=day[mk2];if(a1&&a2){var h1=pgrp(a1);if(h1&&h1===pgrp(a2))pen+=(RICH?8:3);}});}
     if(S.kcal){var dk=0;for(k in day){if(day[k])dk+=nutr(RBY[day[k]],k).k;}wk+=dk;pen+=Math.abs(dk-S.kcal)/S.kcal*6*PF();}
     pen+=healthPen(day);
@@ -1939,7 +1958,7 @@ function evalPlan(p){
   if(S.kcal&&p.length)pen+=Math.abs(wk/p.length-S.kcal)/S.kcal*10*PF();
   (function(){var gc={},tot=0,gk;p.forEach(function(day){['l','d'].forEach(function(mk2){if(!day[mk2])return;gk=pgrp(day[mk2]);if(gk){gc[gk]=(gc[gk]||0)+1;tot++;}});});
     var cap=Math.max(2,Math.ceil(tot*0.34));for(gk in gc)if(gc[gk]>cap)pen+=(gc[gk]-cap)*(RICH?10:5);})();
-  if(RICH){var tgt=S.budget*0.8;if(cost<tgt)pen+=(tgt-cost)*0.35;return pen;}
+  if(RICH){var tgt=S.budget*0.88;if(cost<tgt)pen+=(tgt-cost)*0.55;return pen;}
   return cost*(ECON?2.2:0.5)+pen;
 }
 /* Dacă o zi iese sub țintă, adaugă gustări (a doua doar dacă mai lipsește) ca să se atingă ținta de calorii. */
@@ -5191,6 +5210,9 @@ var P={
 "Mușchi de vită": "Filé mignon bovino",
 "Steak de ton (congelat)": "Posta de atum (congelada)",
 "Piept de rață": "Peito de pato",
+"Somon afumat": "Salmão defumado",
+"Șuncă crudă (prosciutto)": "Presunto cru (prosciutto)",
+"Fructe de pădure congelate": "Frutas vermelhas congeladas",
 "File de biban de mare (congelat)": "Filé de robalo (congelado)",
 "Antricot de vită la tigaie cu cartofi la cuptor și broccoli": "Bife de contrafilé na frigideira com batatas assadas e brócolis",
 "Încinge cuptorul la 200 de grade.": "Preaqueça o forno a 200 graus.",
@@ -5244,13 +5266,39 @@ var P={
 "Scurge-i și pisează-i cu puțin lapte sau apă de la fiert, sare și piper.": "Escorra e amasse com um pouco de leite ou da água do cozimento, sal e pimenta.",
 "Rade varza și morcovul subțire și amestecă-le cu zeama de lămâie, o lingură de ulei și sare.": "Rale o repolho e a cenoura finos e misture com o suco de limão, uma colher de óleo e sal.",
 "Taie mușchiul medalioane groase de 3 cm și rumenește-le în restul de ulei 3 minute pe fiecare parte.": "Corte o filé em medalhões grossos de 3 cm e doure no restante do óleo por 3 minutos de cada lado.",
-"Lasă medalioanele 5 minute și servește-le cu piureul și salata.": "Deixe os medalhões descansarem 5 minutos e sirva com o purê e a salada."
+"Lasă medalioanele 5 minute și servește-le cu piureul și salata.": "Deixe os medalhões descansarem 5 minutos e sirva com o purê e a salada.",
+"Pâine integrală cu somon afumat, avocado și ou poșat": "Pão integral com salmão defumado, abacate e ovo poché",
+"Pisează avocado cu o furculiță, adaugă zeamă de lămâie, sare și piper.": "Amasse o abacate com um garfo, acrescente suco de limão, sal e pimenta.",
+"Prăjește feliile de pâine integrală.": "Torre as fatias de pão integral.",
+"Fierbe apă cu puțină sare, amestec-o în cerc și toarnă oul în mijloc. Gătește-l 3 minute și scoate-l cu o lingură cu găuri.": "Ferva água com um pouco de sal, mexa em círculo e coloque o ovo no meio. Cozinhe por 3 minutos e retire com uma escumadeira.",
+"Întinde avocado pe pâine, adaugă somonul afumat și oul poșat deasupra.": "Espalhe o abacate no pão, acrescente o salmão defumado e o ovo poché por cima.",
+"Omletă cu somon afumat, spanac și ricotta": "Omelete com salmão defumado, espinafre e ricota",
+"Încălzește uleiul într-o tigaie și călește spanacul dezghețat 3 minute, apoi scoate-l.": "Aqueça o óleo em uma frigideira e refogue o espinafre descongelado por 3 minutos, depois retire.",
+"Bate ouăle cu sare și piper și toarnă-le în tigaie. Gătește la foc mic 3 minute.": "Bata os ovos com sal e pimenta e coloque na frigideira. Cozinhe em fogo baixo por 3 minutos.",
+"Adaugă pe jumătate din omletă spanacul, ricotta și somonul afumat, apoi îndoaie-o.": "Acrescente em metade da omelete o espinafre, a ricota e o salmão defumado e dobre.",
+"Servește cu pâinea integrală.": "Sirva com o pão integral.",
+"Toast cu avocado, prosciutto și ou ochi": "Torrada com abacate, presunto cru e ovo frito",
+"Prăjește pâinea și pisează avocado cu sare și piper.": "Torre o pão e amasse o abacate com sal e pimenta.",
+"Prăjește ouăle în ulei, 2-3 minute, să rămână gălbenușul moale.": "Frite os ovos no óleo por 2 a 3 minutos, deixando a gema mole.",
+"Întinde avocado pe pâine, adaugă prosciutto, roșiile felii și ouăle.": "Espalhe o abacate no pão e acrescente o presunto cru, os tomates fatiados e os ovos.",
+"Bol de iaurt grecesc cu fructe de pădure, migdale și nuci": "Tigela de iogurte grego com frutas vermelhas, amêndoas e nozes",
+"Dezgheață fructele de pădure 10 minute la temperatura camerei.": "Descongele as frutas vermelhas por 10 minutos em temperatura ambiente.",
+"Pune iaurtul într-un bol și adaugă ovăzul.": "Coloque o iogurte em uma tigela e acrescente a aveia.",
+"Adaugă fructele de pădure, migdalele și nucile sparte.": "Acrescente as frutas vermelhas, as amêndoas e as nozes quebradas.",
+"Omletă cu creveți, avocado și ceapă verde": "Omelete com camarão, abacate e cebolinha",
+"Dezgheață creveții și usucă-i cu un prosop de hârtie.": "Descongele os camarões e seque com papel toalha.",
+"Căliște ceapa tocată și creveții în ulei 3 minute, cu sare și piper.": "Refogue a cebola picada e os camarões no óleo por 3 minutos, com sal e pimenta.",
+"Toarnă ouăle bătute peste creveți și gătește la foc mic 3 minute.": "Coloque os ovos batidos sobre os camarões e cozinhe em fogo baixo por 3 minutos.",
+"Servește omleta cu avocado feliat și pâinea integrală.": "Sirva a omelete com abacate fatiado e o pão integral."
 };
 var E={
 "Antricot de vită (file)": "Beef ribeye steak",
 "Mușchi de vită": "Beef tenderloin",
 "Steak de ton (congelat)": "Tuna steak (frozen)",
 "Piept de rață": "Duck breast",
+"Somon afumat": "Smoked salmon",
+"Șuncă crudă (prosciutto)": "Cured ham (prosciutto)",
+"Fructe de pădure congelate": "Frozen mixed berries",
 "File de biban de mare (congelat)": "Sea bass fillet (frozen)",
 "Antricot de vită la tigaie cu cartofi la cuptor și broccoli": "Pan-seared ribeye with oven potatoes and broccoli",
 "Încinge cuptorul la 200 de grade.": "Heat the oven to 200 degrees C.",
@@ -5304,7 +5352,30 @@ var E={
 "Scurge-i și pisează-i cu puțin lapte sau apă de la fiert, sare și piper.": "Drain and mash with a little milk or cooking water, salt and pepper.",
 "Rade varza și morcovul subțire și amestecă-le cu zeama de lămâie, o lingură de ulei și sare.": "Finely shred the cabbage and carrot and toss with the lemon juice, a spoon of oil and salt.",
 "Taie mușchiul medalioane groase de 3 cm și rumenește-le în restul de ulei 3 minute pe fiecare parte.": "Cut the tenderloin into 3 cm thick medallions and sear them in the remaining oil 3 minutes per side.",
-"Lasă medalioanele 5 minute și servește-le cu piureul și salata.": "Rest the medallions 5 minutes and serve with the mash and the salad."
+"Lasă medalioanele 5 minute și servește-le cu piureul și salata.": "Rest the medallions 5 minutes and serve with the mash and the salad.",
+"Pâine integrală cu somon afumat, avocado și ou poșat": "Wholegrain toast with smoked salmon, avocado and poached egg",
+"Pisează avocado cu o furculiță, adaugă zeamă de lămâie, sare și piper.": "Mash the avocado with a fork and add lemon juice, salt and pepper.",
+"Prăjește feliile de pâine integrală.": "Toast the slices of wholegrain bread.",
+"Fierbe apă cu puțină sare, amestec-o în cerc și toarnă oul în mijloc. Gătește-l 3 minute și scoate-l cu o lingură cu găuri.": "Boil water with a little salt, stir it in a circle and slide the egg into the middle. Cook it 3 minutes and lift it out with a slotted spoon.",
+"Întinde avocado pe pâine, adaugă somonul afumat și oul poșat deasupra.": "Spread the avocado on the bread and top with the smoked salmon and the poached egg.",
+"Omletă cu somon afumat, spanac și ricotta": "Omelette with smoked salmon, spinach and ricotta",
+"Încălzește uleiul într-o tigaie și călește spanacul dezghețat 3 minute, apoi scoate-l.": "Heat the oil in a pan and cook the thawed spinach 3 minutes, then take it out.",
+"Bate ouăle cu sare și piper și toarnă-le în tigaie. Gătește la foc mic 3 minute.": "Beat the eggs with salt and pepper and pour them into the pan. Cook on low heat 3 minutes.",
+"Adaugă pe jumătate din omletă spanacul, ricotta și somonul afumat, apoi îndoaie-o.": "Put the spinach, ricotta and smoked salmon on half of the omelette, then fold it.",
+"Servește cu pâinea integrală.": "Serve with the wholegrain bread.",
+"Toast cu avocado, prosciutto și ou ochi": "Avocado toast with prosciutto and fried egg",
+"Prăjește pâinea și pisează avocado cu sare și piper.": "Toast the bread and mash the avocado with salt and pepper.",
+"Prăjește ouăle în ulei, 2-3 minute, să rămână gălbenușul moale.": "Fry the eggs in the oil 2-3 minutes so the yolk stays soft.",
+"Întinde avocado pe pâine, adaugă prosciutto, roșiile felii și ouăle.": "Spread the avocado on the bread and add the prosciutto, the sliced tomatoes and the eggs.",
+"Bol de iaurt grecesc cu fructe de pădure, migdale și nuci": "Greek yogurt bowl with berries, almonds and walnuts",
+"Dezgheață fructele de pădure 10 minute la temperatura camerei.": "Thaw the berries 10 minutes at room temperature.",
+"Pune iaurtul într-un bol și adaugă ovăzul.": "Put the yogurt in a bowl and add the oats.",
+"Adaugă fructele de pădure, migdalele și nucile sparte.": "Add the berries, the almonds and the chopped walnuts.",
+"Omletă cu creveți, avocado și ceapă verde": "Omelette with shrimp, avocado and spring onion",
+"Dezgheață creveții și usucă-i cu un prosop de hârtie.": "Thaw the shrimp and pat them dry with a paper towel.",
+"Căliște ceapa tocată și creveții în ulei 3 minute, cu sare și piper.": "Fry the chopped onion and the shrimp in the oil 3 minutes, with salt and pepper.",
+"Toarnă ouăle bătute peste creveți și gătește la foc mic 3 minute.": "Pour the beaten eggs over the shrimp and cook on low heat 3 minutes.",
+"Servește omleta cu avocado feliat și pâinea integrală.": "Serve the omelette with sliced avocado and the wholegrain bread."
 };
 Object.keys(P).forEach(function(k){if(typeof PT_DATA!=='undefined')PT_DATA[k]=P[k];if(typeof EN_DATA!=='undefined')EN_DATA[k]=E[k];});
 })();

@@ -461,7 +461,7 @@ var LF='Legume și fructe',LO='Lactate și ouă',CP='Carne și pește',CM='Căma
 var CATS=[LF,LO,CP,CM];
 var MEALS=[{k:'b',n:'Mic dejun'},{k:'s',n:'Gustare'},{k:'l',n:'Prânz'},{k:'t',n:'Gustare'},{k:'d',n:'Cină'}];
 var RESTR=[['veg','Vegetarian'],['vegan','Vegan'],['gluten','Fără gluten'],['lact','Fără lactoză'],['ou','Fără ouă'],['porc','Fără porc'],['peste','Fără pește'],['nuci','Fără nuci']];
-var BAN={veg:['meat','fish'],vegan:['meat','fish','dairy','egg'],gluten:['gluten'],lact:['dairy'],ou:['egg'],porc:['pork'],peste:['fish'],nuci:['nuts']};
+var BAN={veg:['meat','fish'],vegan:['meat','fish','dairy','egg','honey'],gluten:['gluten'],lact:['dairy'],ou:['egg'],porc:['pork'],peste:['fish'],nuci:['nuts']};
 var PANTRY=['ulei','ceapa','usturoi','orez','paste','malai','ovaz','passata'];
 
 /* Ingrediente: preț în lei pe kg, litru sau bucată; valori nutriționale la 100 g/ml (la bucată pentru "buc"). */
@@ -1328,7 +1328,7 @@ r('pfriptura','Friptură de vită la cuptor cu legume rădăcinoase','ld',55,'an
 CU.pfriptura='ro';
 r('pmuschipiure','Mușchi de vită cu piure de conopidă și fasole verde','ld',40,'muschivita:160,conopida:250,fasolev:150,ulei:10,usturoi:5','Împarte conopida în buchete și fierbe-o 12 minute în apă cu sare.|Scurge conopida și mixeaz-o cu o lingură de ulei, usturoiul, sare și piper până devine piure.|Fierbe fasolea verde 6 minute în apă cu sare.|Sărează mușchiul și rumenește-l în restul de ulei 3 minute pe fiecare parte.|Lasă carnea 5 minute, taie-o medalioane și servește-o cu piureul și fasolea.');
 CU.pmuschipiure='med';
-r('ptonrucola','Steak de ton la tigaie cu salată de rucola și avocado','ld',20,'tonsteak:180,rucola:60,avocado:80,rosii:100,lamaie:15,ulei:8,paineint:40','Dezgheață tonul în frigider și usucă-l bine cu un prosop de hârtie.|Taie roșiile și avocado, amestecă-le cu rucola, jumătate din zeama de lămâie, o lingură de ulei, sare și piper.|Încinge foarte bine restul de ulei într-o tigaie și sotează tonul 1,5 minute pe fiecare parte, să rămână roz în mijloc.|Taie tonul felii, stropește-l cu restul de lămâie și servește-l peste salată, cu pâinea integrală.');
+r('ptonrucola','Steak de ton la tigaie cu salată de rucola și avocado','ld',20,'tonsteak:180,rucola:60,avocado:0.5,rosii:100,lamaie:15,ulei:8,paineint:40','Dezgheață tonul în frigider și usucă-l bine cu un prosop de hârtie.|Taie roșiile și avocado, amestecă-le cu rucola, jumătate din zeama de lămâie, o lingură de ulei, sare și piper.|Încinge foarte bine restul de ulei într-o tigaie și sotează tonul 1,5 minute pe fiecare parte, să rămână roz în mijloc.|Taie tonul felii, stropește-l cu restul de lămâie și servește-l peste salată, cu pâinea integrală.');
 CU.ptonrucola='med';
 r('ptonorez','Steak de ton cu orez basmati și legume în stil asiatic','ld',25,'tonsteak:180,basmati:60,brocoli:150,soia:15,ghimbir:5,ulei:8,usturoi:5','Fierbe orezul basmati 12 minute în apă cu sare, apoi scurge-l.|Marinează tonul 10 minute cu jumătate din sosul de soia și ghimbirul ras.|Sotează broccoliul și usturoiul 5 minute în jumătate din ulei, apoi adaugă restul de sos de soia.|Rumenește tonul în restul de ulei 1,5 minute pe fiecare parte.|Taie tonul felii și servește-l cu orezul și legumele.');
 CU.ptonorez='as';
@@ -1338,16 +1338,192 @@ r('pbibancuptor','Biban de mare la cuptor cu cartofi și fenicul','ld',40,'biban
 CU.pbibancuptor='med';
 r('pvitamedalioane','Medalioane de vită cu piure de cartofi și salată de varză','ld',35,'muschivita:160,cartofi:250,varza:150,morcovi:50,lamaie:15,ulei:10','Curăță cartofii, taie-i cuburi și fierbe-i 15 minute în apă cu sare.|Scurge-i și pisează-i cu puțin lapte sau apă de la fiert, sare și piper.|Rade varza și morcovul subțire și amestecă-le cu zeama de lămâie, o lingură de ulei și sare.|Taie mușchiul medalioane groase de 3 cm și rumenește-le în restul de ulei 3 minute pe fiecare parte.|Lasă medalioanele 5 minute și servește-le cu piureul și salata.');
 CU.pvitamedalioane='ro';
-r('pbsomonavocado','Pâine integrală cu somon afumat, avocado și ou poșat','b',15,'paineint:60,somonaf:70,avocado:80,oua:1,lamaie:10','Pisează avocado cu o furculiță, adaugă zeamă de lămâie, sare și piper.|Prăjește feliile de pâine integrală.|Fierbe apă cu puțină sare, amestec-o în cerc și toarnă oul în mijloc. Gătește-l 3 minute și scoate-l cu o lingură cu găuri.|Întinde avocado pe pâine, adaugă somonul afumat și oul poșat deasupra.');
+r('pbsomonavocado','Pâine integrală cu somon afumat, avocado și ou poșat','b',15,'paineint:60,somonaf:70,avocado:0.5,oua:1,lamaie:10','Pisează avocado cu o furculiță, adaugă zeamă de lămâie, sare și piper.|Prăjește feliile de pâine integrală.|Fierbe apă cu puțină sare, amestec-o în cerc și toarnă oul în mijloc. Gătește-l 3 minute și scoate-l cu o lingură cu găuri.|Întinde avocado pe pâine, adaugă somonul afumat și oul poșat deasupra.');
 CU.pbsomonavocado='med';
 r('pbomletasomon','Omletă cu somon afumat, spanac și ricotta','b',12,'oua:3,somonaf:60,spanac:80,ricotta:40,ulei:5,paineint:40','Încălzește uleiul într-o tigaie și călește spanacul dezghețat 3 minute, apoi scoate-l.|Bate ouăle cu sare și piper și toarnă-le în tigaie. Gătește la foc mic 3 minute.|Adaugă pe jumătate din omletă spanacul, ricotta și somonul afumat, apoi îndoaie-o.|Servește cu pâinea integrală.');
 CU.pbomletasomon='med';
-r('pbprosciutto','Toast cu avocado, prosciutto și ou ochi','b',12,'paineint:60,avocado:80,prosciutto:40,oua:2,ulei:5,rosii:60','Prăjește pâinea și pisează avocado cu sare și piper.|Prăjește ouăle în ulei, 2-3 minute, să rămână gălbenușul moale.|Întinde avocado pe pâine, adaugă prosciutto, roșiile felii și ouăle.');
+r('pbprosciutto','Toast cu avocado, prosciutto și ou ochi','b',12,'paineint:60,avocado:0.5,prosciutto:40,oua:2,ulei:5,rosii:60','Prăjește pâinea și pisează avocado cu sare și piper.|Prăjește ouăle în ulei, 2-3 minute, să rămână gălbenușul moale.|Întinde avocado pe pâine, adaugă prosciutto, roșiile felii și ouăle.');
 CU.pbprosciutto='med';
 r('pbiaurtpadure','Bol de iaurt grecesc cu fructe de pădure, migdale și nuci','b',5,'iaurtg:200,afine:100,migdale:20,nuci:15,ovaz:30','Dezgheață fructele de pădure 10 minute la temperatura camerei.|Pune iaurtul într-un bol și adaugă ovăzul.|Adaugă fructele de pădure, migdalele și nucile sparte.');
 CU.pbiaurtpadure='med';
-r('pbomletacreveti','Omletă cu creveți, avocado și ceapă verde','b',15,'oua:3,creveti:80,avocado:60,ceapa:20,ulei:6,paineint:40','Dezgheață creveții și usucă-i cu un prosop de hârtie.|Căliște ceapa tocată și creveții în ulei 3 minute, cu sare și piper.|Toarnă ouăle bătute peste creveți și gătește la foc mic 3 minute.|Servește omleta cu avocado feliat și pâinea integrală.');
+r('pbomletacreveti','Omletă cu creveți, avocado și ceapă verde','b',15,'oua:3,creveti:80,avocado:0.4,ceapa:20,ulei:6,paineint:40','Dezgheață creveții și usucă-i cu un prosop de hârtie.|Căliște ceapa tocată și creveții în ulei 3 minute, cu sare și piper.|Toarnă ouăle bătute peste creveți și gătește la foc mic 3 minute.|Servește omleta cu avocado feliat și pâinea integrală.');
 CU.pbomletacreveti='med';
+
+/* Ingrediente noi (prețuri estimate) — generat de gen/lib.py */
+I('musli','Musli fără zahăr adăugat','g',24,'gluten nuts',CM,'e',370,10,62);
+PK_MORE.musli=[500,180];NUT.musli=[10,1.5,8,12];
+I('granola','Granola cu nuci','g',34,'gluten nuts',CM,'e',450,10,60);
+PK_MORE.granola=[400,120];NUT.granola=[15,3,6,18];
+I('quinoa','Quinoa','g',38,'',CM,'e',368,14,64);
+PK_MORE.quinoa=[500,365];NUT.quinoa=[5,0.7,7,1.5];
+I('hrisca','Hrișcă','g',14,'',CM,'e',343,13,71);
+PK_MORE.hrisca=[500,365];NUT.hrisca=[1,0.7,10,1];
+I('gris','Griș','g',7,'gluten',CM,'e',360,11,73);
+PK_MORE.gris=[500,365];NUT.gris=[1,0.2,3,1];
+I('cuscus','Cușcuș','g',13,'gluten',CM,'e',360,13,73);
+PK_MORE.cuscus=[500,365];NUT.cuscus=[10,0.2,5,2];
+I('painesecara','Pâine de secară','g',14,'gluten',CM,'e',259,8.5,48);
+PK_MORE.painesecara=[500,5,1];NUT.painesecara=[500,0.3,6,3];
+I('bagel','Bagel integral','buc',3.2,'gluten',CM,'e',250,10,48);
+PK_MORE.bagel=[4,5,1];NUT.bagel=[400,0.4,5,5];
+I('tarate','Tărâțe de ovăz','g',16,'gluten',CM,'e',246,17,66);
+PK_MORE.tarate=[400,180];NUT.tarate=[3,1.2,15,1];
+I('fainaint','Făină integrală','g',6.5,'gluten',CM,'e',340,13,64);
+PK_MORE.fainaint=[1000,180];NUT.fainaint=[3,0.3,10,1];
+I('unt','Unt','g',58,'dairy',LO,'e',717,0.9,0.1);
+PK_MORE.unt=[200,30,1];NUT.unt=[11,51,0,0.1];
+I('miere','Miere','g',48,'honey',CM,'e',304,0.3,82);
+PK_MORE.miere=[400,730];NUT.miere=[4,0,0,82];
+I('untarahide','Unt de arahide','g',32,'nuts',CM,'e',600,25,12);
+PK_MORE.untarahide=[350,365];NUT.untarahide=[400,8,6,5];
+I('cacao','Cacao neagră','g',55,'',CM,'e',228,20,12);
+PK_MORE.cacao=[100,365];NUT.cacao=[20,8,33,1];
+I('seminteinul','Semințe de in','g',22,'',CM,'e',534,18,29);
+PK_MORE.seminteinul=[250,365];NUT.seminteinul=[30,3.7,27,1.6];
+I('floarea','Semințe de floarea-soarelui','g',15,'',CM,'e',584,21,20);
+PK_MORE.floarea=[250,180];NUT.floarea=[9,4.5,9,2.6];
+I('susan','Susan','g',26,'',CM,'e',573,18,23);
+PK_MORE.susan=[200,365];NUT.susan=[11,7,12,0.3];
+I('stafide','Stafide','g',24,'',CM,'e',299,3,79);
+PK_MORE.stafide=[200,365];NUT.stafide=[11,0,4,59];
+I('caise','Caise uscate','g',32,'',CM,'e',241,3.4,63);
+PK_MORE.caise=[200,365];NUT.caise=[10,0,7,53];
+I('smochine','Smochine uscate','g',40,'',CM,'e',249,3.3,64);
+PK_MORE.smochine=[200,365];NUT.smochine=[10,0.1,10,48];
+I('arahide','Arahide prăjite nesărate','g',26,'nuts',CM,'e',585,24,21);
+PK_MORE.arahide=[200,180];NUT.arahide=[6,7,8,4];
+I('branzacrema','Brânză cremă','g',38,'dairy',LO,'e',250,6,4);
+PK_MORE.branzacrema=[150,14];NUT.branzacrema=[400,13,0,3.5];
+I('chefir','Chefir','ml',9,'dairy',LO,'e',52,3.4,4.7);
+PK_MORE.chefir=[500,10];NUT.chefir=[40,1.4,0,4.7];
+I('urda','Urdă','g',24,'dairy',LO,'e',174,11,3);
+PK_MORE.urda=[250,5];NUT.urda=[120,5,0,3];
+I('cottage','Brânză cottage','g',28,'dairy',LO,'e',98,11,3.4);
+PK_MORE.cottage=[200,7];NUT.cottage=[350,1.7,0,3];
+I('feta','Brânză feta','g',38,'dairy',LO,'e',264,14,4);
+PK_MORE.feta=[200,14];NUT.feta=[1100,15,0,4];
+I('parmezan','Parmezan','g',75,'dairy',LO,'e',431,38,4);
+PK_MORE.parmezan=[100,60,1];NUT.parmezan=[1600,19,0,0];
+I('rodie','Rodie','buc',6,'',LF,'e',190,3.5,42);
+PK_MORE.rodie=[1,14];NUT.rodie=[8,0.4,11,38];
+I('struguri','Struguri','g',14,'',LF,'e',69,0.7,18);
+PK_MORE.struguri=[500,7];NUT.struguri=[2,0.1,0.9,16];
+I('grapefruit','Grapefruit','buc',4.5,'',LF,'e',90,1.8,22);
+PK_MORE.grapefruit=[1,14];NUT.grapefruit=[0,0,3.7,16];
+I('dovleac','Dovleac','g',4.5,'',LF,'e',26,1,6.5);
+PK_MORE.dovleac=[1000,14];NUT.dovleac=[1,0.1,0.5,2.8];
+I('verdeata','Verdeață proaspătă (pătrunjel, mărar)','g',50,'',LF,'e',36,3,5);
+PK_MORE.verdeata=[50,5];NUT.verdeata=[56,0,3.3,0.9];
+I('sunca','Șuncă de curcan','g',52,'meat',CP,'e',105,18,1.5);
+PK_MORE.sunca=[120,7,1];NUT.sunca=[1100,0.8,0,1];
+I('bacon','Bacon','g',55,'meat pork',CP,'e',417,13,1);
+PK_MORE.bacon=[150,14,1];NUT.bacon=[1700,13,0,0];
+I('sardine','Sardine în ulei (conservă)','g',58,'fish',CP,'e',208,25,0);
+PK_MORE.sardine=[120,365];NUT.sardine=[500,3,0,0];
+
+/* Rețete generate (lot b1a) — gen/lib.py */
+r('gb1quinoalapte','Terci de quinoa cu lapte, mere și nuci','b',25,'quinoa:60,lapte:200,mar:100,nuci:10,miere:8','Spală quinoa sub jet de apă rece și scurge-o.|Fierbe quinoa în lapte la foc mic 15 minute, amestecând din când în când.|Taie mărul cubulețe și pune-l în terci împreună cu mierea.|Servește cu nucile sparte deasupra.');
+CU.gb1quinoalapte='med';
+r('gb1hriscabanana','Terci de hrișcă cu banană și semințe de floarea-soarelui','b',25,'hrisca:60,lapte:200,banana:100,floarea:10','Spală hrișca și fierbe-o în lapte la foc mic 15 minute, până se înmoaie.|Taie banana rondele și adaug-o la final.|Presară semințele de floarea-soarelui și servește cald.');
+CU.gb1hriscabanana='ro';
+r('gb1grisfructe','Griș cu lapte, pere și stafide','b',15,'gris:40,lapte:250,pere:100,stafide:15,unt:5','Încălzește laptele și toarnă grișul în ploaie, amestecând continuu.|Fierbe 4 minute la foc mic, apoi adaugă untul.|Taie para cubulețe și servește grișul cu pere și stafide.');
+CU.gb1grisfructe='ro';
+r('gb1musliiaurt','Musli cu iaurt natur, clementine și semințe de in','b',5,'musli:50,iaurtn:150,clementine:100,seminteinul:8','Pune iaurtul într-un bol și adaugă muslii.|Curăță clementinele și împarte-le în felii.|Pune fructele deasupra și presară semințele de in.');
+CU.gb1musliiaurt='med';
+r('gb1granolagrec','Iaurt grecesc cu granola și struguri','b',5,'iaurtg:150,granola:40,struguri:80','Pune iaurtul grecesc într-un pahar sau bol.|Taie strugurii în jumătăți.|Adaugă granola și strugurii chiar înainte de servit, ca să rămână crocantă.');
+CU.gb1granolagrec='med';
+r('gb1chefirovaz','Chefir cu ovăz, banană și semințe de in','b',5,'chefir:250,ovaz:40,banana:100,seminteinul:10','Amestecă ovăzul cu chefirul într-un bol și lasă 10 minute să se înmoaie.|Taie banana rondele.|Adaugă banana și semințele de in și servește rece.');
+CU.gb1chefirovaz='ro';
+r('gb1smoothiechefir','Smoothie de chefir cu kiwi, banană și ovăz','b',5,'chefir:250,kiwi:100,banana:80,ovaz:25','Curăță kiwi și banana și taie-le bucăți.|Pune totul în blender împreună cu chefirul și ovăzul.|Mixează 1 minut până devine cremos și servește imediat.');
+CU.gb1smoothiechefir='med';
+r('gb1cottagerodie','Brânză cottage cu rodie, nuci și miere','b',5,'cottage:200,rodie:0.5,nuci:15,miere:5','Desprinde sâmburii de rodie într-un bol, lovind jumătatea cu o lingură.|Pune cottage într-un bol și adaugă sâmburii de rodie.|Presară nucile sparte și toarnă mierea deasupra.');
+CU.gb1cottagerodie='med';
+r('gb1cottagelegume','Cottage cu castraveți și roșii pe pâine de secară','b',8,'cottage:200,castraveti:100,rosii:100,painesecara:60,verdeata:5','Taie castraveții și roșiile felii și toacă verdeața.|Unge feliile de pâine de secară cu cottage.|Pune deasupra legumele și verdeața, cu puțin piper.');
+CU.gb1cottagelegume='ro';
+r('gb1urdasmochine','Pâine de secară cu urdă, smochine și nuci','b',8,'urda:120,smochine:30,nuci:10,miere:6,painesecara:50','Prăjește ușor feliile de pâine de secară.|Taie smochinele felii subțiri.|Întinde urda pe pâine, adaugă smochinele, nucile sparte și mierea.');
+CU.gb1urdasmochine='med';
+r('gb1bagelcremă','Bagel integral cu brânză cremă, castraveți și roșii','b',8,'bagel:1,branzacrema:40,castraveti:80,rosii:80,verdeata:3','Taie bagelul în două și prăjește-l ușor.|Unge ambele jumătăți cu brânză cremă.|Adaugă castraveții și roșiile felii, verdeața și piper.');
+CU.gb1bagelcremă='fr';
+r('gb1bagelou','Bagel integral cu ou, șuncă de curcan și roșii','b',12,'bagel:1,oua:1,sunca:40,rosii:60,ulei:3','Prăjește ușor jumătățile de bagel.|Prăjește oul în ulei, 2-3 minute, să rămână gălbenușul moale.|Așază pe bagel șunca, roșiile felii și oul și închide sandvișul.');
+CU.gb1bagelou='fr';
+r('gb1sandvisfeta','Sandviș cu feta, roșii și rucola pe pâine de secară','b',8,'painesecara:80,feta:40,rosii:80,rucola:20,ulei:3','Taie roșiile felii și sfărâmă feta cu furculița.|Stropește pâinea cu ulei și pune deasupra roșiile și feta.|Adaugă rucola, piper și acoperă cu a doua felie de pâine.');
+CU.gb1sandvisfeta='med';
+r('gb1toastarahide','Pâine integrală cu unt de arahide și banană','b',5,'paineint:70,untarahide:25,banana:100','Prăjește feliile de pâine integrală.|Întinde untul de arahide pe pâinea caldă.|Taie banana rondele și așază-le deasupra.');
+CU.gb1toastarahide='med';
+r('gb1toastricotta','Pâine de secară cu ricotta, pere și miere','b',8,'painesecara:60,ricotta:80,pere:100,miere:6,nuci:8','Prăjește ușor feliile de pâine de secară.|Întinde ricotta pe pâine.|Adaugă para tăiată felii, mierea și nucile sparte.');
+CU.gb1toastricotta='it';
+r('gb1ouabacon','Ouă ochiuri cu bacon crocant și roșii','b',12,'bacon:30,oua:2,rosii:100,paineint:40,ulei:2','Prăjește baconul în tigaie, fără ulei, 4 minute, până devine crocant, și scoate-l pe un prosop de hârtie.|Prăjește ouăle în ulei 2-3 minute.|Servește cu roșiile tăiate felii și pâinea integrală.');
+CU.gb1ouabacon='ro';
+r('gb1omletasunca','Omletă cu șuncă de curcan, ardei și cașcaval','b',12,'oua:3,sunca:40,ardei:60,cascaval:25,ulei:4','Taie șunca și ardeiul cubulețe mici și rade cașcavalul.|Călește ardeiul în ulei 2 minute, apoi adaugă șunca.|Toarnă ouăle bătute cu puțin piper, presară cașcavalul și gătește la foc mic 3 minute.');
+CU.gb1omletasunca='ro';
+r('gb1tigaiecartofi','Tigaie cu cartofi, ou și ciuperci','b',25,'cartofi:200,oua:2,ciuperci:100,ceapa:30,ulei:8,verdeata:3','Taie cartofii cubulețe mici și fierbe-i 8 minute în apă cu sare, apoi scurge-i.|Rumenește cartofii în ulei 8 minute, apoi adaugă ceapa și ciupercile tăiate.|Sparge ouăle peste amestec, acoperă și gătește 3 minute.|Presară verdeață tocată și servește din tigaie.');
+CU.gb1tigaiecartofi='ro';
+r('gb1rosticartofi','Rösti de cartofi cu ou și spanac','b',25,'cartofi:200,oua:2,spanac:80,ulei:8,smantana:30','Rade cartofii crudi, stoarce-i bine de apă și condimentează cu sare și piper.|Formează două plăcinte și rumenește-le în ulei 5 minute pe fiecare parte.|Călește spanacul dezghețat 3 minute și prăjește ouăle.|Servește rösti cu spanac, ou și smântână.');
+CU.gb1rosticartofi='fr';
+r('gb1clatitedovleac','Clătite de dovleac cu iaurt și miere','b',25,'dovleac:150,fainaint:50,oua:1,lapte:100,iaurtn:100,miere:8','Fierbe dovleacul tăiat cuburi 10 minute și pisează-l piure.|Amestecă piureul cu făina, oul și laptele până obții un aluat omogen.|Coace clătitele într-o tigaie antiaderentă, 2 minute pe fiecare parte.|Servește cu iaurtul și mierea.');
+CU.gb1clatitedovleac='ro';
+r('gb1clatiteafine','Clătite integrale cu brânză de vaci și fructe de pădure','b',25,'fainaint:50,lapte:150,oua:1,branzavaci:100,afine:60','Amestecă făina cu oul și laptele până obții un aluat fără cocoloașe.|Coace 3 clătite subțiri într-o tigaie ușor unsă, 1-2 minute pe fiecare parte.|Umple clătitele cu brânza de vaci și fructele de pădure dezghețate și rulează-le.');
+CU.gb1clatiteafine='fr';
+r('gb1mugcake','Mug cake de ovăz cu banană și cacao','b',8,'ovaz:40,banana:80,oua:1,cacao:8,lapte:60','Pisează banana într-o cană mare și adaugă oul și laptele.|Adaugă ovăzul și cacao și amestecă bine.|Gătește la microunde 2 minute, apoi lasă 1 minut să se așeze.');
+CU.gb1mugcake='med';
+r('gb1chiacocos','Budincă de chia cu lapte de cocos, rodie și migdale','b',10,'chia:40,cocos:150,rodie:0.5,miere:5,migdale:10','Amestecă semințele de chia cu laptele de cocos și mierea.|Lasă la frigider cel puțin 4 ore sau peste noapte, amestecând o dată după 10 minute.|Servește cu sâmburii de rodie și migdalele tocate deasupra.');
+CU.gb1chiacocos='as';
+r('gb1ovazcacao','Terci de ovăz cu cacao, banană și unt de arahide','b',10,'ovaz:50,lapte:200,banana:80,cacao:8,untarahide:15','Fierbe ovăzul în lapte cu cacao 5 minute, amestecând.|Pune terciul într-un bol și adaugă banana tăiată rondele.|Pune deasupra untul de arahide.');
+CU.gb1ovazcacao='med';
+r('gb1quinoaou','Bol cald de quinoa cu ou, avocado și roșii','b',25,'quinoa:60,oua:2,avocado:0.5,rosii:80,ulei:3,lamaie:5','Fierbe quinoa spălată în dublul volumului de apă cu sare, 12 minute.|Fierbe ouăle 7 minute, răcește-le și curăță-le.|Pune quinoa în bol și adaugă avocado felii, roșiile cubulețe și ouăle tăiate.|Stropește cu ulei și zeamă de lămâie și condimentează cu sare și piper.');
+CU.gb1quinoaou='med';
+
+/* Rețete generate (lot b1b) — gen/lib.py */
+r('gb1ouafeta','Ouă la tigaie cu feta, roșii și ardei','b',20,'oua:2,feta:40,rosii:150,ardei:50,ulei:5,paineint:40','Taie roșiile și ardeiul cubulețe și fierbe-le în ulei 8 minute, până se înmoaie.|Fă două adâncituri în sos și sparge câte un ou în fiecare.|Acoperă și gătește 4 minute, apoi sfărâmă feta deasupra.|Servește cu pâinea integrală.');
+CU.gb1ouafeta='med';
+r('gb1ouaardei','Ouă coapte în ardei gras cu cașcaval','b',25,'ardei:150,oua:2,cascaval:20,ulei:3,paineint:40','Încinge cuptorul la 200 de grade.|Taie ardeiul în două pe lungime, scoate semințele și unge-l cu ulei.|Sparge câte un ou în fiecare jumătate și presară cașcavalul ras.|Coace 15 minute și servește cu pâinea integrală.');
+CU.gb1ouaardei='med';
+r('gb1ouacartofid','Ouă la cuptor cu cartofi dulci și spanac','b',35,'cartofid:200,oua:2,spanac:60,ulei:5','Încinge cuptorul la 200 de grade și taie cartofii dulci cubulețe.|Amestecă cartofii cu ulei, sare și piper și coace-i 20 de minute.|Adaugă spanacul dezghețat, fă două adâncituri și sparge ouăle în ele.|Mai coace 8 minute, până se prinde albușul.');
+CU.gb1ouacartofid='med';
+r('gb1omletadovlecei','Omletă cu dovlecei, feta și verdeață','b',15,'oua:3,dovlecei:120,feta:30,verdeata:5,ulei:4','Rade dovleceii și stoarce-i ușor de apă.|Căliște dovleceii în ulei 3 minute.|Toarnă ouăle bătute, adaugă feta mărunțită și gătește la foc mic 3-4 minute.|Presară verdeață tocată și servește.');
+CU.gb1omletadovlecei='med';
+r('gb1tofuciuperci','Tofu cu ciuperci și ceapă pe pâine de secară','b',15,'tofu:150,ciuperci:100,ceapa:30,painesecara:50,ulei:5','Taie ceapa și ciupercile felii și sfărâmă tofu cu furculița.|Călește ceapa și ciupercile în ulei 6 minute, până se rumenesc.|Adaugă tofu, sare, piper și puțin sos de soia și gătește 4 minute.|Servește pe pâine de secară prăjită.');
+CU.gb1tofuciuperci='as';
+r('gb1fasoleou','Fasole în sos de roșii cu ou și pâine prăjită','b',15,'fasole:150,oua:1,passata:40,paineint:50,ulei:3','Încălzește fasolea scursă cu pasta de roșii și puțin piper, 5 minute.|Prăjește oul în ulei, 2-3 minute.|Prăjește pâinea și servește-o cu fasolea și oul deasupra.');
+CU.gb1fasoleou='ro';
+r('gb1humusou','Pâine de secară cu humus, ou fiert și roșii','b',12,'humus:50,painesecara:60,oua:2,rosii:80','Fierbe ouăle 8 minute, răcește-le și curăță-le.|Unge pâinea cu humus.|Adaugă roșiile felii și ouăle tăiate, cu sare și piper.');
+CU.gb1humusou='med';
+r('gb1sardinepaine','Pâine de secară cu sardine, roșii și ceapă verde','b',8,'sardine:80,painesecara:70,rosii:80,verdeata:3,lamaie:5','Scurge sardinele de ulei și zdrobește-le ușor cu furculița.|Prăjește pâinea și așază deasupra roșiile felii.|Adaugă sardinele, verdeața tocată și zeamă de lămâie.');
+CU.gb1sardinepaine='med';
+r('gb1sandvistonlight','Sandviș cu ton, iaurt și castraveți','b',8,'ton:60,iaurtn:40,paineint:70,castraveti:80,lamaie:5','Scurge tonul și amestecă-l cu iaurtul, zeama de lămâie, sare și piper.|Taie castraveții felii subțiri.|Pune salata de ton și castraveții între două felii de pâine integrală.');
+CU.gb1sandvistonlight='med';
+r('gb1mamaligabv','Mămăligă cu brânză de vaci, smântână și ou fiert','b',25,'malai:60,branzavaci:100,smantana:30,oua:1','Fierbe mălaiul în 250 ml de apă cu sare 10-12 minute, amestecând continuu.|Fierbe oul 8 minute și curăță-l.|Servește mămăliga caldă cu brânza de vaci, smântâna și oul tăiat.');
+CU.gb1mamaligabv='ro';
+r('gb1orezcaise','Orez cu lapte și caise uscate','b',30,'basmati:50,lapte:250,caise:30,miere:6','Spală orezul și fierbe-l în lapte la foc mic 20-25 minute, amestecând des.|Taie caisele cubulețe și adaugă-le în ultimele 5 minute.|Servește cald, cu miere deasupra.');
+CU.gb1orezcaise='ro';
+r('gb1ovazcoaptstafide','Ovăz copt cu mere și stafide','b',30,'ovaz:50,lapte:150,mar:120,stafide:15,oua:1','Încinge cuptorul la 180 de grade.|Amestecă ovăzul cu laptele și oul, apoi adaugă mărul ras și stafidele.|Toarnă într-un vas termorezistent și coace 20 de minute, până se rumenește.');
+CU.gb1ovazcoaptstafide='ro';
+r('gb1overnightchefir','Overnight oats cu chefir, caise uscate și migdale','b',5,'ovaz:40,chefir:200,caise:25,migdale:10,chia:8','Amestecă ovăzul, chefirul și semințele de chia într-un borcan.|Adaugă caisele tăiate mărunt și lasă la frigider peste noapte.|Dimineața presară migdalele tocate și servește rece.');
+CU.gb1overnightchefir='med';
+r('gb1overnightstruguri','Overnight oats cu iaurt grecesc, struguri și semințe de floarea-soarelui','b',5,'ovaz:40,iaurtg:100,lapte:100,struguri:60,floarea:10','Amestecă ovăzul, iaurtul și laptele într-un borcan și lasă la frigider peste noapte.|Dimineața taie strugurii în jumătăți.|Adaugă strugurii și semințele de floarea-soarelui deasupra.');
+CU.gb1overnightstruguri='med';
+r('gb1iaurtgrapefruit','Iaurt grecesc cu grapefruit, miere și susan','b',8,'iaurtg:200,grapefruit:1,miere:6,susan:8','Curăță grapefruitul și separă-l în felii fără pieliță.|Pune iaurtul într-un bol și așază deasupra feliile de grapefruit.|Toarnă mierea și presară semințele de susan.');
+CU.gb1iaurtgrapefruit='med';
+r('gb1salatafructeiaurt','Salată de fructe cu iaurt grecesc, rodie și nuci','b',10,'kiwi:100,portocale:100,rodie:0.5,iaurtg:100,nuci:10','Curăță kiwi și portocala și taie-le cubulețe.|Desprinde sâmburii de rodie și amestecă-i cu celelalte fructe.|Pune iaurtul deasupra și presară nucile sparte.');
+CU.gb1salatafructeiaurt='med';
+r('gb1smoothieverde','Smoothie verde cu spanac, banană și iaurt','b',5,'spanac:60,banana:100,iaurtn:150,lapte:100,ovaz:20','Pune spanacul dezghețat, banana tăiată și ovăzul în blender.|Adaugă iaurtul și laptele.|Mixează 1 minut până devine neted și servește imediat.');
+CU.gb1smoothieverde='med';
+r('gb1smoothiearahide','Smoothie cu banană, unt de arahide și cacao','b',5,'banana:120,lapte:200,untarahide:20,iaurtn:100,cacao:5','Taie banana bucăți și pune-o în blender.|Adaugă laptele, iaurtul, untul de arahide și cacao.|Mixează 1 minut și servește rece.');
+CU.gb1smoothiearahide='med';
+r('gb1clatiteurda','Clătite cu urdă și caise uscate','b',25,'fainaint:45,oua:1,lapte:130,urda:80,caise:25','Amestecă făina cu oul și laptele într-un aluat subțire.|Coace 3 clătite într-o tigaie ușor unsă, 1-2 minute pe fiecare parte.|Amestecă urda cu caisele tăiate mărunt și umple clătitele.');
+CU.gb1clatiteurda='ro';
+r('gb1painepierduta','Pâine prăjită în ou cu mere și miere','b',15,'paine:80,oua:1,lapte:60,unt:5,mar:100,miere:5','Bate oul cu laptele într-o farfurie adâncă.|Înmoaie feliile de pâine în amestec și rumenește-le în unt, 2 minute pe fiecare parte.|Taie mărul felii și servește-l peste pâine, cu miere.');
+CU.gb1painepierduta='fr';
+r('gb1terciimalai','Terci de mălai cu lapte, brânză de vaci și miere','b',15,'malai:50,lapte:250,branzavaci:80,miere:5','Încălzește laptele și toarnă mălaiul în ploaie, amestecând.|Fierbe 8 minute la foc mic, până se îngroașă.|Servește cald cu brânza de vaci și mierea.');
+CU.gb1terciimalai='ro';
+r('gb1iaurtkaki','Iaurt cu granola, kaki și semințe de dovleac','b',5,'iaurtn:150,granola:40,kaki:100,dovleacs:8','Pune iaurtul într-un bol.|Curăță kaki și taie-l cubulețe.|Adaugă granola, kaki și semințele de dovleac deasupra.');
+CU.gb1iaurtkaki='med';
+r('gb1avocadofeta','Pâine integrală cu avocado, feta și semințe de dovleac','b',8,'paineint:70,avocado:0.5,feta:30,dovleacs:8,lamaie:5','Prăjește pâinea și pisează avocado cu zeama de lămâie.|Întinde avocado pe pâine și sfărâmă feta deasupra.|Presară semințele de dovleac și piper.');
+CU.gb1avocadofeta='med';
+r('gb1wrapou','Wrap cu ou, spanac și brânză cremă','b',12,'tortilla:1.5,oua:2,spanac:60,branzacrema:30,ulei:3','Călește spanacul dezghețat în ulei 3 minute.|Adaugă ouăle bătute și amestecă până se prind, 2-3 minute.|Unge tortilla cu brânză cremă, pune umplutura și rulează.');
+CU.gb1wrapou='med';
+r('gb1ovazsarat','Ovăz sărat cu ou poșat, spanac și parmezan','b',15,'ovaz:50,oua:1,spanac:50,parmezan:10,ulei:3','Fierbe ovăzul în 250 ml de apă cu sare 5 minute, până se îngroașă.|Călește spanacul dezghețat în ulei 2 minute și amestecă-l în terci.|Poșează oul 3 minute în apă clocotită și pune-l deasupra.|Presară parmezan ras și piper.');
+CU.gb1ovazsarat='med';
 
 
 RECIPES.forEach(function(x){RBY[x.id]=x;});
@@ -5404,6 +5580,520 @@ var E={
 "Căliște ceapa tocată și creveții în ulei 3 minute, cu sare și piper.": "Fry the chopped onion and the shrimp in the oil 3 minutes, with salt and pepper.",
 "Toarnă ouăle bătute peste creveți și gătește la foc mic 3 minute.": "Pour the beaten eggs over the shrimp and cook on low heat 3 minutes.",
 "Servește omleta cu avocado feliat și pâinea integrală.": "Serve the omelette with sliced avocado and the wholegrain bread."
+};
+Object.keys(P).forEach(function(k){if(typeof PT_DATA!=='undefined')PT_DATA[k]=P[k];if(typeof EN_DATA!=='undefined')EN_DATA[k]=E[k];});
+})();
+
+(function(){
+var P={
+"Musli fără zahăr adăugat": "Muesli sem açúcar adicionado",
+"Granola cu nuci": "Granola com nozes",
+"Quinoa": "Quinoa",
+"Hrișcă": "Trigo-sarraceno",
+"Griș": "Sêmola",
+"Cușcuș": "Cuscuz marroquino",
+"Pâine de secară": "Pão de centeio",
+"Bagel integral": "Bagel integral",
+"Tărâțe de ovăz": "Farelo de aveia",
+"Făină integrală": "Farinha integral",
+"Unt": "Manteiga",
+"Miere": "Mel",
+"Unt de arahide": "Pasta de amendoim",
+"Cacao neagră": "Cacau em pó",
+"Semințe de in": "Sementes de linhaça",
+"Semințe de floarea-soarelui": "Sementes de girassol",
+"Susan": "Gergelim",
+"Stafide": "Uvas-passas",
+"Caise uscate": "Damascos secos",
+"Smochine uscate": "Figos secos",
+"Arahide prăjite nesărate": "Amendoim torrado sem sal",
+"Brânză cremă": "Queijo cremoso",
+"Chefir": "Kefir",
+"Urdă": "Ricota fresca (urdă)",
+"Brânză cottage": "Queijo cottage",
+"Brânză feta": "Queijo feta",
+"Parmezan": "Parmesão",
+"Rodie": "Romã",
+"Struguri": "Uvas",
+"Grapefruit": "Toranja",
+"Dovleac": "Abóbora",
+"Verdeață proaspătă (pătrunjel, mărar)": "Ervas frescas (salsa, endro)",
+"Șuncă de curcan": "Presunto de peru",
+"Bacon": "Bacon",
+"Sardine în ulei (conservă)": "Sardinha em óleo (conserva)"
+};
+var E={
+"Musli fără zahăr adăugat": "Sugar-free muesli",
+"Granola cu nuci": "Granola with nuts",
+"Quinoa": "Quinoa",
+"Hrișcă": "Buckwheat",
+"Griș": "Semolina",
+"Cușcuș": "Couscous",
+"Pâine de secară": "Rye bread",
+"Bagel integral": "Wholegrain bagel",
+"Tărâțe de ovăz": "Oat bran",
+"Făină integrală": "Wholemeal flour",
+"Unt": "Butter",
+"Miere": "Honey",
+"Unt de arahide": "Peanut butter",
+"Cacao neagră": "Cocoa powder",
+"Semințe de in": "Flaxseed",
+"Semințe de floarea-soarelui": "Sunflower seeds",
+"Susan": "Sesame seeds",
+"Stafide": "Raisins",
+"Caise uscate": "Dried apricots",
+"Smochine uscate": "Dried figs",
+"Arahide prăjite nesărate": "Unsalted roasted peanuts",
+"Brânză cremă": "Cream cheese",
+"Chefir": "Kefir",
+"Urdă": "Urdă fresh cheese",
+"Brânză cottage": "Cottage cheese",
+"Brânză feta": "Feta cheese",
+"Parmezan": "Parmesan",
+"Rodie": "Pomegranate",
+"Struguri": "Grapes",
+"Grapefruit": "Grapefruit",
+"Dovleac": "Pumpkin",
+"Verdeață proaspătă (pătrunjel, mărar)": "Fresh herbs (parsley, dill)",
+"Șuncă de curcan": "Turkey ham",
+"Bacon": "Bacon",
+"Sardine în ulei (conservă)": "Sardines in oil (canned)"
+};
+Object.keys(P).forEach(function(k){if(typeof PT_DATA!=='undefined')PT_DATA[k]=P[k];if(typeof EN_DATA!=='undefined')EN_DATA[k]=E[k];});
+})();
+
+(function(){
+var P={
+"Terci de quinoa cu lapte, mere și nuci": "Mingau de quinoa com leite, maçã e nozes",
+"Spală quinoa sub jet de apă rece și scurge-o.": "Lave a quinoa em água corrente fria e escorra.",
+"Fierbe quinoa în lapte la foc mic 15 minute, amestecând din când în când.": "Cozinhe a quinoa no leite em fogo baixo por 15 minutos, mexendo de vez em quando.",
+"Taie mărul cubulețe și pune-l în terci împreună cu mierea.": "Corte a maçã em cubos e coloque no mingau junto com o mel.",
+"Servește cu nucile sparte deasupra.": "Sirva com as nozes picadas por cima.",
+"Terci de hrișcă cu banană și semințe de floarea-soarelui": "Mingau de trigo-sarraceno com banana e sementes de girassol",
+"Spală hrișca și fierbe-o în lapte la foc mic 15 minute, până se înmoaie.": "Lave o trigo-sarraceno e cozinhe no leite em fogo baixo por 15 minutos, até amolecer.",
+"Taie banana rondele și adaug-o la final.": "Corte a banana em rodelas e acrescente no final.",
+"Presară semințele de floarea-soarelui și servește cald.": "Polvilhe as sementes de girassol e sirva quente.",
+"Griș cu lapte, pere și stafide": "Sêmola com leite, pera e uvas-passas",
+"Încălzește laptele și toarnă grișul în ploaie, amestecând continuu.": "Aqueça o leite e despeje a sêmola em chuva, mexendo sempre.",
+"Fierbe 4 minute la foc mic, apoi adaugă untul.": "Cozinhe por 4 minutos em fogo baixo e acrescente a manteiga.",
+"Taie para cubulețe și servește grișul cu pere și stafide.": "Corte a pera em cubos e sirva a sêmola com a pera e as uvas-passas.",
+"Musli cu iaurt natur, clementine și semințe de in": "Muesli com iogurte natural, tangerina e linhaça",
+"Pune iaurtul într-un bol și adaugă muslii.": "Coloque o iogurte em uma tigela e acrescente o muesli.",
+"Curăță clementinele și împarte-le în felii.": "Descasque as tangerinas e separe em gomos.",
+"Pune fructele deasupra și presară semințele de in.": "Coloque as frutas por cima e polvilhe a linhaça.",
+"Iaurt grecesc cu granola și struguri": "Iogurte grego com granola e uvas",
+"Pune iaurtul grecesc într-un pahar sau bol.": "Coloque o iogurte grego em um copo ou tigela.",
+"Taie strugurii în jumătăți.": "Corte as uvas ao meio.",
+"Adaugă granola și strugurii chiar înainte de servit, ca să rămână crocantă.": "Acrescente a granola e as uvas pouco antes de servir para manter crocante.",
+"Chefir cu ovăz, banană și semințe de in": "Kefir com aveia, banana e linhaça",
+"Amestecă ovăzul cu chefirul într-un bol și lasă 10 minute să se înmoaie.": "Misture a aveia com o kefir em uma tigela e deixe amolecer por 10 minutos.",
+"Taie banana rondele.": "Corte a banana em rodelas.",
+"Adaugă banana și semințele de in și servește rece.": "Acrescente a banana e a linhaça e sirva frio.",
+"Smoothie de chefir cu kiwi, banană și ovăz": "Smoothie de kefir com kiwi, banana e aveia",
+"Curăță kiwi și banana și taie-le bucăți.": "Descasque o kiwi e a banana e corte em pedaços.",
+"Pune totul în blender împreună cu chefirul și ovăzul.": "Coloque tudo no liquidificador junto com o kefir e a aveia.",
+"Mixează 1 minut până devine cremos și servește imediat.": "Bata por 1 minuto até ficar cremoso e sirva imediatamente.",
+"Brânză cottage cu rodie, nuci și miere": "Queijo cottage com romã, nozes e mel",
+"Desprinde sâmburii de rodie într-un bol, lovind jumătatea cu o lingură.": "Retire as sementes da romã em uma tigela, batendo a metade com uma colher.",
+"Pune cottage într-un bol și adaugă sâmburii de rodie.": "Coloque o cottage em uma tigela e acrescente as sementes de romã.",
+"Presară nucile sparte și toarnă mierea deasupra.": "Espalhe as nozes picadas e regue com o mel.",
+"Cottage cu castraveți și roșii pe pâine de secară": "Cottage com pepino e tomate no pão de centeio",
+"Taie castraveții și roșiile felii și toacă verdeața.": "Corte o pepino e os tomates em fatias e pique as ervas.",
+"Unge feliile de pâine de secară cu cottage.": "Espalhe o cottage nas fatias de pão de centeio.",
+"Pune deasupra legumele și verdeața, cu puțin piper.": "Coloque por cima os legumes e as ervas, com um pouco de pimenta.",
+"Pâine de secară cu urdă, smochine și nuci": "Pão de centeio com urdă, figos e nozes",
+"Prăjește ușor feliile de pâine de secară.": "Torre levemente as fatias de pão de centeio.",
+"Taie smochinele felii subțiri.": "Corte os figos em fatias finas.",
+"Întinde urda pe pâine, adaugă smochinele, nucile sparte și mierea.": "Espalhe a urdă no pão e acrescente os figos, as nozes picadas e o mel.",
+"Bagel integral cu brânză cremă, castraveți și roșii": "Bagel integral com cream cheese, pepino e tomate",
+"Taie bagelul în două și prăjește-l ușor.": "Corte o bagel ao meio e torre levemente.",
+"Unge ambele jumătăți cu brânză cremă.": "Espalhe o cream cheese nas duas metades.",
+"Adaugă castraveții și roșiile felii, verdeața și piper.": "Acrescente o pepino e os tomates fatiados, as ervas e pimenta.",
+"Bagel integral cu ou, șuncă de curcan și roșii": "Bagel integral com ovo, presunto de peru e tomate",
+"Prăjește ușor jumătățile de bagel.": "Torre levemente as metades da bagel.",
+"Prăjește oul în ulei, 2-3 minute, să rămână gălbenușul moale.": "Frite o ovo no óleo por 2 a 3 minutos, deixando a gema mole.",
+"Așază pe bagel șunca, roșiile felii și oul și închide sandvișul.": "Monte na bagel o presunto, os tomates fatiados e o ovo e feche o sanduíche.",
+"Sandviș cu feta, roșii și rucola pe pâine de secară": "Sanduíche com feta, tomate e rúcula no pão de centeio",
+"Taie roșiile felii și sfărâmă feta cu furculița.": "Corte os tomates em fatias e esfarele a feta com um garfo.",
+"Stropește pâinea cu ulei și pune deasupra roșiile și feta.": "Regue o pão com o óleo e coloque por cima os tomates e a feta.",
+"Adaugă rucola, piper și acoperă cu a doua felie de pâine.": "Acrescente a rúcula, pimenta e cubra com a segunda fatia de pão.",
+"Pâine integrală cu unt de arahide și banană": "Pão integral com pasta de amendoim e banana",
+"Prăjește feliile de pâine integrală.": "Torre as fatias de pão integral.",
+"Întinde untul de arahide pe pâinea caldă.": "Espalhe a pasta de amendoim no pão quente.",
+"Taie banana rondele și așază-le deasupra.": "Corte a banana em rodelas e disponha por cima.",
+"Pâine de secară cu ricotta, pere și miere": "Pão de centeio com ricota, pera e mel",
+"Întinde ricotta pe pâine.": "Espalhe a ricota no pão.",
+"Adaugă para tăiată felii, mierea și nucile sparte.": "Acrescente a pera fatiada, o mel e as nozes picadas.",
+"Ouă ochiuri cu bacon crocant și roșii": "Ovos fritos com bacon crocante e tomate",
+"Prăjește baconul în tigaie, fără ulei, 4 minute, până devine crocant, și scoate-l pe un prosop de hârtie.": "Frite o bacon na frigideira, sem óleo, por 4 minutos, até ficar crocante, e retire para um papel toalha.",
+"Prăjește ouăle în ulei 2-3 minute.": "Frite os ovos no óleo por 2 a 3 minutos.",
+"Servește cu roșiile tăiate felii și pâinea integrală.": "Sirva com os tomates fatiados e o pão integral.",
+"Omletă cu șuncă de curcan, ardei și cașcaval": "Omelete com presunto de peru, pimentão e queijo",
+"Taie șunca și ardeiul cubulețe mici și rade cașcavalul.": "Corte o presunto e o pimentão em cubinhos e rale o queijo.",
+"Călește ardeiul în ulei 2 minute, apoi adaugă șunca.": "Refogue o pimentão no óleo por 2 minutos e acrescente o presunto.",
+"Toarnă ouăle bătute cu puțin piper, presară cașcavalul și gătește la foc mic 3 minute.": "Despeje os ovos batidos com um pouco de pimenta, espalhe o queijo e cozinhe em fogo baixo por 3 minutos.",
+"Tigaie cu cartofi, ou și ciuperci": "Frigideira de batatas, ovo e cogumelos",
+"Taie cartofii cubulețe mici și fierbe-i 8 minute în apă cu sare, apoi scurge-i.": "Corte as batatas em cubinhos e cozinhe por 8 minutos em água com sal; escorra.",
+"Rumenește cartofii în ulei 8 minute, apoi adaugă ceapa și ciupercile tăiate.": "Doure as batatas no óleo por 8 minutos e acrescente a cebola e os cogumelos fatiados.",
+"Sparge ouăle peste amestec, acoperă și gătește 3 minute.": "Quebre os ovos sobre a mistura, tampe e cozinhe por 3 minutos.",
+"Presară verdeață tocată și servește din tigaie.": "Polvilhe ervas picadas e sirva direto da frigideira.",
+"Rösti de cartofi cu ou și spanac": "Rösti de batata com ovo e espinafre",
+"Rade cartofii crudi, stoarce-i bine de apă și condimentează cu sare și piper.": "Rale as batatas cruas, esprema bem a água e tempere com sal e pimenta.",
+"Formează două plăcinte și rumenește-le în ulei 5 minute pe fiecare parte.": "Forme dois discos e doure no óleo por 5 minutos de cada lado.",
+"Călește spanacul dezghețat 3 minute și prăjește ouăle.": "Refogue o espinafre descongelado por 3 minutos e frite os ovos.",
+"Servește rösti cu spanac, ou și smântână.": "Sirva o rösti com o espinafre, o ovo e o creme de leite azedo.",
+"Clătite de dovleac cu iaurt și miere": "Panquecas de abóbora com iogurte e mel",
+"Fierbe dovleacul tăiat cuburi 10 minute și pisează-l piure.": "Cozinhe a abóbora em cubos por 10 minutos e amasse em purê.",
+"Amestecă piureul cu făina, oul și laptele până obții un aluat omogen.": "Misture o purê com a farinha, o ovo e o leite até obter uma massa lisa.",
+"Coace clătitele într-o tigaie antiaderentă, 2 minute pe fiecare parte.": "Cozinhe as panquecas em uma frigideira antiaderente, 2 minutos de cada lado.",
+"Servește cu iaurtul și mierea.": "Sirva com o iogurte e o mel.",
+"Clătite integrale cu brânză de vaci și fructe de pădure": "Panquecas integrais com queijo fresco e frutas vermelhas",
+"Amestecă făina cu oul și laptele până obții un aluat fără cocoloașe.": "Misture a farinha com o ovo e o leite até obter uma massa sem grumos.",
+"Coace 3 clătite subțiri într-o tigaie ușor unsă, 1-2 minute pe fiecare parte.": "Cozinhe 3 panquecas finas em uma frigideira levemente untada, 1 a 2 minutos de cada lado.",
+"Umple clătitele cu brânza de vaci și fructele de pădure dezghețate și rulează-le.": "Recheie as panquecas com o queijo fresco e as frutas vermelhas descongeladas e enrole.",
+"Mug cake de ovăz cu banană și cacao": "Bolo de caneca de aveia com banana e cacau",
+"Pisează banana într-o cană mare și adaugă oul și laptele.": "Amasse a banana em uma caneca grande e acrescente o ovo e o leite.",
+"Adaugă ovăzul și cacao și amestecă bine.": "Acrescente a aveia e o cacau e misture bem.",
+"Gătește la microunde 2 minute, apoi lasă 1 minut să se așeze.": "Cozinhe no micro-ondas por 2 minutos e deixe descansar 1 minuto.",
+"Budincă de chia cu lapte de cocos, rodie și migdale": "Pudim de chia com leite de coco, romã e amêndoas",
+"Amestecă semințele de chia cu laptele de cocos și mierea.": "Misture as sementes de chia com o leite de coco e o mel.",
+"Lasă la frigider cel puțin 4 ore sau peste noapte, amestecând o dată după 10 minute.": "Deixe na geladeira por pelo menos 4 horas ou durante a noite, mexendo uma vez após 10 minutos.",
+"Servește cu sâmburii de rodie și migdalele tocate deasupra.": "Sirva com as sementes de romã e as amêndoas picadas por cima.",
+"Terci de ovăz cu cacao, banană și unt de arahide": "Mingau de aveia com cacau, banana e pasta de amendoim",
+"Fierbe ovăzul în lapte cu cacao 5 minute, amestecând.": "Cozinhe a aveia no leite com o cacau por 5 minutos, mexendo.",
+"Pune terciul într-un bol și adaugă banana tăiată rondele.": "Coloque o mingau em uma tigela e acrescente a banana em rodelas.",
+"Pune deasupra untul de arahide.": "Coloque por cima a pasta de amendoim.",
+"Bol cald de quinoa cu ou, avocado și roșii": "Tigela quente de quinoa com ovo, abacate e tomate",
+"Fierbe quinoa spălată în dublul volumului de apă cu sare, 12 minute.": "Cozinhe a quinoa lavada em duas vezes o volume de água com sal por 12 minutos.",
+"Fierbe ouăle 7 minute, răcește-le și curăță-le.": "Cozinhe os ovos por 7 minutos, esfrie e descasque.",
+"Pune quinoa în bol și adaugă avocado felii, roșiile cubulețe și ouăle tăiate.": "Coloque a quinoa na tigela e acrescente o abacate fatiado, os tomates em cubos e os ovos cortados.",
+"Stropește cu ulei și zeamă de lămâie și condimentează cu sare și piper.": "Regue com óleo e suco de limão e tempere com sal e pimenta."
+};
+var E={
+"Terci de quinoa cu lapte, mere și nuci": "Quinoa porridge with milk, apple and walnuts",
+"Spală quinoa sub jet de apă rece și scurge-o.": "Rinse the quinoa under cold running water and drain.",
+"Fierbe quinoa în lapte la foc mic 15 minute, amestecând din când în când.": "Simmer the quinoa in the milk on low heat for 15 minutes, stirring now and then.",
+"Taie mărul cubulețe și pune-l în terci împreună cu mierea.": "Dice the apple and stir it into the porridge together with the honey.",
+"Servește cu nucile sparte deasupra.": "Serve with the chopped walnuts on top.",
+"Terci de hrișcă cu banană și semințe de floarea-soarelui": "Buckwheat porridge with banana and sunflower seeds",
+"Spală hrișca și fierbe-o în lapte la foc mic 15 minute, până se înmoaie.": "Rinse the buckwheat and simmer it in the milk on low heat for 15 minutes until soft.",
+"Taie banana rondele și adaug-o la final.": "Slice the banana and add it at the end.",
+"Presară semințele de floarea-soarelui și servește cald.": "Sprinkle with the sunflower seeds and serve warm.",
+"Griș cu lapte, pere și stafide": "Semolina with milk, pear and raisins",
+"Încălzește laptele și toarnă grișul în ploaie, amestecând continuu.": "Heat the milk and pour in the semolina in a thin stream, stirring constantly.",
+"Fierbe 4 minute la foc mic, apoi adaugă untul.": "Cook 4 minutes on low heat, then add the butter.",
+"Taie para cubulețe și servește grișul cu pere și stafide.": "Dice the pear and serve the semolina with the pear and raisins.",
+"Musli cu iaurt natur, clementine și semințe de in": "Muesli with plain yogurt, clementines and flaxseed",
+"Pune iaurtul într-un bol și adaugă muslii.": "Put the yogurt in a bowl and add the muesli.",
+"Curăță clementinele și împarte-le în felii.": "Peel the clementines and separate them into segments.",
+"Pune fructele deasupra și presară semințele de in.": "Top with the fruit and sprinkle with the flaxseed.",
+"Iaurt grecesc cu granola și struguri": "Greek yogurt with granola and grapes",
+"Pune iaurtul grecesc într-un pahar sau bol.": "Put the Greek yogurt in a glass or bowl.",
+"Taie strugurii în jumătăți.": "Cut the grapes in half.",
+"Adaugă granola și strugurii chiar înainte de servit, ca să rămână crocantă.": "Add the granola and grapes just before serving so it stays crunchy.",
+"Chefir cu ovăz, banană și semințe de in": "Kefir with oats, banana and flaxseed",
+"Amestecă ovăzul cu chefirul într-un bol și lasă 10 minute să se înmoaie.": "Stir the oats into the kefir in a bowl and leave 10 minutes to soften.",
+"Taie banana rondele.": "Slice the banana.",
+"Adaugă banana și semințele de in și servește rece.": "Add the banana and flaxseed and serve cold.",
+"Smoothie de chefir cu kiwi, banană și ovăz": "Kefir smoothie with kiwi, banana and oats",
+"Curăță kiwi și banana și taie-le bucăți.": "Peel the kiwi and banana and cut them into pieces.",
+"Pune totul în blender împreună cu chefirul și ovăzul.": "Put everything in a blender together with the kefir and oats.",
+"Mixează 1 minut până devine cremos și servește imediat.": "Blend for 1 minute until creamy and serve right away.",
+"Brânză cottage cu rodie, nuci și miere": "Cottage cheese with pomegranate, walnuts and honey",
+"Desprinde sâmburii de rodie într-un bol, lovind jumătatea cu o lingură.": "Release the pomegranate seeds into a bowl by tapping the half with a spoon.",
+"Pune cottage într-un bol și adaugă sâmburii de rodie.": "Put the cottage cheese in a bowl and add the pomegranate seeds.",
+"Presară nucile sparte și toarnă mierea deasupra.": "Scatter the chopped walnuts and drizzle with the honey.",
+"Cottage cu castraveți și roșii pe pâine de secară": "Cottage cheese with cucumber and tomato on rye bread",
+"Taie castraveții și roșiile felii și toacă verdeața.": "Slice the cucumber and tomatoes and chop the herbs.",
+"Unge feliile de pâine de secară cu cottage.": "Spread the cottage cheese on the slices of rye bread.",
+"Pune deasupra legumele și verdeața, cu puțin piper.": "Top with the vegetables and herbs and a little pepper.",
+"Pâine de secară cu urdă, smochine și nuci": "Rye bread with urdă, figs and walnuts",
+"Prăjește ușor feliile de pâine de secară.": "Lightly toast the slices of rye bread.",
+"Taie smochinele felii subțiri.": "Cut the figs into thin slices.",
+"Întinde urda pe pâine, adaugă smochinele, nucile sparte și mierea.": "Spread the urdă on the bread and add the figs, chopped walnuts and honey.",
+"Bagel integral cu brânză cremă, castraveți și roșii": "Wholegrain bagel with cream cheese, cucumber and tomato",
+"Taie bagelul în două și prăjește-l ușor.": "Cut the bagel in half and toast it lightly.",
+"Unge ambele jumătăți cu brânză cremă.": "Spread cream cheese on both halves.",
+"Adaugă castraveții și roșiile felii, verdeața și piper.": "Add the sliced cucumber and tomatoes, the herbs and pepper.",
+"Bagel integral cu ou, șuncă de curcan și roșii": "Wholegrain bagel with egg, turkey ham and tomato",
+"Prăjește ușor jumătățile de bagel.": "Lightly toast the bagel halves.",
+"Prăjește oul în ulei, 2-3 minute, să rămână gălbenușul moale.": "Fry the egg in the oil for 2-3 minutes so the yolk stays soft.",
+"Așază pe bagel șunca, roșiile felii și oul și închide sandvișul.": "Layer the ham, sliced tomatoes and egg on the bagel and close the sandwich.",
+"Sandviș cu feta, roșii și rucola pe pâine de secară": "Sandwich with feta, tomato and rocket on rye bread",
+"Taie roșiile felii și sfărâmă feta cu furculița.": "Slice the tomatoes and crumble the feta with a fork.",
+"Stropește pâinea cu ulei și pune deasupra roșiile și feta.": "Drizzle the bread with oil and top with the tomatoes and feta.",
+"Adaugă rucola, piper și acoperă cu a doua felie de pâine.": "Add the rocket and pepper and cover with the second slice of bread.",
+"Pâine integrală cu unt de arahide și banană": "Wholegrain toast with peanut butter and banana",
+"Prăjește feliile de pâine integrală.": "Toast the slices of wholegrain bread.",
+"Întinde untul de arahide pe pâinea caldă.": "Spread the peanut butter on the warm bread.",
+"Taie banana rondele și așază-le deasupra.": "Slice the banana and arrange it on top.",
+"Pâine de secară cu ricotta, pere și miere": "Rye bread with ricotta, pear and honey",
+"Întinde ricotta pe pâine.": "Spread the ricotta on the bread.",
+"Adaugă para tăiată felii, mierea și nucile sparte.": "Add the sliced pear, the honey and the chopped walnuts.",
+"Ouă ochiuri cu bacon crocant și roșii": "Fried eggs with crispy bacon and tomatoes",
+"Prăjește baconul în tigaie, fără ulei, 4 minute, până devine crocant, și scoate-l pe un prosop de hârtie.": "Fry the bacon in a dry pan for 4 minutes until crisp, then lift it onto a paper towel.",
+"Prăjește ouăle în ulei 2-3 minute.": "Fry the eggs in the oil for 2-3 minutes.",
+"Servește cu roșiile tăiate felii și pâinea integrală.": "Serve with the sliced tomatoes and the wholegrain bread.",
+"Omletă cu șuncă de curcan, ardei și cașcaval": "Omelette with turkey ham, pepper and cheese",
+"Taie șunca și ardeiul cubulețe mici și rade cașcavalul.": "Dice the ham and pepper finely and grate the cheese.",
+"Călește ardeiul în ulei 2 minute, apoi adaugă șunca.": "Fry the pepper in the oil for 2 minutes, then add the ham.",
+"Toarnă ouăle bătute cu puțin piper, presară cașcavalul și gătește la foc mic 3 minute.": "Pour in the eggs beaten with a little pepper, scatter the cheese and cook on low heat for 3 minutes.",
+"Tigaie cu cartofi, ou și ciuperci": "Skillet of potatoes, egg and mushrooms",
+"Taie cartofii cubulețe mici și fierbe-i 8 minute în apă cu sare, apoi scurge-i.": "Dice the potatoes small and boil them 8 minutes in salted water, then drain.",
+"Rumenește cartofii în ulei 8 minute, apoi adaugă ceapa și ciupercile tăiate.": "Brown the potatoes in the oil for 8 minutes, then add the sliced onion and mushrooms.",
+"Sparge ouăle peste amestec, acoperă și gătește 3 minute.": "Crack the eggs over the mixture, cover and cook for 3 minutes.",
+"Presară verdeață tocată și servește din tigaie.": "Sprinkle with chopped herbs and serve from the pan.",
+"Rösti de cartofi cu ou și spanac": "Potato rösti with egg and spinach",
+"Rade cartofii crudi, stoarce-i bine de apă și condimentează cu sare și piper.": "Grate the raw potatoes, squeeze out the water and season with salt and pepper.",
+"Formează două plăcinte și rumenește-le în ulei 5 minute pe fiecare parte.": "Shape two patties and brown them in the oil for 5 minutes per side.",
+"Călește spanacul dezghețat 3 minute și prăjește ouăle.": "Cook the thawed spinach for 3 minutes and fry the eggs.",
+"Servește rösti cu spanac, ou și smântână.": "Serve the rösti with the spinach, egg and sour cream.",
+"Clătite de dovleac cu iaurt și miere": "Pumpkin pancakes with yogurt and honey",
+"Fierbe dovleacul tăiat cuburi 10 minute și pisează-l piure.": "Boil the pumpkin in cubes for 10 minutes and mash it into a purée.",
+"Amestecă piureul cu făina, oul și laptele până obții un aluat omogen.": "Mix the purée with the flour, egg and milk into a smooth batter.",
+"Coace clătitele într-o tigaie antiaderentă, 2 minute pe fiecare parte.": "Cook the pancakes in a non-stick pan, 2 minutes per side.",
+"Servește cu iaurtul și mierea.": "Serve with the yogurt and honey.",
+"Clătite integrale cu brânză de vaci și fructe de pădure": "Wholemeal pancakes with fresh cheese and berries",
+"Amestecă făina cu oul și laptele până obții un aluat fără cocoloașe.": "Whisk the flour with the egg and milk into a lump-free batter.",
+"Coace 3 clătite subțiri într-o tigaie ușor unsă, 1-2 minute pe fiecare parte.": "Cook 3 thin pancakes in a lightly oiled pan, 1-2 minutes per side.",
+"Umple clătitele cu brânza de vaci și fructele de pădure dezghețate și rulează-le.": "Fill the pancakes with the fresh cheese and thawed berries and roll them up.",
+"Mug cake de ovăz cu banană și cacao": "Oat mug cake with banana and cocoa",
+"Pisează banana într-o cană mare și adaugă oul și laptele.": "Mash the banana in a large mug and add the egg and milk.",
+"Adaugă ovăzul și cacao și amestecă bine.": "Add the oats and cocoa and mix well.",
+"Gătește la microunde 2 minute, apoi lasă 1 minut să se așeze.": "Microwave for 2 minutes, then let it stand for 1 minute.",
+"Budincă de chia cu lapte de cocos, rodie și migdale": "Chia pudding with coconut milk, pomegranate and almonds",
+"Amestecă semințele de chia cu laptele de cocos și mierea.": "Stir the chia seeds with the coconut milk and honey.",
+"Lasă la frigider cel puțin 4 ore sau peste noapte, amestecând o dată după 10 minute.": "Refrigerate at least 4 hours or overnight, stirring once after 10 minutes.",
+"Servește cu sâmburii de rodie și migdalele tocate deasupra.": "Serve topped with the pomegranate seeds and chopped almonds.",
+"Terci de ovăz cu cacao, banană și unt de arahide": "Oat porridge with cocoa, banana and peanut butter",
+"Fierbe ovăzul în lapte cu cacao 5 minute, amestecând.": "Cook the oats in the milk with the cocoa for 5 minutes, stirring.",
+"Pune terciul într-un bol și adaugă banana tăiată rondele.": "Spoon the porridge into a bowl and add the sliced banana.",
+"Pune deasupra untul de arahide.": "Top with the peanut butter.",
+"Bol cald de quinoa cu ou, avocado și roșii": "Warm quinoa bowl with egg, avocado and tomato",
+"Fierbe quinoa spălată în dublul volumului de apă cu sare, 12 minute.": "Boil the rinsed quinoa in twice its volume of salted water for 12 minutes.",
+"Fierbe ouăle 7 minute, răcește-le și curăță-le.": "Boil the eggs for 7 minutes, cool and peel them.",
+"Pune quinoa în bol și adaugă avocado felii, roșiile cubulețe și ouăle tăiate.": "Put the quinoa in a bowl and add the sliced avocado, diced tomatoes and halved eggs.",
+"Stropește cu ulei și zeamă de lămâie și condimentează cu sare și piper.": "Drizzle with oil and lemon juice and season with salt and pepper."
+};
+Object.keys(P).forEach(function(k){if(typeof PT_DATA!=='undefined')PT_DATA[k]=P[k];if(typeof EN_DATA!=='undefined')EN_DATA[k]=E[k];});
+})();
+
+(function(){
+var P={
+"Ouă la tigaie cu feta, roșii și ardei": "Ovos na frigideira com feta, tomate e pimentão",
+"Taie roșiile și ardeiul cubulețe și fierbe-le în ulei 8 minute, până se înmoaie.": "Corte os tomates e o pimentão em cubos e cozinhe no óleo por 8 minutos, até amolecer.",
+"Fă două adâncituri în sos și sparge câte un ou în fiecare.": "Faça duas covinhas no molho e quebre um ovo em cada uma.",
+"Acoperă și gătește 4 minute, apoi sfărâmă feta deasupra.": "Tampe e cozinhe por 4 minutos e esfarele a feta por cima.",
+"Servește cu pâinea integrală.": "Sirva com o pão integral.",
+"Ouă coapte în ardei gras cu cașcaval": "Ovos assados no pimentão com queijo",
+"Încinge cuptorul la 200 de grade.": "Preaqueça o forno a 200 graus.",
+"Taie ardeiul în două pe lungime, scoate semințele și unge-l cu ulei.": "Corte o pimentão ao meio no sentido do comprimento, retire as sementes e unte com óleo.",
+"Sparge câte un ou în fiecare jumătate și presară cașcavalul ras.": "Quebre um ovo em cada metade e polvilhe o queijo ralado.",
+"Coace 15 minute și servește cu pâinea integrală.": "Asse por 15 minutos e sirva com o pão integral.",
+"Ouă la cuptor cu cartofi dulci și spanac": "Ovos no forno com batata-doce e espinafre",
+"Încinge cuptorul la 200 de grade și taie cartofii dulci cubulețe.": "Preaqueça o forno a 200 graus e corte as batatas-doces em cubos.",
+"Amestecă cartofii cu ulei, sare și piper și coace-i 20 de minute.": "Misture as batatas com o óleo, sal e pimenta e asse por 20 minutos.",
+"Adaugă spanacul dezghețat, fă două adâncituri și sparge ouăle în ele.": "Acrescente o espinafre descongelado, faça duas covinhas e quebre os ovos nelas.",
+"Mai coace 8 minute, până se prinde albușul.": "Asse por mais 8 minutos, até a clara firmar.",
+"Omletă cu dovlecei, feta și verdeață": "Omelete com abobrinha, feta e ervas",
+"Rade dovleceii și stoarce-i ușor de apă.": "Rale a abobrinha e esprema levemente a água.",
+"Căliște dovleceii în ulei 3 minute.": "Refogue a abobrinha no óleo por 3 minutos.",
+"Toarnă ouăle bătute, adaugă feta mărunțită și gătește la foc mic 3-4 minute.": "Despeje os ovos batidos, acrescente a feta esfarelada e cozinhe em fogo baixo por 3 a 4 minutos.",
+"Presară verdeață tocată și servește.": "Polvilhe ervas picadas e sirva.",
+"Tofu cu ciuperci și ceapă pe pâine de secară": "Tofu com cogumelos e cebola no pão de centeio",
+"Taie ceapa și ciupercile felii și sfărâmă tofu cu furculița.": "Corte a cebola e os cogumelos em fatias e esfarele o tofu com um garfo.",
+"Călește ceapa și ciupercile în ulei 6 minute, până se rumenesc.": "Refogue a cebola e os cogumelos no óleo por 6 minutos, até dourar.",
+"Adaugă tofu, sare, piper și puțin sos de soia și gătește 4 minute.": "Acrescente o tofu, sal, pimenta e um pouco de molho de soja e cozinhe por 4 minutos.",
+"Servește pe pâine de secară prăjită.": "Sirva sobre o pão de centeio torrado.",
+"Fasole în sos de roșii cu ou și pâine prăjită": "Feijão em molho de tomate com ovo e torrada",
+"Încălzește fasolea scursă cu pasta de roșii și puțin piper, 5 minute.": "Aqueça o feijão escorrido com a passata e um pouco de pimenta por 5 minutos.",
+"Prăjește oul în ulei, 2-3 minute.": "Frite o ovo no óleo por 2 a 3 minutos.",
+"Prăjește pâinea și servește-o cu fasolea și oul deasupra.": "Torre o pão e sirva com o feijão e o ovo por cima.",
+"Pâine de secară cu humus, ou fiert și roșii": "Pão de centeio com homus, ovo cozido e tomate",
+"Fierbe ouăle 8 minute, răcește-le și curăță-le.": "Cozinhe os ovos por 8 minutos, esfrie e descasque.",
+"Unge pâinea cu humus.": "Espalhe o homus no pão.",
+"Adaugă roșiile felii și ouăle tăiate, cu sare și piper.": "Acrescente os tomates fatiados e os ovos cortados, com sal e pimenta.",
+"Pâine de secară cu sardine, roșii și ceapă verde": "Pão de centeio com sardinhas, tomate e cebolinha",
+"Scurge sardinele de ulei și zdrobește-le ușor cu furculița.": "Escorra as sardinhas do óleo e amasse levemente com um garfo.",
+"Prăjește pâinea și așază deasupra roșiile felii.": "Torre o pão e coloque por cima os tomates fatiados.",
+"Adaugă sardinele, verdeața tocată și zeamă de lămâie.": "Acrescente as sardinhas, as ervas picadas e suco de limão.",
+"Sandviș cu ton, iaurt și castraveți": "Sanduíche de atum com iogurte e pepino",
+"Scurge tonul și amestecă-l cu iaurtul, zeama de lămâie, sare și piper.": "Escorra o atum e misture com o iogurte, o suco de limão, sal e pimenta.",
+"Taie castraveții felii subțiri.": "Corte o pepino em fatias finas.",
+"Pune salata de ton și castraveții între două felii de pâine integrală.": "Coloque a pasta de atum e o pepino entre duas fatias de pão integral.",
+"Mămăligă cu brânză de vaci, smântână și ou fiert": "Polenta com queijo fresco, creme azedo e ovo cozido",
+"Fierbe mălaiul în 250 ml de apă cu sare 10-12 minute, amestecând continuu.": "Cozinhe o fubá em 250 ml de água com sal por 10 a 12 minutos, mexendo sempre.",
+"Fierbe oul 8 minute și curăță-l.": "Cozinhe o ovo por 8 minutos e descasque.",
+"Servește mămăliga caldă cu brânza de vaci, smântâna și oul tăiat.": "Sirva a polenta quente com o queijo fresco, o creme azedo e o ovo cortado.",
+"Orez cu lapte și caise uscate": "Arroz-doce com leite e damascos secos",
+"Spală orezul și fierbe-l în lapte la foc mic 20-25 minute, amestecând des.": "Lave o arroz e cozinhe no leite em fogo baixo por 20 a 25 minutos, mexendo com frequência.",
+"Taie caisele cubulețe și adaugă-le în ultimele 5 minute.": "Corte os damascos em cubos e acrescente nos últimos 5 minutos.",
+"Servește cald, cu miere deasupra.": "Sirva quente, com mel por cima.",
+"Ovăz copt cu mere și stafide": "Aveia assada com maçã e uvas-passas",
+"Încinge cuptorul la 180 de grade.": "Preaqueça o forno a 180 graus.",
+"Amestecă ovăzul cu laptele și oul, apoi adaugă mărul ras și stafidele.": "Misture a aveia com o leite e o ovo e acrescente a maçã ralada e as uvas-passas.",
+"Toarnă într-un vas termorezistent și coace 20 de minute, până se rumenește.": "Despeje em uma forma refratária e asse por 20 minutos, até dourar.",
+"Overnight oats cu chefir, caise uscate și migdale": "Overnight oats com kefir, damascos secos e amêndoas",
+"Amestecă ovăzul, chefirul și semințele de chia într-un borcan.": "Misture a aveia, o kefir e as sementes de chia em um pote.",
+"Adaugă caisele tăiate mărunt și lasă la frigider peste noapte.": "Acrescente os damascos picados e deixe na geladeira durante a noite.",
+"Dimineața presară migdalele tocate și servește rece.": "De manhã, polvilhe as amêndoas picadas e sirva frio.",
+"Overnight oats cu iaurt grecesc, struguri și semințe de floarea-soarelui": "Overnight oats com iogurte grego, uvas e sementes de girassol",
+"Amestecă ovăzul, iaurtul și laptele într-un borcan și lasă la frigider peste noapte.": "Misture a aveia, o iogurte e o leite em um pote e deixe na geladeira durante a noite.",
+"Dimineața taie strugurii în jumătăți.": "De manhã, corte as uvas ao meio.",
+"Adaugă strugurii și semințele de floarea-soarelui deasupra.": "Acrescente as uvas e as sementes de girassol por cima.",
+"Iaurt grecesc cu grapefruit, miere și susan": "Iogurte grego com toranja, mel e gergelim",
+"Curăță grapefruitul și separă-l în felii fără pieliță.": "Descasque a toranja e separe em gomos sem a pele branca.",
+"Pune iaurtul într-un bol și așază deasupra feliile de grapefruit.": "Coloque o iogurte em uma tigela e disponha os gomos de toranja por cima.",
+"Toarnă mierea și presară semințele de susan.": "Regue com o mel e polvilhe as sementes de gergelim.",
+"Salată de fructe cu iaurt grecesc, rodie și nuci": "Salada de frutas com iogurte grego, romã e nozes",
+"Curăță kiwi și portocala și taie-le cubulețe.": "Descasque o kiwi e a laranja e corte em cubos.",
+"Desprinde sâmburii de rodie și amestecă-i cu celelalte fructe.": "Retire as sementes da romã e misture com as outras frutas.",
+"Pune iaurtul deasupra și presară nucile sparte.": "Coloque o iogurte por cima e polvilhe as nozes picadas.",
+"Smoothie verde cu spanac, banană și iaurt": "Smoothie verde com espinafre, banana e iogurte",
+"Pune spanacul dezghețat, banana tăiată și ovăzul în blender.": "Coloque o espinafre descongelado, a banana cortada e a aveia no liquidificador.",
+"Adaugă iaurtul și laptele.": "Acrescente o iogurte e o leite.",
+"Mixează 1 minut până devine neted și servește imediat.": "Bata por 1 minuto até ficar liso e sirva imediatamente.",
+"Smoothie cu banană, unt de arahide și cacao": "Smoothie de banana com pasta de amendoim e cacau",
+"Taie banana bucăți și pune-o în blender.": "Corte a banana em pedaços e coloque no liquidificador.",
+"Adaugă laptele, iaurtul, untul de arahide și cacao.": "Acrescente o leite, o iogurte, a pasta de amendoim e o cacau.",
+"Mixează 1 minut și servește rece.": "Bata por 1 minuto e sirva gelado.",
+"Clătite cu urdă și caise uscate": "Panquecas com urdă e damascos secos",
+"Amestecă făina cu oul și laptele într-un aluat subțire.": "Misture a farinha com o ovo e o leite em uma massa fina.",
+"Coace 3 clătite într-o tigaie ușor unsă, 1-2 minute pe fiecare parte.": "Cozinhe 3 panquecas em uma frigideira levemente untada, 1 a 2 minutos de cada lado.",
+"Amestecă urda cu caisele tăiate mărunt și umple clătitele.": "Misture a urdă com os damascos picados e recheie as panquecas.",
+"Pâine prăjită în ou cu mere și miere": "Rabanada com maçã e mel",
+"Bate oul cu laptele într-o farfurie adâncă.": "Bata o ovo com o leite em um prato fundo.",
+"Înmoaie feliile de pâine în amestec și rumenește-le în unt, 2 minute pe fiecare parte.": "Mergulhe as fatias de pão na mistura e doure na manteiga, 2 minutos de cada lado.",
+"Taie mărul felii și servește-l peste pâine, cu miere.": "Corte a maçã em fatias e sirva sobre o pão, com mel.",
+"Terci de mălai cu lapte, brânză de vaci și miere": "Mingau de fubá com leite, queijo fresco e mel",
+"Încălzește laptele și toarnă mălaiul în ploaie, amestecând.": "Aqueça o leite e despeje o fubá em chuva, mexendo.",
+"Fierbe 8 minute la foc mic, până se îngroașă.": "Cozinhe por 8 minutos em fogo baixo até engrossar.",
+"Servește cald cu brânza de vaci și mierea.": "Sirva quente com o queijo fresco e o mel.",
+"Iaurt cu granola, kaki și semințe de dovleac": "Iogurte com granola, caqui e sementes de abóbora",
+"Pune iaurtul într-un bol.": "Coloque o iogurte em uma tigela.",
+"Curăță kaki și taie-l cubulețe.": "Descasque o caqui e corte em cubos.",
+"Adaugă granola, kaki și semințele de dovleac deasupra.": "Acrescente a granola, o caqui e as sementes de abóbora por cima.",
+"Pâine integrală cu avocado, feta și semințe de dovleac": "Pão integral com abacate, feta e sementes de abóbora",
+"Prăjește pâinea și pisează avocado cu zeama de lămâie.": "Torre o pão e amasse o abacate com o suco de limão.",
+"Întinde avocado pe pâine și sfărâmă feta deasupra.": "Espalhe o abacate no pão e esfarele a feta por cima.",
+"Presară semințele de dovleac și piper.": "Polvilhe as sementes de abóbora e pimenta.",
+"Wrap cu ou, spanac și brânză cremă": "Wrap com ovo, espinafre e cream cheese",
+"Călește spanacul dezghețat în ulei 3 minute.": "Refogue o espinafre descongelado no óleo por 3 minutos.",
+"Adaugă ouăle bătute și amestecă până se prind, 2-3 minute.": "Acrescente os ovos batidos e mexa até firmar, por 2 a 3 minutos.",
+"Unge tortilla cu brânză cremă, pune umplutura și rulează.": "Espalhe o cream cheese na tortilha, coloque o recheio e enrole.",
+"Ovăz sărat cu ou poșat, spanac și parmezan": "Aveia salgada com ovo poché, espinafre e parmesão",
+"Fierbe ovăzul în 250 ml de apă cu sare 5 minute, până se îngroașă.": "Cozinhe a aveia em 250 ml de água com sal por 5 minutos, até engrossar.",
+"Călește spanacul dezghețat în ulei 2 minute și amestecă-l în terci.": "Refogue o espinafre descongelado no óleo por 2 minutos e misture ao mingau.",
+"Poșează oul 3 minute în apă clocotită și pune-l deasupra.": "Faça o ovo poché por 3 minutos em água fervente e coloque por cima.",
+"Presară parmezan ras și piper.": "Polvilhe parmesão ralado e pimenta."
+};
+var E={
+"Ouă la tigaie cu feta, roșii și ardei": "Skillet eggs with feta, tomato and pepper",
+"Taie roșiile și ardeiul cubulețe și fierbe-le în ulei 8 minute, până se înmoaie.": "Dice the tomatoes and pepper and cook them in the oil for 8 minutes until soft.",
+"Fă două adâncituri în sos și sparge câte un ou în fiecare.": "Make two wells in the sauce and crack an egg into each.",
+"Acoperă și gătește 4 minute, apoi sfărâmă feta deasupra.": "Cover and cook for 4 minutes, then crumble the feta on top.",
+"Servește cu pâinea integrală.": "Serve with the wholegrain bread.",
+"Ouă coapte în ardei gras cu cașcaval": "Eggs baked in bell pepper with cheese",
+"Încinge cuptorul la 200 de grade.": "Heat the oven to 200 degrees C.",
+"Taie ardeiul în două pe lungime, scoate semințele și unge-l cu ulei.": "Halve the pepper lengthwise, remove the seeds and brush with oil.",
+"Sparge câte un ou în fiecare jumătate și presară cașcavalul ras.": "Crack an egg into each half and sprinkle with the grated cheese.",
+"Coace 15 minute și servește cu pâinea integrală.": "Bake for 15 minutes and serve with the wholegrain bread.",
+"Ouă la cuptor cu cartofi dulci și spanac": "Baked eggs with sweet potato and spinach",
+"Încinge cuptorul la 200 de grade și taie cartofii dulci cubulețe.": "Heat the oven to 200 degrees C and dice the sweet potatoes.",
+"Amestecă cartofii cu ulei, sare și piper și coace-i 20 de minute.": "Toss the potatoes with oil, salt and pepper and roast for 20 minutes.",
+"Adaugă spanacul dezghețat, fă două adâncituri și sparge ouăle în ele.": "Add the thawed spinach, make two wells and crack the eggs into them.",
+"Mai coace 8 minute, până se prinde albușul.": "Bake 8 more minutes until the whites are set.",
+"Omletă cu dovlecei, feta și verdeață": "Omelette with zucchini, feta and herbs",
+"Rade dovleceii și stoarce-i ușor de apă.": "Grate the zucchini and squeeze out a little of the water.",
+"Căliște dovleceii în ulei 3 minute.": "Sauté the zucchini in the oil for 3 minutes.",
+"Toarnă ouăle bătute, adaugă feta mărunțită și gătește la foc mic 3-4 minute.": "Pour in the beaten eggs, add the crumbled feta and cook on low heat for 3-4 minutes.",
+"Presară verdeață tocată și servește.": "Sprinkle with chopped herbs and serve.",
+"Tofu cu ciuperci și ceapă pe pâine de secară": "Tofu with mushrooms and onion on rye bread",
+"Taie ceapa și ciupercile felii și sfărâmă tofu cu furculița.": "Slice the onion and mushrooms and crumble the tofu with a fork.",
+"Călește ceapa și ciupercile în ulei 6 minute, până se rumenesc.": "Fry the onion and mushrooms in the oil for 6 minutes until browned.",
+"Adaugă tofu, sare, piper și puțin sos de soia și gătește 4 minute.": "Add the tofu, salt, pepper and a little soy sauce and cook for 4 minutes.",
+"Servește pe pâine de secară prăjită.": "Serve on toasted rye bread.",
+"Fasole în sos de roșii cu ou și pâine prăjită": "Beans in tomato sauce with egg and toast",
+"Încălzește fasolea scursă cu pasta de roșii și puțin piper, 5 minute.": "Heat the drained beans with the tomato passata and a little pepper for 5 minutes.",
+"Prăjește oul în ulei, 2-3 minute.": "Fry the egg in the oil for 2-3 minutes.",
+"Prăjește pâinea și servește-o cu fasolea și oul deasupra.": "Toast the bread and serve with the beans and the egg on top.",
+"Pâine de secară cu humus, ou fiert și roșii": "Rye bread with hummus, boiled egg and tomato",
+"Fierbe ouăle 8 minute, răcește-le și curăță-le.": "Boil the eggs for 8 minutes, cool and peel them.",
+"Unge pâinea cu humus.": "Spread the bread with hummus.",
+"Adaugă roșiile felii și ouăle tăiate, cu sare și piper.": "Add the sliced tomatoes and halved eggs with salt and pepper.",
+"Pâine de secară cu sardine, roșii și ceapă verde": "Rye bread with sardines, tomato and spring onion",
+"Scurge sardinele de ulei și zdrobește-le ușor cu furculița.": "Drain the sardines and mash them lightly with a fork.",
+"Prăjește pâinea și așază deasupra roșiile felii.": "Toast the bread and top with the sliced tomatoes.",
+"Adaugă sardinele, verdeața tocată și zeamă de lămâie.": "Add the sardines, chopped herbs and lemon juice.",
+"Sandviș cu ton, iaurt și castraveți": "Tuna sandwich with yogurt and cucumber",
+"Scurge tonul și amestecă-l cu iaurtul, zeama de lămâie, sare și piper.": "Drain the tuna and mix it with the yogurt, lemon juice, salt and pepper.",
+"Taie castraveții felii subțiri.": "Cut the cucumber into thin slices.",
+"Pune salata de ton și castraveții între două felii de pâine integrală.": "Put the tuna mixture and cucumber between two slices of wholegrain bread.",
+"Mămăligă cu brânză de vaci, smântână și ou fiert": "Polenta with fresh cheese, sour cream and boiled egg",
+"Fierbe mălaiul în 250 ml de apă cu sare 10-12 minute, amestecând continuu.": "Cook the cornmeal in 250 ml of salted water for 10-12 minutes, stirring constantly.",
+"Fierbe oul 8 minute și curăță-l.": "Boil the egg for 8 minutes and peel it.",
+"Servește mămăliga caldă cu brânza de vaci, smântâna și oul tăiat.": "Serve the warm polenta with the fresh cheese, sour cream and sliced egg.",
+"Orez cu lapte și caise uscate": "Rice pudding with milk and dried apricots",
+"Spală orezul și fierbe-l în lapte la foc mic 20-25 minute, amestecând des.": "Rinse the rice and simmer it in the milk on low heat for 20-25 minutes, stirring often.",
+"Taie caisele cubulețe și adaugă-le în ultimele 5 minute.": "Dice the apricots and add them in the last 5 minutes.",
+"Servește cald, cu miere deasupra.": "Serve warm with honey on top.",
+"Ovăz copt cu mere și stafide": "Baked oats with apple and raisins",
+"Încinge cuptorul la 180 de grade.": "Heat the oven to 180 degrees C.",
+"Amestecă ovăzul cu laptele și oul, apoi adaugă mărul ras și stafidele.": "Mix the oats with the milk and egg, then add the grated apple and raisins.",
+"Toarnă într-un vas termorezistent și coace 20 de minute, până se rumenește.": "Pour into an ovenproof dish and bake for 20 minutes until golden.",
+"Overnight oats cu chefir, caise uscate și migdale": "Overnight oats with kefir, dried apricots and almonds",
+"Amestecă ovăzul, chefirul și semințele de chia într-un borcan.": "Mix the oats, kefir and chia seeds in a jar.",
+"Adaugă caisele tăiate mărunt și lasă la frigider peste noapte.": "Add the finely chopped apricots and refrigerate overnight.",
+"Dimineața presară migdalele tocate și servește rece.": "In the morning, sprinkle with the chopped almonds and serve cold.",
+"Overnight oats cu iaurt grecesc, struguri și semințe de floarea-soarelui": "Overnight oats with Greek yogurt, grapes and sunflower seeds",
+"Amestecă ovăzul, iaurtul și laptele într-un borcan și lasă la frigider peste noapte.": "Mix the oats, yogurt and milk in a jar and refrigerate overnight.",
+"Dimineața taie strugurii în jumătăți.": "In the morning, halve the grapes.",
+"Adaugă strugurii și semințele de floarea-soarelui deasupra.": "Top with the grapes and sunflower seeds.",
+"Iaurt grecesc cu grapefruit, miere și susan": "Greek yogurt with grapefruit, honey and sesame",
+"Curăță grapefruitul și separă-l în felii fără pieliță.": "Peel the grapefruit and cut out the segments without the membrane.",
+"Pune iaurtul într-un bol și așază deasupra feliile de grapefruit.": "Put the yogurt in a bowl and arrange the grapefruit segments on top.",
+"Toarnă mierea și presară semințele de susan.": "Drizzle with the honey and sprinkle with the sesame seeds.",
+"Salată de fructe cu iaurt grecesc, rodie și nuci": "Fruit salad with Greek yogurt, pomegranate and walnuts",
+"Curăță kiwi și portocala și taie-le cubulețe.": "Peel the kiwi and orange and cut them into cubes.",
+"Desprinde sâmburii de rodie și amestecă-i cu celelalte fructe.": "Pull out the pomegranate seeds and mix them with the other fruit.",
+"Pune iaurtul deasupra și presară nucile sparte.": "Top with the yogurt and sprinkle with the chopped walnuts.",
+"Smoothie verde cu spanac, banană și iaurt": "Green smoothie with spinach, banana and yogurt",
+"Pune spanacul dezghețat, banana tăiată și ovăzul în blender.": "Put the thawed spinach, sliced banana and oats in the blender.",
+"Adaugă iaurtul și laptele.": "Add the yogurt and milk.",
+"Mixează 1 minut până devine neted și servește imediat.": "Blend for 1 minute until smooth and serve right away.",
+"Smoothie cu banană, unt de arahide și cacao": "Banana smoothie with peanut butter and cocoa",
+"Taie banana bucăți și pune-o în blender.": "Cut the banana into pieces and put it in the blender.",
+"Adaugă laptele, iaurtul, untul de arahide și cacao.": "Add the milk, yogurt, peanut butter and cocoa.",
+"Mixează 1 minut și servește rece.": "Blend for 1 minute and serve cold.",
+"Clătite cu urdă și caise uscate": "Pancakes with urdă and dried apricots",
+"Amestecă făina cu oul și laptele într-un aluat subțire.": "Whisk the flour with the egg and milk into a thin batter.",
+"Coace 3 clătite într-o tigaie ușor unsă, 1-2 minute pe fiecare parte.": "Cook 3 pancakes in a lightly oiled pan, 1-2 minutes per side.",
+"Amestecă urda cu caisele tăiate mărunt și umple clătitele.": "Mix the urdă with the finely chopped apricots and fill the pancakes.",
+"Pâine prăjită în ou cu mere și miere": "French toast with apple and honey",
+"Bate oul cu laptele într-o farfurie adâncă.": "Beat the egg with the milk in a shallow dish.",
+"Înmoaie feliile de pâine în amestec și rumenește-le în unt, 2 minute pe fiecare parte.": "Dip the bread slices in the mixture and brown them in the butter, 2 minutes per side.",
+"Taie mărul felii și servește-l peste pâine, cu miere.": "Slice the apple and serve it over the toast with honey.",
+"Terci de mălai cu lapte, brânză de vaci și miere": "Cornmeal porridge with milk, fresh cheese and honey",
+"Încălzește laptele și toarnă mălaiul în ploaie, amestecând.": "Heat the milk and pour in the cornmeal in a thin stream, stirring.",
+"Fierbe 8 minute la foc mic, până se îngroașă.": "Cook for 8 minutes on low heat until thickened.",
+"Servește cald cu brânza de vaci și mierea.": "Serve warm with the fresh cheese and honey.",
+"Iaurt cu granola, kaki și semințe de dovleac": "Yogurt with granola, persimmon and pumpkin seeds",
+"Pune iaurtul într-un bol.": "Put the yogurt in a bowl.",
+"Curăță kaki și taie-l cubulețe.": "Peel the persimmon and dice it.",
+"Adaugă granola, kaki și semințele de dovleac deasupra.": "Top with the granola, persimmon and pumpkin seeds.",
+"Pâine integrală cu avocado, feta și semințe de dovleac": "Wholegrain toast with avocado, feta and pumpkin seeds",
+"Prăjește pâinea și pisează avocado cu zeama de lămâie.": "Toast the bread and mash the avocado with the lemon juice.",
+"Întinde avocado pe pâine și sfărâmă feta deasupra.": "Spread the avocado on the bread and crumble the feta on top.",
+"Presară semințele de dovleac și piper.": "Sprinkle with the pumpkin seeds and pepper.",
+"Wrap cu ou, spanac și brânză cremă": "Wrap with egg, spinach and cream cheese",
+"Călește spanacul dezghețat în ulei 3 minute.": "Sauté the thawed spinach in the oil for 3 minutes.",
+"Adaugă ouăle bătute și amestecă până se prind, 2-3 minute.": "Add the beaten eggs and stir until set, about 2-3 minutes.",
+"Unge tortilla cu brânză cremă, pune umplutura și rulează.": "Spread the tortilla with cream cheese, add the filling and roll it up.",
+"Ovăz sărat cu ou poșat, spanac și parmezan": "Savoury oats with poached egg, spinach and Parmesan",
+"Fierbe ovăzul în 250 ml de apă cu sare 5 minute, până se îngroașă.": "Cook the oats in 250 ml of salted water for 5 minutes until thickened.",
+"Călește spanacul dezghețat în ulei 2 minute și amestecă-l în terci.": "Sauté the thawed spinach in the oil for 2 minutes and stir it into the oats.",
+"Poșează oul 3 minute în apă clocotită și pune-l deasupra.": "Poach the egg for 3 minutes in simmering water and place it on top.",
+"Presară parmezan ras și piper.": "Sprinkle with grated Parmesan and pepper."
 };
 Object.keys(P).forEach(function(k){if(typeof PT_DATA!=='undefined')PT_DATA[k]=P[k];if(typeof EN_DATA!=='undefined')EN_DATA[k]=E[k];});
 })();

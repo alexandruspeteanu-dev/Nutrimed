@@ -46,3 +46,41 @@ Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0
 (function(){var E={"Creează-ți contul": "Create your account", "Bine ai revenit": "Welcome back", "Cont gratuit: planuri pe 7 zile, lista de cumpărături și salvare pe orice telefon.": "Free account: 7-day plans, the shopping list and saving on any phone.", "Conectează-te și planurile tale te așteaptă exact unde le-ai lăsat.": "Log in and your plans pick up right where you left them.", "sau": "or", "Email": "Email", "Parolă (minim 6 caractere)": "Password (at least 6 characters)", "Am uitat parola": "Forgot password?", "Ai deja cont? Intră": "Already have an account? Log in", "Prima dată aici? Creează un cont": "New here? Create an account"},P={"Creează-ți contul": "Crie sua conta", "Bine ai revenit": "Bem-vindo de volta", "Cont gratuit: planuri pe 7 zile, lista de cumpărături și salvare pe orice telefon.": "Conta gratuita: planos de 7 dias, lista de compras e salvamento em qualquer celular.", "Conectează-te și planurile tale te așteaptă exact unde le-ai lăsat.": "Entre e seus planos continuam exatamente de onde você parou.", "sau": "ou", "Email": "Email", "Parolă (minim 6 caractere)": "Senha (mínimo 6 caracteres)", "Am uitat parola": "Esqueci a senha", "Ai deja cont? Intră": "Já tem conta? Entrar", "Prima dată aici? Creează un cont": "Primeira vez aqui? Crie uma conta"};Object.keys(E).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=E[k];if(typeof PT_UI!=='undefined')PT_UI[k]=P[k];});})();
 
 (function(){var E={'corectează prețul':'correct the price','prețul tău':'your price','Cât costă ambalajul la raft?':'How much does the pack cost on the shelf?','Ambalaj':'Pack','Salvează':'Save','Șterge prețul meu':'Delete my price','Anulează':'Cancel','Prețul tău a fost salvat.':'Your price was saved.','Prețul tău a fost șters.':'Your price was deleted.','Scrie un preț mai mare ca 0.':'Enter a price above 0.'},P={'corectează prețul':'corrigir o preço','prețul tău':'seu preço','Cât costă ambalajul la raft?':'Quanto custa a embalagem na prateleira?','Ambalaj':'Embalagem','Salvează':'Salvar','Șterge prețul meu':'Apagar meu preço','Anulează':'Cancelar','Prețul tău a fost salvat.':'Seu preço foi salvo.','Prețul tău a fost șters.':'Seu preço foi apagado.','Scrie un preț mai mare ca 0.':'Digite um preço maior que 0.'};Object.keys(E).forEach(function(k){EN_UI[k]=E[k];PT_UI[k]=P[k];});})();
+
+(function(){var E={
+'Pornește de la consumul tău':'Start from your own intake',
+'Consumul tău zilnic obișnuit':'Your usual daily intake',
+'Consumul tău zilnic obișnuit în kcal':'Your usual daily intake in kcal',
+'Slăbesc −500':'Lose −500','Slăbesc −300':'Lose −300','Menținere':'Maintain','Masă +300':'Gain +300','Masă +500':'Gain +500',
+'Scrie câte calorii consumi într-o zi fără să slăbești sau să te îngrași. Apoi alege cât scazi sau adaugi. Ținta de calorii se calculează singură.':'Enter how many calories you burn in a day without losing or gaining weight. Then choose how much to cut or add. The calorie target is calculated for you.',
+'Țintă calculată: {n} kcal pe zi.':'Calculated target: {n} kcal per day.',
+'Macronutrienți pe zi':'Macronutrients per day','Grame':'Grams','Procente':'Percent','Carbohidrați':'Carbohydrates','Proteine':'Protein','Lipide':'Fat',
+'Lasă câmpul gol dacă nu vrei țintă. Planul se apropie în fiecare zi de valorile tale, pe persoană. La procente, valorile se calculează din ținta de calorii.':'Leave a field empty for no target. The plan gets close to your values each day, per person. With percentages, values are calculated from your calorie target.',
+'Alege mai întâi o țintă de calorii ca să folosești procente.':'Pick a calorie target first to use percentages.',
+'Împreună: {n}% din calorii.':'Together: {n}% of calories.',
+'Alege între {n} și {n} kcal.':'Pick between {n} and {n} kcal.',
+'Alege între {n} și {n} g.':'Pick between {n} and {n} g.',
+'Scrie mai întâi consumul tău zilnic.':'Enter your daily intake first.',
+'Alege mai întâi o țintă de calorii.':'Pick a calorie target first.',
+'Plan refăcut pentru ținta ta de macronutrienți':'Plan rebuilt for your macronutrient target',
+'Media planului pe zi, pe persoană: {n} g carbohidrați, {n} g proteine, {n} g lipide.':'Plan average per day, per person: {n} g carbohydrates, {n} g protein, {n} g fat.',
+'· {n} kcal · {n} g carbohidrați · {n} g lipide · pe persoană':'· {n} kcal · {n} g carbohydrates · {n} g fat · per person'},
+P={
+'Pornește de la consumul tău':'Parta do seu consumo',
+'Consumul tău zilnic obișnuit':'Seu consumo diário habitual',
+'Consumul tău zilnic obișnuit în kcal':'Seu consumo diário habitual em kcal',
+'Slăbesc −500':'Emagrecer −500','Slăbesc −300':'Emagrecer −300','Menținere':'Manutenção','Masă +300':'Ganhar +300','Masă +500':'Ganhar +500',
+'Scrie câte calorii consumi într-o zi fără să slăbești sau să te îngrași. Apoi alege cât scazi sau adaugi. Ținta de calorii se calculează singură.':'Escreva quantas calorias você gasta num dia sem emagrecer nem engordar. Depois escolha quanto tirar ou somar. A meta de calorias é calculada sozinha.',
+'Țintă calculată: {n} kcal pe zi.':'Meta calculada: {n} kcal por dia.',
+'Macronutrienți pe zi':'Macronutrientes por dia','Grame':'Gramas','Procente':'Percentagem','Carbohidrați':'Carboidratos','Proteine':'Proteínas','Lipide':'Gorduras',
+'Lasă câmpul gol dacă nu vrei țintă. Planul se apropie în fiecare zi de valorile tale, pe persoană. La procente, valorile se calculează din ținta de calorii.':'Deixe o campo vazio se não quiser meta. O plano chega perto dos seus valores todos os dias, por pessoa. Em percentagem, os valores são calculados a partir da meta de calorias.',
+'Alege mai întâi o țintă de calorii ca să folosești procente.':'Escolha primeiro uma meta de calorias para usar percentagens.',
+'Împreună: {n}% din calorii.':'Juntos: {n}% das calorias.',
+'Alege între {n} și {n} kcal.':'Escolha entre {n} e {n} kcal.',
+'Alege între {n} și {n} g.':'Escolha entre {n} e {n} g.',
+'Scrie mai întâi consumul tău zilnic.':'Escreva primeiro o seu consumo diário.',
+'Alege mai întâi o țintă de calorii.':'Escolha primeiro uma meta de calorias.',
+'Plan refăcut pentru ținta ta de macronutrienți':'Plano refeito para a sua meta de macronutrientes',
+'Media planului pe zi, pe persoană: {n} g carbohidrați, {n} g proteine, {n} g lipide.':'Média do plano por dia, por pessoa: {n} g de carboidratos, {n} g de proteínas, {n} g de gorduras.',
+'· {n} kcal · {n} g carbohidrați · {n} g lipide · pe persoană':'· {n} kcal · {n} g de carboidratos · {n} g de gorduras · por pessoa'};
+Object.keys(E).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=E[k];if(typeof PT_UI!=='undefined')PT_UI[k]=P[k];});})();

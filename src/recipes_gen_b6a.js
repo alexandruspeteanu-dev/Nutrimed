@@ -27,7 +27,7 @@ r('gb6cartoficottage','Cartofi cu cottage, castraveți și mărar','b',20,'carto
 CU.gb6cartoficottage='ro';
 r('gb6smoothieproteic','Smoothie cu cacao, banane, ovăz și iaurt','b',5,'cacao:8,banana:100,ovaz:30,iaurtg:200,untarahide:10','Pune totul în blender cu 100 ml apă.|Mixează 1 minut.|Servește rece.');
 CU.gb6smoothieproteic='ro';
-r('gb6burgerdejun','Burger de dimineață cu ou, șuncă și roșii','b',10,'burger:1,oua:2,sunca:50,rosii:60,cascaval:25,ulei:3','Încălzește chifla și prăjește oul ochi.|Așază șunca, cașcavalul și roșiile.|Adaugă oul și închide.');
+r('gb6burgerdejun','Burger de dimineață cu vită, ou și roșii','b',15,'burger:90,paineint:60,oua:1,rosii:60,cascaval:25,ulei:3','Formează carnea într-un burger și rumenește-l 4 minute pe fiecare parte.|Prăjește oul ochi și topește cașcavalul peste burger.|Servește pe pâine cu roșii și ou.');
 CU.gb6burgerdejun='mx';
 r('gb6seminteovaz','Terci de ovăz cu semințe de floarea-soarelui și caise','b',8,'ovaz:50,lapte:200,floarea:10,caise:30,miere:6','Fierbe ovăzul în lapte 5 minute.|Taie caisele și adaugă-le în ultimul minut.|Servește cu semințe și miere.');
 CU.gb6seminteovaz='ro';

@@ -36,7 +36,7 @@ function hDay(day){
   for(k in day){if(!day[k])continue;var rec=RBY[day[k]];n=nutr(rec,k);
     t.k+=n.k;t.p+=n.p;t.c+=n.c;t.na+=n.na;t.sf+=n.sf;t.fi+=n.fi;t.su+=n.su;
     t.f+=Math.max(0,(n.k-4*n.p-4*n.c)/9);
-    if(rec.ing.some(function(x){return x.id==='somon'||x.id==='peste'||x.id==='macrou'||x.id==='ton';}))t.fish=1;}
+    if(rec.ing.some(function(x){return x.id==='somon'||x.id==='peste'||x.id==='macrou'||x.id==='ton'||ING[x.id].f.indexOf('fish')>-1;}))t.fish=1;}
   return t;
 }
 function healthPen(day){

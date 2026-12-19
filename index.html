@@ -3034,7 +3034,7 @@ function generate1(lk){
   var p=generate0(lk);S.econ=false;
   if(S.budget>0&&realCost(p)>S.budget*0.9){
     RICH=false;ECON=true;
-    for(var tr=0;tr<3;tr++){var p2=generate0(lk);if(realCost(p2)<realCost(p)){p=p2;S.econ=true;}}
+    for(var tr=0;tr<8;tr++){var p2=generate0(lk);if(realCost(p2)<realCost(p)){p=p2;S.econ=true;}if(realCost(p)<=S.budget*0.9)break;}
     ECON=false;
   }
   return p;

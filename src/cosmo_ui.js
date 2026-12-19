@@ -1,0 +1,156 @@
+/* Design nou: antet cu limbă și avatar, meniu utilizator, temă luminoasă/întunecată, pagina „Setări cont”,
+   chenarul zilei care pulsează la derulare și bara de jos care se ascunde la derulare. */
+var CB_FLAGS={
+  ro:'<svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002B7F"/><rect x="1" width="1" height="2" fill="#FCD116"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg>',
+  pt:'<svg class="flag" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#009C3B"/><path d="M10 1.6 18.4 7 10 12.4 1.6 7z" fill="#FFDF00"/><circle cx="10" cy="7" r="3.4" fill="#002776"/><path d="M6.8 6.2q3.4-.9 6.5 1" stroke="#fff" stroke-width=".6" fill="none"/></svg>',
+  en:'<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="cbuk"><rect width="60" height="30"/></clipPath><g clip-path="url(#cbuk)"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg>'
+};
+var CB_LANGS=[['ro','Română','RO'],['pt','Português (Brasil)','PT'],['en','English','EN']];
+var CB_IC={
+  acc:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  plan:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  shop:'<path d="M5 9h14l-1.5 11h-11zM9 9l3-5 3 5"/>',
+  set:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+  scan:'<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><circle cx="12" cy="12" r="3.5"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+  moon:'<path d="M20 14A8 8 0 1110 4a6 6 0 0010 10z"/>',
+  out:'<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
+  inn:'<path d="M14 4h5v16h-5M9 8l4 4-4 4M13 12H3"/>',
+  user:'<circle cx="12" cy="9" r="3.5"/><path d="M5.5 19c1.2-3 3.6-4.5 6.5-4.5s5.3 1.5 6.5 4.5"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>'
+};
+function cbIc(k,cls){return '<svg class="'+(cls||'')+'" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CB_IC[k]+'</svg>';}
+function cbEsc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* Temă: „light”, „dark” sau „auto” (după telefon) */
+var CB_THEME='auto';
+try{CB_THEME=localStorage.getItem('cb-theme')||'auto';}catch(e){}
+var CB_MQ=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+function cbIsDark(){return CB_THEME==='dark'||(CB_THEME==='auto'&&CB_MQ&&CB_MQ.matches);}
+function cbApplyTheme(){
+  var r=document.documentElement;
+  if(CB_THEME==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',CB_THEME);
+  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',cbIsDark()?'#000000':'#F7F5F2');
+  [].forEach.call(document.querySelectorAll('[data-cbtheme]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.cbtheme===CB_THEME));});
+}
+function cbSetTheme(t){CB_THEME=t;try{localStorage.setItem('cb-theme',t);}catch(e){}cbApplyTheme();cbMenuRender();}
+if(CB_MQ&&CB_MQ.addEventListener)CB_MQ.addEventListener('change',function(){cbApplyTheme();cbMenuRender();});
+cbApplyTheme();
+
+/* Utilizator */
+function cbNick(){var u=ACCT.user;if(!u)return '';var md=u.user_metadata||{};return md.nick||md.full_name||md.name||(u.email||'').split('@')[0];}
+function cbUserUI(){
+  var t=el('cbAvTxt');if(!t)return;
+  if(ACCT.user){t.textContent=(cbNick().charAt(0)||'?').toUpperCase();el('cbUserBtn').classList.add('on');}
+  else{t.innerHTML=cbIc('user');el('cbUserBtn').classList.remove('on');}
+  cbMenuRender();
+}
+function cbLangUI(){
+  var f=el('cbLangFlag'),c=el('cbLangCode');if(!f)return;
+  f.innerHTML=CB_FLAGS[LANG]||CB_FLAGS.ro;
+  c.textContent=(CB_LANGS.filter(function(l){return l[0]===LANG;})[0]||CB_LANGS[0])[2];
+  var box=el('cbLangList');
+  if(box)box.innerHTML=CB_LANGS.map(function(l){return '<button type="button" class="cbopt" data-l="'+l[0]+'" aria-pressed="'+(l[0]===LANG)+'">'+CB_FLAGS[l[0]]+'<span class="pv">'+l[1]+'</span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>';}).join('');
+}
+
+/* Ferestrele mici: limba și meniul */
+function cbPops(){
+  if(el('cbLangPop'))return;
+  var d=document.createElement('div');
+  d.innerHTML='<div class="cbscrim" id="cbScrim" hidden></div>'+
+   '<div class="cbpop" id="cbLangPop" role="dialog" aria-label="Limba" hidden><div class="cbph"><span>Limba</span><button type="button" class="x" data-cbclose aria-label="Închide">×</button></div><div id="cbLangList"></div></div>'+
+   '<div class="cbpop cbmenu" id="cbUserPop" role="dialog" aria-label="Meniu" hidden><div id="cbMenuBody"></div></div>';
+  while(d.firstChild)document.body.appendChild(d.firstChild);
+}
+function cbOpen(id){cbClose();var p=el(id);if(!p)return;p.hidden=false;el('cbScrim').hidden=false;var f=p.querySelector('button');if(f)try{f.focus({preventScroll:true});}catch(e){}}
+function cbClose(){['cbLangPop','cbUserPop','cbScrim'].forEach(function(i){var x=el(i);if(x)x.hidden=true;});}
+function cbMenuRender(){
+  var b=el('cbMenuBody');if(!b)return;
+  var u=ACCT.user,h='';
+  if(u)h+='<div class="cbuh"><span class="cbav on">'+cbEsc((cbNick().charAt(0)||'?').toUpperCase())+'</span><div><b>'+cbEsc(cbNick())+'</b><small class="pv">'+cbEsc(u.email||'')+'</small></div><button type="button" class="x" data-cbclose aria-label="Închide">×</button></div>';
+  else h+='<div class="cbuh"><span class="cbav">'+cbIc('user')+'</span><div><b>Bine ai venit</b><small>Intră ca să salvezi planul pe orice telefon</small></div><button type="button" class="x" data-cbclose aria-label="Închide">×</button></div>';
+  var it=[['acc','acct',u?'Setări cont':'Intră în cont'],['plan','tab:plan','Planul meu'],['shop','tab:cump','Lista de cumpărături'],['set','tab:setari','Setările planului'],['scan','scan','Scanează masa'],[cbIsDark()?'sun':'moon','theme',cbIsDark()?'Mod luminos':'Mod întunecat']];
+  h+=it.map(function(x){return '<button type="button" class="cbmi" data-cbgo="'+x[1]+'"><span class="cbic">'+cbIc(x[0])+'</span><span>'+x[2]+'</span></button>';}).join('');
+  var L=CB_LANGS.filter(function(l){return l[0]===LANG;})[0]||CB_LANGS[0];
+  h+='<button type="button" class="cbmi" data-cbgo="lang"><span class="cbic">'+CB_FLAGS[L[0]]+'</span><span class="pv">'+L[1]+'</span><span class="chev" aria-hidden="true">›</span></button>';
+  if(u)h+='<button type="button" class="cbmi out" data-cbgo="out"><span class="cbic">'+cbIc('out')+'</span><span>Deconectare</span></button>';
+  b.innerHTML=h;
+}
+
+/* Pagina „Setări cont” (pentru cine e conectat) */
+var CB_EDIT=false;
+function cbAcctPage(){
+  var u=ACCT.user,cr='';
+  try{var dt=new Date(u.created_at);if(!isNaN(dt))cr=dt.toLocaleDateString(LANG==='pt'?'pt-BR':LANG==='en'?'en-GB':'ro-RO',{day:'numeric',month:'long',year:'numeric'});}catch(e){}
+  var h='<div class="acp"><div class="acp-top"><button type="button" class="acp-back" data-x="acctx" aria-label="Înapoi">'+cbIc('back')+'</button><div><h2>Setări cont</h2><small>'+cbEsc(cbNick())+'</small></div></div>';
+  h+='<button type="button" class="acp-out" data-x="acctout">'+cbIc('out')+'<span>Deconectare</span></button>';
+  if(ACCT.msg)h+='<p class="hint wn acp-msg">'+cbEsc(ACCT.msg)+'</p>';
+  h+='<section class="acp-box"><h3>Informații cont</h3><p class="acp-sub">Detaliile contului tău</p>';
+  h+='<div class="acp-f"><div><small>Nume afișat</small>'+(CB_EDIT?'<input id="cbNickIn" type="text" maxlength="40" value="'+cbEsc(cbNick())+'" aria-label="Nume afișat">':'<div class="pv">'+cbEsc(cbNick())+'</div>')+'</div><button type="button" class="acp-ed" data-cbgo="'+(CB_EDIT?'nicksave':'nickedit')+'">'+(CB_EDIT?'Salvează':'Editează')+'</button></div>';
+  h+='<div class="acp-f"><div><small>Email</small><div class="pv">'+cbEsc(u.email||'')+'</div></div></div>';
+  if(cr)h+='<div class="acp-f"><div><small>Cont creat</small><div class="pv">'+cr+'</div></div></div>';
+  h+='</section>';
+  h+='<section class="acp-box"><h3>Salvare în cont</h3><p class="acp-sub">'+(acctDirty()?'Ai modificări nesalvate.':(ACCT.ts?'Salvat în cont la '+ACCT.ts+'.':'Totul e salvat în cont.'))+'</p><button type="button" class="acp-btn" data-x="acctsave">Salvează acum</button></section>';
+  h+='<section class="acp-box"><h3>Aspect</h3><p class="acp-sub">Alege tema aplicației</p><div class="acp-seg"><button type="button" data-cbtheme="light" aria-pressed="'+(CB_THEME==='light')+'">Luminos</button><button type="button" data-cbtheme="dark" aria-pressed="'+(CB_THEME==='dark')+'">Întunecat</button><button type="button" data-cbtheme="auto" aria-pressed="'+(CB_THEME==='auto')+'">Automat</button></div></section>';
+  h+='<section class="acp-box"><h3>Limba</h3><div class="acp-langs">'+CB_LANGS.map(function(l){return '<button type="button" class="cbopt" data-l="'+l[0]+'" aria-pressed="'+(l[0]===LANG)+'">'+CB_FLAGS[l[0]]+'<span class="pv">'+l[1]+'</span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>';}).join('')+'</div></section>';
+  var se=(window.NUTRIMED_CONFIG||{}).supportEmail;
+  if(se){var me='mailto:'+encodeURIComponent(se);h+='<section class="acp-box"><h3>Suport</h3><p class="acp-sub">Ai o problemă cu un plan? Scrie-ne la <span class="pv">'+cbEsc(se)+'</span>.</p><a class="acp-btn" href="'+me+'?subject='+encodeURIComponent('Suport CosmoBite')+'">Deschide un tichet</a><a class="acp-btn" href="'+me+'?subject='+encodeURIComponent('Sugestie CosmoBite')+'">Sugerează o îmbunătățire</a></section>';}
+  h+='<section class="acp-box acp-danger"><h3>Ștergerea datelor</h3><p class="acp-sub">Șterge din cont tot ce ai salvat în aplicație.</p>';
+  if(ACCT.askDel)h+='<div class="acp-warn"><b>Atenție! Se șterg definitiv:</b><ul><li>Planul curent și planurile anterioare</li><li>Setările și preferințele alimentare</li><li>Afecțiunile alese</li><li>Lista de cumpărături bifată</li></ul></div><button type="button" class="acp-del" data-x="acctdel">Da, șterge datele</button><button type="button" class="acp-btn" data-x="acctdelno">Renunță</button>';
+  else h+='<button type="button" class="acp-del" data-x="acctdelask">Șterge datele din cont</button>';
+  h+='</section><div class="acp-foot"><button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button></div></div>';
+  return h;
+}
+
+/* Clicuri */
+document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('#cbLangBtn,#cbUserBtn,#cbScrim,[data-cbclose],[data-cbgo],[data-cbtheme],.cbopt');
+  if(!t)return;
+  if(t.id==='cbLangBtn'){cbLangUI();cbOpen('cbLangPop');return;}
+  if(t.id==='cbUserBtn'){cbMenuRender();cbOpen('cbUserPop');return;}
+  if(t.id==='cbScrim'||t.hasAttribute('data-cbclose')){cbClose();return;}
+  if(t.classList.contains('cbopt')){var inPop=!!t.closest('#cbLangPop');if(inPop)setTimeout(cbClose,160);return;}
+  if(t.hasAttribute('data-cbtheme')){cbSetTheme(t.dataset.cbtheme);return;}
+  var g=t.dataset.cbgo;
+  if(g==='theme'){cbSetTheme(cbIsDark()?'light':'dark');return;}
+  if(g==='lang'){cbLangUI();cbOpen('cbLangPop');return;}
+  if(g==='nickedit'){CB_EDIT=true;acctRender();var i=el('cbNickIn');if(i)i.focus();return;}
+  if(g==='nicksave'){
+    var v=(el('cbNickIn')&&el('cbNickIn').value||'').trim();CB_EDIT=false;
+    if(!v||!ACCT.sb||v===cbNick()){acctRender();return;}
+    ACCT.sb.auth.updateUser({data:{nick:v}}).then(function(r){if(r.error)ACCT.msg='Nu am putut salva numele. Încearcă din nou.';else if(r.data&&r.data.user)ACCT.user=r.data.user;acctRender();cbUserUI();});
+    return;
+  }
+  cbClose();
+  if(g==='acct'){ACCT.msg='';acctOpen();}
+  else if(g==='scan'){if(typeof scanOpen==='function')scanOpen();}
+  else if(g&&g.indexOf('tab:')===0){var v2=g.slice(4);show(v2);if(v2==='setari'&&typeof syncSettings==='function')syncSettings();}
+  else if(g==='out'&&ACCT.sb){if(acctDirty()){ACCT.askOut=true;ACCT.msg='';acctOpen();}else acctDoOut();}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cbClose();});
+/* după schimbarea limbii, actualizăm steagul */
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-l]'))setTimeout(function(){cbLangUI();cbMenuRender();var m=el('acct');if(m&&!m.hidden&&ACCT.user)acctRender();},0);});
+
+/* Bara de jos: dispare la derulare în jos, revine la derulare în sus */
+var CB_Y=window.pageYOffset||0,CB_ACC=0;
+function cbNav(){
+  var n=document.querySelector('.tabs');if(!n)return;
+  var y=window.pageYOffset||0,d=y-CB_Y;CB_Y=y;
+  if(y<40||document.querySelector('.sheet:not([hidden])')){n.classList.remove('cbhide');CB_ACC=0;return;}
+  CB_ACC=(d>0)===(CB_ACC>0)?CB_ACC+d:d;
+  if(CB_ACC>12)n.classList.add('cbhide');else if(CB_ACC<-12)n.classList.remove('cbhide');
+}
+/* Chenarul zilei aflat la mijlocul ecranului pulsează */
+var CB_FQ=0;
+function cbFocus(){
+  CB_FQ=0;var mid=window.innerHeight*0.5,best=null,bd=1e9,list=document.querySelectorAll('#v-plan .cbday');
+  [].forEach.call(list,function(c){var r=c.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight||!r.height)return;var dd=Math.abs((r.top+r.bottom)/2-mid);if(dd<bd){bd=dd;best=c;}});
+  if(best&&bd>best.offsetHeight*0.6)best=null;
+  [].forEach.call(list,function(c){c.classList.toggle('focus',c===best);});
+}
+window.addEventListener('scroll',function(){cbNav();if(!CB_FQ)CB_FQ=requestAnimationFrame(cbFocus);},{passive:true});
+window.addEventListener('resize',function(){cbFocus();});
+
+cbPops();
+setTimeout(function(){cbLangUI();cbUserUI();cbFocus();},0);
+if(window.__CB_DEBUG)window.__CB={ACCT:ACCT,acctOpen:acctOpen,acctBtn:acctBtn,acctRender:acctRender};

@@ -22,7 +22,8 @@ function acctInit(){
 /* Limite: fără cont 3 zile și fără listă de cumpărături; cu cont 7 zile și lista. */
 function acctGate(){ACCT.quiet=true;try{if(ACCT.syncing){refresh();}else{if(plan&&plan.length!==DN()){TT=targets();plan=generate(lockedMap());sig=curSig();save();}refresh();}}catch(e){}ACCT.quiet=false;}
 function acctBtn(){
-  var b=document.querySelector('[data-x="acct"]');if(!b)return;
+  if(typeof cbUserUI==='function')cbUserUI();
+  var b=document.querySelector('.acctbtn[data-x="acct"]');if(!b)return;
   b.textContent=ACCT.user?(acctDirty()?'Cont •':'Cont ✓'):'Cont';b.setAttribute('aria-label',ACCT.user?'Contul tău, conectat':'Cont');
 }
 function acctCanon(o){if(o===null||typeof o!=='object')return JSON.stringify(o);if(Array.isArray(o))return '['+o.map(acctCanon).join(',')+']';return '{'+Object.keys(o).sort().map(function(k){return JSON.stringify(k)+':'+acctCanon(o[k]);}).join(',')+'}';}
@@ -98,7 +99,7 @@ function acctRender(){
   }else if(ACCT.user&&ACCT.askOut){
     h+='<p><b>Ești sigur că vrei să ieși?</b></p><p>Ai modificări nesalvate. Dacă ieși fără să salvezi, se pierd.</p><div class="acts"><button type="button" class="btn" data-x="acctoutsave">Salvează și ieși</button><button type="button" class="btn ghost" data-x="acctoutno">Ieși fără să salvez</button><button type="button" class="btn ghost" data-x="acctoutcancel">Rămân</button></div>'+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'');
   }else if(ACCT.user){
-    h+='<p><b>'+ACCT.user.email+'</b></p>'+(acctDirty()?'<p class="hint wn">Ai modificări nesalvate.</p>':'<p class="hint">'+(ACCT.ts?'Salvat în cont la '+ACCT.ts+'.':'Totul e salvat în cont.')+'</p>')+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+'<div class="acts"><button type="button" class="btn" data-x="acctsave">Salvează acum</button><button type="button" class="btn ghost" data-x="acctout">Ieși</button></div><button type="button" class="lnk" data-x="acctdel">Șterge datele din cont</button><button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button>';
+    full=true;h=cbAcctPage();
   }else{
     var up=ACCT.tab==='up';var GG='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';full=true;
     h='<div class="acf"><button type="button" class="x acf-x" data-x="acctx" aria-label="Închide">×</button>'+
@@ -150,7 +151,9 @@ document.addEventListener('click',function(e){
   else if(a==='acctpull'&&ACCT.sb){ACCT.sb.from('profiles').select('data').eq('id',ACCT.user.id).maybeSingle().then(function(r){if(r.data&&r.data.data)acctApply(r.data.data);else{ACCT.msg='Nu există încă date în cont.';acctRender();}});}
   else if(a==='acctcloud'){acctApply(ACCT.cloud);acctMark();}
   else if(a==='acctlocal'){ACCT.cloud=null;acctSave();acctClose();}
-  else if(a==='acctdel'&&ACCT.sb){ACCT.sb.from('profiles').delete().eq('id',ACCT.user.id).then(function(){ACCT.msg='Datele din cont au fost șterse.';acctRender();});}
+  else if(a==='acctdelask'){ACCT.askDel=true;ACCT.msg='';acctRender();}
+  else if(a==='acctdelno'){ACCT.askDel=false;acctRender();}
+  else if(a==='acctdel'&&ACCT.sb){ACCT.askDel=false;ACCT.sb.from('profiles').delete().eq('id',ACCT.user.id).then(function(r){ACCT.msg=r&&r.error?'Nu am putut șterge datele. Încearcă din nou.':'Datele din cont au fost șterse.';acctRender();});}
 });
 if(window.__MPB_TEST)window.__MPB_ACCT={ACCT:ACCT,gate:acctGate,locked:shopLocked,DN:DN};
 

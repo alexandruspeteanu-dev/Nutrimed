@@ -1,7 +1,7 @@
-<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#B4275A"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%276%27 fill=%27%23B4275A%27/%3E%3C/svg%3E"><script src="config.js"></script><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>CosmoBite Budget</title>
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%276%27 fill=%27%23B4275A%27/%3E%3C/svg%3E"><script src="config.js"></script><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>CosmoBite Budget</title>
 <meta name="claude:search" content="CosmoBite Budget, planificator de meniu pe buget, în limba română. Un chestionar pas cu pas (obiectiv, calorii și proteine, gusturi, bucătărie, zile, buget) duce la un plan pe zile cu rețete, cost estimat din cataloagele Lidl și listă de cumpărături fără risipă. Tonuri de sfeclă și gutuie, făcut pentru telefon.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: o singură coloană îngustă, trei vederi (setări, plan, cumpărături) comutate din bara de jos. */
 :root{
@@ -421,12 +421,117 @@ html,body{overflow-x:hidden}
 .pfrow input{width:110px;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#3a3350);background:transparent;color:inherit;font:inherit}
 .pfrow2{display:flex;gap:16px;margin-top:8px;flex-wrap:wrap}
 .pfpk{font-size:13px;opacity:.8;margin:-2px 0 8px}
+
+/* ===== Design nou (CosmoFood): negru + portocaliu, varianta luminoasă crem + portocaliu, font Montserrat ===== */
+:root:root:root{
+  --bg:#F7F5F2; --surface:#FFFFFF; --ink:#1C1C1C; --muted:#6E6A65; --line:#E7E2DB;
+  --accent:#F26A0F; --accent-ink:#FFFFFF; --accent-soft:#FFF0E3; --chip:#F3EFE9; --track:#ECE6DE;
+  --good:#16A34A; --warn:#B45309; --bad:#DC2626; --sun:#FFB81C;
+  --good-bg:#DCFCE7; --warn-bg:#FEF3C7; --bad-bg:#FEE2E2;
+  --gold:#FFB81C; --glow:242,106,15;
+  --display:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:root:not([data-theme="light"]){
+    --bg:#000000; --surface:#141414; --ink:#F5F5F5; --muted:#9A9A9A; --line:#262626;
+    --accent:#FF6B0A; --accent-ink:#FFFFFF; --accent-soft:#2A1608; --chip:#1F1F1F; --track:#2A2A2A;
+    --good:#22C55E; --warn:#F5A524; --bad:#F87171; --sun:#FFC23A;
+    --good-bg:#0F2A18; --warn-bg:#2E2210; --bad-bg:#2E1212; --gold:#FFC23A; --glow:255,107,10; color-scheme:dark;
+  }
+}
+:root:root[data-theme="dark"]{
+  --bg:#000000; --surface:#141414; --ink:#F5F5F5; --muted:#9A9A9A; --line:#262626;
+  --accent:#FF6B0A; --accent-ink:#FFFFFF; --accent-soft:#2A1608; --chip:#1F1F1F; --track:#2A2A2A;
+  --good:#22C55E; --warn:#F5A524; --bad:#F87171; --sun:#FFC23A;
+  --good-bg:#0F2A18; --warn-bg:#2E2210; --bad-bg:#2E1212; --gold:#FFC23A; --glow:255,107,10; color-scheme:dark;
+}
+h1,h2,h3,.tot,.stats b{letter-spacing:-.01em}
+
+/* Antet */
+header.cbhdr{position:sticky;top:0;z-index:8;align-items:center;margin:-14px -16px 16px;padding:12px 16px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+header.cbhdr h1{font-size:22px;font-weight:800}
+.cbname{background:linear-gradient(90deg,var(--gold),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hdr-r{display:flex;align-items:center;gap:8px}
+.flagbtn{display:flex;align-items:center;gap:6px;height:38px;padding:0 11px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font:700 13px var(--body);cursor:pointer}
+.flag{width:22px;height:15px;border-radius:3px;flex:none;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.cbav{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);display:grid;place-items:center;font:800 15px var(--body);cursor:pointer;flex:none;padding:0}
+.cbav.on{background:linear-gradient(135deg,#FF8A1F,#E85A00);border-color:transparent;color:#fff}
+
+/* Ferestre mici */
+.cbscrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55)}
+.cbpop{position:fixed;z-index:41;top:62px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden;animation:cbin .18s ease}
+@keyframes cbin{from{opacity:0;transform:translateY(-6px)}}
+#cbLangPop{right:max(12px,calc(50% - 308px));width:250px;padding:8px}
+.cbmenu{left:50%;transform:translateX(-50%);width:min(92vw,380px);animation:none}
+.cbph{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 8px;font-weight:700}
+.cbpop .x,.cbuh .x{width:36px;height:36px;border-radius:50%;border:0;background:var(--chip);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;flex:none}
+.cbopt{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:10px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:500 15px var(--body);text-align:left;cursor:pointer}
+.cbopt[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.cbopt .ck{margin-left:auto;visibility:hidden}.cbopt[aria-pressed="true"] .ck{visibility:visible}
+.cbuh{display:flex;align-items:center;gap:12px;padding:16px;background:linear-gradient(90deg,var(--accent-soft),transparent)}
+.cbuh div{flex:1;min-width:0}.cbuh b{display:block}.cbuh small{display:block;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbmi{display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:9px 16px;border:0;background:transparent;color:var(--ink);font:500 15px var(--body);text-align:left;cursor:pointer}
+.cbmi:hover{background:var(--chip)}
+.cbic{width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.cbmi .chev{margin-left:auto;color:var(--accent);font-size:20px}
+.cbmi.out{color:var(--bad);border-top:1px solid var(--line)}.cbmi.out .cbic{background:var(--bad-bg);color:var(--bad)}
+
+/* Chenarul zilei */
+.cbday{position:relative;background:var(--surface);border:2px solid var(--line);border-radius:20px;overflow:hidden;padding:0 14px 6px;margin-top:20px}
+.cbday .dhero{position:relative;height:150px;margin:0 -14px 34px;background:linear-gradient(135deg,#5a3a22,#1d140d)}
+.cbday .dhero .art{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:transparent}
+.cbday .dhero .art svg{position:absolute;right:6%;top:50%;width:auto;height:118%;transform:translateY(-50%)}
+.cbday .dhero .phimg{object-fit:cover}
+.dbadge{position:absolute;left:14px;bottom:-28px;width:64px;height:64px;border-radius:15px;background:#fff;color:#111;border:3px solid var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.dbadge b{font:800 17px var(--display)}.dbadge small{font:600 11px var(--body);color:#666;margin-top:3px}
+.dtoday{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.72);color:#fff;border:1px solid rgba(255,255,255,.25);font:700 12px var(--body);padding:4px 11px;border-radius:99px}
+.cbday h3{font-size:18px}
+.cbday.today{border-color:var(--accent)}
+.cbday.focus{border-color:var(--accent);animation:cbglow 1.1s ease-in-out infinite alternate}
+@keyframes cbglow{from{box-shadow:0 0 2px 0 rgba(var(--glow),.35)}to{box-shadow:0 0 22px 5px rgba(var(--glow),.8),0 0 4px 1px rgba(var(--glow),.9)}}
+.cbday .meal{border-color:var(--line)}
+
+/* Bara de jos */
+.tabs{transition:transform .28s ease}
+.tabs.cbhide{transform:translateY(110%)}
+.tabs button[aria-current="page"]{background:var(--accent-soft)}
+
+/* Setări cont */
+.sheet.full .acp{width:100%;max-width:640px;margin:0 auto;padding:14px 16px calc(30px + env(safe-area-inset-bottom,0px))}
+.sheet.full:has(.acp){background:var(--bg);overflow-y:auto}
+.acp-top{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
+.acp-top h2{font:800 22px var(--display);margin:0;color:var(--ink);text-transform:none;letter-spacing:-.01em}
+.acp-top small{color:var(--muted)}
+.acp-back{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.acp-out{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--bad);color:#fff;font:700 15px var(--body);display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px;cursor:pointer}
+.acp-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.acp-box h3{font:700 16px var(--display)}
+.acp-sub{color:var(--muted);font-size:13px;margin:4px 0 12px}
+.acp-f{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:8px 0}
+.acp-f>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.acp-f small{display:block;color:var(--muted);font-size:12px}
+.acp-f input{width:100%;font:16px var(--body);min-height:42px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink)}
+.acp-ed{border:0;background:transparent;color:var(--accent);font:700 13px var(--body);padding:10px 4px;cursor:pointer}
+.acp-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:600 14px var(--body);margin-top:8px;cursor:pointer;text-decoration:none}
+.acp-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--chip);border-radius:12px;padding:4px}
+.acp-seg button{min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:600 14px var(--body);cursor:pointer}
+.acp-seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.acp-langs{display:grid;gap:2px;margin-top:8px}
+.acp-danger{border-color:rgba(220,38,38,.4)}.acp-danger h3{color:var(--bad)}
+.acp-warn{background:var(--bad-bg);border-radius:10px;padding:10px 12px;margin-bottom:10px;color:var(--bad);font-size:13px}
+.acp-warn ul{margin:4px 0 0;padding-left:18px}
+.acp-del{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--bad);color:#fff;font:700 15px var(--body);cursor:pointer}
+.acp-foot{text-align:center;padding:4px 0 10px}
+.acp-msg{margin:-4px 0 12px}
+@media (prefers-reduced-motion:reduce){.cbday.focus{animation:none;box-shadow:0 0 16px 3px rgba(var(--glow),.6)}.tabs{transition:none}}
 </style></head><body>
 
 <div class="wrap">
-  <header>
-    <h1><svg class="lg" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><use href="#lg"/></svg>CosmoBite Budget</h1>
-    <span class="hdr-r"><button type="button" class="acctbtn" data-x="scan">Scanează</button><button type="button" class="acctbtn" data-x="acct">Cont</button><span class="langsw" role="group" aria-label="Limba"><button type="button" data-l="ro" aria-pressed="true">RO</button><button type="button" data-l="pt" aria-pressed="false">PT</button><button type="button" data-l="en" aria-pressed="false">EN</button></span><span class="tag">Prototip</span></span>
+  <header class="cbhdr">
+    <h1><svg class="lg" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><use href="#lg"/></svg><span class="cbname">CosmoBite</span></h1>
+    <span class="hdr-r" id="hdrR"><button type="button" class="flagbtn" id="cbLangBtn" aria-haspopup="dialog" aria-label="Limba"><span id="cbLangFlag"></span><span class="pv" id="cbLangCode">RO</span></button><button type="button" class="cbav" id="cbUserBtn" aria-haspopup="dialog" aria-label="Meniu"><span id="cbAvTxt"></span></button></span>
   </header>
   <main>
     <section id="v-setari" hidden></section>
@@ -3134,7 +3239,8 @@ function acctInit(){
 /* Limite: fără cont 3 zile și fără listă de cumpărături; cu cont 7 zile și lista. */
 function acctGate(){ACCT.quiet=true;try{if(ACCT.syncing){refresh();}else{if(plan&&plan.length!==DN()){TT=targets();plan=generate(lockedMap());sig=curSig();save();}refresh();}}catch(e){}ACCT.quiet=false;}
 function acctBtn(){
-  var b=document.querySelector('[data-x="acct"]');if(!b)return;
+  if(typeof cbUserUI==='function')cbUserUI();
+  var b=document.querySelector('.acctbtn[data-x="acct"]');if(!b)return;
   b.textContent=ACCT.user?(acctDirty()?'Cont •':'Cont ✓'):'Cont';b.setAttribute('aria-label',ACCT.user?'Contul tău, conectat':'Cont');
 }
 function acctCanon(o){if(o===null||typeof o!=='object')return JSON.stringify(o);if(Array.isArray(o))return '['+o.map(acctCanon).join(',')+']';return '{'+Object.keys(o).sort().map(function(k){return JSON.stringify(k)+':'+acctCanon(o[k]);}).join(',')+'}';}
@@ -3210,7 +3316,7 @@ function acctRender(){
   }else if(ACCT.user&&ACCT.askOut){
     h+='<p><b>Ești sigur că vrei să ieși?</b></p><p>Ai modificări nesalvate. Dacă ieși fără să salvezi, se pierd.</p><div class="acts"><button type="button" class="btn" data-x="acctoutsave">Salvează și ieși</button><button type="button" class="btn ghost" data-x="acctoutno">Ieși fără să salvez</button><button type="button" class="btn ghost" data-x="acctoutcancel">Rămân</button></div>'+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'');
   }else if(ACCT.user){
-    h+='<p><b>'+ACCT.user.email+'</b></p>'+(acctDirty()?'<p class="hint wn">Ai modificări nesalvate.</p>':'<p class="hint">'+(ACCT.ts?'Salvat în cont la '+ACCT.ts+'.':'Totul e salvat în cont.')+'</p>')+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+'<div class="acts"><button type="button" class="btn" data-x="acctsave">Salvează acum</button><button type="button" class="btn ghost" data-x="acctout">Ieși</button></div><button type="button" class="lnk" data-x="acctdel">Șterge datele din cont</button><button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button>';
+    full=true;h=cbAcctPage();
   }else{
     var up=ACCT.tab==='up';var GG='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';full=true;
     h='<div class="acf"><button type="button" class="x acf-x" data-x="acctx" aria-label="Închide">×</button>'+
@@ -3262,7 +3368,9 @@ document.addEventListener('click',function(e){
   else if(a==='acctpull'&&ACCT.sb){ACCT.sb.from('profiles').select('data').eq('id',ACCT.user.id).maybeSingle().then(function(r){if(r.data&&r.data.data)acctApply(r.data.data);else{ACCT.msg='Nu există încă date în cont.';acctRender();}});}
   else if(a==='acctcloud'){acctApply(ACCT.cloud);acctMark();}
   else if(a==='acctlocal'){ACCT.cloud=null;acctSave();acctClose();}
-  else if(a==='acctdel'&&ACCT.sb){ACCT.sb.from('profiles').delete().eq('id',ACCT.user.id).then(function(){ACCT.msg='Datele din cont au fost șterse.';acctRender();});}
+  else if(a==='acctdelask'){ACCT.askDel=true;ACCT.msg='';acctRender();}
+  else if(a==='acctdelno'){ACCT.askDel=false;acctRender();}
+  else if(a==='acctdel'&&ACCT.sb){ACCT.askDel=false;ACCT.sb.from('profiles').delete().eq('id',ACCT.user.id).then(function(r){ACCT.msg=r&&r.error?'Nu am putut șterge datele. Încearcă din nou.':'Datele din cont au fost șterse.';acctRender();});}
 });
 if(window.__MPB_TEST)window.__MPB_ACCT={ACCT:ACCT,gate:acctGate,locked:shopLocked,DN:DN};
 
@@ -3427,6 +3535,163 @@ document.addEventListener('input',function(e){
   else if(t.id==='sc-m'&&SCAN.rec){SCAN.mult=parseFloat(t.value)||1;var mac=scanMacros(SCAN.rec,SCAN.mult),k=el('sc-k'),o=el('sc-mac');if(k)k.textContent='≈ '+Math.round(mac.k/10)*10+' kcal';if(o)o.textContent=Math.round(mac.p)+' g proteine · '+Math.round(mac.c)+' g carbohidrați · '+Math.round(mac.f)+' g lipide';}
 });
 
+/* Design nou: antet cu limbă și avatar, meniu utilizator, temă luminoasă/întunecată, pagina „Setări cont”,
+   chenarul zilei care pulsează la derulare și bara de jos care se ascunde la derulare. */
+var CB_FLAGS={
+  ro:'<svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002B7F"/><rect x="1" width="1" height="2" fill="#FCD116"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg>',
+  pt:'<svg class="flag" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#009C3B"/><path d="M10 1.6 18.4 7 10 12.4 1.6 7z" fill="#FFDF00"/><circle cx="10" cy="7" r="3.4" fill="#002776"/><path d="M6.8 6.2q3.4-.9 6.5 1" stroke="#fff" stroke-width=".6" fill="none"/></svg>',
+  en:'<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="cbuk"><rect width="60" height="30"/></clipPath><g clip-path="url(#cbuk)"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg>'
+};
+var CB_LANGS=[['ro','Română','RO'],['pt','Português (Brasil)','PT'],['en','English','EN']];
+var CB_IC={
+  acc:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  plan:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  shop:'<path d="M5 9h14l-1.5 11h-11zM9 9l3-5 3 5"/>',
+  set:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+  scan:'<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><circle cx="12" cy="12" r="3.5"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+  moon:'<path d="M20 14A8 8 0 1110 4a6 6 0 0010 10z"/>',
+  out:'<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
+  inn:'<path d="M14 4h5v16h-5M9 8l4 4-4 4M13 12H3"/>',
+  user:'<circle cx="12" cy="9" r="3.5"/><path d="M5.5 19c1.2-3 3.6-4.5 6.5-4.5s5.3 1.5 6.5 4.5"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>'
+};
+function cbIc(k,cls){return '<svg class="'+(cls||'')+'" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CB_IC[k]+'</svg>';}
+function cbEsc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* Temă: „light”, „dark” sau „auto” (după telefon) */
+var CB_THEME='auto';
+try{CB_THEME=localStorage.getItem('cb-theme')||'auto';}catch(e){}
+var CB_MQ=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+function cbIsDark(){return CB_THEME==='dark'||(CB_THEME==='auto'&&CB_MQ&&CB_MQ.matches);}
+function cbApplyTheme(){
+  var r=document.documentElement;
+  if(CB_THEME==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',CB_THEME);
+  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',cbIsDark()?'#000000':'#F7F5F2');
+  [].forEach.call(document.querySelectorAll('[data-cbtheme]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.cbtheme===CB_THEME));});
+}
+function cbSetTheme(t){CB_THEME=t;try{localStorage.setItem('cb-theme',t);}catch(e){}cbApplyTheme();cbMenuRender();}
+if(CB_MQ&&CB_MQ.addEventListener)CB_MQ.addEventListener('change',function(){cbApplyTheme();cbMenuRender();});
+cbApplyTheme();
+
+/* Utilizator */
+function cbNick(){var u=ACCT.user;if(!u)return '';var md=u.user_metadata||{};return md.nick||md.full_name||md.name||(u.email||'').split('@')[0];}
+function cbUserUI(){
+  var t=el('cbAvTxt');if(!t)return;
+  if(ACCT.user){t.textContent=(cbNick().charAt(0)||'?').toUpperCase();el('cbUserBtn').classList.add('on');}
+  else{t.innerHTML=cbIc('user');el('cbUserBtn').classList.remove('on');}
+  cbMenuRender();
+}
+function cbLangUI(){
+  var f=el('cbLangFlag'),c=el('cbLangCode');if(!f)return;
+  f.innerHTML=CB_FLAGS[LANG]||CB_FLAGS.ro;
+  c.textContent=(CB_LANGS.filter(function(l){return l[0]===LANG;})[0]||CB_LANGS[0])[2];
+  var box=el('cbLangList');
+  if(box)box.innerHTML=CB_LANGS.map(function(l){return '<button type="button" class="cbopt" data-l="'+l[0]+'" aria-pressed="'+(l[0]===LANG)+'">'+CB_FLAGS[l[0]]+'<span class="pv">'+l[1]+'</span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>';}).join('');
+}
+
+/* Ferestrele mici: limba și meniul */
+function cbPops(){
+  if(el('cbLangPop'))return;
+  var d=document.createElement('div');
+  d.innerHTML='<div class="cbscrim" id="cbScrim" hidden></div>'+
+   '<div class="cbpop" id="cbLangPop" role="dialog" aria-label="Limba" hidden><div class="cbph"><span>Limba</span><button type="button" class="x" data-cbclose aria-label="Închide">×</button></div><div id="cbLangList"></div></div>'+
+   '<div class="cbpop cbmenu" id="cbUserPop" role="dialog" aria-label="Meniu" hidden><div id="cbMenuBody"></div></div>';
+  while(d.firstChild)document.body.appendChild(d.firstChild);
+}
+function cbOpen(id){cbClose();var p=el(id);if(!p)return;p.hidden=false;el('cbScrim').hidden=false;var f=p.querySelector('button');if(f)try{f.focus({preventScroll:true});}catch(e){}}
+function cbClose(){['cbLangPop','cbUserPop','cbScrim'].forEach(function(i){var x=el(i);if(x)x.hidden=true;});}
+function cbMenuRender(){
+  var b=el('cbMenuBody');if(!b)return;
+  var u=ACCT.user,h='';
+  if(u)h+='<div class="cbuh"><span class="cbav on">'+cbEsc((cbNick().charAt(0)||'?').toUpperCase())+'</span><div><b>'+cbEsc(cbNick())+'</b><small class="pv">'+cbEsc(u.email||'')+'</small></div><button type="button" class="x" data-cbclose aria-label="Închide">×</button></div>';
+  else h+='<div class="cbuh"><span class="cbav">'+cbIc('user')+'</span><div><b>Bine ai venit</b><small>Intră ca să salvezi planul pe orice telefon</small></div><button type="button" class="x" data-cbclose aria-label="Închide">×</button></div>';
+  var it=[['acc','acct',u?'Setări cont':'Intră în cont'],['plan','tab:plan','Planul meu'],['shop','tab:cump','Lista de cumpărături'],['set','tab:setari','Setările planului'],['scan','scan','Scanează masa'],[cbIsDark()?'sun':'moon','theme',cbIsDark()?'Mod luminos':'Mod întunecat']];
+  h+=it.map(function(x){return '<button type="button" class="cbmi" data-cbgo="'+x[1]+'"><span class="cbic">'+cbIc(x[0])+'</span><span>'+x[2]+'</span></button>';}).join('');
+  var L=CB_LANGS.filter(function(l){return l[0]===LANG;})[0]||CB_LANGS[0];
+  h+='<button type="button" class="cbmi" data-cbgo="lang"><span class="cbic">'+CB_FLAGS[L[0]]+'</span><span class="pv">'+L[1]+'</span><span class="chev" aria-hidden="true">›</span></button>';
+  if(u)h+='<button type="button" class="cbmi out" data-cbgo="out"><span class="cbic">'+cbIc('out')+'</span><span>Deconectare</span></button>';
+  b.innerHTML=h;
+}
+
+/* Pagina „Setări cont” (pentru cine e conectat) */
+var CB_EDIT=false;
+function cbAcctPage(){
+  var u=ACCT.user,cr='';
+  try{var dt=new Date(u.created_at);if(!isNaN(dt))cr=dt.toLocaleDateString(LANG==='pt'?'pt-BR':LANG==='en'?'en-GB':'ro-RO',{day:'numeric',month:'long',year:'numeric'});}catch(e){}
+  var h='<div class="acp"><div class="acp-top"><button type="button" class="acp-back" data-x="acctx" aria-label="Înapoi">'+cbIc('back')+'</button><div><h2>Setări cont</h2><small>'+cbEsc(cbNick())+'</small></div></div>';
+  h+='<button type="button" class="acp-out" data-x="acctout">'+cbIc('out')+'<span>Deconectare</span></button>';
+  if(ACCT.msg)h+='<p class="hint wn acp-msg">'+cbEsc(ACCT.msg)+'</p>';
+  h+='<section class="acp-box"><h3>Informații cont</h3><p class="acp-sub">Detaliile contului tău</p>';
+  h+='<div class="acp-f"><div><small>Nume afișat</small>'+(CB_EDIT?'<input id="cbNickIn" type="text" maxlength="40" value="'+cbEsc(cbNick())+'" aria-label="Nume afișat">':'<div class="pv">'+cbEsc(cbNick())+'</div>')+'</div><button type="button" class="acp-ed" data-cbgo="'+(CB_EDIT?'nicksave':'nickedit')+'">'+(CB_EDIT?'Salvează':'Editează')+'</button></div>';
+  h+='<div class="acp-f"><div><small>Email</small><div class="pv">'+cbEsc(u.email||'')+'</div></div></div>';
+  if(cr)h+='<div class="acp-f"><div><small>Cont creat</small><div class="pv">'+cr+'</div></div></div>';
+  h+='</section>';
+  h+='<section class="acp-box"><h3>Salvare în cont</h3><p class="acp-sub">'+(acctDirty()?'Ai modificări nesalvate.':(ACCT.ts?'Salvat în cont la '+ACCT.ts+'.':'Totul e salvat în cont.'))+'</p><button type="button" class="acp-btn" data-x="acctsave">Salvează acum</button></section>';
+  h+='<section class="acp-box"><h3>Aspect</h3><p class="acp-sub">Alege tema aplicației</p><div class="acp-seg"><button type="button" data-cbtheme="light" aria-pressed="'+(CB_THEME==='light')+'">Luminos</button><button type="button" data-cbtheme="dark" aria-pressed="'+(CB_THEME==='dark')+'">Întunecat</button><button type="button" data-cbtheme="auto" aria-pressed="'+(CB_THEME==='auto')+'">Automat</button></div></section>';
+  h+='<section class="acp-box"><h3>Limba</h3><div class="acp-langs">'+CB_LANGS.map(function(l){return '<button type="button" class="cbopt" data-l="'+l[0]+'" aria-pressed="'+(l[0]===LANG)+'">'+CB_FLAGS[l[0]]+'<span class="pv">'+l[1]+'</span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>';}).join('')+'</div></section>';
+  var se=(window.NUTRIMED_CONFIG||{}).supportEmail;
+  if(se){var me='mailto:'+encodeURIComponent(se);h+='<section class="acp-box"><h3>Suport</h3><p class="acp-sub">Ai o problemă cu un plan? Scrie-ne la <span class="pv">'+cbEsc(se)+'</span>.</p><a class="acp-btn" href="'+me+'?subject='+encodeURIComponent('Suport CosmoBite')+'">Deschide un tichet</a><a class="acp-btn" href="'+me+'?subject='+encodeURIComponent('Sugestie CosmoBite')+'">Sugerează o îmbunătățire</a></section>';}
+  h+='<section class="acp-box acp-danger"><h3>Ștergerea datelor</h3><p class="acp-sub">Șterge din cont tot ce ai salvat în aplicație.</p>';
+  if(ACCT.askDel)h+='<div class="acp-warn"><b>Atenție! Se șterg definitiv:</b><ul><li>Planul curent și planurile anterioare</li><li>Setările și preferințele alimentare</li><li>Afecțiunile alese</li><li>Lista de cumpărături bifată</li></ul></div><button type="button" class="acp-del" data-x="acctdel">Da, șterge datele</button><button type="button" class="acp-btn" data-x="acctdelno">Renunță</button>';
+  else h+='<button type="button" class="acp-del" data-x="acctdelask">Șterge datele din cont</button>';
+  h+='</section><div class="acp-foot"><button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button></div></div>';
+  return h;
+}
+
+/* Clicuri */
+document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('#cbLangBtn,#cbUserBtn,#cbScrim,[data-cbclose],[data-cbgo],[data-cbtheme],.cbopt');
+  if(!t)return;
+  if(t.id==='cbLangBtn'){cbLangUI();cbOpen('cbLangPop');return;}
+  if(t.id==='cbUserBtn'){cbMenuRender();cbOpen('cbUserPop');return;}
+  if(t.id==='cbScrim'||t.hasAttribute('data-cbclose')){cbClose();return;}
+  if(t.classList.contains('cbopt')){var inPop=!!t.closest('#cbLangPop');if(inPop)setTimeout(cbClose,160);return;}
+  if(t.hasAttribute('data-cbtheme')){cbSetTheme(t.dataset.cbtheme);return;}
+  var g=t.dataset.cbgo;
+  if(g==='theme'){cbSetTheme(cbIsDark()?'light':'dark');return;}
+  if(g==='lang'){cbLangUI();cbOpen('cbLangPop');return;}
+  if(g==='nickedit'){CB_EDIT=true;acctRender();var i=el('cbNickIn');if(i)i.focus();return;}
+  if(g==='nicksave'){
+    var v=(el('cbNickIn')&&el('cbNickIn').value||'').trim();CB_EDIT=false;
+    if(!v||!ACCT.sb||v===cbNick()){acctRender();return;}
+    ACCT.sb.auth.updateUser({data:{nick:v}}).then(function(r){if(r.error)ACCT.msg='Nu am putut salva numele. Încearcă din nou.';else if(r.data&&r.data.user)ACCT.user=r.data.user;acctRender();cbUserUI();});
+    return;
+  }
+  cbClose();
+  if(g==='acct'){ACCT.msg='';acctOpen();}
+  else if(g==='scan'){if(typeof scanOpen==='function')scanOpen();}
+  else if(g&&g.indexOf('tab:')===0){var v2=g.slice(4);show(v2);if(v2==='setari'&&typeof syncSettings==='function')syncSettings();}
+  else if(g==='out'&&ACCT.sb){if(acctDirty()){ACCT.askOut=true;ACCT.msg='';acctOpen();}else acctDoOut();}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cbClose();});
+/* după schimbarea limbii, actualizăm steagul */
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-l]'))setTimeout(function(){cbLangUI();cbMenuRender();var m=el('acct');if(m&&!m.hidden&&ACCT.user)acctRender();},0);});
+
+/* Bara de jos: dispare la derulare în jos, revine la derulare în sus */
+var CB_Y=window.pageYOffset||0,CB_ACC=0;
+function cbNav(){
+  var n=document.querySelector('.tabs');if(!n)return;
+  var y=window.pageYOffset||0,d=y-CB_Y;CB_Y=y;
+  if(y<40||document.querySelector('.sheet:not([hidden])')){n.classList.remove('cbhide');CB_ACC=0;return;}
+  CB_ACC=(d>0)===(CB_ACC>0)?CB_ACC+d:d;
+  if(CB_ACC>12)n.classList.add('cbhide');else if(CB_ACC<-12)n.classList.remove('cbhide');
+}
+/* Chenarul zilei aflat la mijlocul ecranului pulsează */
+var CB_FQ=0;
+function cbFocus(){
+  CB_FQ=0;var mid=window.innerHeight*0.5,best=null,bd=1e9,list=document.querySelectorAll('#v-plan .cbday');
+  [].forEach.call(list,function(c){var r=c.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight||!r.height)return;var dd=Math.abs((r.top+r.bottom)/2-mid);if(dd<bd){bd=dd;best=c;}});
+  if(best&&bd>best.offsetHeight*0.6)best=null;
+  [].forEach.call(list,function(c){c.classList.toggle('focus',c===best);});
+}
+window.addEventListener('scroll',function(){cbNav();if(!CB_FQ)CB_FQ=requestAnimationFrame(cbFocus);},{passive:true});
+window.addEventListener('resize',function(){cbFocus();});
+
+cbPops();
+setTimeout(function(){cbLangUI();cbUserUI();cbFocus();},0);
+if(window.__CB_DEBUG)window.__CB={ACCT:ACCT,acctOpen:acctOpen,acctBtn:acctBtn,acctRender:acctRender};
+
 /* Ambalaje: [mărime în g/ml/buc, zile cât se păstrează după cumpărare, se poate congela]. Cumperi doar ambalaje întregi. */
 var PK={
   ovaz:[500,90],lapte:[1000,5],laptev:[1000,6],banana:[120,4],mar:[150,14],kiwi:[1000,10],portocale:[250,14],avocado:[1,4],
@@ -3553,6 +3818,7 @@ function tasteScore(rec){var t=0;tagsOf(rec).forEach(function(g){t+=S.taste[g]||
 function eqNeed(rec){var o=rec._e;if(o)return o;var tx=(rec.name+' '+rec.steps.join(' ')).toLowerCase();o=[];if(/cuptor|coace|tavă|\d{3} de grade/.test(tx))o.push('cuptor');if(/blender/.test(tx))o.push('blender');if(/microunde/.test(tx))o.push('micro');if(/friteuz/.test(tx))o.push('aer');rec._e=o;return o;}
 function eqOK(rec){return eqNeed(rec).every(function(e){return S.equip[e];});}
 var WD=['duminică','luni','marți','miercuri','joi','vineri','sâmbătă'];
+var WDS=['DUM','LUN','MAR','MIE','JOI','VIN','SÂM'];
 var MON=['ian.','feb.','mar.','apr.','mai','iun.','iul.','aug.','sep.','oct.','nov.','dec.'];
 function dayInfo(d){
   var base=new Date();base.setHours(12,0,0,0);base.setDate(base.getDate()+(S.startOff||0));
@@ -3971,7 +4237,9 @@ function renderPlan(){
     var dc=0,dn={k:0,p:0,c:0,na:0,sf:0,fi:0,su:0,f:0};
     ks.forEach(function(m){if(day[m.k]){var rr=RBY[day[m.k]],nn=nutr(rr,m.k);dc+=pcost(rr,m.k)*PF();dn.k+=nn.k;dn.p+=nn.p;dn.c+=nn.c;dn.na+=nn.na;dn.sf+=nn.sf;dn.fi+=nn.fi;dn.su+=nn.su;dn.f+=Math.max(0,(nn.k-4*nn.p-4*nn.c)/9);}});
     var di=dayInfo(d),fa=isFast(d),pok=!S.prot||dn.p>=S.prot*0.97;
-    h+='<section class="day"><h3><span>'+di.name.charAt(0).toUpperCase()+di.name.slice(1)+(di.date?' <span class="dd">'+di.date+'</span>':'')+(fa?' <span class="own">post</span>':'')+'</span><small>≈ '+money(dc)+' lei</small></h3><p class="hint daym"><span class="dp '+(pok?'ok':'lo2')+'">'+Math.round(dn.p)+' g proteine'+(S.prot?(pok?' ✓':' · sub pragul de '+S.prot+' g'):'')+'</span> · '+Math.round(dn.k/10)*10+' kcal · '+Math.round(dn.c)+' g carbohidrați'+((S.carb||S.fat)?' · '+Math.round(dn.f)+' g lipide':'')+' · pe persoană</p>';
+    var tdy=new Date(),isT=di.wd===tdy.getDay()&&di.date===tdy.getDate()+' '+MON[tdy.getMonth()];
+    var mainId=day.l||day.d||day.b||day.s||day.t,heroRec=mainId?RBY[mainId]:null;
+    h+='<section class="day cbday'+(isT?' today':'')+'"'+(isT?' aria-current="date"':'')+'><div class="dhero">'+(heroRec?art(heroRec,'hero'):'')+'<span class="dbadge"><b>'+(di.wd>=0?WDS[di.wd]:String(d+1))+'</b><small>'+(di.date?di.date.split(' ')[0]:'')+'</small></span>'+(isT?'<span class="dtoday">Azi</span>':'')+'</div><h3><span>'+di.name.charAt(0).toUpperCase()+di.name.slice(1)+(di.date?' <span class="dd">'+di.date+'</span>':'')+(fa?' <span class="own">post</span>':'')+'</span><small>≈ '+money(dc)+' lei</small></h3><p class="hint daym"><span class="dp '+(pok?'ok':'lo2')+'">'+Math.round(dn.p)+' g proteine'+(S.prot?(pok?' ✓':' · sub pragul de '+S.prot+' g'):'')+'</span> · '+Math.round(dn.k/10)*10+' kcal · '+Math.round(dn.c)+' g carbohidrați'+((S.carb||S.fat)?' · '+Math.round(dn.f)+' g lipide':'')+' · pe persoană</p>';
     if(S.kcal&&dn.k<S.kcal*0.88)h+='<p class="hint daym">Îți mai lipsesc ≈ '+Math.round((S.kcal-dn.k)/10)*10+' kcal față de țintă. Poți adăuga o gustare (un pumn de semințe sau nuci ≈ 150–350 kcal) sau recuperezi în zilele următoare. <button type="button" class="lnk" data-a="addsnack" data-d="'+d+'">Adaugă o gustare</button></p>';
     h+=healthDayHtml(dn,day);
     ks.forEach(function(m){
@@ -4005,6 +4273,7 @@ function renderPlan(){
   box.innerHTML=h;
   keepOpen=null;
   if(sy>0){window.scrollTo(0,sy);}
+  if(typeof cbFocus==='function')setTimeout(cbFocus,0);
 }
 
 /* Cumpărături */
@@ -12011,6 +12280,9 @@ var E={
 };
 Object.keys(P).forEach(function(k){if(typeof PT_DATA!=='undefined')PT_DATA[k]=P[k];if(typeof EN_DATA!=='undefined')EN_DATA[k]=E[k];});
 })();
+
+/* Traduceri pentru designul nou (antet, meniu, setări cont, chenarul zilei) */
+(function(){var P={"Limba": "Idioma", "Închide": "Fechar", "Meniu": "Menu", "Bine ai venit": "Boas-vindas", "Intră ca să salvezi planul pe orice telefon": "Entre para salvar o plano em qualquer celular", "Setări cont": "Configurações da conta", "Intră în cont": "Entrar na conta", "Planul meu": "Meu plano", "Lista de cumpărături": "Lista de compras", "Setările planului": "Ajustes do plano", "Scanează masa": "Escanear refeição", "Mod luminos": "Modo claro", "Mod întunecat": "Modo escuro", "Deconectare": "Sair", "Înapoi": "Voltar", "Informații cont": "Informações da conta", "Detaliile contului tău": "Os dados da sua conta", "Nume afișat": "Nome exibido", "Salvează": "Salvar", "Editează": "Editar", "Email": "E-mail", "Cont creat": "Conta criada", "Salvare în cont": "Salvamento na conta", "Ai modificări nesalvate.": "Você tem alterações não salvas.", "Salvat în cont la {n}:{n}.": "Salvo na conta às {n}:{n}.", "Totul e salvat în cont.": "Tudo está salvo na conta.", "Salvează acum": "Salvar agora", "Aspect": "Aparência", "Alege tema aplicației": "Escolha o tema do app", "Luminos": "Claro", "Întunecat": "Escuro", "Automat": "Automático", "Suport": "Suporte", "Ai o problemă cu un plan? Scrie-ne la": "Problema com um plano? Escreva para", "Deschide un tichet": "Abrir um chamado", "Sugerează o îmbunătățire": "Sugerir uma melhoria", "Ștergerea datelor": "Exclusão de dados", "Șterge din cont tot ce ai salvat în aplicație.": "Apague da conta tudo o que você salvou no app.", "Atenție! Se șterg definitiv:": "Atenção! Serão apagados para sempre:", "Planul curent și planurile anterioare": "O plano atual e os planos anteriores", "Setările și preferințele alimentare": "Os ajustes e as preferências alimentares", "Afecțiunile alese": "As condições escolhidas", "Lista de cumpărături bifată": "A lista de compras marcada", "Da, șterge datele": "Sim, apagar os dados", "Renunță": "Cancelar", "Șterge datele din cont": "Apagar os dados da conta", "Politica de confidențialitate": "Política de privacidade", "Nu am putut salva numele. Încearcă din nou.": "Não consegui salvar o nome. Tente de novo.", "Nu am putut șterge datele. Încearcă din nou.": "Não consegui apagar os dados. Tente de novo.", "Datele din cont au fost șterse.": "Os dados da conta foram apagados.", "Azi": "Hoje", "DUM": "DOM", "LUN": "SEG", "MAR": "TER", "MIE": "QUA", "JOI": "QUI", "VIN": "SEX", "SÂM": "SÁB"},E={"Limba": "Language", "Închide": "Close", "Meniu": "Menu", "Bine ai venit": "Welcome", "Intră ca să salvezi planul pe orice telefon": "Sign in to save your plan on any phone", "Setări cont": "Account settings", "Intră în cont": "Sign in", "Planul meu": "My plan", "Lista de cumpărături": "Shopping list", "Setările planului": "Plan settings", "Scanează masa": "Scan a meal", "Mod luminos": "Light mode", "Mod întunecat": "Dark mode", "Deconectare": "Log out", "Înapoi": "Back", "Informații cont": "Account information", "Detaliile contului tău": "Your account details", "Nume afișat": "Display name", "Salvează": "Save", "Editează": "Edit", "Email": "Email", "Cont creat": "Account created", "Salvare în cont": "Saving to your account", "Ai modificări nesalvate.": "You have unsaved changes.", "Salvat în cont la {n}:{n}.": "Saved to your account at {n}:{n}.", "Totul e salvat în cont.": "Everything is saved to your account.", "Salvează acum": "Save now", "Aspect": "Appearance", "Alege tema aplicației": "Choose the app theme", "Luminos": "Light", "Întunecat": "Dark", "Automat": "Auto", "Suport": "Support", "Ai o problemă cu un plan? Scrie-ne la": "Having a problem with a plan? Write to us at", "Deschide un tichet": "Open a support ticket", "Sugerează o îmbunătățire": "Suggest an improvement", "Ștergerea datelor": "Delete data", "Șterge din cont tot ce ai salvat în aplicație.": "Delete everything you saved in the app from your account.", "Atenție! Se șterg definitiv:": "Warning! This permanently deletes:", "Planul curent și planurile anterioare": "Your current plan and previous plans", "Setările și preferințele alimentare": "Your settings and food preferences", "Afecțiunile alese": "The conditions you selected", "Lista de cumpărături bifată": "Your checked shopping list", "Da, șterge datele": "Yes, delete the data", "Renunță": "Cancel", "Șterge datele din cont": "Delete account data", "Politica de confidențialitate": "Privacy policy", "Nu am putut salva numele. Încearcă din nou.": "I couldn't save the name. Try again.", "Nu am putut șterge datele. Încearcă din nou.": "I couldn't delete the data. Try again.", "Datele din cont au fost șterse.": "The account data was deleted.", "Azi": "Today", "DUM": "SUN", "LUN": "MON", "MAR": "TUE", "MIE": "WED", "JOI": "THU", "VIN": "FRI", "SÂM": "SAT"};if(typeof PT_UI!=="undefined")Object.keys(P).forEach(function(k){PT_UI[k]=P[k];});if(typeof EN_UI!=="undefined")Object.keys(E).forEach(function(k){EN_UI[k]=E[k];});})();
 
 
 /* Chestionar de început (CosmoBite Budget) */

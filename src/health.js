@@ -50,6 +50,7 @@ function healthPen(day){
   if(L.f!==undefined)pen+=Math.max(0,t.f-L.f)*0.5;
   if(L.p!==undefined)pen+=Math.max(0,L.p-t.p)*0.35;
   if(S.health.dia)for(k in day){if(day[k]){var c=nutr(RBY[day[k]],k).c;if(c>55)pen+=(c-55)*0.3;}}
+  if(S.health.dia||S.health.carb||S.health.prot)for(k in day){if(day[k]&&/^gd/.test(day[k]))pen-=5;}
   if(t.fish&&(S.health.col||S.health.hta||S.health.fic))pen-=1.5;
   return pen*PF();
 }

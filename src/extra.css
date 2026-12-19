@@ -86,3 +86,10 @@ html,body{overflow-x:hidden}
 .acf-note{margin:4px 0 0;text-align:center}
 .acf h2{text-transform:none;letter-spacing:normal;color:var(--ink);font:700 30px/1.1 var(--display)}
 .acf .cons{font-size:13px;line-height:1.45}
+.pfl{font-size:inherit;color:var(--pink,#e0558a);text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
+.pfbox{margin:-4px 0 12px;padding:12px 14px;border:1px solid var(--line,#3a3350);border-radius:12px;background:rgba(255,255,255,.03)}
+.pfbox>label{display:block;font-size:14px;margin-bottom:8px}
+.pfrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pfrow input{width:110px;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#3a3350);background:transparent;color:inherit;font:inherit}
+.pfrow2{display:flex;gap:16px;margin-top:8px;flex-wrap:wrap}
+.pfpk{font-size:13px;opacity:.8;margin:-2px 0 8px}

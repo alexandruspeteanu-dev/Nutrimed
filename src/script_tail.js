@@ -224,7 +224,7 @@ function evalPlan(p){
       key=k+rid;cnt[key]=(cnt[key]||0)+1;if(cnt[key]>1)pen+=(cnt[key]-1)*2.2*PF()*RM()*(RICH?3:1);
       if(S.recent&&S.recent.length){var rw=[5,3,2],ri;for(ri=0;ri<S.recent.length&&ri<3;ri++)if(S.recent[ri].indexOf(rid)>-1){pen+=rw[ri]*(k==='b'?(ECON?8:3):1);break;}}
       rc[rid]=(rc[rid]||0)+1;if(rc[rid]>1&&!(S.rep==='same'&&k==='l'))pen+=(rc[rid]-1)*2.5*RM()*(RICH?10:1);
-      if(NZ[rid]===undefined)NZ[rid]=Math.random()*(k==='b'?(RICH?14:10):(RICH?7:3));pen-=NZ[rid];if(S.hol&&HOL[rid])pen-=12;
+      if(NZ[rid]===undefined)NZ[rid]=Math.random()*(k==='b'?(RICH?14:10):(RICH?7:3));pen-=NZ[rid];if(S.hol&&HOL[rid])pen-=12;if(S.gym&&/^gm1/.test(rid))pen-=8;
       if(d>0&&p[d-1][k]===rid)pen+=4*PF()*RM();
     }
     (function(){var seen={},kk;for(kk in day){if(!day[kk])continue;if(seen[day[kk]])pen+=500;seen[day[kk]]=1;}})();

@@ -1,0 +1,51 @@
+(function(){
+var P={
+"Piept de pui cu orez, broccoli și ou (masă pentru masă musculară)": "Frango com arroz, brócolos e ovo (refeição para ganho de massa)",
+"Condimentează carnea cu sare, piper și ulei.": "Tempere a carne com sal, pimenta e azeite.",
+"Gătește-o la tigaie sau în cuptor până e gata.": "Cozinhe na frigideira ou no forno até ficar pronta.",
+"Servește cu garnitura pregătită separat.": "Sirva com o acompanhamento preparado à parte.",
+"Paste cu carne de vită tocată, parmezan și legume": "Massa com carne de vaca picada, parmesão e legumes",
+"Rumenește carnea și ceapa în ulei.": "Doure a carne e a cebola no azeite.",
+"Adaugă restul ingredientelor și apă cât să acopere.": "Junte o resto dos ingredientes e água para cobrir.",
+"Fierbe la foc mic până se îngroașă.": "Cozinhe em lume brando até engrossar.",
+"Orez cu curcan, mazăre și ouă jumări": "Arroz com peru, ervilhas e ovos mexidos",
+"Cartofi la cuptor cu pulpe de pui și iaurt": "Batatas assadas com coxas de frango e iogurte",
+"Tocană de vită cu fasole și orez": "Guisado de vaca com feijão e arroz",
+"Somon cu quinoa și avocado": "Salmão com quinoa e abacate",
+"Burrito bowl cu pui, orez, fasole și porumb": "Burrito bowl com frango, arroz, feijão e milho",
+"Tăiței cu ou, pui și legume sotate": "Noodles com ovo, frango e legumes salteados",
+"Cuscus cu miel, năut și legume": "Cuscuz com cordeiro, grão-de-bico e legumes",
+"Chiftele de vită cu piure de cartofi și fasole verde": "Almôndegas de vaca com puré e feijão-verde",
+"Ton cu paste integrale, roșii și măsline": "Atum com massa integral, tomate e azeitonas",
+"Pui cu cartofi dulci și mazăre": "Frango com batata-doce e ervilhas",
+"Gnocchi cu pui, spanac și parmezan": "Gnocchi com frango, espinafres e parmesão",
+"Chili cu carne de curcan, fasole și orez": "Chili com carne de peru, feijão e arroz",
+"Ou, mămăligă și brânză cu cârnați slabi": "Ovos, polenta e queijo com salsichas magras",
+"Cotlet de porc cu orez și fasole verde": "Costeleta de porco com arroz e feijão-verde"
+};
+var E={
+"Piept de pui cu orez, broccoli și ou (masă pentru masă musculară)": "Chicken with rice, broccoli and egg (muscle-gain meal)",
+"Condimentează carnea cu sare, piper și ulei.": "Season the meat with salt, pepper and oil.",
+"Gătește-o la tigaie sau în cuptor până e gata.": "Cook in a pan or oven until done.",
+"Servește cu garnitura pregătită separat.": "Serve with the side prepared separately.",
+"Paste cu carne de vită tocată, parmezan și legume": "Pasta with minced beef, parmesan and vegetables",
+"Rumenește carnea și ceapa în ulei.": "Brown the meat and onion in oil.",
+"Adaugă restul ingredientelor și apă cât să acopere.": "Add the remaining ingredients and enough water to cover.",
+"Fierbe la foc mic până se îngroașă.": "Simmer until thickened.",
+"Orez cu curcan, mazăre și ouă jumări": "Rice with turkey, peas and scrambled eggs",
+"Cartofi la cuptor cu pulpe de pui și iaurt": "Baked potatoes with chicken thighs and yogurt",
+"Tocană de vită cu fasole și orez": "Beef stew with beans and rice",
+"Somon cu quinoa și avocado": "Salmon with quinoa and avocado",
+"Burrito bowl cu pui, orez, fasole și porumb": "Burrito bowl with chicken, rice, beans and corn",
+"Tăiței cu ou, pui și legume sotate": "Noodles with egg, chicken and sautéed vegetables",
+"Cuscus cu miel, năut și legume": "Couscous with lamb, chickpeas and vegetables",
+"Chiftele de vită cu piure de cartofi și fasole verde": "Beef meatballs with mashed potatoes and green beans",
+"Ton cu paste integrale, roșii și măsline": "Tuna with wholemeal pasta, tomatoes and olives",
+"Pui cu cartofi dulci și mazăre": "Chicken with sweet potato and peas",
+"Gnocchi cu pui, spanac și parmezan": "Gnocchi with chicken, spinach and parmesan",
+"Chili cu carne de curcan, fasole și orez": "Turkey chili with beans and rice",
+"Ou, mămăligă și brânză cu cârnați slabi": "Eggs, polenta and cheese with lean sausages",
+"Cotlet de porc cu orez și fasole verde": "Pork chop with rice and green beans"
+};
+Object.keys(P).forEach(function(k){if(typeof PT_DATA!=='undefined')PT_DATA[k]=P[k];if(typeof EN_DATA!=='undefined')EN_DATA[k]=E[k];});
+})();

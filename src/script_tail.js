@@ -11,7 +11,8 @@ var PK={
 for(var pk_ in PK_MORE)PK[pk_]=PK_MORE[pk_];
 /* Stare */
 var EQUIP=[['aragaz','Aragaz'],['cuptor','Cuptor'],['micro','Cuptor cu microunde'],['aer','Friteuză cu aer cald'],['lenta','Oală lentă'],['presiune','Oală sub presiune'],['gratar','Grătar'],['blender','Blender']];
-var DEF={budget:250,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true},w:{b:20,l:35,s:10,t:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
+var pfEdit=null;
+var DEF={up:{},budget:250,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true},w:{b:20,l:35,s:10,t:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
   onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,meat:true,lightL:false,store:'lidl',health:{},cuis:{},like:{},dis:{},fav:{},rate:{}};
 var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},hist=[],keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,t:0.1,d:0.3};
 function capDays(){if(typeof acctCfg!=='function'||!acctCfg())return 14;if(typeof ACCT==='undefined'||!ACCT.ready||ACCT.user)return 7;return 3;}
@@ -52,6 +53,7 @@ function load(){
     });
     S.restr={};RESTR.forEach(function(x){if(s.restr&&s.restr[x[0]])S.restr[x[0]]=true;});
     S.pantry={};PANTRY.forEach(function(id){if(s.pantry&&s.pantry[id])S.pantry[id]=true;});
+    S.up={};if(s.up&&typeof s.up==='object')Object.keys(s.up).forEach(function(id){var v=parseFloat(s.up[id]);if(ING[id]&&PK[id]&&isFinite(v)&&v>0&&v<10000)S.up[id]=Math.round(v*100)/100;});
     S.onb=!!s.onb;S.pf=(+s.pf>0&&+s.pf<=12)?+s.pf:0;
     if(s.prof&&typeof s.prof==='object'){var pr=s.prof;S.prof={goal:/^(buget|slab|masa|sanat|familie)$/.test(pr.goal)?pr.goal:'buget',sex:pr.sex==='m'?'m':'f',age:clampInt(pr.age,14,90,30),h:clampInt(pr.h,120,220,165),w:clampInt(pr.w,35,200,65),act:[1.2,1.375,1.55,1.725].indexOf(+pr.act)>-1?+pr.act:1.375};}
     var pt=parseFloat(s.prot);S.prot=(pt>=20&&pt<=300)?Math.round(pt):0;
@@ -350,6 +352,7 @@ function packLabel(i){
   return i.packs===1?fmtAmt(i.pack,i.u):i.packs+' × '+fmtAmt(i.pack,i.u);
 }
 function srcLabel(i){
+  if(i.src==='u')return 'prețul tău';
   if(i.src==='x')return 'preț estimat pentru '+storeName()+' (preț Lidl × '+String(storeF()).replace('.',',')+')';
   if(i.src==='l')return (i.lbl?i.lbl+' · ':'')+'preț Lidl din '+priceDate();
   if(i.src==='c')return 'preț Lidl '+(i.thu?'17–20 dec., oferta de joi':'14–20 dec.')+(i.plus?', cu Lidl Plus':'');
@@ -601,9 +604,10 @@ function renderShop(){
     h+='<div class="cat"><h2><span>'+c+'</span><span>'+money(sub)+' lei</span></h2>';
     list.forEach(function(i){
       var on=!!checked[i.id],rest=i.left>i.pack*0.02?' · rămân '+fmtAmt(i.left,i.u):' · folosit integral';
-      h+='<label class="it'+(on?' on':'')+'"><input type="checkbox" class="chk" data-id="'+i.id+'"'+(on?' checked':'')+'><span class="nm">'+i.n+'<em>'+packLabel(i)+' · folosești '+fmtAmt(i.need,i.u)+rest+'</em><em>Ziua '+i.days.map(function(d){return d+1;}).join(', ')+' · '+srcLabel(i)+'</em>';
+      h+='<label class="it'+(on?' on':'')+'"><input type="checkbox" class="chk" data-id="'+i.id+'"'+(on?' checked':'')+'><span class="nm">'+i.n+'<em>'+packLabel(i)+' · folosești '+fmtAmt(i.need,i.u)+rest+'</em><em>Ziua '+i.days.map(function(d){return d+1;}).join(', ')+' · '+srcLabel(i)+' · <button type="button" class="lnk pfl" data-a="pfix" data-id="'+i.id+'">corectează prețul</button></em>';
       if(i.spoil)h+='<em class="wn">'+(i.frz?'Se ține ~'+i.life+' zile în frigider. Congelează porțiile pentru ziua '+(i.last+1)+'.':'Se ține ~'+i.life+' zile. Ultima folosire e în ziua '+(i.last+1)+', cumpără-l mai târziu.')+'</em>';
       h+='</span><span class="pr">'+money(i.cost)+' lei</span></label>';
+      if(pfEdit===i.id)h+='<div class="pfbox"><label for="pfv">Cât costă ambalajul la raft?</label><div class="pfpk"><span>Ambalaj</span> <b>'+fmtAmt(i.pack,i.u)+'</b></div><div class="pfrow"><input id="pfv" type="number" inputmode="decimal" step="any" min="0.01" placeholder="lei" value="'+(S.up[i.id]||'')+'"><span>lei</span><button type="button" class="btn" data-a="pfsave" data-id="'+i.id+'">Salvează</button></div><div class="pfrow2">'+(S.up[i.id]?'<button type="button" class="lnk" data-a="pfreset" data-id="'+i.id+'">Șterge prețul meu</button>':'')+'<button type="button" class="lnk" data-a="pfcancel">Anulează</button></div></div>';
     });
     h+='</div>';
   });
@@ -761,6 +765,10 @@ document.addEventListener('click',function(e){
   else if(a==='editbudget'){show('setari');var bb=el('budget');if(bb){bb.focus();try{bb.select();}catch(x){}}}
   else if(a==='swap')swap(parseInt(t.dataset.d,10),t.dataset.k);
   else if(a==='pick')openPick(parseInt(t.dataset.d,10),t.dataset.k);
+  else if(a==='pfix'){e.preventDefault();pfEdit=t.dataset.id;renderShop();var pv=el('pfv');if(pv)pv.focus();}
+  else if(a==='pfcancel'){pfEdit=null;renderShop();}
+  else if(a==='pfsave'){var pi=t.dataset.id,pv2=el('pfv'),vv=pv2?parseFloat(pv2.value):NaN;if(!isFinite(vv)||vv<=0||vv>=10000){toast('Scrie un preț mai mare ca 0.');return;}S.up[pi]=Math.round(vv*100)/100;pfEdit=null;applyStore();NC={};save();refresh();toast('Prețul tău a fost salvat.');}
+  else if(a==='pfreset'){var pj=t.dataset.id;delete S.up[pj];pfEdit=null;applyStore();NC={};save();refresh();toast('Prețul tău a fost șters.');}
   else if(a==='unlock'){delete locks[t.dataset.d+'-'+t.dataset.k];keepOpen=t.dataset.d+'-'+t.dataset.k;save();refresh();}
   else if(a==='closepick')closePick();
   else if(a==='pall'){pick.all=!pick.all;renderPick();}

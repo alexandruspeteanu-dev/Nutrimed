@@ -22,6 +22,7 @@ function applyStore(){
     var g=ING[id];if(g.p0===undefined){g.p0=g.p;g.s0=g.src;}
     if(S.store==='lidl'){g.p=g.p0;g.src=g.s0;}
     else{g.p=Math.round(g.p0*f*100)/100;g.src='x';}
+    if(S.up&&S.up[id]&&PK[id]&&PK[id][0]>0){g.p=Math.round(S.up[id]/PK[id][0]*(g.u==='buc'?1:1000)*10000)/10000;g.src='u';}
   });
 }
 function loadRemotePrices(){

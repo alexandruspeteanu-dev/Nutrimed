@@ -173,8 +173,15 @@ function realCost(p){
   return t;
 }
 /* Scorul planului: costul real pe ambalaje întregi plus penalizări (risipă, produse care se strică, repetări, puține proteine). Mai mic e mai bun. */
+var RICH=false,PGM={pui:'pui',tocpui:'pui',pulpe:'pulpe',pulpede:'pulpe',aripi:'aripi',ficat:'ficat',tocata:'tocata',burger:'burger',curcan:'curcan',curcant:'curcan',somon:'somon',peste:'peste',ton:'ton',tonsteak:'ton',creveti:'creveti',macrou:'macrou',spata:'porc',cotlet:'porc',ceafa:'porc',musch:'porc',antricot:'vita',muschivita:'vita',rata:'rata',biban:'biban',tofu:'tofu'};
+function pgrp(rid){
+  var rec=RBY[rid];if(!rec)return null;if(rec._pg!==undefined)return rec._pg;
+  var g=null,i,x;for(i=0;i<rec.ing.length&&!g;i++){x=rec.ing[i].id;if(PGM[x]&&x!=='tofu')g=PGM[x];}
+  if(!g)for(i=0;i<rec.ing.length&&!g;i++)if(rec.ing[i].id==='tofu')g='tofu';
+  rec._pg=g;return g;
+}
 function evalPlan(p){
-  var q=needs(p),id,o,pk,pp,packs,pen=0,cost=0,lv,mx,i,d,day,k,rid,nx,over,key,cnt={},B90=S.budget*0.9,ksum,tk,wk=0;
+  var q=needs(p),id,o,pk,pp,packs,pen=0,cost=0,lv,mx,i,d,day,k,rid,nx,over,key,cnt={},rc={},B90=S.budget*0.9,ksum,tk,wk=0;
   for(id in q){
     o=q[id];pk=PK[id];pp=packPrice(id);packs=packsFor(id,o.q);
     cost+=packs*pp;
@@ -196,15 +203,22 @@ function evalPlan(p){
       if(S.like[rid])pen-=1.5*PF();if(S.fav[rid])pen-=2.5*PF();
       pen+=Math.max(0,nx.c*4/Math.max(nx.k,1)-0.4)*10*PF();
       over=pcost(RBY[rid],k)-(TT[k]||99);if(over>0)pen+=over*PF()*0.6;
-      key=k+rid;cnt[key]=(cnt[key]||0)+1;if(cnt[key]>1)pen+=(cnt[key]-1)*2.2*PF()*RM();
+      key=k+rid;cnt[key]=(cnt[key]||0)+1;if(cnt[key]>1)pen+=(cnt[key]-1)*2.2*PF()*RM()*(RICH?3:1);
+      rc[rid]=(rc[rid]||0)+1;if(rc[rid]>1&&!(S.rep==='same'&&k==='l'))pen+=(rc[rid]-1)*2.5*RM()*(RICH?10:1);
+      if(NZ[rid]===undefined)NZ[rid]=Math.random()*(RICH?7:3);pen-=NZ[rid];
       if(d>0&&p[d-1][k]===rid)pen+=4*PF()*RM();
     }
     (function(){var seen={},kk;for(kk in day){if(!day[kk])continue;if(seen[day[kk]])pen+=500;seen[day[kk]]=1;}})();
+    if(day.l&&day.d){var g1=pgrp(day.l),g2=pgrp(day.d);if(g1&&g1===g2)pen+=(RICH?70:30);}
+    if(d>0){['l','d'].forEach(function(mk2){var a1=p[d-1][mk2],a2=day[mk2];if(a1&&a2){var h1=pgrp(a1);if(h1&&h1===pgrp(a2))pen+=(RICH?8:3);}});}
     if(S.kcal){var dk=0;for(k in day){if(day[k])dk+=nutr(RBY[day[k]],k).k;}wk+=dk;pen+=Math.abs(dk-S.kcal)/S.kcal*6*PF();}
     pen+=healthPen(day);
     if(S.prot){var dpp=0;for(k in day){if(day[k])dpp+=nutr(RBY[day[k]],k).p;}if(dpp<S.prot)pen+=(S.prot-dpp)*0.12*PF();}
   }
   if(S.kcal&&p.length)pen+=Math.abs(wk/p.length-S.kcal)/S.kcal*10*PF();
+  (function(){var gc={},tot=0,gk;p.forEach(function(day){['l','d'].forEach(function(mk2){if(!day[mk2])return;gk=pgrp(day[mk2]);if(gk){gc[gk]=(gc[gk]||0)+1;tot++;}});});
+    var cap=Math.max(2,Math.ceil(tot*0.34));for(gk in gc)if(gc[gk]>cap)pen+=(gc[gk]-cap)*(RICH?10:5);})();
+  if(RICH){var tgt=S.budget*0.8;if(cost<tgt)pen+=(tgt-cost)*0.35;return pen;}
   return cost*(ECON?2.2:0.5)+pen;
 }
 /* Dacă o zi iese sub țintă, adaugă gustări (a doua doar dacă mai lipsește) ca să se atingă ținta de calorii. */
@@ -224,16 +238,18 @@ function topUp(p){
   });
   return p;
 }
-var AVOID={};
+var AVOID={},NZ={};
 function generate(lk){
-  AVOID={};
+  AVOID={};NZ={};
   if(plan)plan.forEach(function(day,di){Object.keys(day).forEach(function(k){if(day[k])AVOID[di+'-'+k]=day[k];});});
-  try{return generate1(lk);}finally{AVOID={};}
+  try{return generate1(lk);}finally{AVOID={};RICH=false;}
 }
 function generate1(lk){
-  ECON=false;var p=generate0(lk);S.econ=false;
+  ECON=false;RICH=false;
+  if(S.budget>0&&selMeals().length){ECON=true;var pc=generateCore(lk,500);ECON=false;if(pc&&realCost(pc)*1.5<S.budget*0.9)RICH=true;}
+  var p=generate0(lk);S.econ=false;
   if(S.budget>0&&realCost(p)>S.budget*0.9){
-    ECON=true;
+    RICH=false;ECON=true;
     for(var tr=0;tr<3;tr++){var p2=generate0(lk);if(realCost(p2)<realCost(p)){p=p2;S.econ=true;}}
     ECON=false;
   }

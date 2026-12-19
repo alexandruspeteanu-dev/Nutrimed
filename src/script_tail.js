@@ -687,12 +687,13 @@ function histBack(i){
 }
 function gen(){
   if(!selMeals().length){toast('Alege cel puțin o masă.');show('setari');return;}
-  histSnap();plan=generate(lockedMap());sig=curSig();checked={};save();refresh();show('plan');
+  plan=generate(lockedMap());sig=curSig();checked={};save();refresh();show('plan');
 }
 function regenQuiet(){
   if(!selMeals().length){syncSettings();refresh();return;}
-  histSnap();plan=generate(lockedMap());sig=curSig();checked={};save();syncSettings();refresh();pulse();
+  plan=generate(lockedMap());sig=curSig();checked={};save();syncSettings();refresh();pulse();
 }
+function regenAll(){locks={};if(window.__MPB_TEST)window.__MPB_TEST.locks=locks;regenQuiet();}
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-a]');if(!t)return;
   var a=t.dataset.a;
@@ -713,8 +714,8 @@ document.addEventListener('click',function(e){
   else if(a==='histback')histBack(parseInt(t.dataset.i,10));
   else if(a==='kcal'){S.kcal=parseFloat(t.dataset.v);save();regenQuiet();toast(S.kcal?'Plan refăcut pentru '+S.kcal+' kcal pe zi':'Ținta de calorii a fost scoasă');}
   else if(a==='dis'){S.dislike[t.dataset.i]=!S.dislike[t.dataset.i];if(!S.dislike[t.dataset.i])delete S.dislike[t.dataset.i];save();syncSettings();refresh();}
-  else if(a==='applybudget'){var b2=el('budget2');var v2=b2?parseFloat(b2.value):NaN;if(!isFinite(v2)||v2<=0){toast('Scrie o sumă mai mare ca 0.');return;}S.budget=v2;save();regenQuiet();toast('Plan refăcut pentru '+money(S.budget)+' lei');}
-  else if(a==='preset'){S.budget=parseFloat(t.dataset.v);save();regenQuiet();toast('Plan refăcut pentru '+money(S.budget)+' lei');}
+  else if(a==='applybudget'){var b2=el('budget2');var v2=b2?parseFloat(b2.value):NaN;if(!isFinite(v2)||v2<=0){toast('Scrie o sumă mai mare ca 0.');return;}S.budget=v2;save();regenAll();toast('Plan refăcut pentru '+money(S.budget)+' lei');}
+  else if(a==='preset'){S.budget=parseFloat(t.dataset.v);save();regenAll();toast('Plan refăcut pentru '+money(S.budget)+' lei');}
   else if(a==='editbudget'){show('setari');var bb=el('budget');if(bb){bb.focus();try{bb.select();}catch(x){}}}
   else if(a==='swap')swap(parseInt(t.dataset.d,10),t.dataset.k);
   else if(a==='pick')openPick(parseInt(t.dataset.d,10),t.dataset.k);
@@ -758,7 +759,7 @@ document.addEventListener('input',function(e){
 });
 document.addEventListener('change',function(e){
   var t=e.target;
-  if(t.id==='budget'||t.id==='budget2'){var v5=parseFloat(t.value);if(!isFinite(v5)||v5<=0){toast('Scrie o sumă mai mare ca 0.');return;}S.budget=v5;save();regenQuiet();toast('Plan refăcut pentru '+money(S.budget)+' lei');return;}
+  if(t.id==='budget'||t.id==='budget2'){var v5=parseFloat(t.value);if(!isFinite(v5)||v5<=0){toast('Scrie o sumă mai mare ca 0.');return;}S.budget=v5;save();regenAll();toast('Plan refăcut pentru '+money(S.budget)+' lei');return;}
   if(t.id==='kcal'){var v6=parseFloat(t.value);if(t.value===''){S.kcal=0;save();regenQuiet();return;}if(!isFinite(v6)||v6<800||v6>4500){toast('Alege între 800 și 4500 kcal.');return;}S.kcal=Math.round(v6);save();regenQuiet();toast('Plan refăcut pentru '+S.kcal+' kcal pe zi');return;}
   if(t.classList&&t.classList.contains('chk')){
     if(t.checked)checked[t.dataset.id]=true;else delete checked[t.dataset.id];

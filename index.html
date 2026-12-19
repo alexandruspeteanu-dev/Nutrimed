@@ -2385,7 +2385,7 @@ for(var pk_ in PK_MORE)PK[pk_]=PK_MORE[pk_];
 /* Stare */
 var EQUIP=[['aragaz','Aragaz'],['cuptor','Cuptor'],['micro','Cuptor cu microunde'],['aer','Friteuză cu aer cald'],['lenta','Oală lentă'],['presiune','Oală sub presiune'],['gratar','Grătar'],['blender','Blender']];
 var pfEdit=null;
-var DEF={up:{},recent:[],budget:250,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true},w:{b:20,l:35,s:10,t:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
+var DEF={up:{},recent:[],budget:360,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true},w:{b:20,l:35,s:10,t:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
   onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,meat:true,lightL:false,store:'lidl',health:{},cuis:{},like:{},dis:{},fav:{},rate:{}};
 var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},hist=[],keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,t:0.1,d:0.3};
 function capDays(){if(typeof acctCfg!=='function'||!acctCfg())return 14;if(typeof ACCT==='undefined'||!ACCT.ready||ACCT.user)return 7;return 3;}
@@ -2744,7 +2744,7 @@ function stepper(f,label){
 }
 function buildSettings(){
   var h='';
-  h+='<div class="grp first"><h2>Buget</h2><label class="big"><input id="budget" type="number" inputmode="decimal" min="0" step="any" aria-label="Buget în lei" placeholder="Scrie suma"><span>lei</span></label><div class="chips" style="margin-top:12px">'+[150,250,350,500,750].map(function(v){return '<button type="button" class="chip" data-a="preset" data-v="'+v+'" aria-pressed="false">'+v+' lei</button>';}).join('')+'</div><p class="hint" id="bhint"></p></div>';
+  h+='<div class="grp first"><h2>Buget</h2><label class="big"><input id="budget" type="number" inputmode="decimal" min="0" step="any" aria-label="Buget în lei" placeholder="Scrie suma"><span>lei</span></label><div class="chips" style="margin-top:12px">'+[250,360,500,750,1000].map(function(v){return '<button type="button" class="chip" data-a="preset" data-v="'+v+'" aria-pressed="false">'+v+' lei</button>';}).join('')+'</div><p class="hint" id="bhint"></p></div>';
   h+='<div class="grp two"><div><h2>Persoane</h2>'+stepper('persons','persoane')+'</div><div><h2>Zile</h2>'+stepper('days','zile')+'</div></div>';
   h+='<div class="grp"><h2>Mese pe zi</h2><div class="chips">'+MEALS.map(function(m){return '<button type="button" class="chip" data-a="meal" data-k="'+m.k+'" aria-pressed="false">'+m.n+'</button>';}).join('')+'</div>';
   h+='<div class="weights">'+MEALS.map(function(m){return '<label class="wt" id="wt-'+m.k+'"><span>'+m.n+'</span><input type="range" id="w-'+m.k+'" min="10" max="60" step="5" aria-label="Ponderea bugetului pentru '+m.n+'"><output id="o-'+m.k+'"></output></label>';}).join('')+'</div>';

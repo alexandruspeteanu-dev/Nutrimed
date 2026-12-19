@@ -12,7 +12,7 @@ for(var pk_ in PK_MORE)PK[pk_]=PK_MORE[pk_];
 /* Stare */
 var EQUIP=[['aragaz','Aragaz'],['cuptor','Cuptor'],['micro','Cuptor cu microunde'],['aer','Friteuză cu aer cald'],['lenta','Oală lentă'],['presiune','Oală sub presiune'],['gratar','Grătar'],['blender','Blender']];
 var pfEdit=null;
-var DEF={up:{},recent:[],carb:0,fat:0,mu:'g',gym:false,budget:360,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true},w:{b:20,l:35,s:10,t:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
+var DEF={up:{},recent:[],carb:0,fat:0,mu:'g',gym:false,hol:'',budget:360,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true},w:{b:20,l:35,s:10,t:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
   onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,meat:true,lightL:false,store:'lidl',health:{},cuis:{},like:{},dis:{},fav:{},rate:{}};
 var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},hist=[],keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,t:0.1,d:0.3};
 function capDays(){if(typeof acctCfg!=='function'||!acctCfg())return 14;if(typeof ACCT==='undefined'||!ACCT.ready||ACCT.user)return 7;return 3;}
@@ -25,7 +25,7 @@ function money(x){return x.toFixed(2).replace('.',',');}
 function trim(n){return String(+n.toFixed(2)).replace('.',',');}
 function rnd(n){return Math.floor(Math.random()*n);}
 function clampInt(v,a,b,d){v=parseInt(v,10);return isFinite(v)?Math.min(b,Math.max(a,v)):d;}
-function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,DN(),S.kcal,S.prot,S.carb,S.fat,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health,S.cuis,S.dis,S.meat,S.lightL]);}
+function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,DN(),S.kcal,S.prot,S.carb,S.fat,S.hol,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health,S.cuis,S.dis,S.meat,S.lightL]);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({S:S,plan:plan,locks:locks,sig:sig,checked:checked,hist:hist,hv:2}));}catch(e){}if(typeof acctPush==='function')acctPush();}
 function validPlan(p){
   if(!Array.isArray(p)||!p.length||p.length>14)return false;
@@ -59,7 +59,7 @@ function load(){
     if(s.prof&&typeof s.prof==='object'){var pr=s.prof;S.prof={goal:/^(buget|slab|masa|sanat|familie)$/.test(pr.goal)?pr.goal:'buget',sex:pr.sex==='m'?'m':'f',age:clampInt(pr.age,14,90,30),h:clampInt(pr.h,120,220,165),w:clampInt(pr.w,35,200,65),act:[1.2,1.375,1.55,1.725].indexOf(+pr.act)>-1?+pr.act:1.375};}
     var pt=parseFloat(s.prot);S.prot=(pt>=20&&pt<=300)?Math.round(pt):0;
     var cb0=parseFloat(s.carb);S.carb=(cb0>=20&&cb0<=800)?Math.round(cb0):0;var ft0=parseFloat(s.fat);S.fat=(ft0>=15&&ft0<=300)?Math.round(ft0):0;
-    S.mu=s.mu==='pct'?'pct':'g';S.gym=!!s.gym;
+    S.mu=s.mu==='pct'?'pct':'g';S.gym=!!s.gym;S.hol=(s.hol==='craciun'||s.hol==='paste')?s.hol:'';
     S.adults=clampInt(s.adults,1,6,DEF.adults);
     S.kids=(Array.isArray(s.kids)&&s.kids.length===3)?s.kids.map(function(v){return clampInt(v,0,6,0);}):[0,0,0];
     S.taste={};if(s.taste&&typeof s.taste==='object')Object.keys(s.taste).forEach(function(t){if(s.taste[t]===1||s.taste[t]===-1)S.taste[t]=s.taste[t];});
@@ -139,6 +139,7 @@ function fastOK(rec){return rec.ing.every(function(x){var f=ING[x.id].f;return f
 function allowed(rec){
   var ban={};
   Object.keys(S.restr).forEach(function(k){if(S.restr[k])BAN[k].forEach(function(f){ban[f]=1;});});
+  var ht=HOL[rec.id];if(ht&&(!S.hol||(ht!=='any'&&ht!==S.hol)))return false;
   return eqOK(rec)&&!S.dis[rec.id]&&!dislikeHit(rec)&&rec.ing.every(function(x){return !S.dislike[x.id]&&ING[x.id].f.every(function(f){return !ban[f];});});
 }
 function mk(k){return k==='t'?'s':k;}
@@ -223,7 +224,7 @@ function evalPlan(p){
       key=k+rid;cnt[key]=(cnt[key]||0)+1;if(cnt[key]>1)pen+=(cnt[key]-1)*2.2*PF()*RM()*(RICH?3:1);
       if(S.recent&&S.recent.length){var rw=[5,3,2],ri;for(ri=0;ri<S.recent.length&&ri<3;ri++)if(S.recent[ri].indexOf(rid)>-1){pen+=rw[ri]*(k==='b'?(ECON?8:3):1);break;}}
       rc[rid]=(rc[rid]||0)+1;if(rc[rid]>1&&!(S.rep==='same'&&k==='l'))pen+=(rc[rid]-1)*2.5*RM()*(RICH?10:1);
-      if(NZ[rid]===undefined)NZ[rid]=Math.random()*(k==='b'?(RICH?14:10):(RICH?7:3));pen-=NZ[rid];
+      if(NZ[rid]===undefined)NZ[rid]=Math.random()*(k==='b'?(RICH?14:10):(RICH?7:3));pen-=NZ[rid];if(S.hol&&HOL[rid])pen-=12;
       if(d>0&&p[d-1][k]===rid)pen+=4*PF()*RM();
     }
     (function(){var seen={},kk;for(kk in day){if(!day[kk])continue;if(seen[day[kk]])pen+=500;seen[day[kk]]=1;}})();
@@ -380,6 +381,7 @@ function buildSettings(){
   h+='<div class="grp"><h2>Mese pe zi</h2><div class="chips">'+MEALS.map(function(m){return '<button type="button" class="chip" data-a="meal" data-k="'+m.k+'" aria-pressed="false">'+m.n+'</button>';}).join('')+'</div>';
   h+='<div class="weights">'+MEALS.map(function(m){return '<label class="wt" id="wt-'+m.k+'"><span>'+m.n+'</span><input type="range" id="w-'+m.k+'" min="10" max="60" step="5" aria-label="Ponderea bugetului pentru '+m.n+'"><output id="o-'+m.k+'"></output></label>';}).join('')+'</div>';
   h+='<div id="alloc" class="alloc"></div></div>';
+  h+='<div class="grp"><h2>Rețete de sărbători</h2><div class="chips">'+[['','Fără'],['craciun','Crăciun și Revelion'],['paste','Paște']].map(function(x){return '<button type="button" class="chip" data-a="hol" data-v="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>';}).join('')+'</div><p class="hint">Adaugă în meniu preparate tradiționale de sărbătoare. Sunt mai bogate în calorii.</p></div>';
   h+='<div class="grp" id="gymgrp" hidden><h2>Calorii pe zi</h2><p class="hint" id="gymnote"></p><button type="button" class="btn ghost" data-a="gymoff">Calorii libere</button></div>';
   h+='<div class="grp" id="kgrp"><h2>Calorii pe zi</h2><div class="chips">'+[[0,'Fără țintă'],[1500,'1500 kcal'],[1800,'1800 kcal'],[2000,'2000 kcal'],[2500,'2500 kcal']].map(function(x){return '<button type="button" class="chip" data-a="kcal" data-v="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>';}).join('')+'</div><label class="big small" style="margin-top:12px"><input id="kcal" type="number" inputmode="numeric" min="800" max="4500" step="any" placeholder="Altă valoare" aria-label="Calorii pe zi pentru fiecare persoană"><span>kcal</span></label><p class="hint">Calorii pe zi pentru fiecare persoană. Porțiile fiecărei mese se măresc sau se micșorează ca să ajungi la țintă, în limita bugetului.</p></div>';
   h+='<div class="grp"><h2>Macronutrienți pe zi</h2><p class="hint" style="margin-top:0">Pentru sport: proteine pe kilogram, lipide 1 g pe kilogram, iar restul caloriilor din carbohidrați.</p><label class="big small"><input id="macw" type="number" inputmode="numeric" min="35" max="200" placeholder="Greutatea ta" aria-label="Greutatea ta în kg"><span>kg</span></label><div class="chips" style="margin:12px 0">'+[2,2.1,2.2].map(function(r){return '<button type="button" class="chip" data-a="pkg" data-v="'+r+'" aria-pressed="false">'+String(r).replace('.',',')+' g proteine/kg</button>';}).join('')+'</div><div class="chips"><button type="button" class="chip" data-a="mu" data-v="g" aria-pressed="false">Grame</button><button type="button" class="chip" data-a="mu" data-v="pct" aria-pressed="false">Procente</button></div>'+[['macc','Carbohidrați'],['macp','Proteine'],['macf','Lipide']].map(function(x){return '<label class="big small" style="margin-top:12px"><input id="'+x[0]+'" type="number" inputmode="decimal" min="0" step="any" placeholder="'+x[1]+'" aria-label="'+x[1]+'"><span class="mu"></span></label>';}).join('')+'<p class="hint">Lasă câmpul gol dacă nu vrei țintă. Planul se apropie în fiecare zi de valorile tale, pe persoană. La procente, valorile se calculează din ținta de calorii.</p><p class="hint" id="machint"></p></div>';
@@ -418,6 +420,7 @@ function syncSettings(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-a="dis"]'),function(x){x.setAttribute('aria-pressed',String(!!S.dislike[x.dataset.i]));});
   var kb=el('kcal');if(document.activeElement!==kb)kb.value=S.kcal||'';
   (function(){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-a="hol"]'),function(x){x.setAttribute('aria-pressed',String(x.dataset.v===S.hol));});
     var kg=el('kgrp'),gg=el('gymgrp');if(kg)kg.hidden=!!S.gym;if(gg)gg.hidden=!S.gym;if(S.gym)S.mu='g';var gn=el('gymnote');if(gn)gn.textContent='Mod sală: '+S.kcal+' kcal pe zi, calculate din proteine, lipide și carbohidrați (4 × proteine + 4 × carbohidrați + 9 × lipide). Modifici macronutrienții și caloriile se schimbă singure.';
     var mw=el('macw');if(mw&&document.activeElement!==mw)mw.value=S.prof.w||'';
     Array.prototype.forEach.call(document.querySelectorAll('[data-a="pkg"]'),function(x){var r=parseFloat(x.dataset.v),w=S.prof.w;x.setAttribute('aria-pressed',String(!!S.prot&&!!S.fat&&S.prot===Math.round(r*w)&&S.fat===Math.round(w)));});
@@ -781,6 +784,7 @@ document.addEventListener('click',function(e){
   else if(a==='kcal'){S.kcal=parseFloat(t.dataset.v);save();regenQuiet();toast(S.kcal?'Plan refăcut pentru '+S.kcal+' kcal pe zi':'Ținta de calorii a fost scoasă');}
   else if(a==='pkg'){var rk=parseFloat(t.dataset.v),wk=S.prof.w;if(!S.kcal){toast('Alege mai întâi o țintă de calorii.');return;}var pg2=Math.round(rk*wk),fg2=Math.round(wk),cg2=Math.round((S.kcal-4*pg2-9*fg2)/4);if(cg2<20){toast('Caloriile sunt prea puține pentru aceste proteine și lipide.');return;}S.prot=pg2;S.fat=fg2;S.carb=Math.min(800,cg2);S.mu='g';save();regenQuiet();syncSettings();toast('Plan refăcut: '+pg2+' g proteine, '+fg2+' g lipide, '+S.carb+' g carbohidrați');}
   else if(a==='gymoff'){S.gym=false;save();syncSettings();toast('Poți alege din nou caloriile.');}
+  else if(a==='hol'){S.hol=t.dataset.v;save();regenAll();syncSettings();toast(S.hol?'Plan refăcut cu rețete de sărbători':'Rețetele de sărbători au fost scoase');}
   else if(a==='mu'){S.mu=t.dataset.v==='pct'?'pct':'g';save();syncSettings();}
   else if(a==='dis'){S.dislike[t.dataset.i]=!S.dislike[t.dataset.i];if(!S.dislike[t.dataset.i])delete S.dislike[t.dataset.i];save();syncSettings();refresh();}
   else if(a==='applybudget'){var b2=el('budget2');var v2=b2?parseFloat(b2.value):NaN;if(!isFinite(v2)||v2<=0){toast('Scrie o sumă mai mare ca 0.');return;}S.budget=v2;save();regenAll();toast('Plan refăcut pentru '+money(S.budget)+' lei');}

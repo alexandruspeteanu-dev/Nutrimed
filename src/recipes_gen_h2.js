@@ -1,0 +1,25 @@
+/* Rețete generate (lot h2) — gen/lib.py */
+r('gh2friptmiel','Friptură de miel la cuptor cu cartofi noi și salată verde','ld',100,'miel:200,cartofi:250,usturoi:5,ulei:8,rucola:30,rosii:80','Frecă mielul cu usturoi, sare, piper și ulei.|Coace 70 de minute la 180°C.|Adaugă cartofii în ultima oră.|Servește cu salată de rucola și roșii.');
+CU.gh2friptmiel='ro';
+HOL.gh2friptmiel='paste';
+r('gh2drobmiel','Drob de miel cu ouă fierte și verdeață','ld',90,'miel:120,ficat:60,oua:3,verdeata:10,ceapa:30,paineint:60,ulei:4','Fierbe mielul și ficatul 30 de minute și toacă-le mărunt.|Amestecă cu ceapă călită, verdeață și ouă bătute.|Coace 35 de minute la 180°C și taie felii.|Servește cu pâine.');
+CU.gh2drobmiel='ro';
+HOL.gh2drobmiel='paste';
+r('gh2ciorbamiel','Ciorbă de miel cu orez și leuștean','ld',75,'miel:130,orez:40,morcovi:60,telina:50,ceapa:40,smantana:40,oua:1,verdeata:8','Fierbe mielul 30 de minute în 900 ml apă.|Adaugă legumele și orezul și fierbe 25 de minute.|Leagă cu smântână amestecată cu gălbenuș și adaugă verdeață.');
+CU.gh2ciorbamiel='ro';
+HOL.gh2ciorbamiel='paste';
+r('gh2oualumplute','Ouă umplute cu ton și maioneză, cu salată de cartofi','ld',35,'oua:4,ton:60,maioneza:20,cartofi:150,castraveti:60,verdeata:5','Fierbe ouăle 9 minute și taie-le în jumătăți.|Amestecă gălbenușurile cu ton și maioneză și umple albușurile.|Servește cu salată de cartofi fierți și castraveți.');
+CU.gh2oualumplute='ro';
+HOL.gh2oualumplute='paste';
+r('gh2sarmalepaste','Sarmale de Paște cu miel și orez în foi de viță (simplificat)','ld',120,'varzam:200,miel:130,orez:40,ceapa:40,verdeata:8,ulei:6,smantana:40','Amestecă mielul tocat cu orez, ceapă și verdeață.|Rulează în foi de varză și fierbe 90 de minute la foc mic.|Servește cu smântână.');
+CU.gh2sarmalepaste='ro';
+HOL.gh2sarmalepaste='paste';
+r('gh2pasarefrigarui','Pui la cuptor cu usturoi și cartofi (masa de Paște)','ld',80,'pulpe:250,cartofi:250,usturoi:6,ulei:8,rosii:80','Condimentează pulpele cu sare, piper și usturoi.|Coace 60 de minute la 190°C cu cartofii.|Servește cu roșii.');
+CU.gh2pasarefrigarui='ro';
+HOL.gh2pasarefrigarui='paste';
+r('gh2ciorbaperis','Ciorbă de perișoare de Paște cu smântână','ld',60,'tocata:100,orez:30,morcovi:60,telina:50,ceapa:40,smantana:40,oua:1,verdeata:6,paineint:50','Amestecă carnea cu orez, ceapă și sare; formează perișoare.|Fierbe legumele 15 minute și adaugă perișoarele; fierbe 20 de minute.|Leagă cu smântână și gălbenuș; servește cu pâine.');
+CU.gh2ciorbaperis='ro';
+HOL.gh2ciorbaperis='paste';
+r('gh2salataouasi','Salată de ouă cu ridichi, ceapă verde și pâine','ld',15,'oua:4,ridichi:80,verdeata:10,iaurtg:60,paineint:80,castraveti:60','Fierbe ouăle 9 minute, răcește-le și taie-le.|Amestecă cu ridichi, verdeață și iaurt.|Servește cu pâine și castraveți.');
+CU.gh2salataouasi='ro';
+HOL.gh2salataouasi='paste';

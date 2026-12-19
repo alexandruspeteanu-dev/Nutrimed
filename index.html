@@ -1495,6 +1495,18 @@ PK_MORE.pastarnac=[1000,14];NUT.pastarnac=[10,0,5,5];
 I('costite','Costiță de porc','g',31,'meat pork',CP,'e',290,17,0);
 PK_MORE.costite=[1000,4,1];NUT.costite=[80,8,0,0];
 
+/* Ingrediente noi (prețuri estimate) — generat de gen/lib.py */
+I('cotletmiel','Cotlete de miel','g',98,'meat',CP,'e',250,17,0);
+PK_MORE.cotletmiel=[500,90,1];NUT.cotletmiel=[70,7,0,0];
+I('dorada','Doradă (file)','g',72,'fish',CP,'e',110,20,0);
+PK_MORE.dorada=[300,2,1];NUT.dorada=[80,0.8,0,0];
+I('sparanghel','Sparanghel','g',42,'',LF,'e',22,2.4,4);
+PK_MORE.sparanghel=[250,5];NUT.sparanghel=[2,0,2,2];
+I('camembert','Camembert','g',62,'dairy',LO,'e',300,20,0.5);
+PK_MORE.camembert=[125,21];NUT.camembert=[800,15,0,0.5];
+I('gnocchi','Găluște de cartofi (gnocchi)','g',16,'gluten',CM,'e',150,3.5,32);
+PK_MORE.gnocchi=[500,60];NUT.gnocchi=[400,0.2,2,1];
+
 /* Rețete generate (lot b1a) — gen/lib.py */
 r('gb1quinoalapte','Terci de quinoa cu lapte, mere și nuci','b',25,'quinoa:60,lapte:200,mar:100,nuci:10,miere:8','Spală quinoa sub jet de apă rece și scurge-o.|Fierbe quinoa în lapte la foc mic 15 minute, amestecând din când în când.|Taie mărul cubulețe și pune-l în terci împreună cu mierea.|Servește cu nucile sparte deasupra.');
 CU.gb1quinoalapte='med';
@@ -2244,6 +2256,40 @@ r('gl8ficatlegume','Ardei copți cu ton, năut și măsline','ld',25,'ardeicopt:
 CU.gl8ficatlegume='med';
 r('gl8pestepane','Cod pane la cuptor cu piure de cartofi și mazăre','ld',40,'cod:170,fainaint:30,oua:1,cartofi:250,mazare:60,unt:8','Trece codul prin făină, ou și făină; coace 15 minute la 200°C.|Fierbe cartofii și fă-i piure cu unt.|Fierbe mazărea 4 minute și servește totul.');
 CU.gl8pestepane='fr';
+
+/* Rețete generate (lot l9a) — gen/lib.py */
+r('gl9mielcotlete','Cotlete de miel cu cartofi la cuptor și sparanghel','ld',40,'cotletmiel:200,cartofi:200,sparanghel:120,ulei:8,usturoi:4','Coace cartofii tăiați 25 de minute la 200°C cu ulei.|Rumenește cotletele cu usturoi 4 minute pe fiecare parte.|Călește sparanghelul 4 minute și servește.');
+CU.gl9mielcotlete='med';
+r('gl9doradacuptor','Doradă la cuptor cu legume și lămâie','ld',35,'dorada:200,cartofi:200,dovlecei:100,rosii:80,lamaie:10,ulei:10','Taie legumele și coace-le 15 minute la 200°C.|Așază dorada deasupra cu lămâie.|Coace încă 15 minute.');
+CU.gl9doradacuptor='med';
+r('gl9gnocchicamembert','Gnocchi cu sos de camembert și spanac','ld',20,'gnocchi:250,camembert:50,spanac:100,pui:100,ulei:4','Fierbe gnocchi până plutesc la suprafață.|Topește camembertul cu puțină apă de fiert și adaugă spanacul.|Adaugă puiul rumenit și gnocchi și amestecă.');
+CU.gl9gnocchicamembert='it';
+r('gl9sparanghelsomon','Somon cu sparanghel și piure de cartofi','ld',30,'somon:150,sparanghel:120,cartofi:250,unt:10,lamaie:8','Fierbe cartofii 18 minute și fă-i piure cu unt.|Rumenește somonul 3 minute pe fiecare parte.|Fierbe sparanghelul 4 minute; servește cu lămâie.');
+CU.gl9sparanghelsomon='fr';
+r('gl9vitaparmezan','Mușchi de vită cu parmezan, rucola și cartofi','ld',30,'muschivita:150,parmezan:20,rucola:30,cartofi:250,ulei:10','Taie cartofii și coace-i 25 de minute.|Frige mușchiul 3 minute pe fiecare parte și taie-l felii.|Servește cu rucola, parmezan și cartofii.');
+CU.gl9vitaparmezan='it';
+r('gl9ratalinte','Piept de rață cu linte și sparanghel','ld',40,'rata:150,linte:70,sparanghel:100,ceapa:20,ulei:6','Fierbe lintea 20 de minute.|Rumenește rața cu pielea în jos 8 minute, apoi 3 minute pe spate.|Călește sparanghelul și servește cu lintea.');
+CU.gl9ratalinte='fr';
+r('gl9tonsteak2','Steak de ton cu orez basmati și legume wok','ld',25,'tonsteak:150,basmati:70,brocoli:100,morcovi:60,soia:15,susan:5,ulei:8','Fierbe orezul 12 minute.|Călește legumele 5 minute cu soia.|Rumenește tonul 2 minute pe fiecare parte; servește cu susan.');
+CU.gl9tonsteak2='as';
+r('gl9creveticartof','Creveți cu usturoi, cartofi dulci și broccoli','ld',25,'creveti:170,cartofid:200,brocoli:120,usturoi:5,ulei:10','Coace cartofii dulci 25 de minute.|Fierbe broccoli 5 minute.|Rumenește creveții cu usturoi 3 minute și servește.');
+CU.gl9creveticartof='med';
+r('gl9mielcurry','Tocană de miel cu legume și orez','ld',70,'cotletmiel:180,morcovi:80,cartofi:150,ceapa:40,passata:40,orez:40,ulei:6','Rumenește mielul cu ceapa 8 minute.|Adaugă morcovul, cartofii, passata și 300 ml apă; fierbe 40 de minute.|Fierbe orezul și servește alături.');
+CU.gl9mielcurry='med';
+r('gl9bibanpaste','Biban cu paste, roșii cherry și măsline','ld',25,'biban:170,paste:80,rosii:120,masline:20,usturoi:3,ulei:8','Fierbe pastele 9 minute.|Rumenește bibanul 3 minute pe fiecare parte.|Gătește roșiile cu usturoi și măsline; amestecă cu pastele.');
+CU.gl9bibanpaste='it';
+r('gl9antricotcartofi2','Antricot cu piure de păstârnac și fasole verde','ld',35,'antricot:160,pastarnac:200,cartofi:100,fasolev:120,unt:10,ulei:5','Fierbe păstârnacul și cartofii 18 minute; piureaz-i cu unt.|Frige antricotul 3 minute pe fiecare parte.|Fierbe fasolea 5 minute și servește.');
+CU.gl9antricotcartofi2='fr';
+r('gl9curcancamembert','Piept de curcan cu camembert și cartofi la cuptor','ld',35,'curcan:170,camembert:40,cartofi:250,fasolev:100,ulei:8','Coace cartofii 25 de minute.|Rumenește curcanul 5 minute pe fiecare parte.|Acoperă cu camembert și coace 5 minute; servește cu fasolea.');
+CU.gl9curcancamembert='fr';
+r('gl9prosciuttopaste','Paste cu prosciutto, sparanghel și parmezan','ld',20,'paste:90,prosciutto:40,sparanghel:100,parmezan:20,ulei:8,pui:80','Fierbe pastele 9 minute.|Rumenește puiul, sparanghelul și prosciutto 6 minute.|Amestecă cu pastele și parmezan.');
+CU.gl9prosciuttopaste='it';
+r('gl9doradaorez','Doradă cu orez, mazăre și lămâie','ld',30,'dorada:180,basmati:70,mazare:60,lamaie:10,ulei:8,verdeata:4','Fierbe orezul 12 minute și adaugă mazărea în ultimele 4.|Rumenește dorada 4 minute pe fiecare parte.|Servește cu lămâie și verdeață.');
+CU.gl9doradaorez='med';
+r('gl9mielfasole','Cotlete de miel cu fasole verde și piure de cartofi dulci','ld',35,'cotletmiel:200,fasolev:120,cartofid:200,unt:8,usturoi:3','Fierbe cartofii dulci 15 minute și fă-i piure cu unt.|Rumenește cotletele cu usturoi.|Fierbe fasolea 5 minute și servește totul.');
+CU.gl9mielfasole='fr';
+r('gl9somonafquinoa','Salată caldă cu somon afumat, quinoa și avocado','ld',20,'somonaf:90,quinoa:70,avocado:0.5,castraveti:80,lamaie:8,ulei:8,oua:1','Fierbe quinoa 15 minute; fierbe oul 8 minute.|Amestecă quinoa cu avocado, castravete, lămâie și ulei.|Adaugă somonul și oul tăiat.');
+CU.gl9somonafquinoa='med';
 
 
 RECIPES.forEach(function(x){RBY[x.id]=x;});
@@ -6486,6 +6532,24 @@ Object.keys(P).forEach(function(k){if(typeof PT_DATA!=='undefined')PT_DATA[k]=P[
 
 (function(){
 var P={
+"Cotlete de miel": "Costeletas de borrego",
+"Doradă (file)": "Dourada (filetes)",
+"Sparanghel": "Espargos",
+"Camembert": "Camembert",
+"Găluște de cartofi (gnocchi)": "Nhoque"
+};
+var E={
+"Cotlete de miel": "Lamb chops",
+"Doradă (file)": "Sea bream fillet",
+"Sparanghel": "Asparagus",
+"Camembert": "Camembert",
+"Găluște de cartofi (gnocchi)": "Potato gnocchi"
+};
+Object.keys(P).forEach(function(k){if(typeof PT_DATA!=='undefined')PT_DATA[k]=P[k];if(typeof EN_DATA!=='undefined')EN_DATA[k]=E[k];});
+})();
+
+(function(){
+var P={
 "Terci de quinoa cu lapte, mere și nuci": "Mingau de quinoa com leite, maçã e nozes",
 "Spală quinoa sub jet de apă rece și scurge-o.": "Lave a quinoa em água corrente fria e escorra.",
 "Fierbe quinoa în lapte la foc mic 15 minute, amestecând din când în când.": "Cozinhe a quinoa no leite em fogo baixo por 15 minutos, mexendo de vez em quando.",
@@ -9482,6 +9546,140 @@ var E={
 "Trece codul prin făină, ou și făină; coace 15 minute la 200°C.": "Coat the cod in flour and egg; bake 15 minutes at 200°C.",
 "Fierbe cartofii și fă-i piure cu unt.": "Boil potatoes and mash with butter.",
 "Fierbe mazărea 4 minute și servește totul.": "Boil peas 4 minutes and serve everything."
+};
+Object.keys(P).forEach(function(k){if(typeof PT_DATA!=='undefined')PT_DATA[k]=P[k];if(typeof EN_DATA!=='undefined')EN_DATA[k]=E[k];});
+})();
+
+(function(){
+var P={
+"Cotlete de miel cu cartofi la cuptor și sparanghel": "Costeletas de borrego com batatas assadas e espargos",
+"Coace cartofii tăiați 25 de minute la 200°C cu ulei.": "Asse as batatas cortadas 25 minutos a 200°C com azeite.",
+"Rumenește cotletele cu usturoi 4 minute pe fiecare parte.": "Doure as costeletas com alho 4 minutos de cada lado.",
+"Călește sparanghelul 4 minute și servește.": "Salteie os espargos 4 minutos e sirva.",
+"Doradă la cuptor cu legume și lămâie": "Dourada no forno com legumes e limão",
+"Taie legumele și coace-le 15 minute la 200°C.": "Corte os legumes e asse 15 minutos a 200°C.",
+"Așază dorada deasupra cu lămâie.": "Coloque a dourada por cima com limão.",
+"Coace încă 15 minute.": "Asse mais 15 minutos.",
+"Gnocchi cu sos de camembert și spanac": "Nhoque com molho de camembert e espinafre",
+"Fierbe gnocchi până plutesc la suprafață.": "Cozinhe o nhoque até subir à superfície.",
+"Topește camembertul cu puțină apă de fiert și adaugă spanacul.": "Derreta o camembert com um pouco de água de cozedura e junte o espinafre.",
+"Adaugă puiul rumenit și gnocchi și amestecă.": "Junte o frango dourado e o nhoque e misture.",
+"Somon cu sparanghel și piure de cartofi": "Salmão com espargos e purê de batata",
+"Fierbe cartofii 18 minute și fă-i piure cu unt.": "Cozinhe as batatas 18 minutos e faça purê com manteiga.",
+"Rumenește somonul 3 minute pe fiecare parte.": "Doure o salmão 3 minutos de cada lado.",
+"Fierbe sparanghelul 4 minute; servește cu lămâie.": "Cozinhe os espargos 4 minutos; sirva com limão.",
+"Mușchi de vită cu parmezan, rucola și cartofi": "Lombo de vaca com parmesão, rúcula e batatas",
+"Taie cartofii și coace-i 25 de minute.": "Corte as batatas e asse 25 minutos.",
+"Frige mușchiul 3 minute pe fiecare parte și taie-l felii.": "Grelhe o lombo 3 minutos de cada lado e corte em fatias.",
+"Servește cu rucola, parmezan și cartofii.": "Sirva com rúcula, parmesão e as batatas.",
+"Piept de rață cu linte și sparanghel": "Peito de pato com lentilhas e espargos",
+"Fierbe lintea 20 de minute.": "Cozinhe a lentilha 20 minutos.",
+"Rumenește rața cu pielea în jos 8 minute, apoi 3 minute pe spate.": "Doure o pato com a pele para baixo 8 minutos, depois 3 minutos do outro lado.",
+"Călește sparanghelul și servește cu lintea.": "Salteie os espargos e sirva com a lentilha.",
+"Steak de ton cu orez basmati și legume wok": "Bife de atum com arroz basmati e legumes wok",
+"Fierbe orezul 12 minute.": "Cozinhe o arroz por 12 minutos.",
+"Călește legumele 5 minute cu soia.": "Salteie os legumes 5 minutos com soja.",
+"Rumenește tonul 2 minute pe fiecare parte; servește cu susan.": "Doure o atum 2 minutos de cada lado; sirva com gergelim.",
+"Creveți cu usturoi, cartofi dulci și broccoli": "Camarão com alho, batata-doce e brócolos",
+"Coace cartofii dulci 25 de minute.": "Asse as batatas-doces 25 minutos.",
+"Fierbe broccoli 5 minute.": "Cozinhe os brócolos 5 minutos.",
+"Rumenește creveții cu usturoi 3 minute și servește.": "Doure os camarões com alho 3 minutos e sirva.",
+"Tocană de miel cu legume și orez": "Guisado de borrego com legumes e arroz",
+"Rumenește mielul cu ceapa 8 minute.": "Doure o borrego com a cebola 8 minutos.",
+"Adaugă morcovul, cartofii, passata și 300 ml apă; fierbe 40 de minute.": "Junte a cenoura, as batatas, o passata e 300 ml de água; cozinhe 40 minutos.",
+"Fierbe orezul și servește alături.": "Cozinhe o arroz e sirva ao lado.",
+"Biban cu paste, roșii cherry și măsline": "Perca com massa, tomate e azeitonas",
+"Fierbe pastele 9 minute.": "Cozinhe a massa 9 minutos.",
+"Rumenește bibanul 3 minute pe fiecare parte.": "Doure a perca 3 minutos de cada lado.",
+"Gătește roșiile cu usturoi și măsline; amestecă cu pastele.": "Cozinhe os tomates com alho e azeitonas; misture com a massa.",
+"Antricot cu piure de păstârnac și fasole verde": "Entrecôte com purê de pastinaca e feijão-verde",
+"Fierbe păstârnacul și cartofii 18 minute; piureaz-i cu unt.": "Cozinhe a pastinaca e as batatas 18 minutos; amasse com manteiga.",
+"Frige antricotul 3 minute pe fiecare parte.": "Grelhe o entrecôte 3 minutos de cada lado.",
+"Fierbe fasolea 5 minute și servește.": "Cozinhe o feijão 5 minutos e sirva.",
+"Piept de curcan cu camembert și cartofi la cuptor": "Peito de peru com camembert e batatas no forno",
+"Coace cartofii 25 de minute.": "Asse as batatas 25 minutos.",
+"Rumenește curcanul 5 minute pe fiecare parte.": "Doure o peru 5 minutos de cada lado.",
+"Acoperă cu camembert și coace 5 minute; servește cu fasolea.": "Cubra com camembert e asse 5 minutos; sirva com o feijão.",
+"Paste cu prosciutto, sparanghel și parmezan": "Massa com prosciutto, espargos e parmesão",
+"Rumenește puiul, sparanghelul și prosciutto 6 minute.": "Doure o frango, os espargos e o prosciutto 6 minutos.",
+"Amestecă cu pastele și parmezan.": "Misture com a massa e parmesão.",
+"Doradă cu orez, mazăre și lămâie": "Dourada com arroz, ervilhas e limão",
+"Fierbe orezul 12 minute și adaugă mazărea în ultimele 4.": "Cozinhe o arroz 12 minutos e junte as ervilhas nos últimos 4.",
+"Rumenește dorada 4 minute pe fiecare parte.": "Doure a dourada 4 minutos de cada lado.",
+"Servește cu lămâie și verdeață.": "Sirva com limão e ervas.",
+"Cotlete de miel cu fasole verde și piure de cartofi dulci": "Costeletas de borrego com feijão-verde e purê de batata-doce",
+"Fierbe cartofii dulci 15 minute și fă-i piure cu unt.": "Cozinhe as batatas-doces 15 minutos e faça purê com manteiga.",
+"Rumenește cotletele cu usturoi.": "Doure as costeletas com alho.",
+"Fierbe fasolea 5 minute și servește totul.": "Cozinhe o feijão 5 minutos e sirva tudo.",
+"Salată caldă cu somon afumat, quinoa și avocado": "Salada morna com salmão fumado, quinoa e abacate",
+"Fierbe quinoa 15 minute; fierbe oul 8 minute.": "Cozinhe a quinoa 15 minutos; cozinhe o ovo 8 minutos.",
+"Amestecă quinoa cu avocado, castravete, lămâie și ulei.": "Misture a quinoa com abacate, pepino, limão e azeite.",
+"Adaugă somonul și oul tăiat.": "Junte o salmão e o ovo cortado."
+};
+var E={
+"Cotlete de miel cu cartofi la cuptor și sparanghel": "Lamb chops with roasted potatoes and asparagus",
+"Coace cartofii tăiați 25 de minute la 200°C cu ulei.": "Roast cut potatoes 25 minutes at 200°C with oil.",
+"Rumenește cotletele cu usturoi 4 minute pe fiecare parte.": "Sear the chops with garlic 4 minutes per side.",
+"Călește sparanghelul 4 minute și servește.": "Sauté asparagus 4 minutes and serve.",
+"Doradă la cuptor cu legume și lămâie": "Baked sea bream with vegetables and lemon",
+"Taie legumele și coace-le 15 minute la 200°C.": "Cut vegetables and roast 15 minutes at 200°C.",
+"Așază dorada deasupra cu lămâie.": "Place bream on top with lemon.",
+"Coace încă 15 minute.": "Bake another 15 minutes.",
+"Gnocchi cu sos de camembert și spanac": "Gnocchi with camembert sauce and spinach",
+"Fierbe gnocchi până plutesc la suprafață.": "Boil gnocchi until they float.",
+"Topește camembertul cu puțină apă de fiert și adaugă spanacul.": "Melt camembert with a little cooking water and add spinach.",
+"Adaugă puiul rumenit și gnocchi și amestecă.": "Add browned chicken and gnocchi and toss.",
+"Somon cu sparanghel și piure de cartofi": "Salmon with asparagus and mashed potatoes",
+"Fierbe cartofii 18 minute și fă-i piure cu unt.": "Boil potatoes 18 minutes and mash with butter.",
+"Rumenește somonul 3 minute pe fiecare parte.": "Pan-fry salmon 3 minutes per side.",
+"Fierbe sparanghelul 4 minute; servește cu lămâie.": "Boil asparagus 4 minutes; serve with lemon.",
+"Mușchi de vită cu parmezan, rucola și cartofi": "Beef tenderloin with parmesan, rocket and potatoes",
+"Taie cartofii și coace-i 25 de minute.": "Cut potatoes and roast 25 minutes.",
+"Frige mușchiul 3 minute pe fiecare parte și taie-l felii.": "Sear the beef 3 minutes per side and slice.",
+"Servește cu rucola, parmezan și cartofii.": "Serve with rocket, parmesan and potatoes.",
+"Piept de rață cu linte și sparanghel": "Duck breast with lentils and asparagus",
+"Fierbe lintea 20 de minute.": "Cook lentils 20 minutes.",
+"Rumenește rața cu pielea în jos 8 minute, apoi 3 minute pe spate.": "Sear duck skin down 8 minutes, then 3 minutes on the back.",
+"Călește sparanghelul și servește cu lintea.": "Sauté asparagus and serve with lentils.",
+"Steak de ton cu orez basmati și legume wok": "Tuna steak with basmati rice and wok vegetables",
+"Fierbe orezul 12 minute.": "Cook rice 12 minutes.",
+"Călește legumele 5 minute cu soia.": "Stir-fry vegetables 5 minutes with soy.",
+"Rumenește tonul 2 minute pe fiecare parte; servește cu susan.": "Sear tuna 2 minutes per side; serve with sesame.",
+"Creveți cu usturoi, cartofi dulci și broccoli": "Garlic prawns with sweet potato and broccoli",
+"Coace cartofii dulci 25 de minute.": "Roast sweet potatoes 25 minutes.",
+"Fierbe broccoli 5 minute.": "Steam broccoli 5 minutes.",
+"Rumenește creveții cu usturoi 3 minute și servește.": "Sauté prawns with garlic 3 minutes and serve.",
+"Tocană de miel cu legume și orez": "Lamb stew with vegetables and rice",
+"Rumenește mielul cu ceapa 8 minute.": "Brown lamb with onion 8 minutes.",
+"Adaugă morcovul, cartofii, passata și 300 ml apă; fierbe 40 de minute.": "Add carrot, potatoes, passata and 300 ml water; simmer 40 minutes.",
+"Fierbe orezul și servește alături.": "Cook rice and serve alongside.",
+"Biban cu paste, roșii cherry și măsline": "Perch with pasta, tomatoes and olives",
+"Fierbe pastele 9 minute.": "Cook pasta 9 minutes.",
+"Rumenește bibanul 3 minute pe fiecare parte.": "Pan-fry perch 3 minutes per side.",
+"Gătește roșiile cu usturoi și măsline; amestecă cu pastele.": "Cook tomatoes with garlic and olives; toss with pasta.",
+"Antricot cu piure de păstârnac și fasole verde": "Steak with parsnip mash and green beans",
+"Fierbe păstârnacul și cartofii 18 minute; piureaz-i cu unt.": "Boil parsnip and potatoes 18 minutes; mash with butter.",
+"Frige antricotul 3 minute pe fiecare parte.": "Sear the steak 3 minutes per side.",
+"Fierbe fasolea 5 minute și servește.": "Boil beans 5 minutes and serve.",
+"Piept de curcan cu camembert și cartofi la cuptor": "Turkey breast with camembert and roasted potatoes",
+"Coace cartofii 25 de minute.": "Roast potatoes 25 minutes.",
+"Rumenește curcanul 5 minute pe fiecare parte.": "Brown the turkey 5 minutes per side.",
+"Acoperă cu camembert și coace 5 minute; servește cu fasolea.": "Top with camembert and bake 5 minutes; serve with beans.",
+"Paste cu prosciutto, sparanghel și parmezan": "Pasta with prosciutto, asparagus and parmesan",
+"Rumenește puiul, sparanghelul și prosciutto 6 minute.": "Brown chicken, asparagus and prosciutto 6 minutes.",
+"Amestecă cu pastele și parmezan.": "Toss with pasta and parmesan.",
+"Doradă cu orez, mazăre și lămâie": "Sea bream with rice, peas and lemon",
+"Fierbe orezul 12 minute și adaugă mazărea în ultimele 4.": "Cook rice 12 minutes, adding peas in the last 4.",
+"Rumenește dorada 4 minute pe fiecare parte.": "Pan-fry bream 4 minutes per side.",
+"Servește cu lămâie și verdeață.": "Serve with lemon and herbs.",
+"Cotlete de miel cu fasole verde și piure de cartofi dulci": "Lamb chops with green beans and sweet potato mash",
+"Fierbe cartofii dulci 15 minute și fă-i piure cu unt.": "Boil sweet potatoes 15 minutes and mash with butter.",
+"Rumenește cotletele cu usturoi.": "Sear the chops with garlic.",
+"Fierbe fasolea 5 minute și servește totul.": "Boil beans 5 minutes and serve all.",
+"Salată caldă cu somon afumat, quinoa și avocado": "Warm smoked salmon, quinoa and avocado salad",
+"Fierbe quinoa 15 minute; fierbe oul 8 minute.": "Cook quinoa 15 minutes; boil egg 8 minutes.",
+"Amestecă quinoa cu avocado, castravete, lămâie și ulei.": "Mix quinoa with avocado, cucumber, lemon and oil.",
+"Adaugă somonul și oul tăiat.": "Add salmon and sliced egg."
 };
 Object.keys(P).forEach(function(k){if(typeof PT_DATA!=='undefined')PT_DATA[k]=P[k];if(typeof EN_DATA!=='undefined')EN_DATA[k]=E[k];});
 })();

@@ -182,6 +182,15 @@ function pgrp(rid){
   if(!g)for(i=0;i<rec.ing.length&&!g;i++)if(rec.ing[i].id==='tofu')g='tofu';
   rec._pg=g;return g;
 }
+var STAPLE={ulei:1,usturoi:1,ceapa:1,lamaie:1,soia:1,ghimbir:1,passata:1,morcovi:1,rosii:1,castraveti:1,ardei:1,paine:1,paineint:1,lapte:1,nuci:1,cocos:1,masline:1,chilid:1,humus:1,iceberg:1,rucola:1,cartofi:1,tortilla:1};
+function mainIng(rid){var rec=RBY[rid];if(!rec)return [];if(rec._mi)return rec._mi;var o=[];rec.ing.forEach(function(x){if(!STAPLE[x.id]&&o.indexOf(x.id)<0)o.push(x.id);});rec._mi=o;return o;}
+function sharedPen(day){
+  var seen={},pen=0,k,w;
+  for(k in day){if(!day[k])continue;w=(k==='s'||k==='t')?0.5:1;
+    mainIng(day[k]).forEach(function(id){if(seen[id])pen+=(ECON?40:25)*Math.min(w,seen[id].w);else seen[id]={w:w};});
+  }
+  return pen;
+}
 function evalPlan(p){
   var q=needs(p),id,o,pk,pp,packs,pen=0,cost=0,lv,mx,i,d,day,k,rid,nx,over,key,cnt={},rc={},B90=S.budget*0.9,ksum,tk,wk=0;
   for(id in q){
@@ -213,6 +222,7 @@ function evalPlan(p){
     (function(){var seen={},kk;for(kk in day){if(!day[kk])continue;if(seen[day[kk]])pen+=500;seen[day[kk]]=1;}})();
     if(day.l&&day.d){var g1=pgrp(day.l),g2=pgrp(day.d);if(g1&&g1===g2)pen+=(RICH?70:30);}
     if(day.l&&day.d){var f1=pfam(day.l),f2=pfam(day.d);if(f1&&f1===f2)pen+=(RICH?60:25);}
+    pen+=sharedPen(day);
     if(d>0){['l','d'].forEach(function(mk2){var a1=p[d-1][mk2],a2=day[mk2];if(a1&&a2){var h1=pgrp(a1);if(h1&&h1===pgrp(a2))pen+=(RICH?8:3);}});}
     if(S.kcal){var dk=0;for(k in day){if(day[k])dk+=nutr(RBY[day[k]],k).k;}wk+=dk;pen+=Math.abs(dk-S.kcal)/S.kcal*6*PF();}
     pen+=healthPen(day);

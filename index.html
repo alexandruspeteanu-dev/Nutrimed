@@ -2065,7 +2065,7 @@ for(var pk_ in PK_MORE)PK[pk_]=PK_MORE[pk_];
 /* Stare */
 var EQUIP=[['aragaz','Aragaz'],['cuptor','Cuptor'],['micro','Cuptor cu microunde'],['aer','Friteuză cu aer cald'],['lenta','Oală lentă'],['presiune','Oală sub presiune'],['gratar','Grătar'],['blender','Blender']];
 var pfEdit=null;
-var DEF={up:{},budget:250,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true},w:{b:20,l:35,s:10,t:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
+var DEF={up:{},recent:[],budget:250,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true},w:{b:20,l:35,s:10,t:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
   onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,meat:true,lightL:false,store:'lidl',health:{},cuis:{},like:{},dis:{},fav:{},rate:{}};
 var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},hist=[],keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,t:0.1,d:0.3};
 function capDays(){if(typeof acctCfg!=='function'||!acctCfg())return 14;if(typeof ACCT==='undefined'||!ACCT.ready||ACCT.user)return 7;return 3;}
@@ -2106,6 +2106,7 @@ function load(){
     });
     S.restr={};RESTR.forEach(function(x){if(s.restr&&s.restr[x[0]])S.restr[x[0]]=true;});
     S.pantry={};PANTRY.forEach(function(id){if(s.pantry&&s.pantry[id])S.pantry[id]=true;});
+    S.recent=[];if(Array.isArray(s.recent))s.recent.slice(0,3).forEach(function(a){if(Array.isArray(a))S.recent.push(a.filter(function(id){return typeof id==='string'&&RBY[id];}).slice(0,60));});
     S.up={};if(s.up&&typeof s.up==='object')Object.keys(s.up).forEach(function(id){var v=parseFloat(s.up[id]);if(ING[id]&&PK[id]&&isFinite(v)&&v>0&&v<10000)S.up[id]=Math.round(v*100)/100;});
     S.onb=!!s.onb;S.pf=(+s.pf>0&&+s.pf<=12)?+s.pf:0;
     if(s.prof&&typeof s.prof==='object'){var pr=s.prof;S.prof={goal:/^(buget|slab|masa|sanat|familie)$/.test(pr.goal)?pr.goal:'buget',sex:pr.sex==='m'?'m':'f',age:clampInt(pr.age,14,90,30),h:clampInt(pr.h,120,220,165),w:clampInt(pr.w,35,200,65),act:[1.2,1.375,1.55,1.725].indexOf(+pr.act)>-1?+pr.act:1.375};}
@@ -2270,6 +2271,7 @@ function evalPlan(p){
       pen+=Math.max(0,nx.c*4/Math.max(nx.k,1)-0.4)*10*PF();
       over=pcost(RBY[rid],k)-(TT[k]||99);if(over>0)pen+=over*PF()*0.6;
       key=k+rid;cnt[key]=(cnt[key]||0)+1;if(cnt[key]>1)pen+=(cnt[key]-1)*2.2*PF()*RM()*(RICH?3:1);
+      if(S.recent&&S.recent.length){var rw=[5,3,2],ri;for(ri=0;ri<S.recent.length&&ri<3;ri++)if(S.recent[ri].indexOf(rid)>-1){pen+=rw[ri]*(k==='b'?(ECON?8:3):1);break;}}
       rc[rid]=(rc[rid]||0)+1;if(rc[rid]>1&&!(S.rep==='same'&&k==='l'))pen+=(rc[rid]-1)*2.5*RM()*(RICH?10:1);
       if(NZ[rid]===undefined)NZ[rid]=Math.random()*(k==='b'?(RICH?14:10):(RICH?7:3));pen-=NZ[rid];
       if(d>0&&p[d-1][k]===rid)pen+=4*PF()*RM();
@@ -2287,7 +2289,7 @@ function evalPlan(p){
   (function(){var gc={},tot=0,gk;p.forEach(function(day){['l','d'].forEach(function(mk2){if(!day[mk2])return;gk=pgrp(day[mk2]);if(gk){gc[gk]=(gc[gk]||0)+1;tot++;}});});
     var cap=Math.max(2,Math.ceil(tot*0.34));for(gk in gc)if(gc[gk]>cap)pen+=(gc[gk]-cap)*(RICH?10:5);})();
   if(RICH){var tgt=S.budget*0.88;if(cost<tgt)pen+=(tgt-cost)*0.55;return pen;}
-  return cost*(ECON?2.2:0.5)+pen;
+  return cost*(ECON?1.4:0.5)+pen;
 }
 /* Dacă o zi iese sub țintă, adaugă gustări (a doua doar dacă mai lipsește) ca să se atingă ținta de calorii. */
 function topUp(p){
@@ -2310,7 +2312,9 @@ var AVOID={},NZ={};
 function generate(lk){
   AVOID={};NZ={};
   if(plan)plan.forEach(function(day,di){Object.keys(day).forEach(function(k){if(day[k])AVOID[di+'-'+k]=day[k];});});
-  try{return generate1(lk);}finally{AVOID={};RICH=false;}
+  try{var gp=generate1(lk);
+    try{var ids=[];gp.forEach(function(day){Object.keys(day).forEach(function(k){if(day[k]&&ids.indexOf(day[k])<0)ids.push(day[k]);});});if(!Array.isArray(S.recent))S.recent=[];S.recent.unshift(ids.slice(0,60));S.recent.length=Math.min(S.recent.length,3);}catch(e){}
+    return gp;}finally{AVOID={};RICH=false;}
 }
 function generate1(lk){
   ECON=false;RICH=false;

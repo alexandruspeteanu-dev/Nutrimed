@@ -199,7 +199,7 @@ function evalPlan(p){
       key=k+rid;cnt[key]=(cnt[key]||0)+1;if(cnt[key]>1)pen+=(cnt[key]-1)*2.2*PF()*RM();
       if(d>0&&p[d-1][k]===rid)pen+=4*PF()*RM();
     }
-    if(day.l&&day.l===day.d)pen+=3*PF();
+    (function(){var seen={},kk;for(kk in day){if(!day[kk])continue;if(seen[day[kk]])pen+=500;seen[day[kk]]=1;}})();
     if(S.kcal){var dk=0;for(k in day){if(day[k])dk+=nutr(RBY[day[k]],k).k;}wk+=dk;pen+=Math.abs(dk-S.kcal)/S.kcal*6*PF();}
     pen+=healthPen(day);
     if(S.prot){var dpp=0;for(k in day){if(day[k])dpp+=nutr(RBY[day[k]],k).p;}if(dpp<S.prot)pen+=(S.prot-dpp)*0.12*PF();}
@@ -217,6 +217,7 @@ function topUp(p){
       var pool=poolFor(k);if(!pool.length)return;
       pool=pool.slice().sort(function(a,b){return Math.abs(nutr(a,k).k-need)-Math.abs(nutr(b,k).k-need);}).slice(0,4);
       var used={};p.forEach(function(dd){for(var y in dd)used[dd[y]]=(used[dd[y]]||0)+1;});
+      var inDay={};for(var z in day)if(day[z])inDay[day[z]]=1;var pf=pool.filter(function(r){return !inDay[r.id];});if(pf.length)pool=pf;
       pool.sort(function(a,b){return (used[a.id]||0)-(used[b.id]||0);});
       day[k]=pool[0].id;
     });

@@ -218,7 +218,7 @@ function evalPlan(p){
       over=pcost(RBY[rid],k)-(TT[k]||99);if(over>0)pen+=over*PF()*0.6;
       key=k+rid;cnt[key]=(cnt[key]||0)+1;if(cnt[key]>1)pen+=(cnt[key]-1)*2.2*PF()*RM()*(RICH?3:1);
       rc[rid]=(rc[rid]||0)+1;if(rc[rid]>1&&!(S.rep==='same'&&k==='l'))pen+=(rc[rid]-1)*2.5*RM()*(RICH?10:1);
-      if(NZ[rid]===undefined)NZ[rid]=Math.random()*(RICH?7:3);pen-=NZ[rid];
+      if(NZ[rid]===undefined)NZ[rid]=Math.random()*(k==='b'?(RICH?14:10):(RICH?7:3));pen-=NZ[rid];
       if(d>0&&p[d-1][k]===rid)pen+=4*PF()*RM();
     }
     (function(){var seen={},kk;for(kk in day){if(!day[kk])continue;if(seen[day[kk]])pen+=500;seen[day[kk]]=1;}})();

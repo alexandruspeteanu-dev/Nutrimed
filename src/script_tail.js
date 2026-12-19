@@ -25,7 +25,7 @@ function trim(n){return String(+n.toFixed(2)).replace('.',',');}
 function rnd(n){return Math.floor(Math.random()*n);}
 function clampInt(v,a,b,d){v=parseInt(v,10);return isFinite(v)?Math.min(b,Math.max(a,v)):d;}
 function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,DN(),S.kcal,S.prot,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health,S.cuis,S.dis,S.meat,S.lightL]);}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({S:S,plan:plan,locks:locks,sig:sig,checked:checked,hist:hist}));}catch(e){}if(typeof acctPush==='function')acctPush();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({S:S,plan:plan,locks:locks,sig:sig,checked:checked,hist:hist,hv:2}));}catch(e){}if(typeof acctPush==='function')acctPush();}
 function validPlan(p){
   if(!Array.isArray(p)||!p.length||p.length>14)return false;
   return p.every(function(day){
@@ -76,7 +76,7 @@ function load(){
       });
     }
     if(d.checked&&typeof d.checked==='object')checked=d.checked;
-    hist=[];if(Array.isArray(d.hist))d.hist.slice(0,8).forEach(function(e){if(e&&typeof e.t==='string'&&validPlan(e.plan))hist.push({t:e.t,plan:e.plan});});
+    hist=[];if(d.hv===2&&Array.isArray(d.hist))d.hist.slice(0,8).forEach(function(e){if(e&&typeof e.t==='string'&&validPlan(e.plan))hist.push({t:e.t,plan:e.plan});});
   }catch(e){}
 }
 
@@ -223,7 +223,13 @@ function topUp(p){
   });
   return p;
 }
+var AVOID={};
 function generate(lk){
+  AVOID={};
+  if(plan)plan.forEach(function(day,di){Object.keys(day).forEach(function(k){if(day[k])AVOID[di+'-'+k]=day[k];});});
+  try{return generate1(lk);}finally{AVOID={};}
+}
+function generate1(lk){
   ECON=false;var p=generate0(lk);S.econ=false;
   if(S.budget>0&&realCost(p)>S.budget*0.9){
     ECON=true;
@@ -245,6 +251,7 @@ function generate0(lk){
   if(S.rep!=='same'||!S.meals.l||DN()<2)return generateCore(lk,2500);
   var lp=poolFor('l',null,S.fast),cands=[],i,j,t;
   for(i=0;i<lp.length;i++){j=rnd(i+1);if(j!==i)cands[i]=cands[j];cands[j]=lp[i];}
+  var av0=AVOID['0-l'];if(av0&&cands.length>1)cands=cands.filter(function(c){return c.id!==av0;});
   cands=cands.slice(0,6);if(!cands.length)return generateCore(lk,2500);
   var bestP=null,bestS=1e12;
   cands.forEach(function(c){
@@ -259,7 +266,12 @@ function generateCore(lk,its){
   var sel=selMeals(),N=DN(),pools={},fp={},slots=[],d,r;
   TT=targets();
   sel.forEach(function(m){pools[m.k]=poolFor(m.k);fp[m.k]=S.fast?poolFor(m.k,null,true):pools[m.k];});
-  function PD(k,dd){return isFast(dd)?fp[k]:pools[k];}
+  function PD(k,dd){
+    var base=isFast(dd)?fp[k]:pools[k],av=AVOID[dd+'-'+k];
+    if(!av||base.length<2)return base;
+    var f=base.filter(function(x){return x.id!==av;});
+    return f.length?f:base;
+  }
   var bestP=null,bestS=1e12;
   for(r=0;r<2;r++){
     var p=[];slots=[];

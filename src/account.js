@@ -29,7 +29,7 @@ function acctCanon(o){if(o===null||typeof o!=='object')return JSON.stringify(o);
 function acctSetBase(){try{ACCT.base=acctCanon(acctPayload());localStorage.setItem(KEY+'-base',ACCT.base);}catch(e){}}
 function acctDirty(){if(!ACCT.user)return false;if(ACCT.changed)return true;try{return localStorage.getItem(KEY+'-dirty')==='1';}catch(e){return false;}}
 function acctClean(){ACCT.changed=false;try{localStorage.removeItem(KEY+'-dirty');}catch(e){}}
-function acctPayload(){return {S:S,plan:plan,locks:locks,sig:sig,checked:checked,hist:hist};}
+function acctPayload(){return {S:S,plan:plan,locks:locks,sig:sig,checked:checked,hist:hist,hv:2};}
 function acctPush(){
   if(ACCT.user&&!ACCT.syncing&&!ACCT.pulling&&!ACCT.quiet){ACCT.changed=true;try{localStorage.setItem(KEY+'-dirty','1');}catch(e){}}
   acctBtn();return;

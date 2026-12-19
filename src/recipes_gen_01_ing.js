@@ -1,0 +1,27 @@
+/* Ingrediente noi (prețuri estimate) — generat de gen/lib.py */
+I('scortisoara','Scorțișoară','g',120,'',CM,'e',247,4,81);
+PK_MORE.scortisoara=[40,730];NUT.scortisoara=[10,0.3,53,2];
+I('cocosfulgi','Fulgi de cocos','g',38,'',CM,'e',660,6,24);
+PK_MORE.cocosfulgi=[200,180];NUT.cocosfulgi=[20,57,16,7];
+I('merisoare','Merișoare uscate','g',55,'',CM,'e',308,0.1,82);
+PK_MORE.merisoare=[150,365];NUT.merisoare=[5,0,5,65];
+I('zmeura','Zmeură congelată','g',45,'',LF,'e',52,1.2,12);
+PK_MORE.zmeura=[300,180,1];NUT.zmeura=[1,0,6.5,4.4];
+I('tahini','Pastă de susan (tahini)','g',55,'',CM,'e',595,17,21);
+PK_MORE.tahini=[300,180];NUT.tahini=[115,7.5,9,0.5];
+I('mei','Mei decorticat','g',12,'',CM,'e',378,11,73);
+PK_MORE.mei=[500,365];NUT.mei=[5,0.7,8.5,1];
+I('mascarpone','Mascarpone','g',45,'dairy',LO,'e',429,4.6,3.5);
+PK_MORE.mascarpone=[250,14];NUT.mascarpone=[40,24,0,3.5];
+I('rosiiuscate','Roșii uscate în ulei','g',60,'',CM,'e',213,5,23);
+PK_MORE.rosiiuscate=[200,60];NUT.rosiiuscate=[700,3,6,13];
+I('mustar','Muștar','g',20,'',CM,'e',66,4,6);
+PK_MORE.mustar=[200,180];NUT.mustar=[1200,0.3,3,2];
+I('castravetimurati','Castraveți murați','g',9,'',CM,'e',15,0.7,2.3);
+PK_MORE.castravetimurati=[670,180];NUT.castravetimurati=[1200,0,1,1];
+I('laptebatut','Lapte bătut','ml',9,'dairy',LO,'e',40,3.3,4.8);
+PK_MORE.laptebatut=[450,10];NUT.laptebatut=[50,1,0,4.8];
+I('ridichi','Ridichi','g',9,'',LF,'e',16,0.7,3.4);
+PK_MORE.ridichi=[250,7];NUT.ridichi=[39,0,1.6,1.9];
+I('ardeicopt','Ardei copt (borcan)','g',22,'',CM,'e',30,1,6);
+PK_MORE.ardeicopt=[330,180];NUT.ardeicopt=[500,0,2,4];

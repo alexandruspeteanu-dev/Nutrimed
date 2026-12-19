@@ -44,7 +44,7 @@ R=[
  ('Sărează mușchiul și rumenește-l în restul de ulei 3 minute pe fiecare parte.','Tempere o filé com sal e doure no restante do óleo por 3 minutos de cada lado.','Salt the tenderloin and sear it in the remaining oil 3 minutes per side.'),
  ('Lasă carnea 5 minute, taie-o medalioane și servește-o cu piureul și fasolea.','Deixe a carne descansar 5 minutos, corte em medalhões e sirva com o purê e a vagem.','Rest the meat 5 minutes, cut into medallions and serve with the mash and beans.')]),
 ('ptonrucola',('Steak de ton la tigaie cu salată de rucola și avocado','Posta de atum na frigideira com salada de rúcula e abacate','Seared tuna steak with rocket and avocado salad'),20,'med',
- 'tonsteak:180,rucola:60,avocado:80,rosii:100,lamaie:15,ulei:8,paineint:40',[
+ 'tonsteak:180,rucola:60,avocado:0.5,rosii:100,lamaie:15,ulei:8,paineint:40',[
  ('Dezgheață tonul în frigider și usucă-l bine cu un prosop de hârtie.','Descongele o atum na geladeira e seque bem com papel toalha.','Thaw the tuna in the fridge and pat it dry with a paper towel.'),
  ('Taie roșiile și avocado, amestecă-le cu rucola, jumătate din zeama de lămâie, o lingură de ulei, sare și piper.','Corte os tomates e o abacate, misture com a rúcula, metade do suco de limão, uma colher de óleo, sal e pimenta.','Cut the tomatoes and avocado, toss them with the rocket, half of the lemon juice, a spoon of oil, salt and pepper.'),
  ('Încinge foarte bine restul de ulei într-o tigaie și sotează tonul 1,5 minute pe fiecare parte, să rămână roz în mijloc.','Aqueça muito bem o restante do óleo em uma frigideira e sele o atum por 1,5 minuto de cada lado, para ficar rosado no meio.','Heat the rest of the oil in a pan until very hot and sear the tuna 1.5 minutes per side so it stays pink in the middle.'),
@@ -82,7 +82,7 @@ R=[
 
 RB=[
 ('pbsomonavocado',('Pâine integrală cu somon afumat, avocado și ou poșat','Pão integral com salmão defumado, abacate e ovo poché','Wholegrain toast with smoked salmon, avocado and poached egg'),15,'med',
- 'paineint:60,somonaf:70,avocado:80,oua:1,lamaie:10',[
+ 'paineint:60,somonaf:70,avocado:0.5,oua:1,lamaie:10',[
  ('Pisează avocado cu o furculiță, adaugă zeamă de lămâie, sare și piper.','Amasse o abacate com um garfo, acrescente suco de limão, sal e pimenta.','Mash the avocado with a fork and add lemon juice, salt and pepper.'),
  ('Prăjește feliile de pâine integrală.','Torre as fatias de pão integral.','Toast the slices of wholegrain bread.'),
  ('Fierbe apă cu puțină sare, amestec-o în cerc și toarnă oul în mijloc. Gătește-l 3 minute și scoate-l cu o lingură cu găuri.','Ferva água com um pouco de sal, mexa em círculo e coloque o ovo no meio. Cozinhe por 3 minutos e retire com uma escumadeira.','Boil water with a little salt, stir it in a circle and slide the egg into the middle. Cook it 3 minutes and lift it out with a slotted spoon.'),
@@ -94,7 +94,7 @@ RB=[
  ('Adaugă pe jumătate din omletă spanacul, ricotta și somonul afumat, apoi îndoaie-o.','Acrescente em metade da omelete o espinafre, a ricota e o salmão defumado e dobre.','Put the spinach, ricotta and smoked salmon on half of the omelette, then fold it.'),
  ('Servește cu pâinea integrală.','Sirva com o pão integral.','Serve with the wholegrain bread.')]),
 ('pbprosciutto',('Toast cu avocado, prosciutto și ou ochi','Torrada com abacate, presunto cru e ovo frito','Avocado toast with prosciutto and fried egg'),12,'med',
- 'paineint:60,avocado:80,prosciutto:40,oua:2,ulei:5,rosii:60',[
+ 'paineint:60,avocado:0.5,prosciutto:40,oua:2,ulei:5,rosii:60',[
  ('Prăjește pâinea și pisează avocado cu sare și piper.','Torre o pão e amasse o abacate com sal e pimenta.','Toast the bread and mash the avocado with salt and pepper.'),
  ('Prăjește ouăle în ulei, 2-3 minute, să rămână gălbenușul moale.','Frite os ovos no óleo por 2 a 3 minutos, deixando a gema mole.','Fry the eggs in the oil 2-3 minutes so the yolk stays soft.'),
  ('Întinde avocado pe pâine, adaugă prosciutto, roșiile felii și ouăle.','Espalhe o abacate no pão e acrescente o presunto cru, os tomates fatiados e os ovos.','Spread the avocado on the bread and add the prosciutto, the sliced tomatoes and the eggs.')]),
@@ -104,7 +104,7 @@ RB=[
  ('Pune iaurtul într-un bol și adaugă ovăzul.','Coloque o iogurte em uma tigela e acrescente a aveia.','Put the yogurt in a bowl and add the oats.'),
  ('Adaugă fructele de pădure, migdalele și nucile sparte.','Acrescente as frutas vermelhas, as amêndoas e as nozes quebradas.','Add the berries, the almonds and the chopped walnuts.')]),
 ('pbomletacreveti',('Omletă cu creveți, avocado și ceapă verde','Omelete com camarão, abacate e cebolinha','Omelette with shrimp, avocado and spring onion'),15,'med',
- 'oua:3,creveti:80,avocado:60,ceapa:20,ulei:6,paineint:40',[
+ 'oua:3,creveti:80,avocado:0.4,ceapa:20,ulei:6,paineint:40',[
  ('Dezgheață creveții și usucă-i cu un prosop de hârtie.','Descongele os camarões e seque com papel toalha.','Thaw the shrimp and pat them dry with a paper towel.'),
  ('Căliște ceapa tocată și creveții în ulei 3 minute, cu sare și piper.','Refogue a cebola picada e os camarões no óleo por 3 minutos, com sal e pimenta.','Fry the chopped onion and the shrimp in the oil 3 minutes, with salt and pepper.'),
  ('Toarnă ouăle bătute peste creveți și gătește la foc mic 3 minute.','Coloque os ovos batidos sobre os camarões e cozinhe em fogo baixo por 3 minutos.','Pour the beaten eggs over the shrimp and cook on low heat 3 minutes.'),

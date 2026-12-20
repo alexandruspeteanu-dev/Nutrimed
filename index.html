@@ -525,6 +525,23 @@ header.cbhdr h1{font-size:22px;font-weight:800}
 .acp-del{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--bad);color:#fff;font:700 15px var(--body);cursor:pointer}
 .acp-foot{text-align:center;padding:4px 0 10px}
 .acp-msg{margin:-4px 0 12px}
+.cbav{position:relative}
+.cbav.dirty::after{content:"";position:absolute;top:-1px;right:-1px;width:11px;height:11px;border-radius:50%;background:var(--warn);border:2px solid var(--bg)}
+.cbfamtag{color:var(--accent)!important;font-weight:600}
+.acp-pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.acp-lbl{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.acp-code-in{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);font:700 20px var(--body);letter-spacing:.12em;text-transform:uppercase}
+.acp-note{color:var(--muted);font-size:12px;margin:8px 0 4px}
+.acp-code{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--accent-soft);border-radius:12px;padding:12px 14px}
+.acp-code small{display:block;color:var(--muted);font-size:12px}
+.acp-code b{font:800 24px var(--body);letter-spacing:.14em;color:var(--accent)}
+.acp-mem{display:grid;gap:4px;margin:12px 0 4px}
+.acp-m{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.acp-m>div{flex:1;min-width:0}.acp-m small{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.acp-m .cbav{width:34px;height:34px;font-size:14px}
+.acp-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--chip);color:var(--muted);margin-left:4px}
+.acp-rm{color:var(--bad)}
+.acp-leave{color:var(--bad)}
 @media (prefers-reduced-motion:reduce){.cbday.focus{animation:none;box-shadow:0 0 16px 3px rgba(var(--glow),.6)}.tabs{transition:none}}
 </style></head><body>
 
@@ -3216,7 +3233,7 @@ function foodToggle(key,label){
 }
 
 /* Conturi (Supabase). Se activează când config.js conține adresa și cheia publică. */
-var ACCT={ready:false,user:null,sb:null,timer:0,pulling:false,tab:'in',msg:'',cloud:null,ts:''};
+var ACCT={ready:false,user:null,sb:null,timer:0,pulling:false,tab:'in',msg:'',cloud:null,ts:'',fam:null,famOk:false};
 function acctCfg(){var c=window.NUTRIMED_CONFIG||{};return c.supabaseUrl&&c.supabaseKey?c:null;}
 function acctUrlErr(){
   try{
@@ -3250,13 +3267,16 @@ function acctClean(){ACCT.changed=false;try{localStorage.removeItem(KEY+'-dirty'
 function acctPayload(){return {S:S,plan:plan,locks:locks,sig:sig,checked:checked,hist:hist,hv:2};}
 function acctPush(){
   if(ACCT.user&&!ACCT.syncing&&!ACCT.pulling&&!ACCT.quiet){ACCT.changed=true;try{localStorage.setItem(KEY+'-dirty','1');}catch(e){}}
-  acctBtn();return;
+  acctBtn();
+  if(ACCT.fam&&ACCT.user&&ACCT.sb&&!ACCT.syncing&&!ACCT.pulling&&!ACCT.quiet){clearTimeout(ACCT.timer);ACCT.timer=setTimeout(function(){acctSave();},1500);}
+  return;
   if(!ACCT.user||!ACCT.sb||ACCT.pulling||ACCT.cloud||ACCT.syncing)return;
   clearTimeout(ACCT.timer);
   ACCT.timer=setTimeout(function(){acctSave();},1200);
 }
 function acctSave(){
   if(!ACCT.user||!ACCT.sb)return Promise.resolve();
+  if(ACCT.fam)return famSave();
   return ACCT.sb.from('profiles').upsert({id:ACCT.user.id,data:acctPayload(),updated_at:new Date().toISOString()}).then(function(r){
     ACCT.ok=!r.error;
     if(!r.error){acctMark();acctClean();acctBtn();var d=new Date();ACCT.ts=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
@@ -3267,9 +3287,14 @@ function acctSave(){
 function acctDoOut(){
   ACCT.sb.auth.signOut().then(function(){ACCT.user=null;ACCT.msg='';ACCT.askOut=false;try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-tab');localStorage.removeItem(KEY+'-uid');localStorage.removeItem(KEY+'-ts');localStorage.removeItem(KEY+'-base');localStorage.removeItem(KEY+'-dirty');}catch(e){}location.reload();}).catch(function(){});
 }
-function acctMark(){try{localStorage.setItem(KEY+'-uid',ACCT.user.id);localStorage.setItem(KEY+'-ts',new Date().toISOString());}catch(e){}}
+function acctSrc(){return ACCT.fam?'fam:'+ACCT.fam.id:ACCT.user.id;}
+function acctMark(ts){try{localStorage.setItem(KEY+'-uid',acctSrc());localStorage.setItem(KEY+'-ts',ts||new Date().toISOString());}catch(e){}}
 function acctSync(){
   ACCT.syncing=true;clearTimeout(ACCT.timer);
+  famLoad().then(function(){if(ACCT.fam)famPull('first');else acctSyncProfile();});
+}
+function acctSyncProfile(){
+  ACCT.syncing=true;
   ACCT.sb.from('profiles').select('data,updated_at').eq('id',ACCT.user.id).maybeSingle().then(function(r){
     ACCT.syncing=false;
     if(r.error){try{console.warn('read',r.error);}catch(e){}ACCT.msg='Nu am putut citi contul. Încearcă din nou.';acctGate();acctRender();return;}
@@ -3279,7 +3304,7 @@ function acctSync(){
     acctApply(r.data.data);
   }).catch(function(){ACCT.syncing=false;acctGate();});
 }
-function acctApply(d){
+function acctApply(d,note){
   ACCT.pulling=true;ACCT.cloud=null;
   try{
     localStorage.setItem(KEY,JSON.stringify(d));plan=null;locks={};checked={};
@@ -3288,7 +3313,7 @@ function acctApply(d){
     buildSettings();syncSettings();refresh();
     localStorage.setItem(KEY,JSON.stringify(acctPayload()));
   }catch(e){}
-  ACCT.pulling=false;acctMark();acctClean();acctBtn();ACCT.msg='';acctRender();toast('Datele din cont au fost încărcate');
+  ACCT.pulling=false;acctMark();acctClean();acctBtn();ACCT.msg='';acctRender();toast(note||'Datele din cont au fost încărcate');
 }
 function acctErr(m){
   var t={'Invalid login credentials':'Email sau parolă greșite.','User already registered':'Există deja un cont cu acest email.','Email not confirmed':'Confirmă mai întâi emailul din mesajul primit.'};
@@ -3372,6 +3397,103 @@ document.addEventListener('click',function(e){
   else if(a==='acctdelno'){ACCT.askDel=false;acctRender();}
   else if(a==='acctdel'&&ACCT.sb){ACCT.askDel=false;ACCT.sb.from('profiles').delete().eq('id',ACCT.user.id).then(function(r){ACCT.msg=r&&r.error?'Nu am putut șterge datele. Încearcă din nou.':'Datele din cont au fost șterse.';acctRender();});}
 });
+
+/* ===== Plan de familie: mai multe conturi văd și modifică același plan ===== */
+function famMissing(e){return /PGRST20[25]|42P01|42883|does not exist|schema cache|Could not find/i.test(((e&&e.code)||'')+' '+((e&&e.message)||''));}
+function famLoad(){
+  if(!ACCT.sb||!ACCT.user)return Promise.resolve(null);
+  return ACCT.sb.from('family_members').select('family_id,role').eq('user_id',ACCT.user.id).maybeSingle().then(function(r){
+    if(r.error){if(famMissing(r.error)){ACCT.famOk=false;ACCT.fam=null;}return ACCT.fam;}
+    ACCT.famOk=true;
+    if(!r.data){ACCT.fam=null;return null;}
+    var role=r.data.role;
+    return ACCT.sb.from('families').select('id,code,owner,updated_at,updated_by').eq('id',r.data.family_id).maybeSingle().then(function(f){
+      if(f.error)return ACCT.fam;
+      if(!f.data){ACCT.fam=null;return null;}
+      ACCT.fam={id:f.data.id,code:f.data.code,owner:f.data.owner,role:role,updated_at:f.data.updated_at,members:[]};
+      return ACCT.sb.from('family_members').select('user_id,email,name,role,joined_at').eq('family_id',f.data.id).order('joined_at').then(function(m){if(ACCT.fam)ACCT.fam.members=(m&&m.data)||[];return ACCT.fam;});
+    });
+  }).catch(function(){return ACCT.fam;});
+}
+function famT(x){var t=Date.parse(x||'');return isNaN(t)?0:t;}
+function famLts(){try{return localStorage.getItem(KEY+'-uid')===acctSrc()?(localStorage.getItem(KEY+'-ts')||''):'';}catch(e){return '';}}
+function famWho(id){if(!ACCT.fam||!id)return '';var m=ACCT.fam.members.filter(function(x){return x.user_id===id;})[0];return m?(m.name||(m.email||'').split('@')[0]):'';}
+/* mode: 'first' la deschidere, 'poll' verificare automată, 'force' încarcă oricum, 'conflict' după o salvare refuzată */
+function famPull(mode){
+  if(!ACCT.fam)return Promise.resolve();
+  return ACCT.sb.from('families').select('data,updated_at,updated_by').eq('id',ACCT.fam.id).maybeSingle().then(function(r){
+    ACCT.syncing=false;
+    if(r.error||!r.data){
+      if(mode==='poll')return;
+      if(!r.error&&!r.data){ACCT.fam=null;acctSyncProfile();return;}
+      ACCT.msg='Nu am putut citi planul familiei. Încearcă din nou.';acctGate();acctRender();return;
+    }
+    var lts=famLts(),newer=!lts||famT(r.data.updated_at)>famT(lts);
+    if(!r.data.data){acctGate();famSave();return;}
+    if(mode!=='force'&&mode!=='conflict'&&!newer){acctGate();acctBtn();return;}
+    if(mode==='poll'&&acctDirty())return;
+    var note=mode==='conflict'?'Altcineva din familie a modificat planul între timp. Am încărcat varianta nouă; refă ultima schimbare.':
+             mode==='first'||mode==='force'?'Planul familiei a fost încărcat':'Planul familiei a fost actualizat';
+    acctApply(r.data.data,note);acctMark(r.data.updated_at);
+  }).catch(function(){ACCT.syncing=false;if(mode!=='poll')acctGate();});
+}
+function famSave(){
+  if(!ACCT.fam||!ACCT.user)return Promise.resolve();
+  clearTimeout(ACCT.timer);
+  var lts=famLts(),uid=ACCT.user.id;
+  return ACCT.sb.from('families').select('updated_at,updated_by').eq('id',ACCT.fam.id).maybeSingle().then(function(c){
+    if(c.error||!c.data){ACCT.ok=false;ACCT.msg='Nu am putut salva planul familiei. Verifică internetul.';acctRender();return;}
+    if(lts&&famT(c.data.updated_at)>famT(lts)&&c.data.updated_by!==uid){ACCT.ok=true;return famPull('conflict');}
+    return ACCT.sb.from('families').update({data:acctPayload()}).eq('id',ACCT.fam.id).select('updated_at').then(function(r){
+      ACCT.ok=!r.error;
+      if(!r.error){var ts=r.data&&r.data[0]?r.data[0].updated_at:'';acctMark(ts);acctClean();acctBtn();var d=new Date();ACCT.ts=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+      else{try{console.warn('famsave',r.error);}catch(e){}ACCT.msg='Nu am putut salva planul familiei. Încearcă din nou.';}
+      acctRender();
+    });
+  }).catch(function(){ACCT.ok=false;ACCT.msg='Nu am putut salva planul familiei. Verifică internetul.';acctRender();});
+}
+function famErr(e){
+  var m=((e&&e.message)||'')+'';
+  if(/nocode/.test(m))return 'Codul nu e corect. Verifică-l și încearcă din nou.';
+  if(/already/.test(m))return 'Ești deja într-o familie.';
+  if(/full/.test(m))return 'Familia are deja 8 membri.';
+  if(/notowner/.test(m))return 'Doar administratorul familiei poate face asta.';
+  if(famMissing(e))return 'Planul de familie nu e pornit încă în baza de date.';
+  return 'Nu a mers. Încearcă din nou.';
+}
+function famAfter(note){return famLoad().then(function(){if(ACCT.fam)return famPull('force').then(function(){if(note)toast(note);});acctRender();});}
+function famCreate(name){
+  return ACCT.sb.rpc('create_family',{p_data:acctPayload(),p_name:name||null}).then(function(r){
+    if(r.error){ACCT.msg=famErr(r.error);acctRender();return;}
+    ACCT.msg='';return famLoad().then(function(){if(ACCT.fam){acctMark(ACCT.fam.updated_at);acctClean();acctBtn();}acctRender();toast('Planul de familie a fost creat');});
+  });
+}
+function famJoin(code,name){
+  return ACCT.sb.rpc('join_family',{p_code:code,p_name:name||null}).then(function(r){
+    if(r.error){ACCT.msg=famErr(r.error);acctRender();return;}
+    ACCT.msg='';return famAfter();
+  });
+}
+function famLeave(){
+  return ACCT.sb.rpc('leave_family').then(function(r){
+    if(r.error){ACCT.msg=famErr(r.error);acctRender();return;}
+    ACCT.fam=null;ACCT.msg='';ACCT.changed=true;return acctSave().then(function(){toast('Ai ieșit din familie. Planul curent rămâne în contul tău.');acctRender();});
+  });
+}
+function famRemove(uid){return ACCT.sb.rpc('remove_family_member',{p_user:uid}).then(function(r){if(r.error){ACCT.msg=famErr(r.error);acctRender();return;}return famLoad().then(acctRender);});}
+function famNewCode(){return ACCT.sb.rpc('new_family_code').then(function(r){if(r.error){ACCT.msg=famErr(r.error);acctRender();return;}if(ACCT.fam)ACCT.fam.code=r.data;acctRender();toast('Cod nou creat');});}
+/* verifică singur dacă altcineva din familie a schimbat planul */
+function famPoll(){
+  if(!ACCT.fam||!ACCT.user||ACCT.syncing||ACCT.pulling||document.hidden||acctDirty())return;
+  var n0=ACCT.fam.members.length;
+  famLoad().then(function(){
+    if(!ACCT.fam){acctBtn();return;}
+    var m=el('acct');if(m&&!m.hidden&&ACCT.fam.members.length!==n0&&typeof CB_FAM!=='undefined'&&!CB_FAM.join&&!CB_EDIT)acctRender();
+    return famPull('poll');
+  });
+}
+setInterval(famPoll,20000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)famPoll();});
 if(window.__MPB_TEST)window.__MPB_ACCT={ACCT:ACCT,gate:acctGate,locked:shopLocked,DN:DN};
 
 
@@ -3578,6 +3700,7 @@ cbApplyTheme();
 function cbNick(){var u=ACCT.user;if(!u)return '';var md=u.user_metadata||{};return md.nick||md.full_name||md.name||(u.email||'').split('@')[0];}
 function cbUserUI(){
   var t=el('cbAvTxt');if(!t)return;
+  el('cbUserBtn').classList.toggle('dirty',!!(ACCT.user&&acctDirty()));
   if(ACCT.user){t.textContent=(cbNick().charAt(0)||'?').toUpperCase();el('cbUserBtn').classList.add('on');}
   else{t.innerHTML=cbIc('user');el('cbUserBtn').classList.remove('on');}
   cbMenuRender();
@@ -3604,7 +3727,7 @@ function cbClose(){['cbLangPop','cbUserPop','cbScrim'].forEach(function(i){var x
 function cbMenuRender(){
   var b=el('cbMenuBody');if(!b)return;
   var u=ACCT.user,h='';
-  if(u)h+='<div class="cbuh"><span class="cbav on">'+cbEsc((cbNick().charAt(0)||'?').toUpperCase())+'</span><div><b>'+cbEsc(cbNick())+'</b><small class="pv">'+cbEsc(u.email||'')+'</small></div><button type="button" class="x" data-cbclose aria-label="Închide">×</button></div>';
+  if(u)h+='<div class="cbuh"><span class="cbav on">'+cbEsc((cbNick().charAt(0)||'?').toUpperCase())+'</span><div><b>'+cbEsc(cbNick())+'</b><small class="pv">'+cbEsc(u.email||'')+'</small>'+(ACCT.fam?'<small class="cbfamtag">Plan de familie · '+ACCT.fam.members.length+' membri</small>':'')+'</div><button type="button" class="x" data-cbclose aria-label="Închide">×</button></div>';
   else h+='<div class="cbuh"><span class="cbav">'+cbIc('user')+'</span><div><b>Bine ai venit</b><small>Intră ca să salvezi planul pe orice telefon</small></div><button type="button" class="x" data-cbclose aria-label="Închide">×</button></div>';
   var it=[['acc','acct',u?'Setări cont':'Intră în cont'],['plan','tab:plan','Planul meu'],['shop','tab:cump','Lista de cumpărături'],['set','tab:setari','Setările planului'],['scan','scan','Scanează masa'],[cbIsDark()?'sun':'moon','theme',cbIsDark()?'Mod luminos':'Mod întunecat']];
   h+=it.map(function(x){return '<button type="button" class="cbmi" data-cbgo="'+x[1]+'"><span class="cbic">'+cbIc(x[0])+'</span><span>'+x[2]+'</span></button>';}).join('');
@@ -3627,6 +3750,7 @@ function cbAcctPage(){
   h+='<div class="acp-f"><div><small>Email</small><div class="pv">'+cbEsc(u.email||'')+'</div></div></div>';
   if(cr)h+='<div class="acp-f"><div><small>Cont creat</small><div class="pv">'+cr+'</div></div></div>';
   h+='</section>';
+  h+=cbFamBox();
   h+='<section class="acp-box"><h3>Salvare în cont</h3><p class="acp-sub">'+(acctDirty()?'Ai modificări nesalvate.':(ACCT.ts?'Salvat în cont la '+ACCT.ts+'.':'Totul e salvat în cont.'))+'</p><button type="button" class="acp-btn" data-x="acctsave">Salvează acum</button></section>';
   h+='<section class="acp-box"><h3>Aspect</h3><p class="acp-sub">Alege tema aplicației</p><div class="acp-seg"><button type="button" data-cbtheme="light" aria-pressed="'+(CB_THEME==='light')+'">Luminos</button><button type="button" data-cbtheme="dark" aria-pressed="'+(CB_THEME==='dark')+'">Întunecat</button><button type="button" data-cbtheme="auto" aria-pressed="'+(CB_THEME==='auto')+'">Automat</button></div></section>';
   h+='<section class="acp-box"><h3>Limba</h3><div class="acp-langs">'+CB_LANGS.map(function(l){return '<button type="button" class="cbopt" data-l="'+l[0]+'" aria-pressed="'+(l[0]===LANG)+'">'+CB_FLAGS[l[0]]+'<span class="pv">'+l[1]+'</span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>';}).join('')+'</div></section>';
@@ -3637,6 +3761,48 @@ function cbAcctPage(){
   else h+='<button type="button" class="acp-del" data-x="acctdelask">Șterge datele din cont</button>';
   h+='</section><div class="acp-foot"><button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button></div></div>';
   return h;
+}
+
+/* Plan de familie */
+var CB_FAM={join:false,leave:false,busy:false};
+function cbFamBox(){
+  if(!ACCT.famOk)return '';
+  var f=ACCT.fam,h='<section class="acp-box acp-fam"><h3>Plan de familie</h3>';
+  if(!f){
+    h+='<p class="acp-sub">Vedeți și modificați același plan de mese și aceeași listă de cumpărături, fiecare de pe contul lui.</p>';
+    if(CB_FAM.join){
+      h+='<label class="acp-lbl" for="cbFamCode">Codul primit de la familie</label><input id="cbFamCode" class="acp-code-in" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD2345">';
+      h+='<p class="acp-note">Planul tău de acum va fi înlocuit cu planul familiei.</p>';
+      h+='<button type="button" class="acp-btn acp-pri" data-cbgo="famjoin">Intră în familie</button><button type="button" class="acp-btn" data-cbgo="famjoinno">Renunță</button>';
+    }else{
+      h+='<button type="button" class="acp-btn acp-pri" data-cbgo="famcreate">Creează un plan de familie</button><button type="button" class="acp-btn" data-cbgo="famjoinshow">Am un cod de familie</button>';
+    }
+  }else{
+    var own=f.role==='owner';
+    h+='<p class="acp-sub">Planul și lista de cumpărături sunt comune. Ce schimbă cineva se salvează singur și apare la ceilalți în câteva secunde.</p>';
+    h+='<div class="acp-code"><div><small>Codul familiei</small><b class="pv">'+cbEsc(f.code)+'</b></div><button type="button" class="acp-ed" data-cbgo="famcopy">Copiază</button></div>';
+    h+='<p class="acp-note">Trimite codul celui pe care vrei să-l adaugi. El intră în Setări cont → Am un cod de familie.</p>';
+    h+='<div class="acp-mem">'+f.members.map(function(m){var me=m.user_id===ACCT.user.id;return '<div class="acp-m"><span class="cbav on">'+cbEsc(((m.name||m.email||'?').charAt(0)).toUpperCase())+'</span><div><b class="pv">'+cbEsc(m.name||(m.email||'').split('@')[0])+'</b>'+(me?' <span class="acp-tag">tu</span>':'')+(m.role==='owner'?' <span class="acp-tag">administrator</span>':'')+'<small class="pv">'+cbEsc(m.email||'')+'</small></div>'+(own&&!me?'<button type="button" class="acp-ed acp-rm" data-cbgo="famrm" data-uid="'+cbEsc(m.user_id)+'">Scoate</button>':'')+'</div>';}).join('')+'</div>';
+    if(own)h+='<button type="button" class="acp-btn" data-cbgo="famcode">Fă un cod nou</button>';
+    if(CB_FAM.leave)h+='<div class="acp-warn"><b>Ieși din familie?</b><br>Păstrezi o copie a planului de acum în contul tău, dar nu mai vezi schimbările celorlalți.</div><button type="button" class="acp-del" data-cbgo="famleave">Da, ies din familie</button><button type="button" class="acp-btn" data-cbgo="famleaveno">Renunță</button>';
+    else h+='<button type="button" class="acp-btn acp-leave" data-cbgo="famleaveask">Ieși din familie</button>';
+  }
+  return h+'</section>';
+}
+function cbFamGo(g,t){
+  if(CB_FAM.busy)return;
+  var done=function(){CB_FAM.busy=false;};
+  var run=function(p){CB_FAM.busy=true;ACCT.msg='';Promise.resolve(p).then(done,function(){done();ACCT.msg='Nu a mers. Încearcă din nou.';acctRender();});};
+  if(g==='famjoinshow'){CB_FAM.join=true;ACCT.msg='';acctRender();var i=el('cbFamCode');if(i)i.focus();}
+  else if(g==='famjoinno'){CB_FAM.join=false;acctRender();}
+  else if(g==='famjoin'){var c=(el('cbFamCode')&&el('cbFamCode').value||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();if(c.length<6){ACCT.msg='Scrie codul de familie primit.';acctRender();return;}CB_FAM.join=false;run(famJoin(c,cbNick()));}
+  else if(g==='famcreate'){run(famCreate(cbNick()));}
+  else if(g==='famcopy'){var code=ACCT.fam&&ACCT.fam.code;try{navigator.clipboard.writeText(code).then(function(){toast('Codul a fost copiat');},function(){toast('Codul: '+code);});}catch(e){toast('Codul: '+code);}}
+  else if(g==='famleaveask'){CB_FAM.leave=true;acctRender();}
+  else if(g==='famleaveno'){CB_FAM.leave=false;acctRender();}
+  else if(g==='famleave'){CB_FAM.leave=false;run(famLeave());}
+  else if(g==='famrm'){run(famRemove(t.dataset.uid));}
+  else if(g==='famcode'){run(famNewCode());}
 }
 
 /* Clicuri */
@@ -3651,6 +3817,7 @@ document.addEventListener('click',function(e){
   var g=t.dataset.cbgo;
   if(g==='theme'){cbSetTheme(cbIsDark()?'light':'dark');return;}
   if(g==='lang'){cbLangUI();cbOpen('cbLangPop');return;}
+  if(g&&g.indexOf('fam')===0){cbFamGo(g,t);return;}
   if(g==='nickedit'){CB_EDIT=true;acctRender();var i=el('cbNickIn');if(i)i.focus();return;}
   if(g==='nicksave'){
     var v=(el('cbNickIn')&&el('cbNickIn').value||'').trim();CB_EDIT=false;
@@ -3690,7 +3857,7 @@ window.addEventListener('resize',function(){cbFocus();});
 
 cbPops();
 setTimeout(function(){cbLangUI();cbUserUI();cbFocus();},0);
-if(window.__CB_DEBUG)window.__CB={ACCT:ACCT,acctOpen:acctOpen,acctBtn:acctBtn,acctRender:acctRender};
+if(window.__CB_DEBUG)window.__CB={ACCT:ACCT,acctOpen:acctOpen,acctBtn:acctBtn,acctRender:acctRender,famLoad:famLoad,famPull:famPull,famSave:famSave,acctSync:acctSync,acctPayload:acctPayload};
 
 /* Ambalaje: [mărime în g/ml/buc, zile cât se păstrează după cumpărare, se poate congela]. Cumperi doar ambalaje întregi. */
 var PK={
@@ -12282,7 +12449,7 @@ Object.keys(P).forEach(function(k){if(typeof PT_DATA!=='undefined')PT_DATA[k]=P[
 })();
 
 /* Traduceri pentru designul nou (antet, meniu, setări cont, chenarul zilei) */
-(function(){var P={"Limba": "Idioma", "Închide": "Fechar", "Meniu": "Menu", "Bine ai venit": "Boas-vindas", "Intră ca să salvezi planul pe orice telefon": "Entre para salvar o plano em qualquer celular", "Setări cont": "Configurações da conta", "Intră în cont": "Entrar na conta", "Planul meu": "Meu plano", "Lista de cumpărături": "Lista de compras", "Setările planului": "Ajustes do plano", "Scanează masa": "Escanear refeição", "Mod luminos": "Modo claro", "Mod întunecat": "Modo escuro", "Deconectare": "Sair", "Înapoi": "Voltar", "Informații cont": "Informações da conta", "Detaliile contului tău": "Os dados da sua conta", "Nume afișat": "Nome exibido", "Salvează": "Salvar", "Editează": "Editar", "Email": "E-mail", "Cont creat": "Conta criada", "Salvare în cont": "Salvamento na conta", "Ai modificări nesalvate.": "Você tem alterações não salvas.", "Salvat în cont la {n}:{n}.": "Salvo na conta às {n}:{n}.", "Totul e salvat în cont.": "Tudo está salvo na conta.", "Salvează acum": "Salvar agora", "Aspect": "Aparência", "Alege tema aplicației": "Escolha o tema do app", "Luminos": "Claro", "Întunecat": "Escuro", "Automat": "Automático", "Suport": "Suporte", "Ai o problemă cu un plan? Scrie-ne la": "Problema com um plano? Escreva para", "Deschide un tichet": "Abrir um chamado", "Sugerează o îmbunătățire": "Sugerir uma melhoria", "Ștergerea datelor": "Exclusão de dados", "Șterge din cont tot ce ai salvat în aplicație.": "Apague da conta tudo o que você salvou no app.", "Atenție! Se șterg definitiv:": "Atenção! Serão apagados para sempre:", "Planul curent și planurile anterioare": "O plano atual e os planos anteriores", "Setările și preferințele alimentare": "Os ajustes e as preferências alimentares", "Afecțiunile alese": "As condições escolhidas", "Lista de cumpărături bifată": "A lista de compras marcada", "Da, șterge datele": "Sim, apagar os dados", "Renunță": "Cancelar", "Șterge datele din cont": "Apagar os dados da conta", "Politica de confidențialitate": "Política de privacidade", "Nu am putut salva numele. Încearcă din nou.": "Não consegui salvar o nome. Tente de novo.", "Nu am putut șterge datele. Încearcă din nou.": "Não consegui apagar os dados. Tente de novo.", "Datele din cont au fost șterse.": "Os dados da conta foram apagados.", "Azi": "Hoje", "DUM": "DOM", "LUN": "SEG", "MAR": "TER", "MIE": "QUA", "JOI": "QUI", "VIN": "SEX", "SÂM": "SÁB"},E={"Limba": "Language", "Închide": "Close", "Meniu": "Menu", "Bine ai venit": "Welcome", "Intră ca să salvezi planul pe orice telefon": "Sign in to save your plan on any phone", "Setări cont": "Account settings", "Intră în cont": "Sign in", "Planul meu": "My plan", "Lista de cumpărături": "Shopping list", "Setările planului": "Plan settings", "Scanează masa": "Scan a meal", "Mod luminos": "Light mode", "Mod întunecat": "Dark mode", "Deconectare": "Log out", "Înapoi": "Back", "Informații cont": "Account information", "Detaliile contului tău": "Your account details", "Nume afișat": "Display name", "Salvează": "Save", "Editează": "Edit", "Email": "Email", "Cont creat": "Account created", "Salvare în cont": "Saving to your account", "Ai modificări nesalvate.": "You have unsaved changes.", "Salvat în cont la {n}:{n}.": "Saved to your account at {n}:{n}.", "Totul e salvat în cont.": "Everything is saved to your account.", "Salvează acum": "Save now", "Aspect": "Appearance", "Alege tema aplicației": "Choose the app theme", "Luminos": "Light", "Întunecat": "Dark", "Automat": "Auto", "Suport": "Support", "Ai o problemă cu un plan? Scrie-ne la": "Having a problem with a plan? Write to us at", "Deschide un tichet": "Open a support ticket", "Sugerează o îmbunătățire": "Suggest an improvement", "Ștergerea datelor": "Delete data", "Șterge din cont tot ce ai salvat în aplicație.": "Delete everything you saved in the app from your account.", "Atenție! Se șterg definitiv:": "Warning! This permanently deletes:", "Planul curent și planurile anterioare": "Your current plan and previous plans", "Setările și preferințele alimentare": "Your settings and food preferences", "Afecțiunile alese": "The conditions you selected", "Lista de cumpărături bifată": "Your checked shopping list", "Da, șterge datele": "Yes, delete the data", "Renunță": "Cancel", "Șterge datele din cont": "Delete account data", "Politica de confidențialitate": "Privacy policy", "Nu am putut salva numele. Încearcă din nou.": "I couldn't save the name. Try again.", "Nu am putut șterge datele. Încearcă din nou.": "I couldn't delete the data. Try again.", "Datele din cont au fost șterse.": "The account data was deleted.", "Azi": "Today", "DUM": "SUN", "LUN": "MON", "MAR": "TUE", "MIE": "WED", "JOI": "THU", "VIN": "FRI", "SÂM": "SAT"};if(typeof PT_UI!=="undefined")Object.keys(P).forEach(function(k){PT_UI[k]=P[k];});if(typeof EN_UI!=="undefined")Object.keys(E).forEach(function(k){EN_UI[k]=E[k];});})();
+(function(){var P={"Limba": "Idioma", "Închide": "Fechar", "Meniu": "Menu", "Bine ai venit": "Boas-vindas", "Intră ca să salvezi planul pe orice telefon": "Entre para salvar o plano em qualquer celular", "Setări cont": "Configurações da conta", "Intră în cont": "Entrar na conta", "Planul meu": "Meu plano", "Lista de cumpărături": "Lista de compras", "Setările planului": "Ajustes do plano", "Scanează masa": "Escanear refeição", "Mod luminos": "Modo claro", "Mod întunecat": "Modo escuro", "Deconectare": "Sair", "Înapoi": "Voltar", "Informații cont": "Informações da conta", "Detaliile contului tău": "Os dados da sua conta", "Nume afișat": "Nome exibido", "Salvează": "Salvar", "Editează": "Editar", "Email": "E-mail", "Cont creat": "Conta criada", "Salvare în cont": "Salvamento na conta", "Ai modificări nesalvate.": "Você tem alterações não salvas.", "Salvat în cont la {n}:{n}.": "Salvo na conta às {n}:{n}.", "Totul e salvat în cont.": "Tudo está salvo na conta.", "Salvează acum": "Salvar agora", "Aspect": "Aparência", "Alege tema aplicației": "Escolha o tema do app", "Luminos": "Claro", "Întunecat": "Escuro", "Automat": "Automático", "Suport": "Suporte", "Ai o problemă cu un plan? Scrie-ne la": "Problema com um plano? Escreva para", "Deschide un tichet": "Abrir um chamado", "Sugerează o îmbunătățire": "Sugerir uma melhoria", "Ștergerea datelor": "Exclusão de dados", "Șterge din cont tot ce ai salvat în aplicație.": "Apague da conta tudo o que você salvou no app.", "Atenție! Se șterg definitiv:": "Atenção! Serão apagados para sempre:", "Planul curent și planurile anterioare": "O plano atual e os planos anteriores", "Setările și preferințele alimentare": "Os ajustes e as preferências alimentares", "Afecțiunile alese": "As condições escolhidas", "Lista de cumpărături bifată": "A lista de compras marcada", "Da, șterge datele": "Sim, apagar os dados", "Renunță": "Cancelar", "Șterge datele din cont": "Apagar os dados da conta", "Politica de confidențialitate": "Política de privacidade", "Nu am putut salva numele. Încearcă din nou.": "Não consegui salvar o nome. Tente de novo.", "Nu am putut șterge datele. Încearcă din nou.": "Não consegui apagar os dados. Tente de novo.", "Datele din cont au fost șterse.": "Os dados da conta foram apagados.", "Azi": "Hoje", "DUM": "DOM", "LUN": "SEG", "MAR": "TER", "MIE": "QUA", "JOI": "QUI", "VIN": "SEX", "SÂM": "SÁB", "Plan de familie": "Plano familiar", "Vedeți și modificați același plan de mese și aceeași listă de cumpărături, fiecare de pe contul lui.": "Vejam e alterem o mesmo plano de refeições e a mesma lista de compras, cada um na sua conta.", "Codul primit de la familie": "Código recebido da família", "Planul tău de acum va fi înlocuit cu planul familiei.": "Seu plano atual será substituído pelo plano da família.", "Intră în familie": "Entrar na família", "Creează un plan de familie": "Criar um plano familiar", "Am un cod de familie": "Tenho um código de família", "Planul și lista de cumpărături sunt comune. Ce schimbă cineva se salvează singur și apare la ceilalți în câteva secunde.": "O plano e a lista de compras são compartilhados. O que alguém muda é salvo sozinho e aparece para os outros em segundos.", "Codul familiei": "Código da família", "Copiază": "Copiar", "Trimite codul celui pe care vrei să-l adaugi. El intră în Setări cont → Am un cod de familie.": "Envie o código para quem você quer adicionar. A pessoa entra em Configurações da conta → Tenho um código de família.", "tu": "você", "administrator": "administrador", "Scoate": "Remover", "Fă un cod nou": "Gerar novo código", "Ieși din familie?": "Sair da família?", "Păstrezi o copie a planului de acum în contul tău, dar nu mai vezi schimbările celorlalți.": "Você fica com uma cópia do plano atual na sua conta, mas não vê mais as mudanças dos outros.", "Da, ies din familie": "Sim, sair da família", "Ieși din familie": "Sair da família", "Plan de familie · {n} membri": "Plano familiar · {n} membros", "Planul familiei a fost încărcat": "O plano da família foi carregado", "Planul familiei a fost actualizat": "O plano da família foi atualizado", "Altcineva din familie a modificat planul între timp. Am încărcat varianta nouă; refă ultima schimbare.": "Outra pessoa da família mudou o plano nesse meio-tempo. Carreguei a versão nova; refaça a última mudança.", "Nu am putut citi planul familiei. Încearcă din nou.": "Não consegui ler o plano da família. Tente de novo.", "Nu am putut salva planul familiei. Verifică internetul.": "Não consegui salvar o plano da família. Verifique a internet.", "Nu am putut salva planul familiei. Încearcă din nou.": "Não consegui salvar o plano da família. Tente de novo.", "Codul nu e corect. Verifică-l și încearcă din nou.": "O código não está correto. Confira e tente de novo.", "Ești deja într-o familie.": "Você já está em uma família.", "Familia are deja 8 membri.": "A família já tem 8 membros.", "Doar administratorul familiei poate face asta.": "Só o administrador da família pode fazer isso.", "Planul de familie nu e pornit încă în baza de date.": "O plano familiar ainda não está ativado no banco de dados.", "Nu a mers. Încearcă din nou.": "Não deu certo. Tente de novo.", "Planul de familie a fost creat": "O plano familiar foi criado", "Ai ieșit din familie. Planul curent rămâne în contul tău.": "Você saiu da família. O plano atual fica na sua conta.", "Cod nou creat": "Novo código criado", "Codul a fost copiat": "Código copiado", "Scrie codul de familie primit.": "Digite o código de família que você recebeu."},E={"Limba": "Language", "Închide": "Close", "Meniu": "Menu", "Bine ai venit": "Welcome", "Intră ca să salvezi planul pe orice telefon": "Sign in to save your plan on any phone", "Setări cont": "Account settings", "Intră în cont": "Sign in", "Planul meu": "My plan", "Lista de cumpărături": "Shopping list", "Setările planului": "Plan settings", "Scanează masa": "Scan a meal", "Mod luminos": "Light mode", "Mod întunecat": "Dark mode", "Deconectare": "Log out", "Înapoi": "Back", "Informații cont": "Account information", "Detaliile contului tău": "Your account details", "Nume afișat": "Display name", "Salvează": "Save", "Editează": "Edit", "Email": "Email", "Cont creat": "Account created", "Salvare în cont": "Saving to your account", "Ai modificări nesalvate.": "You have unsaved changes.", "Salvat în cont la {n}:{n}.": "Saved to your account at {n}:{n}.", "Totul e salvat în cont.": "Everything is saved to your account.", "Salvează acum": "Save now", "Aspect": "Appearance", "Alege tema aplicației": "Choose the app theme", "Luminos": "Light", "Întunecat": "Dark", "Automat": "Auto", "Suport": "Support", "Ai o problemă cu un plan? Scrie-ne la": "Having a problem with a plan? Write to us at", "Deschide un tichet": "Open a support ticket", "Sugerează o îmbunătățire": "Suggest an improvement", "Ștergerea datelor": "Delete data", "Șterge din cont tot ce ai salvat în aplicație.": "Delete everything you saved in the app from your account.", "Atenție! Se șterg definitiv:": "Warning! This permanently deletes:", "Planul curent și planurile anterioare": "Your current plan and previous plans", "Setările și preferințele alimentare": "Your settings and food preferences", "Afecțiunile alese": "The conditions you selected", "Lista de cumpărături bifată": "Your checked shopping list", "Da, șterge datele": "Yes, delete the data", "Renunță": "Cancel", "Șterge datele din cont": "Delete account data", "Politica de confidențialitate": "Privacy policy", "Nu am putut salva numele. Încearcă din nou.": "I couldn't save the name. Try again.", "Nu am putut șterge datele. Încearcă din nou.": "I couldn't delete the data. Try again.", "Datele din cont au fost șterse.": "The account data was deleted.", "Azi": "Today", "DUM": "SUN", "LUN": "MON", "MAR": "TUE", "MIE": "WED", "JOI": "THU", "VIN": "FRI", "SÂM": "SAT", "Plan de familie": "Family plan", "Vedeți și modificați același plan de mese și aceeași listă de cumpărături, fiecare de pe contul lui.": "See and edit the same meal plan and shopping list, each from your own account.", "Codul primit de la familie": "Code you got from your family", "Planul tău de acum va fi înlocuit cu planul familiei.": "Your current plan will be replaced by the family plan.", "Intră în familie": "Join the family", "Creează un plan de familie": "Create a family plan", "Am un cod de familie": "I have a family code", "Planul și lista de cumpărături sunt comune. Ce schimbă cineva se salvează singur și apare la ceilalți în câteva secunde.": "The plan and shopping list are shared. Any change is saved automatically and shows up for the others within seconds.", "Codul familiei": "Family code", "Copiază": "Copy", "Trimite codul celui pe care vrei să-l adaugi. El intră în Setări cont → Am un cod de familie.": "Send the code to the person you want to add. They go to Account settings → I have a family code.", "tu": "you", "administrator": "admin", "Scoate": "Remove", "Fă un cod nou": "Make a new code", "Ieși din familie?": "Leave the family?", "Păstrezi o copie a planului de acum în contul tău, dar nu mai vezi schimbările celorlalți.": "You keep a copy of the current plan in your account, but no longer see the others’ changes.", "Da, ies din familie": "Yes, leave the family", "Ieși din familie": "Leave the family", "Plan de familie · {n} membri": "Family plan · {n} members", "Planul familiei a fost încărcat": "The family plan was loaded", "Planul familiei a fost actualizat": "The family plan was updated", "Altcineva din familie a modificat planul între timp. Am încărcat varianta nouă; refă ultima schimbare.": "Someone else in the family changed the plan in the meantime. I loaded the new version; please redo your last change.", "Nu am putut citi planul familiei. Încearcă din nou.": "I couldn't read the family plan. Try again.", "Nu am putut salva planul familiei. Verifică internetul.": "I couldn't save the family plan. Check your internet.", "Nu am putut salva planul familiei. Încearcă din nou.": "I couldn't save the family plan. Try again.", "Codul nu e corect. Verifică-l și încearcă din nou.": "That code isn't right. Check it and try again.", "Ești deja într-o familie.": "You're already in a family.", "Familia are deja 8 membri.": "The family already has 8 members.", "Doar administratorul familiei poate face asta.": "Only the family admin can do this.", "Planul de familie nu e pornit încă în baza de date.": "The family plan isn't switched on in the database yet.", "Nu a mers. Încearcă din nou.": "That didn't work. Try again.", "Planul de familie a fost creat": "The family plan was created", "Ai ieșit din familie. Planul curent rămâne în contul tău.": "You left the family. The current plan stays in your account.", "Cod nou creat": "New code created", "Codul a fost copiat": "Code copied", "Scrie codul de familie primit.": "Type the family code you received."};if(typeof PT_UI!=="undefined")Object.keys(P).forEach(function(k){PT_UI[k]=P[k];});if(typeof EN_UI!=="undefined")Object.keys(E).forEach(function(k){EN_UI[k]=E[k];});})();
 
 
 /* Chestionar de început (CosmoBite Budget) */

@@ -257,3 +257,14 @@ for _k, _v in {'pui': r"cremw|crenw", 'cascaval': r"specialitate"}.items():
 X_PROC += r"|\bcioc\b|napolit|rulouri"
 for _k, _v in {'antricot': r"avastar|skin"}.items():
     i, e, t = R[_k]; R[_k] = (i, e + '|' + _v, t)
+
+# corecturi după verificarea Carrefour Băneasa
+X_PROC += r"|\bmeniu\b|pufulet|smoothie|floricele|pernut|grisin|\bgustare\b|\bmouse\b|\bmousse\b|\bbors\b"
+for _k, _v in {'curcan': r"fasole", 'telina': r"bors", 'sfecla': r"rondele", 'lamaie': r"disney", 'ardei': r"\bfas\b|fasii",
+               'morcovi': r"rondele", 'dovlecei': r"rondele", 'orez': r"bautura", 'quinoa': r"granola", 'unt': r"porumb",
+               'susan': r"cheese|crackers", 'rata': r"pastrama", 'prosciutto': r"york", 'maioneza': r"picant|sriracha",
+               'kiwi': r"\bgold\b", 'ceafa': r"paprika", 'rosii': r"galbene|\bc\. "}.items():
+    i, e, t = R[_k]; R[_k] = (i, e + '|' + _v, t)
+for _k, _v in {'ficat': r"pasta", 'peste': r"ulei|legume", 'telina': r"otet|rasa", 'ardei': r"fas\d", 'rosii': r"intregi",
+               'cacao': r"\bcorn\b", 'prosciutto': r"mousse|mouse", 'ceafa': r"\bmar\.|herbal"}.items():
+    i, e, t = R[_k]; R[_k] = (i, e + '|' + _v, t)

@@ -21,6 +21,10 @@ create table if not exists public.family_members(
 );
 create index if not exists family_members_family_idx on public.family_members(family_id);
 
+-- drepturi de citire/scriere (rândurile sunt filtrate de politicile de mai jos)
+grant select, update on public.families to authenticated;
+grant select on public.family_members to authenticated;
+
 alter table public.families enable row level security;
 alter table public.family_members enable row level security;
 
@@ -135,3 +139,6 @@ revoke all on function public.my_family_id(), public.family_new_code(), public.c
   from public, anon;
 grant execute on function public.my_family_id(), public.create_family(jsonb, text), public.join_family(text, text),
   public.leave_family(), public.remove_family_member(uuid), public.new_family_code() to authenticated;
+
+-- Supabase reîncarcă lista de tabele
+notify pgrst, 'reload schema';

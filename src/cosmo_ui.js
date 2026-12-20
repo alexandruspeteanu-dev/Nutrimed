@@ -140,7 +140,7 @@ var CB_FAM={join:false,leave:false,busy:false};
 function cbMem(n){return n===1?'1 membru':n+' membri';}
 function cbFamOpen(){
   var m=el('fam');if(!m){m=document.createElement('div');m.id='fam';m.className='sheet full';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Plan de familie');document.body.appendChild(m);}
-  m.hidden=false;ACCT.msg='';CB_FAM.leave=false;cbFamRender();
+  m.hidden=false;ACCT.msg='';ACCT.famPerm=false;CB_FAM.leave=false;if(ACCT.famOk===false)ACCT.famOk=null;cbFamRender();
   if(ACCT.user&&ACCT.sb)famLoad().then(cbFamRender);
 }
 function cbFamClose(){var m=el('fam');if(m)m.hidden=true;CB_FAM.join=false;CB_FAM.leave=false;}
@@ -148,7 +148,7 @@ function cbFamRender(){
   var m=el('fam');if(!m||m.hidden)return;
   var f=ACCT.fam,h='<div class="acp"><div class="acp-top"><button type="button" class="acp-back" data-cbgo="famclose" aria-label="Înapoi">'+cbIc('back')+'</button><div><h2>Plan de familie</h2><small>'+(f?cbMem(f.members.length):'Un plan comun pentru toată familia')+'</small></div></div>';
   if(ACCT.msg)h+='<p class="hint wn acp-msg">'+cbEsc(ACCT.msg)+'</p>';
-  if(ACCT.famOk===false)h+='<section class="acp-box"><p class="acp-sub">Planul de familie nu e pornit încă în baza de date.</p></section>';
+  if(ACCT.famOk===false)h+='<section class="acp-box"><p class="acp-sub">'+(ACCT.famPerm?'Baza de date nu permite încă citirea planului de familie. Administratorul aplicației trebuie să ruleze din nou fișierul family.sql în Supabase.':'Planul de familie nu e pornit încă în baza de date.')+'</p></section>';
   else if(!f){
     h+='<div class="acp-hero">'+mascImg('jump')+'<p>Vedeți și modificați același plan de mese și aceeași listă de cumpărături, fiecare de pe contul lui.</p></div>';
     h+='<section class="acp-box"><h3>Ai primit un cod?</h3>';

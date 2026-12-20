@@ -661,8 +661,8 @@
      "pack": 300
     },
     "dovleacs": {
-     "p": 69.95,
-     "lbl": "K-BIO BIOL.GUSTARE SEMINTE DOVLEAC 200G",
+     "p": 74.95,
+     "lbl": "NUCINA MIEZ CRUD SEMINTE DOVLEAC 200G",
      "pack": 200
     },
     "migdale": {
@@ -1015,8 +1015,8 @@
      "pack": 400
     },
     "semdovleac": {
-     "p": 69.95,
-     "lbl": "K-BIO BIOL.GUSTARE SEMINTE DOVLEAC 200G",
+     "p": 74.95,
+     "lbl": "NUCINA MIEZ CRUD SEMINTE DOVLEAC 200G",
      "pack": 200
     },
     "branzatopita": {
@@ -1876,9 +1876,9 @@
      "lbl": "FENICUL CAL1 IMP"
     },
     "cascaval": {
-     "p": 30.3,
-     "lbl": "MENIU HD CU CASCAVAL 130GR (PEPSI330ML)",
-     "pack": 330
+     "p": 46.65,
+     "lbl": "DOROLACT CASCAVAL RUCAR 750G",
+     "pack": 750
     },
     "conopida": {
      "p": 12.99,
@@ -1976,9 +1976,8 @@
      "lbl": "MERE ROSII GUST RO CAL1"
     },
     "kiwi": {
-     "p": 21.98,
-     "lbl": "KIWI GOLD 500G CAL1 IMP",
-     "pack": 500
+     "p": 22.11,
+     "lbl": "KIWI BUC"
     },
     "portocale": {
      "p": 7.49,
@@ -2221,9 +2220,9 @@
      "pack": 300
     },
     "susan": {
-     "p": 29.91,
-     "lbl": "Monte Banato Cheese cd cu susan 110g",
-     "pack": 110
+     "p": 41.9,
+     "lbl": "EMMA SEMINTE DE SUSAN 100G",
+     "pack": 100
     },
     "stafide": {
      "p": 38.85,
@@ -3239,9 +3238,9 @@
      "pack": 100
     },
     "ciolan": {
-     "p": 61.52,
-     "lbl": "MENIU CIOLAN 650G RS",
-     "pack": 650
+     "p": 51.9,
+     "lbl": "ARDEALUL COMOARA PATE PORC CU CIOLAN AFUMAT 100G",
+     "pack": 100
     },
     "rata": {
      "p": 222.0,
@@ -3271,44 +3270,70 @@
   },
   "carrefour": {
    "date": "2026-12-20",
-   "store": "EXPRESS VOLUNTARI PIPERA 1D",
-   "addr": "Bd. Pipera 1D-6, jud. Ilfov",
+   "store": "CARREFOUR BANEASA",
+   "addr": "Sos Buc-Ploiesti, nr 44A, Sector 1, Bucuresti",
    "source": "Monitorul Prețurilor (Consiliul Concurenței)",
    "items": {
     "soia": {
-     "p": 55.96,
-     "lbl": "DR.OETKER SOS SOIA 250G",
-     "pack": 250
+     "p": 42.57,
+     "lbl": "SOS DE SOIA 230ML VIFON",
+     "pack": 230
+    },
+    "taitei": {
+     "p": 35.75,
+     "lbl": "ASIA FOOD TAITEI UDON 200G",
+     "pack": 200
     },
     "mozzarella": {
-     "p": 62.73,
-     "lbl": "MOZZARELLA RASA 150G CRF",
-     "pack": 150
+     "p": 36.72,
+     "lbl": "MOZZARELLA FIOR DI LATTE 125G",
+     "pack": 125
     },
     "masline": {
-     "p": 29.0,
-     "lbl": "DEFNE MASLINE INNEGRITE 250 G",
-     "pack": 250
+     "p": 14.38,
+     "lbl": "PAVE  MASLINE NEGRE 500G CRF",
+     "pack": 500
+    },
+    "creveti": {
+     "p": 71.38,
+     "lbl": "CREVETI 30-50 400G",
+     "pack": 400
+    },
+    "humus": {
+     "p": 49.9,
+     "lbl": "MANDY HUMMUS CU TAHINI 100G",
+     "pack": 100
+    },
+    "ananas": {
+     "p": 33.33,
+     "lbl": "ANANAS EXTRA SWEET BUCATA"
     },
     "porumb": {
-     "p": 23.21,
-     "lbl": "PORUMB DULCE 340G CRF BIO",
-     "pack": 340
+     "p": 19.47,
+     "lbl": "FRESCOVERDE PORUMB DULCE 400G",
+     "pack": 400
     },
     "burger": {
-     "p": 83.73,
-     "lbl": "BURGER VITA 185 G",
-     "pack": 185
+     "p": 46.9,
+     "lbl": "CARNE TOCATA DE VITA VRAC"
+    },
+    "chilid": {
+     "p": 20.38,
+     "lbl": "UNIVER SOS SWEET CHILI 500G",
+     "pack": 500
     },
     "curmale": {
-     "p": 16.63,
-     "lbl": "CURMALE PROASPETE 300 GR",
-     "pack": 300
+     "p": 69.98,
+     "lbl": "Orlandos Curmale deshidr f samb 500g",
+     "pack": 500
+    },
+    "cotlet": {
+     "p": 19.9,
+     "lbl": "COTLET PORC FARA OS,VRAC"
     },
     "ceafa": {
-     "p": 84.6,
-     "lbl": "CEAFA DE PORC FELII 100G DDR",
-     "pack": 100
+     "p": 34.9,
+     "lbl": "FRIGARUI CEAFA PORC VRAC"
     },
     "pulpede": {
      "p": 25.38,
@@ -3316,58 +3341,66 @@
      "pack": 650
     },
     "aripi": {
-     "p": 21.71,
-     "lbl": "AGRICOLA BACAU ARIPI PUI ATM 700GR",
-     "pack": 700
+     "p": 13.9,
+     "lbl": "ARIPI PUI VRAC"
     },
     "basmati": {
-     "p": 21.98,
-     "lbl": "OREZ BASMATI 4X125G CRF EXTRA",
+     "p": 15.98,
+     "lbl": "OREZ BOB LUNG BASMATI 500G CRF",
      "pack": 500
     },
     "cascaval": {
-     "p": 48.33,
-     "lbl": "CASCAVAL FELII 150G CRF CLS",
-     "pack": 150
+     "p": 37.9,
+     "lbl": "CASCAVAL VRAC CRF CLASIC"
     },
     "conopida": {
-     "p": 14.62,
+     "p": 13.29,
      "lbl": "CONOPIDA 1KG CRF CLASSIC",
      "pack": 1000
     },
     "vinete": {
-     "p": 31.22,
-     "lbl": "VINETE 400 GR CASA T",
-     "pack": 400
+     "p": 18.56,
+     "lbl": "VINETE 700G RO",
+     "pack": 700
     },
     "sfecla": {
      "p": 2.49,
      "lbl": "SFECLA ROSIE 1KG FCC RO",
      "pack": 1000
     },
+    "fasolev": {
+     "p": 6.95,
+     "lbl": "FASOLE VERDE TAIATA 1KG CLASS",
+     "pack": 1000
+    },
     "somon": {
-     "p": 178.72,
-     "lbl": "DEFISH FILE DE SOMON 4X100G",
-     "pack": 400
+     "p": 109.95,
+     "lbl": "FILE SOMON ATM 200 GR.",
+     "pack": 200
     },
     "macrou": {
-     "p": 67.59,
-     "lbl": "H G MACROU FILE IN SOS TOMAT 170G",
-     "pack": 170
+     "p": 33.47,
+     "lbl": "MACROU SOS ROSII 360G DVA",
+     "pack": 360
+    },
+    "cartofid": {
+     "p": 19.98,
+     "lbl": "CARTOFI DULCI 500G CRF EXTRA",
+     "pack": 500
     },
     "ricotta": {
-     "p": 41.8,
+     "p": 38.6,
      "lbl": "RICOTTA 250G MORO",
      "pack": 250
     },
     "iaurtn": {
-     "p": 9.47,
-     "lbl": "IAURT 1.5%GRAS 150 G CRFCLASIC",
-     "pack": 150
+     "p": 4.93,
+     "lbl": "IAURT 0.1% GRAS 140G CRFCLAS",
+     "pack": 140
     },
     "chia": {
-     "p": 123.45,
-     "lbl": "Sem chia BIO 200g DRAGON",
+     "p": 49.95,
+     "lbl": "SEMINTE CHIA  200G",
      "pack": 200
     },
     "dovleacs": {
@@ -3376,172 +3409,204 @@
      "pack": 250
     },
     "migdale": {
-     "p": 73.27,
-     "lbl": "MIGDALE COPT FS 150G CRF CLASI",
-     "pack": 150
-    },
-    "lamaie": {
-     "p": 27.98,
-     "lbl": "LAMAI NETRATATE DISNEY 500G SA",
-     "pack": 500
+     "p": 59.99,
+     "lbl": "MIGDALE CRUDE VRAC"
     },
     "praz": {
-     "p": 15.18,
+     "p": 13.98,
      "lbl": "PRAZ 500G RO",
      "pack": 500
     },
+    "rucola": {
+     "p": 64.9,
+     "lbl": "BIO RUCOLA 100G CRF",
+     "pack": 100
+    },
+    "pere": {
+     "p": 13.88,
+     "lbl": "PERE ABATE CAS 4 BUC",
+     "pack": 4
+    },
     "ovaz": {
-     "p": 12.3,
+     "p": 11.18,
      "lbl": "FULGI DE OVAZ FIN 500G CRF",
      "pack": 500
     },
     "lapte": {
-     "p": 4.61,
+     "p": 4.39,
      "lbl": "LAPTE 1.5%GR 1L CRF CLASSIC",
      "pack": 1000
     },
     "laptev": {
-     "p": 5.85,
-     "lbl": "BAUTURA SOIA UHT 1L CRF BIO",
+     "p": 8.39,
+     "lbl": "BAUTURA MIGDALE 1L CARREFOUR",
      "pack": 1000
     },
     "mar": {
-     "p": 5.06,
+     "p": 4.66,
      "lbl": "MERE ROSII 1.5KG RO",
      "pack": 1500
     },
-    "kiwi": {
-     "p": 32.38,
-     "lbl": "KIWI GOLD 500G",
-     "pack": 500
-    },
     "portocale": {
-     "p": 10.79,
-     "lbl": "PORTOCALE NETRATATE 1KG",
-     "pack": 1000
+     "p": 8.5,
+     "lbl": "PORTOCALE PLASA 6KG",
+     "pack": 6000
     },
     "avocado": {
-     "p": 3.04,
+     "p": 2.8,
      "lbl": "AVOCADO 500GR",
      "pack": 500
     },
     "oua": {
-     "p": 1.7,
-     "lbl": "OUA L*6 COD1-AER LIBER. CRF",
-     "pack": 6
+     "p": 1.18,
+     "lbl": "OUA M*30 COD 2 ABIO",
+     "pack": 30
     },
     "paine": {
-     "p": 13.73,
-     "lbl": "VEL PITAR PAINE ALBA FELIATA 400G",
-     "pack": 400
+     "p": 6.29,
+     "lbl": "PAINE  ROTUNDA FEL. 1KG e CRF",
+     "pack": 1000
     },
-    "telemea": {
-     "p": 48.69,
-     "lbl": "TELEMEA MATURATA VACA 350G DDR",
-     "pack": 350
-    },
-    "iaurtg": {
-     "p": 14.6,
-     "lbl": "IAURT GRECESC 10% GR 150G CRF",
-     "pack": 150
-    },
-    "smantana": {
-     "p": 12.6,
-     "lbl": "SMANTANA 12%GR 200G CRFCLASIC",
-     "pack": 200
-    },
-    "rosii": {
-     "p": 12.62,
-     "lbl": "ROSII INTREGI 400 G CRF",
-     "pack": 400
-    },
-    "ardei": {
-     "p": 17.18,
-     "lbl": "ARDEI GRAS BIANCA 500G RO",
+    "paineint": {
+     "p": 8.38,
+     "lbl": "PAINE CU SECARA INTEGRALA500G",
      "pack": 500
     },
+    "telemea": {
+     "p": 39.9,
+     "lbl": "TELEMEA DE VACA OLYMPUS VRAC"
+    },
+    "branzavaci": {
+     "p": 31.0,
+     "lbl": "BRANZA DE VACI 0.5%GR 250G SAN",
+     "pack": 250
+    },
+    "iaurtg": {
+     "p": 16.51,
+     "lbl": "IAURT IN STIL GRECESC10% 375G",
+     "pack": 375
+    },
+    "smantana": {
+     "p": 13.97,
+     "lbl": "ALBALACT SMANTANA 12% 400G",
+     "pack": 400
+    },
+    "rosii": {
+     "p": 25.98,
+     "lbl": "ROSII GRADINA 500G RO",
+     "pack": 500
+    },
+    "castraveti": {
+     "p": 14.13,
+     "lbl": "CASTRAVETI 6-9CM SARA690G DDR",
+     "pack": 690
+    },
+    "ardei": {
+     "p": 6.66,
+     "lbl": "ARDEI KAPIA 3KG RO",
+     "pack": 3000
+    },
     "ceapa": {
-     "p": 4.29,
+     "p": 3.99,
      "lbl": "CEAPA GALBENA 1KG FCC RO",
      "pack": 1000
     },
     "usturoi": {
-     "p": 21.56,
-     "lbl": "USTUROI 250G RO",
-     "pack": 250
+     "p": 23.98,
+     "lbl": "USTUROI 500G RO",
+     "pack": 500
     },
     "cartofi": {
-     "p": 5.6,
-     "lbl": "CARTOFI COPT 2.5KG CRF",
-     "pack": 2500
+     "p": 2.6,
+     "lbl": "CARTOFI ALBI 5KG RO",
+     "pack": 5000
     },
     "morcovi": {
      "p": 3.49,
      "lbl": "MORCOVI FCC 1KG RO",
      "pack": 1000
     },
+    "dovlecei": {
+     "p": 13.98,
+     "lbl": "DOVLECEI 500G RO",
+     "pack": 500
+    },
     "spanac": {
-     "p": 9.76,
-     "lbl": "SPANAC TOCAT 450G CRF CLS",
-     "pack": 450
+     "p": 7.99,
+     "lbl": "SPANAC TOCAT 1KG CRF CLS",
+     "pack": 1000
     },
     "ciuperci": {
-     "p": 18.39,
-     "lbl": "CIUPERCI CHAMPIGNON VRAC."
+     "p": 19.99,
+     "lbl": "CIUPERCI BRUNE GRATAR 1KG",
+     "pack": 1000
+    },
+    "orez": {
+     "p": 24.5,
+     "lbl": "OREZ BRUN INTEGRAL 0.5KG. PANZ",
+     "pack": 500
     },
     "paste": {
-     "p": 5.47,
+     "p": 4.98,
      "lbl": "PENNE RIGATI 400G CRF CLASIC",
      "pack": 400
+    },
+    "pastefg": {
+     "p": 9.98,
+     "lbl": "SPAGHETE FARA GLUTEN 500 G C C",
+     "pack": 500
     },
     "malai": {
      "p": 1.99,
      "lbl": "MALAI SUPERIOR 1 KG CRF CLASS"
     },
     "fasole": {
-     "p": 9.5,
-     "lbl": "FASOLE ROSIE   400G CRF",
-     "pack": 400
+     "p": 8.49,
+     "lbl": "FASOLE ALBA BOABE 800G CARREF",
+     "pack": 800
     },
     "linte": {
-     "p": 11.64,
-     "lbl": "LINTE VERDE 500 GR CRF CLASSIC",
-     "pack": 500
+     "p": 9.99,
+     "lbl": "LINTE ROSIE VRAC"
     },
     "nut": {
-     "p": 13.12,
+     "p": 12.22,
      "lbl": "Maxim S Naut 400g",
      "pack": 400
     },
     "pui": {
-     "p": 38.46,
-     "lbl": "AGRICOLA BACAU PIEPT PUI DEZOSAT FR PIELE ATM650GR",
-     "pack": 650
-    },
-    "pulpe": {
-     "p": 26.46,
-     "lbl": "AGRICOLA BACAU PULPE PUI SUPERIOARE DEZO ATM650GR",
+     "p": 31.57,
+     "lbl": "CRF LP Piept pui dezosat 650g",
      "pack": 650
     },
     "tocata": {
-     "p": 27.0,
-     "lbl": "CRF LP Carne tocata spata porc 500g",
-     "pack": 500
+     "p": 19.3,
+     "lbl": "CARNE TOCATA PORC VRAC"
+    },
+    "peste": {
+     "p": 53.15,
+     "lbl": "NEGRO PASTRAV INTREG EVISCERAT 1KG",
+     "pack": 1000
     },
     "ton": {
-     "p": 49.44,
-     "lbl": "TON BUC SUC PROPRIU 160G CRF",
+     "p": 41.81,
+     "lbl": "GIANA TON BUCATI IN SUC PROPRIU 160G",
      "pack": 160
     },
     "ulei": {
-     "p": 9.72,
+     "p": 8.83,
      "lbl": "Bunica Ulei floarea soarelui 1.8l",
      "pack": 1800
     },
     "passata": {
-     "p": 11.1,
+     "p": 10.09,
      "lbl": "BULION 18% 580 GR CRF",
      "pack": 580
+    },
+    "tofu": {
+     "p": 63.3,
+     "lbl": "TOFU INDIAN 300G CRF BIO",
+     "pack": 300
     },
     "nuci": {
      "p": 57.96,
@@ -3549,37 +3614,80 @@
      "pack": 250
     },
     "varzam": {
-     "p": 10.79,
-     "lbl": "VARZA MURATA FOI 1KG CRF",
-     "pack": 1000
+     "p": 4.99,
+     "lbl": "VARZA MURATA KG RO"
+    },
+    "spata": {
+     "p": 18.9,
+     "lbl": "SPATA PORC FARA OS VRAC"
     },
     "clementine": {
-     "p": 11.53,
-     "lbl": "MANDARINE SAC 1.5KG SAN",
-     "pack": 1500
+     "p": 8.99,
+     "lbl": "MANDARINE 1KG",
+     "pack": 1000
     },
     "musli": {
-     "p": 17.59,
+     "p": 15.99,
      "lbl": "MUSLI CU 30% FRUCTE 1KG",
      "pack": 1000
     },
+    "granola": {
+     "p": 50.64,
+     "lbl": "GRANOLA QUINOA 375G CRF BIO",
+     "pack": 375
+    },
+    "quinoa": {
+     "p": 57.96,
+     "lbl": "Sano Vita Quinoa alba 250g",
+     "pack": 250
+    },
+    "hrisca": {
+     "p": 25.98,
+     "lbl": "HRISCA INTEGRALA 500GR SOLARIS",
+     "pack": 500
+    },
     "gris": {
-     "p": 8.38,
+     "p": 7.18,
      "lbl": "Baneasa Gris 500g",
      "pack": 500
     },
+    "cuscus": {
+     "p": 12.98,
+     "lbl": "COUSCOUS 500G CRF CLA",
+     "pack": 500
+    },
+    "painesecara": {
+     "p": 8.38,
+     "lbl": "PAINE CU SECARA INTEGRALA500G",
+     "pack": 500
+    },
+    "tarate": {
+     "p": 13.4,
+     "lbl": "Pirifan tarate de grau 250g",
+     "pack": 250
+    },
+    "fainaint": {
+     "p": 7.59,
+     "lbl": "BARILLA FAINA INTEGRALA 1KG",
+     "pack": 1000
+    },
     "unt": {
      "p": 39.95,
-     "lbl": "UNT 82%GR 200G CRF CLASIC",
+     "lbl": "ALBALACT UNT 65% 200G",
      "pack": 200
     },
     "miere": {
-     "p": 39.98,
-     "lbl": "Roua Florilor Miere tei 500g",
+     "p": 24.99,
+     "lbl": "MIERE POLIFLORA 900G CRF CLA",
+     "pack": 900
+    },
+    "untarahide": {
+     "p": 59.1,
+     "lbl": "GO ON UNT DE ARAHIDE SMOOTH 500G",
      "pack": 500
     },
     "cacao": {
-     "p": 62.0,
+     "p": 56.25,
      "lbl": "CACAO PUDRA 40G",
      "pack": 40
     },
@@ -3589,67 +3697,66 @@
      "pack": 100
     },
     "floarea": {
-     "p": 36.9,
-     "lbl": "BEST MIEZ SEMINTE FLOAREA SOARELUI 100G",
-     "pack": 100
+     "p": 25.45,
+     "lbl": "BEST SEMINTE FLOAREA SOARELUI PESTRITE 200G",
+     "pack": 200
     },
     "susan": {
-     "p": 65.9,
-     "lbl": "KRACK CU MAC SI SUSAN 100G CAR",
+     "p": 35.5,
+     "lbl": "SEMINTE DE SUSAN 100G BLANC",
      "pack": 100
     },
     "stafide": {
-     "p": 23.96,
-     "lbl": "STAFIDE BRUNE 250G",
-     "pack": 250
+     "p": 22.98,
+     "lbl": "STAFIDE BRUNE   500G",
+     "pack": 500
     },
     "caise": {
-     "p": 39.96,
-     "lbl": "CAISE DESHIDRATATE 250 GR",
-     "pack": 250
+     "p": 49.98,
+     "lbl": "CAISE USCATE 400 G",
+     "pack": 400
     },
     "smochine": {
-     "p": 64.95,
-     "lbl": "JASMIN SMOCHINE 200G",
-     "pack": 200
+     "p": 42.64,
+     "lbl": "SMOCHINE 375G CRF",
+     "pack": 375
     },
     "arahide": {
-     "p": 21.98,
+     "p": 19.98,
      "lbl": "ARAHIDE NEDECOJITE 500 G CRF",
      "pack": 500
     },
     "branzacrema": {
-     "p": 76.63,
-     "lbl": "CREMA DE BRANZA SIMPLA 300G",
-     "pack": 300
+     "p": 46.3,
+     "lbl": "BRANZA CREMOASA VRAC PRESIDENT"
     },
     "chefir": {
-     "p": 6.7,
+     "p": 6.09,
      "lbl": "CHEFIR 1.5% GR 1KG CRF CLASIC",
      "pack": 1000
     },
     "urda": {
-     "p": 25.28,
+     "p": 22.98,
      "lbl": "URDA DIN LAPTE DE VACA500G DDR",
      "pack": 500
     },
     "cottage": {
-     "p": 32.95,
-     "lbl": "BRANZA COTTAGE CRF CLASIC 200G",
-     "pack": 200
+     "p": 40.86,
+     "lbl": "Branza cottage Monor 175 g",
+     "pack": 175
     },
     "feta": {
-     "p": 74.5,
+     "p": 67.75,
      "lbl": "FETA 200G CRF",
      "pack": 200
     },
     "parmezan": {
-     "p": 123.1,
-     "lbl": "GRANA PADANO   RASA 100 G CRF",
-     "pack": 100
+     "p": 126.12,
+     "lbl": "GRANA PADANO PETALE 80G",
+     "pack": 80
     },
     "struguri": {
-     "p": 17.18,
+     "p": 15.98,
      "lbl": "STRUGURI NEGRI 500G",
      "pack": 500
     },
@@ -3659,44 +3766,79 @@
      "pack": 1500
     },
     "verdeata": {
-     "p": 77.14,
+     "p": 70.0,
      "lbl": "PATRUNJEL MARUNTIT 7G",
      "pack": 7
     },
-    "bacon": {
-     "p": 104.9,
-     "lbl": "BACON 100G CRIS TIM",
+    "sunca": {
+     "p": 85.5,
+     "lbl": "PEPE SUNCA CU PULPA SI PIEPT CURCAN 100G",
      "pack": 100
     },
+    "bacon": {
+     "p": 55.97,
+     "lbl": "BACON 300g",
+     "pack": 300
+    },
     "sardine": {
-     "p": 127.18,
-     "lbl": "KING OSCAR SARDINE BALTICE ULEI110G",
-     "pack": 110
+     "p": 42.56,
+     "lbl": "SARDINE SOS TOMAT 215GR GIANA",
+     "pack": 215
     },
     "scortisoara": {
-     "p": 219.33,
-     "lbl": "GALEO SCORTISOARA MACINATA 15G 5+1",
-     "pack": 15
+     "p": 74.88,
+     "lbl": "COSMIN SCORTISOARA MACINATA 80G",
+     "pack": 80
+    },
+    "cocosfulgi": {
+     "p": 49.95,
+     "lbl": "MOGYI NUCA COCOS RAZUITA 200G",
+     "pack": 200
+    },
+    "merisoare": {
+     "p": 69.9,
+     "lbl": "MERISOARE CU PORTOCALE 100G",
+     "pack": 100
+    },
+    "tahini": {
+     "p": 78.5,
+     "lbl": "PASTA DE SUSAN 300G DARINNE",
+     "pack": 300
+    },
+    "mei": {
+     "p": 19.18,
+     "lbl": "BIO MEI DECORTICAT ECOLOGIC 500G",
+     "pack": 500
     },
     "mascarpone": {
-     "p": 73.96,
-     "lbl": "DELACO MASCARPONE 250G",
-     "pack": 250
+     "p": 34.98,
+     "lbl": "MASCARPONE 500G CRF CLASSIC",
+     "pack": 500
+    },
+    "rosiiuscate": {
+     "p": 53.83,
+     "lbl": "FRANZ JOSEF ROSII USCATE IN ULEI VEGETAL 180G",
+     "pack": 180
     },
     "mustar": {
-     "p": 11.03,
+     "p": 10.0,
      "lbl": "MUSTAR MASA 175G",
      "pack": 175
     },
     "castravetimurati": {
-     "p": 9.04,
+     "p": 8.22,
      "lbl": "CASTRAVETI PICANTI OTET 680G",
      "pack": 680
     },
     "laptebatut": {
-     "p": 7.67,
+     "p": 6.98,
      "lbl": "LAPTE BATUT 2% 400G CRF CLASIC",
      "pack": 400
+    },
+    "ridichi": {
+     "p": 17.96,
+     "lbl": "RIDICHII ROZ 250G RO",
+     "pack": 250
     },
     "ardeicopt": {
      "p": 11.01,
@@ -3704,28 +3846,38 @@
      "pack": 680
     },
     "fulgiporumb": {
-     "p": 34.98,
-     "lbl": "NESTLE CORN FLAKES 500G",
+     "p": 14.7,
+     "lbl": "AGAPY CORNFLAKES 500 G",
      "pack": 500
     },
     "burduf": {
-     "p": 40.3,
+     "p": 36.63,
      "lbl": "BRANZA BURDUF 300 GR SIMPL",
      "pack": 300
     },
+    "pastramacurcan": {
+     "p": 157.9,
+     "lbl": "MOLDOVA IN BUCATE PASTRAMA DE CURCAN 100 G, FELIAT",
+     "pack": 100
+    },
     "orzperlat": {
-     "p": 3.84,
+     "p": 3.49,
      "lbl": "ARPACAS DIN GRAU 1KG DDR",
      "pack": 1000
     },
+    "gem": {
+     "p": 16.46,
+     "lbl": "Gem extra Kandylas de cirese cornelian cu stevia, 370g",
+     "pack": 370
+    },
     "untmigdale": {
-     "p": 217.59,
-     "lbl": "MERIDIAN UNT DE MIGDALE 170G",
-     "pack": 170
+     "p": 174.6,
+     "lbl": "UNT DE MIGDALE BIO 250G BETTR",
+     "pack": 250
     },
     "zacusca": {
-     "p": 16.47,
-     "lbl": "ZACUSCA CU VINETE 300GR SIMPL",
+     "p": 18.63,
+     "lbl": "ZACUSCA CU CIUPERCI 300 GR SI",
      "pack": 300
     },
     "semdovleac": {
@@ -3734,54 +3886,102 @@
      "pack": 250
     },
     "branzatopita": {
-     "p": 29.2,
+     "p": 26.5,
      "lbl": "BR TOPITA SMANTANA 100G TOPY",
      "pack": 100
     },
-    "carnati": {
-     "p": 24.98,
-     "lbl": "CRF LP Carnati grosi porc 600g",
-     "pack": 600
+    "cod": {
+     "p": 34.9,
+     "lbl": "FILE COD ALASKA 500G NEGRO",
+     "pack": 500
     },
-    "laptecocos": {
-     "p": 42.48,
-     "lbl": "BLUE DRAGON LAPTE DE COCOS 400ML",
+    "calamar": {
+     "p": 41.1,
+     "lbl": "Calamar inele Negro, 500 g",
+     "pack": 500
+    },
+    "carnati": {
+     "p": 24.9,
+     "lbl": "CARNATI PORC GROSI VRAC"
+    },
+    "bulgur": {
+     "p": 19.98,
+     "lbl": "BULGUR BIO 400G CRF BIO",
      "pack": 400
     },
+    "laptecocos": {
+     "p": 31.88,
+     "lbl": "Ampawa Lapte de cocos 400ml",
+     "pack": 400
+    },
+    "curry": {
+     "p": 79.0,
+     "lbl": "CURRY GREEN 400 GR",
+     "pack": 400
+    },
+    "dorada": {
+     "p": 88.84,
+     "lbl": "DORADA 700G NEGRO 2000",
+     "pack": 700
+    },
+    "sparanghel": {
+     "p": 51.32,
+     "lbl": "SPARANGHEL VERDE 370ML CRF BIO",
+     "pack": 370
+    },
     "camembert": {
-     "p": 95.75,
+     "p": 80.75,
      "lbl": "Branza Camembert Delaco 120g",
      "pack": 120
     },
+    "gnocchi": {
+     "p": 21.98,
+     "lbl": "ANTICA CORTE GNOCCHI 500G",
+     "pack": 500
+    },
     "zahar": {
-     "p": 4.19,
-     "lbl": "Carrefour Classic Zahar cristal alb 1kg",
+     "p": 5.39,
+     "lbl": "DIAMANT BRILIANT ZAHAR 1KG",
      "pack": 1000
     },
     "maioneza": {
-     "p": 26.75,
+     "p": 24.31,
      "lbl": "MAIONEZA LIGHT 452G CRF CLA",
      "pack": 452
     },
     "drojdie": {
-     "p": 38.6,
-     "lbl": "DROJDIE PROASPATA 50G DDR",
+     "p": 45.0,
+     "lbl": "DROJDIE PROASPATA 50G PAKMAYA",
      "pack": 50
     },
     "ciocolata": {
-     "p": 117.67,
-     "lbl": "MILKA CIOCOLATA NEAGRA 90G",
+     "p": 66.56,
+     "lbl": "Ciocolata Poiana amaruie 90 g",
      "pack": 90
     },
+    "ciolan": {
+     "p": 38.9,
+     "lbl": "CIOLAN DEZOSAT VID KG GEPETO"
+    },
     "tonsteak": {
-     "p": 155.68,
+     "p": 124.68,
      "lbl": "TON FILE ALBACORE 190 G CRF",
      "pack": 190
     },
     "somonaf": {
-     "p": 142.93,
+     "p": 129.93,
      "lbl": "FILE DE SOMON AFUMAT140G",
      "pack": 140
+    },
+    "prosciutto": {
+     "p": 129.06,
+     "lbl": "SANDW.TIROLESE SPECK BRIE 160G",
+     "pack": 160
+    },
+    "biban": {
+     "p": 96.7,
+     "lbl": "BIBAN 700G NEGRO 2000",
+     "pack": 700
     }
    }
   },
@@ -4196,9 +4396,9 @@
      "pack": 200
     },
     "arahide": {
-     "p": 55.44,
-     "lbl": "LOTTO PUFULETI ARAHIDE 90G",
-     "pack": 90
+     "p": 81.41,
+     "lbl": "ARAHIDE RUMENITE 135G NUTLINE",
+     "pack": 135
     },
     "branzacrema": {
      "p": 61.96,

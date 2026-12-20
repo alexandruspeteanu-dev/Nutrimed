@@ -12,7 +12,7 @@ WB.health=function(){
 };
 WB.store=function(){
   return '<h1 class="wz-h">Unde faci cumpărăturile?</h1><p class="wz-p">Prețurile reale sunt de la Lidl. Pentru celelalte magazine folosim estimări, până adăugăm listele lor.</p>'+
-   STORES.map(function(x){return '<button type="button" class="wz-opt" data-x="store" data-s="'+x[0]+'" aria-pressed="'+(S.store===x[0]?'true':'false')+'"><span><b>'+x[1]+'</b><i>'+(x[0]==='lidl'?'Prețuri reale, din lista Lidl':'Preț estimat, în jur de '+Math.round((x[2]-1)*100)+'% peste Lidl')+'</i></span><span class="ck" aria-hidden="true"></span></button>';}).join('');
+   STORES.map(function(x){return '<button type="button" class="wz-opt" data-x="store" data-s="'+x[0]+'" aria-pressed="'+(S.store===x[0]?'true':'false')+'"><span><b>'+x[1]+'</b><i>'+(x[0]==='lidl'?'Prețuri reale, din lista Lidl':x[0]==='kaufland'?'Prețuri reale, din Monitorul Prețurilor':'Preț estimat, în jur de '+Math.round((x[2]-1)*100)+'% peste Lidl')+'</i></span><span class="ck" aria-hidden="true"></span></button>';}).join('');
 };
 (function(){
   var av=WB.avoid;

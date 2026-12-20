@@ -171,12 +171,12 @@ function famMissing(e){return /PGRST20[25]|42P01|42883|does not exist|schema cac
 function famLoad(){
   if(!ACCT.sb||!ACCT.user)return Promise.resolve(null);
   return ACCT.sb.from('family_members').select('family_id,role').eq('user_id',ACCT.user.id).maybeSingle().then(function(r){
-    if(r.error){try{console.warn('family',r.error);}catch(e){}if(famMissing(r.error)){ACCT.famOk=false;ACCT.fam=null;}return ACCT.fam;}
+    if(r.error){try{console.warn('family',r.error);}catch(e){}if(famMissing(r.error)){ACCT.famOk=false;ACCT.fam=null;}else if(/42501|permission denied/i.test((r.error.code||'')+(r.error.message||''))){ACCT.famOk=false;ACCT.famPerm=true;ACCT.fam=null;}return ACCT.fam;}
     ACCT.famOk=true;
     if(!r.data){ACCT.fam=null;return null;}
     var role=r.data.role;
     return ACCT.sb.from('families').select('id,code,owner,updated_at,updated_by').eq('id',r.data.family_id).maybeSingle().then(function(f){
-      if(f.error)return ACCT.fam;
+      if(f.error){if(/42501|permission denied/i.test((f.error.code||'')+(f.error.message||''))){ACCT.famOk=false;ACCT.famPerm=true;}return ACCT.fam;}
       if(!f.data){ACCT.fam=null;return null;}
       ACCT.fam={id:f.data.id,code:f.data.code,owner:f.data.owner,role:role,updated_at:f.data.updated_at,members:[]};
       return ACCT.sb.from('family_members').select('user_id,email,name,role,joined_at').eq('family_id',f.data.id).order('joined_at').then(function(m){if(ACCT.fam)ACCT.fam.members=(m&&m.data)||[];return ACCT.fam;});

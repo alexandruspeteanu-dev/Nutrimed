@@ -219,3 +219,31 @@ for _k, _v in {'conopida': r"umplut|gogosar"}.items():
     i, e, t = R[_k]; R[_k] = (i, e + '|' + _v, t)
 for _k, _v in {'conopida': r"amestec|mix", 'sfecla': r"fasii|bunatati|borcan"}.items():
     i, e, t = R[_k]; R[_k] = (i, e + '|' + _v, t)
+
+# corecturi după verificarea Penny
+X_PROC += r"|popcorn|praline|raffaello|ravioli|tortellini|paella|cheeseburger|to go|covrig|bougatsa|\btoast\b"
+R['rata'] = (r"(piept|magret).*\brata\b|\brata\b.*(piept|magret)", R['rata'][1], 'g')
+R['biban'] = (r"\b(biban|pangasius|tilapia|merluciu|hake|lup de mare)\b|sea bass", R['biban'][1] + "|rosii|cherry", 'g')
+R['mei'] = (r"\bmei\b(?! tai)", R['mei'][1] + "|mei tai", 'g')
+for _k, _v in {'creveti': r"midii|paella", 'somon': r"pastrav|somonat", 'migdale': r"coaja", 'feta': r"myzithra",
+               'granola': r"iaurt|bifi|zuzu", 'fainaint': r"toast", 'cacao': r"\bbat\.|copil", 'cod': r"fasole|legume",
+               'prosciutto': r"cotto|fiarta|fiert", 'gnocchi': r"pesto", 'ciolan': r"presat", 'varzam': r"zeama",
+               'nuci': r"in coaja|coaja", 'sardine': r"intregi|congel", 'arahide': r"piper|copt|dec ", 'rucola': r"ravioli"}.items():
+    i, e, t = R[_k]; R[_k] = (i, e + '|' + _v, t)
+for _k, _v in {'creveti': r"paste|pizza", 'biban': r"\baf\b|trunchi"}.items():
+    i, e, t = R[_k]; R[_k] = (i, e + '|' + _v, t)
+
+# corecturi după verificarea Mega Image, Auchan, Carrefour
+X_PROC += r"|chips|drajeu|\bsticks\b|bagheta|iahnie|pateu|minipateu|\bsw\b|sandwich|minibag"
+X_PROC_SKIP.discard('ciocolata')
+R['telina'] = (r"\btelina\b", R['telina'][1], 'g')
+R['prosciutto'] = (r"prosciutto|sunca (cruda|crud|uscata|serrano|parma)|jamon|serrano|crudo|\bspeck\b", R['prosciutto'][1], 'g')
+for _k, _v in {'mozzarella': r"pastra", 'creveti': r"mix|pelete|frosta", 'cascaval': r"saratele", 'spata': r"tocata",
+               'rosii': r"passata|ciorchine", 'unt': r"alune", 'cacao': r"drajeu", 'varza': r"bruxel|china", 'cartofi': r"vitelotte|picant|special",
+               'quinoa': r"salata|mix", 'gris': r"\bvin\b|pinot", 'tahini': r"patrunjel|naut", 'feta': r"kihi",
+               'ciocolata': r"budinc", 'costite': r"barb|mier", 'bulgur': r"mix|quinoa", 'chia': r"amestec|\bov\b",
+               'dovleacs': r"&sar|\bsar\b|sare", 'semdovleac': r"&sar|\bsar\b|sare", 'pulpede': r"gratar", 'somon': r"piper|usturoi",
+               'cuscus': r"\bsal\b|ton", 'fenicul': r"\bcio\b|seminte|\d+ ?gr\b"}.items():
+    i, e, t = R[_k]; R[_k] = (i, e + '|' + _v, t)
+for _k, _v in {'paine': r"\bmix\b"}.items():
+    i, e, t = R[_k]; R[_k] = (i, e + '|' + _v, t)

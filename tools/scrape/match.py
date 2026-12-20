@@ -13,6 +13,11 @@ NUM = r"(\d+(?:[.,]\d+)?)"
 def pack(name):
     """întoarce (cantitate, tip) tip in g/ml/buc, sau None"""
     n = norm(name)
+    if re.search(r"\boua\b", n):
+        m = re.search(r"\boua (\d+) ?(m|l|xl|s)\b|\b(\d+) ?(buc|oua)\b|\*\s?(\d+)", n)
+        if m:
+            v = next(g for g in (m.group(1), m.group(3), m.group(5)) if g)
+            return (float(v), 'buc')
     m = re.search(NUM + r" ?x ?" + NUM + r" ?(kg|g|gr|ml|l|buc)\b", n)
     if m:
         a, b, u = float(m[1].replace(',', '.')), float(m[2].replace(',', '.')), m[3]
@@ -76,7 +81,7 @@ def main():
             up = unit_price(prods[pid], kind)
             if not up: continue
             v, per = up
-            if v <= 0: continue
+            if v <= 0 or (per in ('kg', 'l') and v > 1500): continue
             cands.append((v, per, pid, prods[pid]))
         if not cands:
             miss.append(x['id']); continue
@@ -84,7 +89,7 @@ def main():
         vals = [c[0] for c in cands]
         med = statistics.median(vals)
         # aruncă valorile absurde (sub 35% din mediană: de obicei gramaj citit greșit)
-        ok = [c for c in cands if c[0] >= med * 0.35] or cands
+        ok = [c for c in cands if med * 0.35 <= c[0] <= med * 4] or cands
         # prețul ales: cel mai ieftin produs real (aplicație de buget), plus mediana pentru control
         reg = [c for c in ok if not c[3].get('pr')] or ok
         # ambalaj apropiat de cel din aplicație (max. 2,5x), ca lista să nu ceară pachete uriașe
@@ -93,7 +98,7 @@ def main():
             pk = pack(c[3]['n'])
             if not ref or not pk or kind == 'buc':
                 return True
-            return pk[0] <= ref * 2.5
+            return ref * 0.4 <= pk[0] <= ref * 2.5
         best = ([c for c in reg if fits(c)] or reg)[0]
         res[x['id']] = {
             'p': round(best[0], 2), 'per': best[1], 'lbl': best[3]['n'], 'pid': best[2],

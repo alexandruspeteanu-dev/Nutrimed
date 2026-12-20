@@ -42,11 +42,11 @@ def conv(v, u):
 def unit_price(p, kind):
     """preț pe kg / l / bucată, sau None"""
     u = (p.get('u') or '').lower()
-    if u in ('kg', 'kilogram') and kind in ('g', 'ml'):
-        return p['p'], 'kg'
-    if u in ('l', 'litru') and kind in ('g', 'ml'):
-        return p['p'], 'l'
     pk = pack(p['n'])
+    if not pk and u in ('kg', 'kilogram') and kind in ('g', 'ml'):
+        return p['p'], 'kg'
+    if not pk and u in ('l', 'litru') and kind in ('g', 'ml'):
+        return p['p'], 'l'
     if not pk:
         if kind == 'buc' and u in ('buc', 'bucata', ''):
             return p['p'], 'buc'
@@ -82,6 +82,7 @@ def main():
             if not up: continue
             v, per = up
             if v <= 0 or (per in ('kg', 'l') and v > 1500): continue
+            if x['p'] > 0 and not (x['p'] * 0.3 <= v <= x['p'] * 4): continue  # prea departe de prețul de referință
             cands.append((v, per, pid, prods[pid]))
         if not cands:
             miss.append(x['id']); continue

@@ -25,6 +25,7 @@ blender:'<path d="M14 6h20l-3 24H17z"/><rect x="15" y="32" width="18" height="10
 };
 function wiz(){return el('wiz');}
 function heroSvg(n){
+  if(typeof mascImg==='function')return '<div class="wz-masc">'+mascImg(['fly','think','calc'][n]||'ok','big')+'</div>';
   var a=[['#B4275A','#F2B632','#2F7D4F'],['#2F7D4F','#B4275A','#F2B632'],['#F2B632','#2F7D4F','#B4275A']][n];
   var g='<svg class="hero" viewBox="0 0 240 150" aria-hidden="true"><rect width="240" height="150" rx="24" fill="'+a[0]+'" opacity=".13"/>';
   if(n===0)g+='<circle cx="120" cy="82" r="44" fill="'+a[0]+'"/><circle cx="120" cy="82" r="30" fill="#fff" opacity=".9"/><rect x="58" y="108" width="124" height="10" rx="5" fill="'+a[1]+'"/><circle cx="190" cy="40" r="14" fill="'+a[1]+'"/><circle cx="52" cy="46" r="9" fill="'+a[2]+'"/>';

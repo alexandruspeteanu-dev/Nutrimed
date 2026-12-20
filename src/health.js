@@ -88,7 +88,7 @@ function healthDayHtml(dn,day){
 var HDISC='Sunt orientări alimentare generale și nu înlocuiesc sfatul medicului sau al dieteticianului. Dacă ai diabet, mai ales dacă folosești insulină sau alte medicamente, discută planul cu medicul tău înainte să-l urmezi.';
 function healthBanner(){
   var a=hActive();if(!a.length)return '';
-  return '<div class="hbanner"><b>Plan pentru: '+a.map(hName).join(', ')+'</b><p>'+HALL.filter(function(c){return a.indexOf(c[0])>-1;}).map(function(c){return c[2];}).join(' ')+' Gătește cu puțină sare sau fără.</p>'+(hcActive().length?'<p class="hint">'+HDISC+'</p>':'')+'</div>';
+  return '<div class="hbanner hmasc">'+(typeof mascImg==='function'?mascImg('shield'):'')+'<div><b>Plan pentru: '+a.map(hName).join(', ')+'</b><p>'+HALL.filter(function(c){return a.indexOf(c[0])>-1;}).map(function(c){return c[2];}).join(' ')+' Gătește cu puțină sare sau fără.</p>'+(hcActive().length?'<p class="hint">'+HDISC+'</p>':'')+'</div></div>';
 }
 function healthChips(list){
   return '<div class="chips">'+(list||HC).map(function(c){return '<button type="button" class="chip" data-x="hc" data-c="'+c[0]+'" aria-pressed="'+(S.health[c[0]]?'true':'false')+'">'+c[1]+'</button>';}).join('')+'</div>';

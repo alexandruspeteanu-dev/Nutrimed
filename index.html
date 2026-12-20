@@ -553,17 +553,79 @@ header.cbhdr h1{display:flex;align-items:center;gap:8px}
 .masc-say .lnk{margin-top:4px;font-size:13px;font-weight:700;color:var(--accent)}
 .masc-worry{border-color:rgba(220,38,38,.45)}.masc-worry .masc-say{background:var(--bad-bg)}.masc-worry .masc-say::before{border-right-color:var(--bad-bg)}
 .masc-flex{border-color:rgba(22,163,74,.45)}.masc-flex .masc-say{background:var(--good-bg)}.masc-flex .masc-say::before{border-right-color:var(--good-bg)}
-.masc-worry .masc-img{animation:mascShake 2.6s ease-in-out infinite}
-.masc-flex .masc-img{animation:mascFlex 1.4s ease-in-out infinite}
-.masc-ok .masc-img{animation:mascBob 3s ease-in-out infinite}
-.masc-sad .masc-img{animation:mascHuff 3.2s ease-in-out infinite}
-.masc.pop .masc-img{animation:mascPop .45s cubic-bezier(.3,1.6,.6,1) 1}
+.masc-rope{border-color:rgba(245,165,36,.5)}.masc-rope .masc-say{background:var(--warn-bg)}.masc-rope .masc-say::before{border-right-color:var(--warn-bg)}
+.masc-trophy,.masc-belly{border-color:rgba(22,163,74,.45)}.masc-trophy .masc-say,.masc-belly .masc-say,.masc-jump .masc-say{background:var(--good-bg)}.masc-trophy .masc-say::before,.masc-belly .masc-say::before,.masc-jump .masc-say::before{border-right-color:var(--good-bg)}
+.masc-lost .masc-say{background:var(--chip)}
+.masc .btn{margin-top:8px}
+/* animații pe ipostază */
+.mi-ok{animation:aBob 3s ease-in-out infinite}
+.mi-worry{animation:aShake 2.6s ease-in-out infinite}
+.mi-flex{animation:aFlex 1.4s ease-in-out infinite}
+.mi-sad{animation:aHuff 3.2s ease-in-out infinite}
+.mi-chef{animation:aToss .9s ease-in-out infinite}
+.mi-calc{animation:aTap .5s steps(2,end) infinite}
+.mi-fly{animation:aFly 2.4s ease-in-out infinite}
+.mi-sleep{animation:aSleep 4s ease-in-out infinite}
+.mi-cart{animation:aRoll 1.8s ease-in-out infinite}
+.mi-rope{animation:aSway 2.2s ease-in-out infinite}
+.mi-jump{animation:aJump 1s cubic-bezier(.3,.7,.4,1) infinite}
+.mi-lost{animation:aDizzy 2.8s ease-in-out infinite}
+.mi-think{animation:aThink 3.4s ease-in-out infinite}
+.mi-trophy{animation:aRaise 1.6s ease-in-out infinite}
+.mi-belly{animation:aBelly 2.4s ease-in-out infinite}
+.mi-shield{animation:aGlow 2.4s ease-in-out infinite}
+.mi-coin{animation:aSeek 2.6s ease-in-out infinite}
+.mi-gym{animation:aCurl 1.3s ease-in-out infinite}
+.mi-search{animation:aSeek 3s ease-in-out infinite}
+.mi-chill{animation:aChill 3.6s ease-in-out infinite}
+.mi-lift{animation:aStrain .5s ease-in-out infinite}
+.mi-tired{animation:aFlop 3s ease-in-out infinite}
+.mi-run{animation:aRun .45s ease-in-out infinite}
+.mi-selfie{animation:aBob 1.6s ease-in-out infinite}
+@keyframes aSeek{0%,100%{transform:translateX(0) rotate(0)}30%{transform:translateX(-3px) rotate(-3deg)}60%{transform:translateX(3px) rotate(2deg)}}
+@keyframes aCurl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-3deg)}}
+@keyframes aChill{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-2px)}}
+@keyframes aStrain{0%,100%{transform:translate(0,0)}25%{transform:translate(-1px,1px)}75%{transform:translate(1px,-1px)}}
+@keyframes aFlop{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(-3deg) scale(1.02,.97)}}
+@keyframes aRun{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.mi-chill,.mi-tired,.mi-lift{transform-origin:50% 100%}
+.masc-lift,.masc-tired{border-color:rgba(245,165,36,.5)}.masc-lift .masc-say,.masc-tired .masc-say{background:var(--warn-bg)}.masc-lift .masc-say::before,.masc-tired .masc-say::before{border-right-color:var(--warn-bg)}
+.masc-gym,.masc-run{border-color:rgba(22,163,74,.45)}.masc-gym .masc-say,.masc-run .masc-say{background:var(--good-bg)}.masc-gym .masc-say::before,.masc-run .masc-say::before{border-right-color:var(--good-bg)}
+.pickm{display:flex;align-items:center;gap:10px;margin:6px 0 2px;color:var(--muted);font-size:13px;font-weight:600}.pickm .masc-img{width:52px;height:52px}
+@keyframes aBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes aShake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}85%{transform:rotate(-4deg)}90%{transform:rotate(3deg)}}
+@keyframes aFlex{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.06) translateY(-4px)}}
+@keyframes aHuff{0%,80%,100%{transform:scale(1)}86%{transform:scale(1.05,.96)}92%{transform:scale(1)}}
+@keyframes aToss{0%,100%{transform:rotate(0) translateY(0)}30%{transform:rotate(-5deg) translateY(-4px)}60%{transform:rotate(3deg) translateY(0)}}
+@keyframes aTap{0%{transform:translateY(0)}100%{transform:translateY(1.5px)}}
+@keyframes aFly{0%,100%{transform:translate(-3px,3px) rotate(-2deg)}50%{transform:translate(4px,-6px) rotate(2deg)}}
+@keyframes aSleep{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.03,.98) rotate(-2deg)}}
+@keyframes aRoll{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+@keyframes aSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes aJump{0%,100%{transform:translateY(0) scale(1)}10%{transform:translateY(0) scale(1.06,.94)}45%{transform:translateY(-12px) scale(.98,1.03)}80%{transform:translateY(0) scale(1.04,.96)}}
+@keyframes aDizzy{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes aThink{0%,100%{transform:rotate(0)}40%{transform:rotate(-4deg)}70%{transform:rotate(2deg)}}
+@keyframes aRaise{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes aBelly{0%,100%{transform:scale(1)}50%{transform:scale(1.05,.97)}}
+@keyframes aGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(34,197,94,0))}50%{filter:drop-shadow(0 0 10px rgba(34,197,94,.65))}}
+.mi-rope,.mi-sway{transform-origin:50% 100%}
+/* mascota în chestionar și banner sănătate */
+.wz-masc{display:flex;justify-content:center;margin:4px 0 14px}
+.wz-masc .masc-img{width:min(210px,52vw);height:auto;aspect-ratio:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.28))}
+.hmasc{display:flex;gap:12px;align-items:flex-start}.hmasc>.masc-img{width:72px;height:72px}.hmasc>div{flex:1;min-width:0}
+/* scenă scurtă: gătește / calculează */
+.cbflash{position:fixed;left:50%;top:42%;z-index:45;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 22px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.35);transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.3,1.5,.6,1)}
+.cbflash.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cbflash .masc-img{width:150px;height:150px}
+.cbflash p{margin:0;font-weight:700}
+.masc.pop{animation:mascPopBox .45s cubic-bezier(.3,1.6,.6,1) 1}
+@keyframes mascPopBox{from{transform:scale(.94);opacity:.4}to{transform:scale(1);opacity:1}}
 @keyframes mascShake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}85%{transform:rotate(-4deg)}90%{transform:rotate(3deg)}}
 @keyframes mascFlex{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.06) translateY(-4px)}}
 @keyframes mascBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes mascHuff{0%,80%,100%{transform:scale(1)}86%{transform:scale(1.05,.96)}92%{transform:scale(1)}}
 @keyframes mascPop{from{transform:scale(.6);opacity:.3}to{transform:scale(1);opacity:1}}
-@media (prefers-reduced-motion:reduce){.masc-img{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.masc-img{animation:none!important}.cbflash{transition:none}}
 @media (prefers-reduced-motion:reduce){.cbday.focus{animation:none;box-shadow:0 0 16px 3px rgba(var(--glow),.6)}.tabs{transition:none}}
 </style></head><body>
 
@@ -3194,7 +3256,7 @@ function healthDayHtml(dn,day){
 var HDISC='Sunt orientări alimentare generale și nu înlocuiesc sfatul medicului sau al dieteticianului. Dacă ai diabet, mai ales dacă folosești insulină sau alte medicamente, discută planul cu medicul tău înainte să-l urmezi.';
 function healthBanner(){
   var a=hActive();if(!a.length)return '';
-  return '<div class="hbanner"><b>Plan pentru: '+a.map(hName).join(', ')+'</b><p>'+HALL.filter(function(c){return a.indexOf(c[0])>-1;}).map(function(c){return c[2];}).join(' ')+' Gătește cu puțină sare sau fără.</p>'+(hcActive().length?'<p class="hint">'+HDISC+'</p>':'')+'</div>';
+  return '<div class="hbanner hmasc">'+(typeof mascImg==='function'?mascImg('shield'):'')+'<div><b>Plan pentru: '+a.map(hName).join(', ')+'</b><p>'+HALL.filter(function(c){return a.indexOf(c[0])>-1;}).map(function(c){return c[2];}).join(' ')+' Gătește cu puțină sare sau fără.</p>'+(hcActive().length?'<p class="hint">'+HDISC+'</p>':'')+'</div></div>';
 }
 function healthChips(list){
   return '<div class="chips">'+(list||HC).map(function(c){return '<button type="button" class="chip" data-x="hc" data-c="'+c[0]+'" aria-pressed="'+(S.health[c[0]]?'true':'false')+'">'+c[1]+'</button>';}).join('')+'</div>';
@@ -3784,6 +3846,18 @@ function cbAcctPage(){
   h+='</section><div class="acp-foot"><button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button></div></div>';
   return h;
 }
+
+
+/* ===== Super Portocala: imagini și animații ===== */
+function mascImg(n,cls){return '<img src="img/m-'+n+'.webp" width="96" height="96" alt="" loading="lazy" decoding="async" class="masc-img mi-'+n+(cls?' '+cls:'')+'">';}
+function mascSay(n,txt,btn,mod){return '<div class="masc masc-'+(mod||n)+'" role="status">'+mascImg(n)+'<div class="masc-say"><p>'+txt+'</p>'+(btn||'')+'</div></div>';}
+var CB_FLT=0;
+function mascFlash(n,txt){
+  var f=el('cbFlash');if(!f){f=document.createElement('div');f.id='cbFlash';f.className='cbflash';f.setAttribute('aria-hidden','true');document.body.appendChild(f);}
+  f.innerHTML=mascImg(n,'big')+'<p>'+txt+'</p>';f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
+  clearTimeout(CB_FLT);CB_FLT=setTimeout(function(){f.classList.remove('on');},1300);
+}
+function cbNight(){var h=new Date().getHours();return h>=22||h<6;}
 
 /* Plan de familie */
 var CB_FAM={join:false,leave:false,busy:false};
@@ -4382,31 +4456,52 @@ function potHtml(id){
   return h+'</ul></details>';
 }
 function mealName(k){return MEALS.filter(function(m){return m.k===k;})[0].n;}
-/* Mascota: îngrijorată peste buget, supărată când îi schimbi meniul, își arată mușchii când obiectivele sunt atinse */
+/* Mascota de la buget */
 var MASC_LAST='';
-function mascotState(cls,kd){
+function mascotState(cls,kd,left){
   if(cls==='bad')return 'worry';
   var edited=Object.keys(locks).length>0||plan.some(function(day){return selMeals().some(function(m){return !Object.prototype.hasOwnProperty.call(day,m.k)&&poolFor(m.k).length>0;});});
   if(edited)return 'sad';
+  if(cls==='warn')return 'rope';
+  if(S.econ)return 'coin';
+  var hasT=!!(S.kcal||S.prot),goal=S.prof&&S.prof.goal;
   var kOk=!S.kcal||Math.abs(kd-S.kcal)<=S.kcal*0.1;
   var pOk=!S.prot||plan.every(function(day){var p=0;for(var k in day)if(day[k])p+=nutr(RBY[day[k]],k).p;return p>=S.prot*0.97;});
-  if(cls==='good'&&kOk&&pOk)return 'flex';
+  if(kOk&&pOk){
+    if(S.budget>0&&left>=S.budget*0.15)return 'trophy';
+    if(S.gym||goal==='masa')return 'gym';
+    if(goal==='slab')return 'run';
+    return hasT?'flex':'belly';
+  }
+  if(!pOk)return 'lift';
+  if(!kOk)return 'tired';
+  if(cbNight())return 'sleep';
+  var wd=new Date().getDay();if(wd===0||wd===6)return 'chill';
   return 'ok';
 }
-function mascotHtml(cls,kd){
-  var st=mascotState(cls,kd),txt,btn='';
+function mascotHtml(cls,kd,left){
+  var st=mascotState(cls,kd,left),txt,btn='';
   if(st==='worry'){txt='Of! Planul trece peste buget.';btn='<button type="button" class="lnk" data-a="editbudget">Mărește suma</button>';}
   else if(st==='sad'){txt='Hmm… mi-ai schimbat meniul. Sper că știi ce faci.';btn='<button type="button" class="lnk" data-a="mascreset">Pune la loc meniul meu</button>';}
+  else if(st==='rope')txt='Echilibru pe muchie: încape, dar am folosit din rezerva de 10%.';
+  else if(st==='trophy')txt='Campion! Obiective atinse și îți rămân bani în buzunar.';
   else if(st==='flex')txt=S.prot?'Toate obiectivele sunt atinse: în buget și cu proteinele la zi!':'Toate obiectivele sunt atinse: planul încape în buget!';
-  else txt=cls==='warn'?'Încape, dar am folosit din rezerva de 10%.':'Planul e gata! Atinge o masă ca să vezi rețeta.';
+  else if(st==='coin'){txt='Bugetul e strâns, așa că am căutat fiecare bănuț: rețete ieftine și sățioase.';}
+  else if(st==='gym'){txt='Antrenament reușit: proteinele și caloriile sunt la țintă, în buget!';}
+  else if(st==='run'){txt='Pe drumul cel bun: caloriile sunt la țintă și planul încape în buget!';}
+  else if(st==='lift'){txt='Ridic greu… Proteinele nu ajung la țintă în toate zilele.';btn='<button type="button" class="lnk" data-a="gen">Încearcă alt plan</button>';}
+  else if(st==='tired'){txt='Uf… Caloriile planului sunt departe de țintă.';btn='<button type="button" class="lnk" data-a="tab" data-v="setari">Verifică setările</button>';}
+  else if(st==='chill'){txt='E weekend! Planul e gata, tu doar savurează.';}
+  else if(st==='belly')txt='Burta plină, buzunarul liniștit. Planul încape în buget!';
+  else if(st==='sleep')txt='E târziu… Planul e gata, ne vedem mâine la cumpărături.';
+  else txt='Planul e gata! Atinge o masă ca să vezi rețeta.';
   var pop=st!==MASC_LAST&&MASC_LAST!=='';MASC_LAST=st;
-  return '<div class="masc masc-'+st+(pop?' pop':'')+'" role="status"><img src="img/m-'+st+'.webp" width="96" height="96" alt="" class="masc-img"><div class="masc-say"><p>'+txt+'</p>'+btn+'</div></div>';
+  return mascSay(st,txt,btn).replace('class="masc ','class="masc'+(pop?' pop':'')+' ');
 }
-
 function renderPlan(){
   var box=el('v-plan'),sy=window.pageYOffset||0,wasOpen={};
   [].forEach.call(box.querySelectorAll('details.meal[open][data-ok]'),function(x){wasOpen[x.getAttribute('data-ok')]=1;});
-  if(!plan){box.innerHTML='<p class="empty">Nu există încă un plan. Deschide Setări și apasă „Generează planul”.</p>';return;}
+  if(!plan){box.innerHTML=mascSay('lost','Nu există încă un plan. Deschide Setări și apasă „Generează planul”.');return;}
   var items=shopping(plan),total=items.reduce(function(a,i){return a+i.cost;},0);
   var waste=items.reduce(function(a,i){return a+(i.life<60?i.leftVal:0);},0);
   var B=S.budget,usable=B*0.9,cls,pill;
@@ -4430,13 +4525,13 @@ function renderPlan(){
   else if(kd<1500)h+='<p class="hint wn">Planul are ≈ '+Math.round(kd/10)*10+' kcal pe zi pe persoană, sub nevoile obișnuite ale unui adult. Alege o țintă de calorii din Setări sau mărește bugetul.</p>';
   if(shopLocked())h+='<p class="hint wn">Fără cont poți planifica până la 3 zile și nu vezi lista de cumpărături. <button type="button" class="lnk" data-x="acct">Creează cont gratuit</button> pentru 7 zile și lista completă.</p>';
   h+='</div>';
-  h=h.replace('@@MASC@@',mascotHtml(cls,kd));
+  h=h.replace('@@MASC@@',mascotHtml(cls,kd,left));
   if(sig!==curSig()){
-    h+='<div class="note">Ai schimbat setările după ultimul plan.<button type="button" class="btn" data-a="gen">Regenerează planul</button></div>';
+    h+=mascSay('think','Ai schimbat setările după ultimul plan. Mă gândesc la un meniu nou?','<button type="button" class="btn" data-a="gen">Regenerează planul</button>');
   }
   selMeals().forEach(function(m){
     var n=poolFor(m.k).length;
-    if(n===0)h+='<div class="note">Pentru '+m.n.toLowerCase()+' nu am nicio rețetă potrivită restricțiilor și alimentelor excluse. Acea masă lipsește din plan.</div>';
+    if(n===0)h+=mascSay('lost','Pentru '+m.n.toLowerCase()+' nu am nicio rețetă potrivită restricțiilor și alimentelor excluse. Acea masă lipsește din plan.');
     else if(n<3)h+='<div class="note">Pentru '+m.n.toLowerCase()+' am doar '+n+(n===1?' rețetă potrivită':' rețete potrivite')+' restricțiilor și alimentelor excluse, așa că se repetă des.</div>';
   });
   var cntR={},tm=0;plan.forEach(function(day){for(var k in day)if(day[k]){cntR[day[k]]=(cntR[day[k]]||0)+1;tm++;}});
@@ -4525,10 +4620,11 @@ function shopShare(copyOnly){
 function renderShop(){
   var box=el('v-cump');
   if(shopLocked()){box.innerHTML='<div class="lockbox"><h3>Lista de cumpărături e pentru conturi</h3><p>Creează un cont gratuit și primești lista completă de cumpărături, cu prețuri pe ambalaje întregi, plus planuri de până la 7 zile.</p><button type="button" class="btn" data-x="acct">Creează cont gratuit</button></div>';return;}
-  if(!plan){box.innerHTML='<p class="empty">Lista apare după ce generezi un plan.</p>';return;}
+  if(!plan){box.innerHTML=mascSay('lost','Lista apare după ce generezi un plan.');return;}
   var items=shopping(plan),total=items.reduce(function(a,i){return a+i.cost;},0);
   var sh=function(t){return total>0?Math.round(items.reduce(function(a,i){return a+(i.src===t?i.cost:0);},0)/total*100):0;};var pc1=sh('c')+sh('l'),pc2=sh('o')+sh('a'),pc3=Math.max(0,100-pc1-pc2);
-  var h='<div class="shshare"><button type="button" class="btn" data-a="shshare">Trimite lista</button><button type="button" class="btn ghost" data-a="shcopy">Copiază lista</button></div><p class="hint" style="margin-top:0">Bifează ce ai pus în coș. Cumperi ambalaje întregi, iar sub fiecare produs vezi în ce zile îl folosești.</p>';
+  var nChk=items.filter(function(i){return checked[i.id];}).length,allChk=items.length>0&&nChk===items.length;
+  var h=(allChk?mascSay('jump','Ai luat tot! Poftă bună la gătit!'):mascSay('cart',nChk?'Mai ai '+(items.length-nChk)+' produse de pus în coș.':'Lista e gata! Bifează ce pui în coș.'))+'<div class="shshare"><button type="button" class="btn" data-a="shshare">Trimite lista</button><button type="button" class="btn ghost" data-a="shcopy">Copiază lista</button></div><p class="hint" style="margin-top:0">Bifează ce ai pus în coș. Cumperi ambalaje întregi, iar sub fiecare produs vezi în ce zile îl folosești.</p>';
   h+=S.store==='lidl'?'<p class="hint">Prețuri reale Lidl, din lista zilnică de pe '+priceDate()+' și din catalog: '+(pc1+pc2)+'% din cost. Estimări: '+pc3+'%.</p>':'<p class="hint">Prețuri estimate pentru '+storeName()+', calculate din prețurile Lidl. Listele oficiale ale acestui lanț nu sunt încă în aplicație.</p>';
   CATS.forEach(function(c){
     var list=items.filter(function(i){return i.c===c;}).sort(function(a,b){return a.n.localeCompare(b.n,'ro');});
@@ -4572,6 +4668,7 @@ function openPick(d,k){
   pick={d:d,k:k,all:true,az:false};
   el('sh-sub').textContent=dayInfo(d).name+(dayInfo(d).date?' · '+dayInfo(d).date:'');
   el('sh-title').textContent=mealName(k);
+  if(!el('pickm')&&typeof mascImg==='function')el('sh-sub').insertAdjacentHTML('afterend','<div class="pickm" id="pickm">'+mascImg('search')+'<span>Caut rețeta potrivită pentru tine…</span></div>');
   el('pq').value='';
   el('sheet').hidden=false;
   try{document.body.style.overflow='hidden';}catch(e){}
@@ -4666,6 +4763,7 @@ function histBack(i){
 }
 function gen(){
   if(!selMeals().length){toast('Alege cel puțin o masă.');show('setari');return;}
+  if(typeof mascFlash==='function')mascFlash('chef','Gătesc un plan nou…');
   plan=generate(lockedMap());sig=curSig();checked={};save();refresh();show('plan');
 }
 function regenQuiet(){
@@ -4689,8 +4787,8 @@ document.addEventListener('click',function(e){
   else if(a==='gen')gen();
   else if(a==='mascreset'){locks={};gen();toast('Am pus la loc meniul meu');}
   else if(a==='rmmeal'){e.preventDefault();var rmd=t.dataset.d,rmk=t.dataset.k;if(plan[rmd]){delete plan[rmd][rmk];delete locks[rmd+'-'+rmk];keepOpen=null;save();refresh();toast('Masa a fost scoasă din meniu.');}}
-  else if(a==='shshare')shopShare(false);
-  else if(a==='shcopy')shopShare(true);
+  else if(a==='shshare'){if(typeof mascFlash==='function')mascFlash('selfie','Gata de cumpărături!');shopShare(false);}
+  else if(a==='shcopy'){if(typeof mascFlash==='function')mascFlash('selfie','Lista e copiată!');shopShare(true);}
   else if(a==='histback')histBack(parseInt(t.dataset.i,10));
   else if(a==='kcal'){S.kcal=parseFloat(t.dataset.v);save();regenQuiet();toast(S.kcal?'Plan refăcut pentru '+S.kcal+' kcal pe zi':'Ținta de calorii a fost scoasă');}
   else if(a==='pkg'){var rk=parseFloat(t.dataset.v),wk=S.prof.w;if(!S.kcal){toast('Alege mai întâi o țintă de calorii.');return;}var pg2=Math.round(rk*wk),fg2=Math.round(wk),cg2=Math.round((S.kcal-4*pg2-9*fg2)/4);if(cg2<20){toast('Caloriile sunt prea puține pentru aceste proteine și lipide.');return;}S.prot=pg2;S.fat=fg2;S.carb=Math.min(800,cg2);S.mu='g';save();regenQuiet();syncSettings();toast('Plan refăcut: '+pg2+' g proteine, '+fg2+' g lipide, '+S.carb+' g carbohidrați');}
@@ -4698,7 +4796,7 @@ document.addEventListener('click',function(e){
   else if(a==='hol'){S.hol=t.dataset.v;save();regenAll();syncSettings();toast(S.hol?'Plan refăcut cu rețete de sărbători':'Rețetele de sărbători au fost scoase');}
   else if(a==='mu'){S.mu=t.dataset.v==='pct'?'pct':'g';save();syncSettings();}
   else if(a==='dis'){S.dislike[t.dataset.i]=!S.dislike[t.dataset.i];if(!S.dislike[t.dataset.i])delete S.dislike[t.dataset.i];save();syncSettings();refresh();}
-  else if(a==='applybudget'){var b2=el('budget2');var v2=b2?parseFloat(b2.value):NaN;if(!isFinite(v2)||v2<=0){toast('Scrie o sumă mai mare ca 0.');return;}S.budget=v2;save();regenAll();toast('Plan refăcut pentru '+money(S.budget)+' lei');}
+  else if(a==='applybudget'){var b2=el('budget2');var v2=b2?parseFloat(b2.value):NaN;if(!isFinite(v2)||v2<=0){toast('Scrie o sumă mai mare ca 0.');return;}S.budget=v2;save();if(typeof mascFlash==='function')mascFlash('calc','Recalculez bugetul…');regenAll();toast('Plan refăcut pentru '+money(S.budget)+' lei');}
   else if(a==='preset'){S.budget=parseFloat(t.dataset.v);save();regenAll();toast('Plan refăcut pentru '+money(S.budget)+' lei');}
   else if(a==='editbudget'){show('setari');var bb=el('budget');if(bb){bb.focus();try{bb.select();}catch(x){}}}
   else if(a==='swap')swap(parseInt(t.dataset.d,10),t.dataset.k);
@@ -12495,7 +12593,7 @@ Object.keys(P).forEach(function(k){if(typeof PT_DATA!=='undefined')PT_DATA[k]=P[
 })();
 
 /* Traduceri pentru designul nou (antet, meniu, setări cont, chenarul zilei) */
-(function(){var P={"Limba": "Idioma", "Închide": "Fechar", "Meniu": "Menu", "Bine ai venit": "Boas-vindas", "Intră ca să salvezi planul pe orice telefon": "Entre para salvar o plano em qualquer celular", "Setări cont": "Configurações da conta", "Intră în cont": "Entrar na conta", "Planul meu": "Meu plano", "Lista de cumpărături": "Lista de compras", "Setările planului": "Ajustes do plano", "Scanează masa": "Escanear refeição", "Mod luminos": "Modo claro", "Mod întunecat": "Modo escuro", "Deconectare": "Sair", "Înapoi": "Voltar", "Informații cont": "Informações da conta", "Detaliile contului tău": "Os dados da sua conta", "Nume afișat": "Nome exibido", "Salvează": "Salvar", "Editează": "Editar", "Email": "E-mail", "Cont creat": "Conta criada", "Salvare în cont": "Salvamento na conta", "Ai modificări nesalvate.": "Você tem alterações não salvas.", "Salvat în cont la {n}:{n}.": "Salvo na conta às {n}:{n}.", "Totul e salvat în cont.": "Tudo está salvo na conta.", "Salvează acum": "Salvar agora", "Aspect": "Aparência", "Alege tema aplicației": "Escolha o tema do app", "Luminos": "Claro", "Întunecat": "Escuro", "Automat": "Automático", "Suport": "Suporte", "Ai o problemă cu un plan? Scrie-ne la": "Problema com um plano? Escreva para", "Deschide un tichet": "Abrir um chamado", "Sugerează o îmbunătățire": "Sugerir uma melhoria", "Ștergerea datelor": "Exclusão de dados", "Șterge din cont tot ce ai salvat în aplicație.": "Apague da conta tudo o que você salvou no app.", "Atenție! Se șterg definitiv:": "Atenção! Serão apagados para sempre:", "Planul curent și planurile anterioare": "O plano atual e os planos anteriores", "Setările și preferințele alimentare": "Os ajustes e as preferências alimentares", "Afecțiunile alese": "As condições escolhidas", "Lista de cumpărături bifată": "A lista de compras marcada", "Da, șterge datele": "Sim, apagar os dados", "Renunță": "Cancelar", "Șterge datele din cont": "Apagar os dados da conta", "Politica de confidențialitate": "Política de privacidade", "Nu am putut salva numele. Încearcă din nou.": "Não consegui salvar o nome. Tente de novo.", "Nu am putut șterge datele. Încearcă din nou.": "Não consegui apagar os dados. Tente de novo.", "Datele din cont au fost șterse.": "Os dados da conta foram apagados.", "Azi": "Hoje", "DUM": "DOM", "LUN": "SEG", "MAR": "TER", "MIE": "QUA", "JOI": "QUI", "VIN": "SEX", "SÂM": "SÁB", "Plan de familie": "Plano familiar", "Vedeți și modificați același plan de mese și aceeași listă de cumpărături, fiecare de pe contul lui.": "Vejam e alterem o mesmo plano de refeições e a mesma lista de compras, cada um na sua conta.", "Codul primit de la familie": "Código recebido da família", "Planul tău de acum va fi înlocuit cu planul familiei.": "Seu plano atual será substituído pelo plano da família.", "Intră în familie": "Entrar na família", "Creează un plan de familie": "Criar um plano familiar", "Am un cod de familie": "Tenho um código de família", "Planul și lista de cumpărături sunt comune. Ce schimbă cineva se salvează singur și apare la ceilalți în câteva secunde.": "O plano e a lista de compras são compartilhados. O que alguém muda é salvo sozinho e aparece para os outros em segundos.", "Codul familiei": "Código da família", "Copiază": "Copiar", "Trimite codul celui pe care vrei să-l adaugi. El intră în Setări cont → Am un cod de familie.": "Envie o código para quem você quer adicionar. A pessoa entra em Configurações da conta → Tenho um código de família.", "tu": "você", "administrator": "administrador", "Scoate": "Remover", "Fă un cod nou": "Gerar novo código", "Ieși din familie?": "Sair da família?", "Păstrezi o copie a planului de acum în contul tău, dar nu mai vezi schimbările celorlalți.": "Você fica com uma cópia do plano atual na sua conta, mas não vê mais as mudanças dos outros.", "Da, ies din familie": "Sim, sair da família", "Ieși din familie": "Sair da família", "Plan de familie · {n} membri": "Plano familiar · {n} membros", "Planul familiei a fost încărcat": "O plano da família foi carregado", "Planul familiei a fost actualizat": "O plano da família foi atualizado", "Altcineva din familie a modificat planul între timp. Am încărcat varianta nouă; refă ultima schimbare.": "Outra pessoa da família mudou o plano nesse meio-tempo. Carreguei a versão nova; refaça a última mudança.", "Nu am putut citi planul familiei. Încearcă din nou.": "Não consegui ler o plano da família. Tente de novo.", "Nu am putut salva planul familiei. Verifică internetul.": "Não consegui salvar o plano da família. Verifique a internet.", "Nu am putut salva planul familiei. Încearcă din nou.": "Não consegui salvar o plano da família. Tente de novo.", "Codul nu e corect. Verifică-l și încearcă din nou.": "O código não está correto. Confira e tente de novo.", "Ești deja într-o familie.": "Você já está em uma família.", "Familia are deja 8 membri.": "A família já tem 8 membros.", "Doar administratorul familiei poate face asta.": "Só o administrador da família pode fazer isso.", "Planul de familie nu e pornit încă în baza de date.": "O plano familiar ainda não está ativado no banco de dados.", "Nu a mers. Încearcă din nou.": "Não deu certo. Tente de novo.", "Planul de familie a fost creat": "O plano familiar foi criado", "Ai ieșit din familie. Planul curent rămâne în contul tău.": "Você saiu da família. O plano atual fica na sua conta.", "Cod nou creat": "Novo código criado", "Codul a fost copiat": "Código copiado", "Scrie codul de familie primit.": "Digite o código de família que você recebeu.", "Of! Planul trece peste buget.": "Ops! O plano passa do orçamento.", "Mărește suma": "Aumentar o valor", "Hmm… mi-ai schimbat meniul. Sper că știi ce faci.": "Hmm… você mudou o meu cardápio. Espero que saiba o que está fazendo.", "Pune la loc meniul meu": "Voltar ao meu cardápio", "Toate obiectivele sunt atinse: în buget și cu proteinele la zi!": "Todas as metas atingidas: dentro do orçamento e com a proteína em dia!", "Toate obiectivele sunt atinse: planul încape în buget!": "Todas as metas atingidas: o plano cabe no orçamento!", "Încape, dar am folosit din rezerva de 10%.": "Cabe, mas usei parte da reserva de 10%.", "Planul e gata! Atinge o masă ca să vezi rețeta.": "O plano está pronto! Toque numa refeição para ver a receita.", "Am pus la loc meniul meu": "Voltei ao meu cardápio"},E={"Limba": "Language", "Închide": "Close", "Meniu": "Menu", "Bine ai venit": "Welcome", "Intră ca să salvezi planul pe orice telefon": "Sign in to save your plan on any phone", "Setări cont": "Account settings", "Intră în cont": "Sign in", "Planul meu": "My plan", "Lista de cumpărături": "Shopping list", "Setările planului": "Plan settings", "Scanează masa": "Scan a meal", "Mod luminos": "Light mode", "Mod întunecat": "Dark mode", "Deconectare": "Log out", "Înapoi": "Back", "Informații cont": "Account information", "Detaliile contului tău": "Your account details", "Nume afișat": "Display name", "Salvează": "Save", "Editează": "Edit", "Email": "Email", "Cont creat": "Account created", "Salvare în cont": "Saving to your account", "Ai modificări nesalvate.": "You have unsaved changes.", "Salvat în cont la {n}:{n}.": "Saved to your account at {n}:{n}.", "Totul e salvat în cont.": "Everything is saved to your account.", "Salvează acum": "Save now", "Aspect": "Appearance", "Alege tema aplicației": "Choose the app theme", "Luminos": "Light", "Întunecat": "Dark", "Automat": "Auto", "Suport": "Support", "Ai o problemă cu un plan? Scrie-ne la": "Having a problem with a plan? Write to us at", "Deschide un tichet": "Open a support ticket", "Sugerează o îmbunătățire": "Suggest an improvement", "Ștergerea datelor": "Delete data", "Șterge din cont tot ce ai salvat în aplicație.": "Delete everything you saved in the app from your account.", "Atenție! Se șterg definitiv:": "Warning! This permanently deletes:", "Planul curent și planurile anterioare": "Your current plan and previous plans", "Setările și preferințele alimentare": "Your settings and food preferences", "Afecțiunile alese": "The conditions you selected", "Lista de cumpărături bifată": "Your checked shopping list", "Da, șterge datele": "Yes, delete the data", "Renunță": "Cancel", "Șterge datele din cont": "Delete account data", "Politica de confidențialitate": "Privacy policy", "Nu am putut salva numele. Încearcă din nou.": "I couldn't save the name. Try again.", "Nu am putut șterge datele. Încearcă din nou.": "I couldn't delete the data. Try again.", "Datele din cont au fost șterse.": "The account data was deleted.", "Azi": "Today", "DUM": "SUN", "LUN": "MON", "MAR": "TUE", "MIE": "WED", "JOI": "THU", "VIN": "FRI", "SÂM": "SAT", "Plan de familie": "Family plan", "Vedeți și modificați același plan de mese și aceeași listă de cumpărături, fiecare de pe contul lui.": "See and edit the same meal plan and shopping list, each from your own account.", "Codul primit de la familie": "Code you got from your family", "Planul tău de acum va fi înlocuit cu planul familiei.": "Your current plan will be replaced by the family plan.", "Intră în familie": "Join the family", "Creează un plan de familie": "Create a family plan", "Am un cod de familie": "I have a family code", "Planul și lista de cumpărături sunt comune. Ce schimbă cineva se salvează singur și apare la ceilalți în câteva secunde.": "The plan and shopping list are shared. Any change is saved automatically and shows up for the others within seconds.", "Codul familiei": "Family code", "Copiază": "Copy", "Trimite codul celui pe care vrei să-l adaugi. El intră în Setări cont → Am un cod de familie.": "Send the code to the person you want to add. They go to Account settings → I have a family code.", "tu": "you", "administrator": "admin", "Scoate": "Remove", "Fă un cod nou": "Make a new code", "Ieși din familie?": "Leave the family?", "Păstrezi o copie a planului de acum în contul tău, dar nu mai vezi schimbările celorlalți.": "You keep a copy of the current plan in your account, but no longer see the others’ changes.", "Da, ies din familie": "Yes, leave the family", "Ieși din familie": "Leave the family", "Plan de familie · {n} membri": "Family plan · {n} members", "Planul familiei a fost încărcat": "The family plan was loaded", "Planul familiei a fost actualizat": "The family plan was updated", "Altcineva din familie a modificat planul între timp. Am încărcat varianta nouă; refă ultima schimbare.": "Someone else in the family changed the plan in the meantime. I loaded the new version; please redo your last change.", "Nu am putut citi planul familiei. Încearcă din nou.": "I couldn't read the family plan. Try again.", "Nu am putut salva planul familiei. Verifică internetul.": "I couldn't save the family plan. Check your internet.", "Nu am putut salva planul familiei. Încearcă din nou.": "I couldn't save the family plan. Try again.", "Codul nu e corect. Verifică-l și încearcă din nou.": "That code isn't right. Check it and try again.", "Ești deja într-o familie.": "You're already in a family.", "Familia are deja 8 membri.": "The family already has 8 members.", "Doar administratorul familiei poate face asta.": "Only the family admin can do this.", "Planul de familie nu e pornit încă în baza de date.": "The family plan isn't switched on in the database yet.", "Nu a mers. Încearcă din nou.": "That didn't work. Try again.", "Planul de familie a fost creat": "The family plan was created", "Ai ieșit din familie. Planul curent rămâne în contul tău.": "You left the family. The current plan stays in your account.", "Cod nou creat": "New code created", "Codul a fost copiat": "Code copied", "Scrie codul de familie primit.": "Type the family code you received.", "Of! Planul trece peste buget.": "Uh-oh! The plan is over budget.", "Mărește suma": "Raise the amount", "Hmm… mi-ai schimbat meniul. Sper că știi ce faci.": "Hmm… you changed my menu. I hope you know what you’re doing.", "Pune la loc meniul meu": "Bring back my menu", "Toate obiectivele sunt atinse: în buget și cu proteinele la zi!": "All goals met: on budget and protein on target!", "Toate obiectivele sunt atinse: planul încape în buget!": "All goals met: the plan fits the budget!", "Încape, dar am folosit din rezerva de 10%.": "It fits, but I used some of the 10% reserve.", "Planul e gata! Atinge o masă ca să vezi rețeta.": "Your plan is ready! Tap a meal to see the recipe.", "Am pus la loc meniul meu": "My menu is back"};if(typeof PT_UI!=="undefined")Object.keys(P).forEach(function(k){PT_UI[k]=P[k];});if(typeof EN_UI!=="undefined")Object.keys(E).forEach(function(k){EN_UI[k]=E[k];});})();
+(function(){var P={"Limba": "Idioma", "Închide": "Fechar", "Meniu": "Menu", "Bine ai venit": "Boas-vindas", "Intră ca să salvezi planul pe orice telefon": "Entre para salvar o plano em qualquer celular", "Setări cont": "Configurações da conta", "Intră în cont": "Entrar na conta", "Planul meu": "Meu plano", "Lista de cumpărături": "Lista de compras", "Setările planului": "Ajustes do plano", "Scanează masa": "Escanear refeição", "Mod luminos": "Modo claro", "Mod întunecat": "Modo escuro", "Deconectare": "Sair", "Înapoi": "Voltar", "Informații cont": "Informações da conta", "Detaliile contului tău": "Os dados da sua conta", "Nume afișat": "Nome exibido", "Salvează": "Salvar", "Editează": "Editar", "Email": "E-mail", "Cont creat": "Conta criada", "Salvare în cont": "Salvamento na conta", "Ai modificări nesalvate.": "Você tem alterações não salvas.", "Salvat în cont la {n}:{n}.": "Salvo na conta às {n}:{n}.", "Totul e salvat în cont.": "Tudo está salvo na conta.", "Salvează acum": "Salvar agora", "Aspect": "Aparência", "Alege tema aplicației": "Escolha o tema do app", "Luminos": "Claro", "Întunecat": "Escuro", "Automat": "Automático", "Suport": "Suporte", "Ai o problemă cu un plan? Scrie-ne la": "Problema com um plano? Escreva para", "Deschide un tichet": "Abrir um chamado", "Sugerează o îmbunătățire": "Sugerir uma melhoria", "Ștergerea datelor": "Exclusão de dados", "Șterge din cont tot ce ai salvat în aplicație.": "Apague da conta tudo o que você salvou no app.", "Atenție! Se șterg definitiv:": "Atenção! Serão apagados para sempre:", "Planul curent și planurile anterioare": "O plano atual e os planos anteriores", "Setările și preferințele alimentare": "Os ajustes e as preferências alimentares", "Afecțiunile alese": "As condições escolhidas", "Lista de cumpărături bifată": "A lista de compras marcada", "Da, șterge datele": "Sim, apagar os dados", "Renunță": "Cancelar", "Șterge datele din cont": "Apagar os dados da conta", "Politica de confidențialitate": "Política de privacidade", "Nu am putut salva numele. Încearcă din nou.": "Não consegui salvar o nome. Tente de novo.", "Nu am putut șterge datele. Încearcă din nou.": "Não consegui apagar os dados. Tente de novo.", "Datele din cont au fost șterse.": "Os dados da conta foram apagados.", "Azi": "Hoje", "DUM": "DOM", "LUN": "SEG", "MAR": "TER", "MIE": "QUA", "JOI": "QUI", "VIN": "SEX", "SÂM": "SÁB", "Plan de familie": "Plano familiar", "Vedeți și modificați același plan de mese și aceeași listă de cumpărături, fiecare de pe contul lui.": "Vejam e alterem o mesmo plano de refeições e a mesma lista de compras, cada um na sua conta.", "Codul primit de la familie": "Código recebido da família", "Planul tău de acum va fi înlocuit cu planul familiei.": "Seu plano atual será substituído pelo plano da família.", "Intră în familie": "Entrar na família", "Creează un plan de familie": "Criar um plano familiar", "Am un cod de familie": "Tenho um código de família", "Planul și lista de cumpărături sunt comune. Ce schimbă cineva se salvează singur și apare la ceilalți în câteva secunde.": "O plano e a lista de compras são compartilhados. O que alguém muda é salvo sozinho e aparece para os outros em segundos.", "Codul familiei": "Código da família", "Copiază": "Copiar", "Trimite codul celui pe care vrei să-l adaugi. El intră în Setări cont → Am un cod de familie.": "Envie o código para quem você quer adicionar. A pessoa entra em Configurações da conta → Tenho um código de família.", "tu": "você", "administrator": "administrador", "Scoate": "Remover", "Fă un cod nou": "Gerar novo código", "Ieși din familie?": "Sair da família?", "Păstrezi o copie a planului de acum în contul tău, dar nu mai vezi schimbările celorlalți.": "Você fica com uma cópia do plano atual na sua conta, mas não vê mais as mudanças dos outros.", "Da, ies din familie": "Sim, sair da família", "Ieși din familie": "Sair da família", "Plan de familie · {n} membri": "Plano familiar · {n} membros", "Planul familiei a fost încărcat": "O plano da família foi carregado", "Planul familiei a fost actualizat": "O plano da família foi atualizado", "Altcineva din familie a modificat planul între timp. Am încărcat varianta nouă; refă ultima schimbare.": "Outra pessoa da família mudou o plano nesse meio-tempo. Carreguei a versão nova; refaça a última mudança.", "Nu am putut citi planul familiei. Încearcă din nou.": "Não consegui ler o plano da família. Tente de novo.", "Nu am putut salva planul familiei. Verifică internetul.": "Não consegui salvar o plano da família. Verifique a internet.", "Nu am putut salva planul familiei. Încearcă din nou.": "Não consegui salvar o plano da família. Tente de novo.", "Codul nu e corect. Verifică-l și încearcă din nou.": "O código não está correto. Confira e tente de novo.", "Ești deja într-o familie.": "Você já está em uma família.", "Familia are deja 8 membri.": "A família já tem 8 membros.", "Doar administratorul familiei poate face asta.": "Só o administrador da família pode fazer isso.", "Planul de familie nu e pornit încă în baza de date.": "O plano familiar ainda não está ativado no banco de dados.", "Nu a mers. Încearcă din nou.": "Não deu certo. Tente de novo.", "Planul de familie a fost creat": "O plano familiar foi criado", "Ai ieșit din familie. Planul curent rămâne în contul tău.": "Você saiu da família. O plano atual fica na sua conta.", "Cod nou creat": "Novo código criado", "Codul a fost copiat": "Código copiado", "Scrie codul de familie primit.": "Digite o código de família que você recebeu.", "Of! Planul trece peste buget.": "Ops! O plano passa do orçamento.", "Mărește suma": "Aumentar o valor", "Hmm… mi-ai schimbat meniul. Sper că știi ce faci.": "Hmm… você mudou o meu cardápio. Espero que saiba o que está fazendo.", "Pune la loc meniul meu": "Voltar ao meu cardápio", "Toate obiectivele sunt atinse: în buget și cu proteinele la zi!": "Todas as metas atingidas: dentro do orçamento e com a proteína em dia!", "Toate obiectivele sunt atinse: planul încape în buget!": "Todas as metas atingidas: o plano cabe no orçamento!", "Încape, dar am folosit din rezerva de 10%.": "Cabe, mas usei parte da reserva de 10%.", "Planul e gata! Atinge o masă ca să vezi rețeta.": "O plano está pronto! Toque numa refeição para ver a receita.", "Am pus la loc meniul meu": "Voltei ao meu cardápio", "Echilibru pe muchie: încape, dar am folosit din rezerva de 10%.": "Equilíbrio no limite: cabe, mas usei parte da reserva de 10%.", "Campion! Obiective atinse și îți rămân bani în buzunar.": "Campeão! Metas atingidas e ainda sobra dinheiro no bolso.", "Burta plină, buzunarul liniștit. Planul încape în buget!": "Barriga cheia, bolso tranquilo. O plano cabe no orçamento!", "E târziu… Planul e gata, ne vedem mâine la cumpărături.": "Está tarde… O plano está pronto, até amanhã nas compras.", "Ai schimbat setările după ultimul plan. Mă gândesc la un meniu nou?": "Você mudou os ajustes depois do último plano. Penso num cardápio novo?", "Ai luat tot! Poftă bună la gătit!": "Pegou tudo! Bom apetite na cozinha!", "Mai ai {n} produse de pus în coș.": "Faltam {n} produtos para pôr no carrinho.", "Lista e gata! Bifează ce pui în coș.": "A lista está pronta! Marque o que puser no carrinho.", "Gătesc un plan nou…": "Cozinhando um plano novo…", "Recalculez bugetul…": "Recalculando o orçamento…", "Bine ai venit în familie!": "Boas-vindas à família!", "Bugetul e strâns, așa că am căutat fiecare bănuț: rețete ieftine și sățioase.": "O orçamento está apertado, então procurei cada centavo: receitas baratas e que saciam.", "Antrenament reușit: proteinele și caloriile sunt la țintă, în buget!": "Treino concluído: proteína e calorias na meta, dentro do orçamento!", "Pe drumul cel bun: caloriile sunt la țintă și planul încape în buget!": "No caminho certo: calorias na meta e o plano cabe no orçamento!", "Ridic greu… Proteinele nu ajung la țintă în toate zilele.": "Levantando peso… A proteína não chega à meta em todos os dias.", "Încearcă alt plan": "Tentar outro plano", "Uf… Caloriile planului sunt departe de țintă.": "Ufa… As calorias do plano estão longe da meta.", "Verifică setările": "Verificar ajustes", "E weekend! Planul e gata, tu doar savurează.": "É fim de semana! O plano está pronto, é só aproveitar.", "Gata de cumpărături!": "Pronto para as compras!", "Lista e copiată!": "Lista copiada!", "Caut rețeta potrivită pentru tine…": "Procurando a receita certa para você…"},E={"Limba": "Language", "Închide": "Close", "Meniu": "Menu", "Bine ai venit": "Welcome", "Intră ca să salvezi planul pe orice telefon": "Sign in to save your plan on any phone", "Setări cont": "Account settings", "Intră în cont": "Sign in", "Planul meu": "My plan", "Lista de cumpărături": "Shopping list", "Setările planului": "Plan settings", "Scanează masa": "Scan a meal", "Mod luminos": "Light mode", "Mod întunecat": "Dark mode", "Deconectare": "Log out", "Înapoi": "Back", "Informații cont": "Account information", "Detaliile contului tău": "Your account details", "Nume afișat": "Display name", "Salvează": "Save", "Editează": "Edit", "Email": "Email", "Cont creat": "Account created", "Salvare în cont": "Saving to your account", "Ai modificări nesalvate.": "You have unsaved changes.", "Salvat în cont la {n}:{n}.": "Saved to your account at {n}:{n}.", "Totul e salvat în cont.": "Everything is saved to your account.", "Salvează acum": "Save now", "Aspect": "Appearance", "Alege tema aplicației": "Choose the app theme", "Luminos": "Light", "Întunecat": "Dark", "Automat": "Auto", "Suport": "Support", "Ai o problemă cu un plan? Scrie-ne la": "Having a problem with a plan? Write to us at", "Deschide un tichet": "Open a support ticket", "Sugerează o îmbunătățire": "Suggest an improvement", "Ștergerea datelor": "Delete data", "Șterge din cont tot ce ai salvat în aplicație.": "Delete everything you saved in the app from your account.", "Atenție! Se șterg definitiv:": "Warning! This permanently deletes:", "Planul curent și planurile anterioare": "Your current plan and previous plans", "Setările și preferințele alimentare": "Your settings and food preferences", "Afecțiunile alese": "The conditions you selected", "Lista de cumpărături bifată": "Your checked shopping list", "Da, șterge datele": "Yes, delete the data", "Renunță": "Cancel", "Șterge datele din cont": "Delete account data", "Politica de confidențialitate": "Privacy policy", "Nu am putut salva numele. Încearcă din nou.": "I couldn't save the name. Try again.", "Nu am putut șterge datele. Încearcă din nou.": "I couldn't delete the data. Try again.", "Datele din cont au fost șterse.": "The account data was deleted.", "Azi": "Today", "DUM": "SUN", "LUN": "MON", "MAR": "TUE", "MIE": "WED", "JOI": "THU", "VIN": "FRI", "SÂM": "SAT", "Plan de familie": "Family plan", "Vedeți și modificați același plan de mese și aceeași listă de cumpărături, fiecare de pe contul lui.": "See and edit the same meal plan and shopping list, each from your own account.", "Codul primit de la familie": "Code you got from your family", "Planul tău de acum va fi înlocuit cu planul familiei.": "Your current plan will be replaced by the family plan.", "Intră în familie": "Join the family", "Creează un plan de familie": "Create a family plan", "Am un cod de familie": "I have a family code", "Planul și lista de cumpărături sunt comune. Ce schimbă cineva se salvează singur și apare la ceilalți în câteva secunde.": "The plan and shopping list are shared. Any change is saved automatically and shows up for the others within seconds.", "Codul familiei": "Family code", "Copiază": "Copy", "Trimite codul celui pe care vrei să-l adaugi. El intră în Setări cont → Am un cod de familie.": "Send the code to the person you want to add. They go to Account settings → I have a family code.", "tu": "you", "administrator": "admin", "Scoate": "Remove", "Fă un cod nou": "Make a new code", "Ieși din familie?": "Leave the family?", "Păstrezi o copie a planului de acum în contul tău, dar nu mai vezi schimbările celorlalți.": "You keep a copy of the current plan in your account, but no longer see the others’ changes.", "Da, ies din familie": "Yes, leave the family", "Ieși din familie": "Leave the family", "Plan de familie · {n} membri": "Family plan · {n} members", "Planul familiei a fost încărcat": "The family plan was loaded", "Planul familiei a fost actualizat": "The family plan was updated", "Altcineva din familie a modificat planul între timp. Am încărcat varianta nouă; refă ultima schimbare.": "Someone else in the family changed the plan in the meantime. I loaded the new version; please redo your last change.", "Nu am putut citi planul familiei. Încearcă din nou.": "I couldn't read the family plan. Try again.", "Nu am putut salva planul familiei. Verifică internetul.": "I couldn't save the family plan. Check your internet.", "Nu am putut salva planul familiei. Încearcă din nou.": "I couldn't save the family plan. Try again.", "Codul nu e corect. Verifică-l și încearcă din nou.": "That code isn't right. Check it and try again.", "Ești deja într-o familie.": "You're already in a family.", "Familia are deja 8 membri.": "The family already has 8 members.", "Doar administratorul familiei poate face asta.": "Only the family admin can do this.", "Planul de familie nu e pornit încă în baza de date.": "The family plan isn't switched on in the database yet.", "Nu a mers. Încearcă din nou.": "That didn't work. Try again.", "Planul de familie a fost creat": "The family plan was created", "Ai ieșit din familie. Planul curent rămâne în contul tău.": "You left the family. The current plan stays in your account.", "Cod nou creat": "New code created", "Codul a fost copiat": "Code copied", "Scrie codul de familie primit.": "Type the family code you received.", "Of! Planul trece peste buget.": "Uh-oh! The plan is over budget.", "Mărește suma": "Raise the amount", "Hmm… mi-ai schimbat meniul. Sper că știi ce faci.": "Hmm… you changed my menu. I hope you know what you’re doing.", "Pune la loc meniul meu": "Bring back my menu", "Toate obiectivele sunt atinse: în buget și cu proteinele la zi!": "All goals met: on budget and protein on target!", "Toate obiectivele sunt atinse: planul încape în buget!": "All goals met: the plan fits the budget!", "Încape, dar am folosit din rezerva de 10%.": "It fits, but I used some of the 10% reserve.", "Planul e gata! Atinge o masă ca să vezi rețeta.": "Your plan is ready! Tap a meal to see the recipe.", "Am pus la loc meniul meu": "My menu is back", "Echilibru pe muchie: încape, dar am folosit din rezerva de 10%.": "Walking the line: it fits, but I used some of the 10% reserve.", "Campion! Obiective atinse și îți rămân bani în buzunar.": "Champion! Goals met and money left in your pocket.", "Burta plină, buzunarul liniștit. Planul încape în buget!": "Full belly, calm wallet. The plan fits the budget!", "E târziu… Planul e gata, ne vedem mâine la cumpărături.": "It's late… Your plan is ready, see you tomorrow for shopping.", "Ai schimbat setările după ultimul plan. Mă gândesc la un meniu nou?": "You changed settings since the last plan. Shall I think up a new menu?", "Ai luat tot! Poftă bună la gătit!": "Got everything! Happy cooking!", "Mai ai {n} produse de pus în coș.": "{n} items left to put in the cart.", "Lista e gata! Bifează ce pui în coș.": "Your list is ready! Tick what goes in the cart.", "Gătesc un plan nou…": "Cooking up a new plan…", "Recalculez bugetul…": "Recalculating the budget…", "Bine ai venit în familie!": "Welcome to the family!", "Bugetul e strâns, așa că am căutat fiecare bănuț: rețete ieftine și sățioase.": "The budget is tight, so I hunted every penny: cheap, filling recipes.", "Antrenament reușit: proteinele și caloriile sunt la țintă, în buget!": "Workout done: protein and calories on target, on budget!", "Pe drumul cel bun: caloriile sunt la țintă și planul încape în buget!": "On track: calories on target and the plan fits the budget!", "Ridic greu… Proteinele nu ajung la țintă în toate zilele.": "Heavy lifting… Protein misses the target on some days.", "Încearcă alt plan": "Try another plan", "Uf… Caloriile planului sunt departe de țintă.": "Phew… The plan's calories are far from the target.", "Verifică setările": "Check settings", "E weekend! Planul e gata, tu doar savurează.": "It's the weekend! The plan is ready, just enjoy.", "Gata de cumpărături!": "Ready to shop!", "Lista e copiată!": "List copied!", "Caut rețeta potrivită pentru tine…": "Finding the right recipe for you…"};if(typeof PT_UI!=="undefined")Object.keys(P).forEach(function(k){PT_UI[k]=P[k];});if(typeof EN_UI!=="undefined")Object.keys(E).forEach(function(k){EN_UI[k]=E[k];});})();
 
 
 /* Chestionar de început (CosmoBite Budget) */
@@ -12525,6 +12623,7 @@ blender:'<path d="M14 6h20l-3 24H17z"/><rect x="15" y="32" width="18" height="10
 };
 function wiz(){return el('wiz');}
 function heroSvg(n){
+  if(typeof mascImg==='function')return '<div class="wz-masc">'+mascImg(['fly','think','calc'][n]||'ok','big')+'</div>';
   var a=[['#B4275A','#F2B632','#2F7D4F'],['#2F7D4F','#B4275A','#F2B632'],['#F2B632','#2F7D4F','#B4275A']][n];
   var g='<svg class="hero" viewBox="0 0 240 150" aria-hidden="true"><rect width="240" height="150" rx="24" fill="'+a[0]+'" opacity=".13"/>';
   if(n===0)g+='<circle cx="120" cy="82" r="44" fill="'+a[0]+'"/><circle cx="120" cy="82" r="30" fill="#fff" opacity=".9"/><rect x="58" y="108" width="124" height="10" rx="5" fill="'+a[1]+'"/><circle cx="190" cy="40" r="14" fill="'+a[1]+'"/><circle cx="52" cy="46" r="9" fill="'+a[2]+'"/>';
@@ -12778,6 +12877,9 @@ document.addEventListener('click',function(e){
 
 /* Carne la prânz și cină */
 (function(){var o=WB.meals;WB.meals=function(){return o()+'<h2 class="wz-h2">Prânz și cină</h2>'+opt('mf2','data-x="mf" data-c="meat"',S.meat!==false,'Cu carne sau pește','Planul pune la prânz și cină rețete cu carne sau pește. Poți schimba oricând o masă cu orice rețetă dorești, de exemplu ovăz cu iaurt, mere și nuci.');};})();
+
+/* Super Portocala gătește planul la final */
+(function(){var f=WB.final;WB.final=function(){return '<div class="wz-masc">'+mascImg('chef','big')+'</div>'+f();};})();
 
 applyPrices(PRICES_DEFAULT);load();applyStore();
 if(plan&&plan.some(function(day){return Object.keys(day).some(function(k){return day[k]&&!allowed(RBY[day[k]]);});})){plan=null;}

@@ -104,6 +104,18 @@ function cbAcctPage(){
   return h;
 }
 
+
+/* ===== Super Portocala: imagini și animații ===== */
+function mascImg(n,cls){return '<img src="img/m-'+n+'.webp" width="96" height="96" alt="" loading="lazy" decoding="async" class="masc-img mi-'+n+(cls?' '+cls:'')+'">';}
+function mascSay(n,txt,btn,mod){return '<div class="masc masc-'+(mod||n)+'" role="status">'+mascImg(n)+'<div class="masc-say"><p>'+txt+'</p>'+(btn||'')+'</div></div>';}
+var CB_FLT=0;
+function mascFlash(n,txt){
+  var f=el('cbFlash');if(!f){f=document.createElement('div');f.id='cbFlash';f.className='cbflash';f.setAttribute('aria-hidden','true');document.body.appendChild(f);}
+  f.innerHTML=mascImg(n,'big')+'<p>'+txt+'</p>';f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
+  clearTimeout(CB_FLT);CB_FLT=setTimeout(function(){f.classList.remove('on');},1300);
+}
+function cbNight(){var h=new Date().getHours();return h>=22||h<6;}
+
 /* Plan de familie */
 var CB_FAM={join:false,leave:false,busy:false};
 function cbFamBox(){

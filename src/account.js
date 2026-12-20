@@ -1,5 +1,5 @@
 /* Conturi (Supabase). Se activează când config.js conține adresa și cheia publică. */
-var ACCT={ready:false,user:null,sb:null,timer:0,pulling:false,tab:'in',msg:'',cloud:null,ts:'',fam:null,famOk:false};
+var ACCT={ready:false,user:null,sb:null,timer:0,pulling:false,tab:'in',msg:'',cloud:null,ts:'',fam:null,famOk:null};
 function acctCfg(){var c=window.NUTRIMED_CONFIG||{};return c.supabaseUrl&&c.supabaseKey?c:null;}
 function acctUrlErr(){
   try{
@@ -92,6 +92,7 @@ function acctErr(m){
   return 'Nu a mers. Încearcă din nou.';
 }
 function acctOpen(){
+  if(ACCT.user&&ACCT.sb&&!ACCT.syncing)famLoad().then(function(){var mm=el('acct');if(mm&&!mm.hidden)acctRender();});
   var m=el('acct');if(!m){m=document.createElement('div');m.id='acct';m.className='sheet';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Cont');document.body.appendChild(m);}
   m.hidden=false;acctRender();
 }
@@ -169,7 +170,7 @@ function famMissing(e){return /PGRST20[25]|42P01|42883|does not exist|schema cac
 function famLoad(){
   if(!ACCT.sb||!ACCT.user)return Promise.resolve(null);
   return ACCT.sb.from('family_members').select('family_id,role').eq('user_id',ACCT.user.id).maybeSingle().then(function(r){
-    if(r.error){if(famMissing(r.error)){ACCT.famOk=false;ACCT.fam=null;}return ACCT.fam;}
+    if(r.error){try{console.warn('family',r.error);}catch(e){}if(famMissing(r.error)){ACCT.famOk=false;ACCT.fam=null;}return ACCT.fam;}
     ACCT.famOk=true;
     if(!r.data){ACCT.fam=null;return null;}
     var role=r.data.role;

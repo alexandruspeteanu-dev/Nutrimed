@@ -138,7 +138,7 @@ function cbNight(){var h=new Date().getHours();return h>=22||h<6;}
 /* Plan de familie */
 var CB_FAM={join:false,leave:false,busy:false};
 function cbFamBox(){
-  if(!ACCT.famOk)return '';
+  if(ACCT.famOk===false)return '';
   var f=ACCT.fam,h='<section class="acp-box acp-fam"><h3>Plan de familie</h3>';
   if(!f){
     h+='<p class="acp-sub">Vedeți și modificați același plan de mese și aceeași listă de cumpărături, fiecare de pe contul lui.</p>';

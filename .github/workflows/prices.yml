@@ -1,0 +1,56 @@
+name: prices
+on:
+  push:
+    branches: [scraper]
+    paths: ['tools/scrape/**', '.github/workflows/prices.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {net: KAUFLAND, loc: otopeni}
+          - {net: "4055329000008", loc: otopeni}
+          - {net: PENNY, loc: otopeni}
+          - {net: "5940475870003", loc: otopeni}
+          - {net: "5940475006709", loc: voluntari}
+          - {net: PROFI, loc: otopeni}
+          - {net: AUCHAN, loc: otopeni}
+    steps:
+      - uses: actions/checkout@v4
+      - name: CA
+        run: |
+          curl -sSL http://crt.sectigo.com/SectigoPublicServerAuthenticationCADVR36.crt -o r36.crt
+          openssl x509 -inform DER -in r36.crt -out r36.pem || cp r36.crt r36.pem
+          cat /etc/ssl/certs/ca-certificates.crt r36.pem > ca.pem
+      - name: Scrape
+        env: {MP_CA: ca.pem}
+        run: python3 tools/scrape/mp_scrape.py "${{ matrix.net }}" "${{ matrix.loc }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-${{ strategy.job-index }}
+          path: out/*.json
+          if-no-files-found: ignore
+  save:
+    needs: scrape
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: art}
+      - name: Commit pe ramura prices-data
+        run: |
+          mkdir -p data && find art -name '*.json' ! -name catalog.json -exec cp {} data/ \;
+          f=$(find art -name catalog.json | head -1); [ -n "$f" ] && cp "$f" data/catalog.json
+          ls -la data
+          cd data && git init -q && git checkout -q -b prices-data
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add . && git commit -qm "Preturi Monitorul Preturilor $(date -u +%F)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" prices-data

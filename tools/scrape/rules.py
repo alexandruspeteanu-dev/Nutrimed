@@ -247,3 +247,13 @@ for _k, _v in {'mozzarella': r"pastra", 'creveti': r"mix|pelete|frosta", 'cascav
     i, e, t = R[_k]; R[_k] = (i, e + '|' + _v, t)
 for _k, _v in {'paine': r"\bmix\b"}.items():
     i, e, t = R[_k]; R[_k] = (i, e + '|' + _v, t)
+for _k, _v in {'pui': r"mazare|\+", 'burger': r"olymp|ceai", 'paste': r"\bgust\b", 'quinoa': r"tartine|crocante", 'fainaint': r"tortill",
+               'cacao': r"crunch|olla", 'seminteinul': r"\bbis\b|catina", 'arahide': r"gustare|crocant", 'cottage': r"gingerbread",
+               'merisoare': r"cozonac", 'mango': r"desert|latelli", 'pastarnac': r"patrunjel", 'maioneza': r"trufe", 'somonaf': r"pastrav",
+               'nuci': r"prajit|sarat"}.items():
+    i, e, t = R[_k]; R[_k] = (i, e + '|' + _v, t)
+for _k, _v in {'pui': r"cremw|crenw", 'cascaval': r"specialitate"}.items():
+    i, e, t = R[_k]; R[_k] = (i, e + '|' + _v, t)
+X_PROC += r"|\bcioc\b|napolit|rulouri"
+for _k, _v in {'antricot': r"avastar|skin"}.items():
+    i, e, t = R[_k]; R[_k] = (i, e + '|' + _v, t)

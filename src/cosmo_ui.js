@@ -142,9 +142,34 @@ function cbNight(){var h=new Date().getHours();return h>=22||h<6;}
 function cbFamLink(code){return location.origin+location.pathname+'#fam-'+code;}
 function cbFamText(code){
   var u=cbFamLink(code);
-  if(LANG==='pt')return 'Entre no nosso plano familiar CosmoBite!\n\nAbra o app *CosmoBite*, vá ao menu em *Plano familiar* e digite o código: *'+code+'*\n\nOu acesse o link: '+u;
-  if(LANG==='en')return 'Join our CosmoBite family plan!\n\nOpen the *CosmoBite* app, go to the menu, tap *Family plan* and enter the code: *'+code+'*\n\nOr open the link: '+u;
-  return 'Intră în planul nostru de familie CosmoBite!\n\nDeschide aplicația *CosmoBite*, intră în meniu la *Plan de familie* și introdu codul: *'+code+'*\n\nSau accesează linkul: '+u;
+  if(LANG==='pt')return 'Entre no nosso plano familiar CosmoBite!\n\nAbra o app *CosmoBite*, vá ao menu em *Plano familiar* (veja a imagem) e digite o código: *'+code+'*\n\nOu acesse o link: '+u;
+  if(LANG==='en')return 'Join our CosmoBite family plan!\n\nOpen the *CosmoBite* app, go to the menu, tap *Family plan* (see the picture) and enter the code: *'+code+'*\n\nOr open the link: '+u;
+  return 'Intră în planul nostru de familie CosmoBite!\n\nDeschide aplicația *CosmoBite*, intră în meniu la *Plan de familie* (vezi poza) și introdu codul: *'+code+'*\n\nSau accesează linkul: '+u;
+}
+function cbInviteImg(code){
+  var T={ro:['Intră în planul nostru de familie CosmoBite!','Deschide aplicația CosmoBite, intră în meniu la Plan de familie și introdu codul:'],
+         pt:['Entre no nosso plano familiar CosmoBite!','Abra o app CosmoBite, vá ao menu em Plano familiar e digite o código:'],
+         en:['Join our CosmoBite family plan!','Open the CosmoBite app, go to the menu, tap Family plan and enter the code:']}[LANG]||null;
+  T=T||['Intră în planul nostru de familie CosmoBite!','Deschide aplicația CosmoBite, intră în meniu la Plan de familie și introdu codul:'];
+  return new Promise(function(res,rej){
+    var im=new Image();im.onerror=rej;
+    im.onload=function(){
+      var W=im.naturalWidth,P=40,c=document.createElement('canvas'),x=c.getContext('2d'),F='Montserrat,system-ui,sans-serif';
+      function lines(t,font,max){x.font=font;var w=t.split(' '),out=[],l='';w.forEach(function(q){var t2=l?l+' '+q:q;if(x.measureText(t2).width>max&&l){out.push(l);l=q;}else l=t2;});if(l)out.push(l);return out;}
+      var L1=lines(T[0],'800 34px '+F,W-2*P),L2=lines(T[1],'500 26px '+F,W-2*P);
+      var H=P+L1.length*42+18+L2.length*36+22+100+P;
+      c.width=W;c.height=H+im.naturalHeight;
+      x.fillStyle='#000';x.fillRect(0,0,W,c.height);
+      var y=P+32;x.fillStyle='#FF8A1F';x.font='800 34px '+F;L1.forEach(function(l){x.fillText(l,P,y);y+=42;});
+      y+=10;x.fillStyle='#F5F5F5';x.font='500 26px '+F;L2.forEach(function(l){x.fillText(l,P,y);y+=36;});
+      y+=8;x.fillStyle='#2A1608';var bw=W-2*P;if(x.roundRect){x.beginPath();x.roundRect(P,y,bw,92,20);x.fill();}else x.fillRect(P,y,bw,92);
+      x.fillStyle='#FF6B0A';x.font='800 54px '+F;x.textAlign='center';x.fillText(code.split('').join('\u200A'),W/2,y+66);x.textAlign='left';
+      x.drawImage(im,0,H);
+      c.toBlob(function(b){b?res(b):rej();},'image/jpeg',0.88);
+    };
+    var go=function(){im.src='img/invite-ro.jpg';};
+    try{Promise.all([document.fonts.load('800 34px Montserrat'),document.fonts.load('500 26px Montserrat')]).then(go,go);}catch(e){go();}
+  });
 }
 function cbFamShare(){
   var code=ACCT.fam&&ACCT.fam.code;if(!code)return;
@@ -152,8 +177,8 @@ function cbFamShare(){
   if(navigator.share){
     var fail=function(e){if(e&&e.name!=='AbortError')cbFamShareMenu(txt);};
     var plain=function(){return navigator.share({title:'CosmoBite Budget',text:txt}).catch(fail);};
-    /* cu captura de ecran atașată, unde telefonul permite */
-    fetch('img/invite-ro.jpg').then(function(r){return r.blob();}).then(function(b){
+    /* poza: instrucțiunea și codul scrise deasupra capturii meniului */
+    cbInviteImg(ACCT.fam.code).then(function(b){
       var f=new File([b],'CosmoBite-plan-de-familie.jpg',{type:'image/jpeg'});
       if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],text:txt}).catch(function(e){if(e&&e.name==='AbortError')return;return plain();});
       return plain();
@@ -285,4 +310,4 @@ window.addEventListener('resize',function(){cbFocus();});
 
 cbPops();
 setTimeout(function(){cbLangUI();cbUserUI();cbFocus();},0);
-if(window.__CB_DEBUG)window.__CB={ACCT:ACCT,acctOpen:acctOpen,acctBtn:acctBtn,acctRender:acctRender,famLoad:famLoad,famPull:famPull,famSave:famSave,acctSync:acctSync,acctPayload:acctPayload};
+if(window.__CB_DEBUG)window.__CB={cbInviteImg:cbInviteImg,ACCT:ACCT,acctOpen:acctOpen,acctBtn:acctBtn,acctRender:acctRender,famLoad:famLoad,famPull:famPull,famSave:famSave,acctSync:acctSync,acctPayload:acctPayload};

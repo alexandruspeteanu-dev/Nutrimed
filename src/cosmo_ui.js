@@ -16,6 +16,7 @@ var CB_IC={
   moon:'<path d="M20 14A8 8 0 1110 4a6 6 0 0010 10z"/>',
   out:'<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
   inn:'<path d="M14 4h5v16h-5M9 8l4 4-4 4M13 12H3"/>',
+  fam:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6M14.5 14.6c.8-.3 1.6-.4 2.5-.4 2 0 3.6 1.2 4.2 3.6"/>',
   user:'<circle cx="12" cy="9" r="3.5"/><path d="M5.5 19c1.2-3 3.6-4.5 6.5-4.5s5.3 1.5 6.5 4.5"/>',
   back:'<path d="M15 5l-7 7 7 7"/>'
 };
@@ -68,9 +69,9 @@ function cbClose(){['cbLangPop','cbUserPop','cbScrim'].forEach(function(i){var x
 function cbMenuRender(){
   var b=el('cbMenuBody');if(!b)return;
   var u=ACCT.user,h='';
-  if(u)h+='<div class="cbuh"><span class="cbav on">'+cbEsc((cbNick().charAt(0)||'?').toUpperCase())+'</span><div><b>'+cbEsc(cbNick())+'</b><small class="pv">'+cbEsc(u.email||'')+'</small>'+(ACCT.fam?'<small class="cbfamtag">Plan de familie · '+ACCT.fam.members.length+' membri</small>':'')+'</div><button type="button" class="x" data-cbclose aria-label="Închide">×</button></div>';
+  if(u)h+='<div class="cbuh"><span class="cbav on">'+cbEsc((cbNick().charAt(0)||'?').toUpperCase())+'</span><div><b>'+cbEsc(cbNick())+'</b><small class="pv">'+cbEsc(u.email||'')+'</small>'+(ACCT.fam?'':'')+'</div><button type="button" class="x" data-cbclose aria-label="Închide">×</button></div>';
   else h+='<div class="cbuh"><span class="cbav">'+cbIc('user')+'</span><div><b>Bine ai venit</b><small>Intră ca să salvezi planul pe orice telefon</small></div><button type="button" class="x" data-cbclose aria-label="Închide">×</button></div>';
-  var it=[['acc','acct',u?'Setări cont':'Intră în cont'],['plan','tab:plan','Planul meu'],['shop','tab:cump','Lista de cumpărături'],['set','tab:setari','Setările planului'],['scan','scan','Scanează masa'],[cbIsDark()?'sun':'moon','theme',cbIsDark()?'Mod luminos':'Mod întunecat']];
+  var it=[['acc','acct',u?'Setări cont':'Intră în cont'],['plan','tab:plan','Planul meu'],['fam','fam',ACCT.fam?'Plan de familie · '+cbMem(ACCT.fam.members.length):'Plan de familie'],['shop','tab:cump','Lista de cumpărături'],['set','tab:setari','Setările planului'],['scan','scan','Scanează masa'],[cbIsDark()?'sun':'moon','theme',cbIsDark()?'Mod luminos':'Mod întunecat']];
   h+=it.map(function(x){return '<button type="button" class="cbmi" data-cbgo="'+x[1]+'"><span class="cbic">'+cbIc(x[0])+'</span><span>'+x[2]+'</span></button>';}).join('');
   var L=CB_LANGS.filter(function(l){return l[0]===LANG;})[0]||CB_LANGS[0];
   h+='<button type="button" class="cbmi" data-cbgo="lang"><span class="cbic">'+CB_FLAGS[L[0]]+'</span><span class="pv">'+L[1]+'</span><span class="chev" aria-hidden="true">›</span></button>';
@@ -91,7 +92,6 @@ function cbAcctPage(){
   h+='<div class="acp-f"><div><small>Email</small><div class="pv">'+cbEsc(u.email||'')+'</div></div></div>';
   if(cr)h+='<div class="acp-f"><div><small>Cont creat</small><div class="pv">'+cr+'</div></div></div>';
   h+='</section>';
-  h+=cbFamBox();
   h+='<section class="acp-box"><h3>Salvare în cont</h3><p class="acp-sub">'+(acctDirty()?'Ai modificări nesalvate.':(ACCT.ts?'Salvat în cont la '+ACCT.ts+'.':'Totul e salvat în cont.'))+'</p><button type="button" class="acp-btn" data-x="acctsave">Salvează acum</button></section>';
   h+='<section class="acp-box"><h3>Aspect</h3><p class="acp-sub">Alege tema aplicației</p><div class="acp-seg"><button type="button" data-cbtheme="light" aria-pressed="'+(CB_THEME==='light')+'">Luminos</button><button type="button" data-cbtheme="dark" aria-pressed="'+(CB_THEME==='dark')+'">Întunecat</button><button type="button" data-cbtheme="auto" aria-pressed="'+(CB_THEME==='auto')+'">Automat</button></div></section>';
   h+='<section class="acp-box"><h3>Limba</h3><div class="acp-langs">'+CB_LANGS.map(function(l){return '<button type="button" class="cbopt" data-l="'+l[0]+'" aria-pressed="'+(l[0]===LANG)+'">'+CB_FLAGS[l[0]]+'<span class="pv">'+l[1]+'</span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>';}).join('')+'</div></section>';
@@ -137,41 +137,47 @@ function cbNight(){var h=new Date().getHours();return h>=22||h<6;}
 
 /* Plan de familie */
 var CB_FAM={join:false,leave:false,busy:false};
-function cbFamBox(){
-  if(ACCT.famOk===false)return '';
-  var f=ACCT.fam,h='<section class="acp-box acp-fam"><h3>Plan de familie</h3>';
-  if(!f){
-    h+='<p class="acp-sub">Vedeți și modificați același plan de mese și aceeași listă de cumpărături, fiecare de pe contul lui.</p>';
-    if(CB_FAM.join){
-      h+='<label class="acp-lbl" for="cbFamCode">Codul primit de la familie</label><input id="cbFamCode" class="acp-code-in" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD2345">';
-      h+='<p class="acp-note">Planul tău de acum va fi înlocuit cu planul familiei.</p>';
-      h+='<button type="button" class="acp-btn acp-pri" data-cbgo="famjoin">Intră în familie</button><button type="button" class="acp-btn" data-cbgo="famjoinno">Renunță</button>';
-    }else{
-      h+='<button type="button" class="acp-btn acp-pri" data-cbgo="famcreate">Creează un plan de familie</button><button type="button" class="acp-btn" data-cbgo="famjoinshow">Am un cod de familie</button>';
-    }
+function cbMem(n){return n===1?'1 membru':n+' membri';}
+function cbFamOpen(){
+  var m=el('fam');if(!m){m=document.createElement('div');m.id='fam';m.className='sheet full';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Plan de familie');document.body.appendChild(m);}
+  m.hidden=false;ACCT.msg='';CB_FAM.leave=false;cbFamRender();
+  if(ACCT.user&&ACCT.sb)famLoad().then(cbFamRender);
+}
+function cbFamClose(){var m=el('fam');if(m)m.hidden=true;CB_FAM.join=false;CB_FAM.leave=false;}
+function cbFamRender(){
+  var m=el('fam');if(!m||m.hidden)return;
+  var f=ACCT.fam,h='<div class="acp"><div class="acp-top"><button type="button" class="acp-back" data-cbgo="famclose" aria-label="Înapoi">'+cbIc('back')+'</button><div><h2>Plan de familie</h2><small>'+(f?cbMem(f.members.length):'Un plan comun pentru toată familia')+'</small></div></div>';
+  if(ACCT.msg)h+='<p class="hint wn acp-msg">'+cbEsc(ACCT.msg)+'</p>';
+  if(ACCT.famOk===false)h+='<section class="acp-box"><p class="acp-sub">Planul de familie nu e pornit încă în baza de date.</p></section>';
+  else if(!f){
+    h+='<div class="acp-hero">'+mascImg('jump')+'<p>Vedeți și modificați același plan de mese și aceeași listă de cumpărături, fiecare de pe contul lui.</p></div>';
+    h+='<section class="acp-box"><h3>Ai primit un cod?</h3>';
+    h+='<label class="acp-lbl" for="cbFamCode">Codul primit de la familie</label><input id="cbFamCode" class="acp-code-in" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD2345">';
+    h+='<p class="acp-note">Planul tău de acum va fi înlocuit cu planul familiei.</p><button type="button" class="acp-btn acp-pri" data-cbgo="famjoin">Intră în familie</button></section>';
+    h+='<section class="acp-box"><h3>Începi tu?</h3><p class="acp-sub">Planul tău de acum devine planul familiei, iar tu primești un cod de trimis celorlalți.</p><button type="button" class="acp-btn acp-pri" data-cbgo="famcreate">Creează un plan de familie</button></section>';
   }else{
     var own=f.role==='owner';
-    h+='<p class="acp-sub">Planul și lista de cumpărături sunt comune. Ce schimbă cineva se salvează singur și apare la ceilalți în câteva secunde.</p>';
-    h+='<div class="acp-code"><div><small>Codul familiei</small><b class="pv">'+cbEsc(f.code)+'</b></div><button type="button" class="acp-ed" data-cbgo="famcopy">Copiază</button></div>';
-    h+='<p class="acp-note">Trimite codul celui pe care vrei să-l adaugi. El intră în Setări cont → Am un cod de familie.</p>';
-    h+='<div class="acp-mem">'+f.members.map(function(m){var me=m.user_id===ACCT.user.id;return '<div class="acp-m"><span class="cbav on">'+cbEsc(((m.name||m.email||'?').charAt(0)).toUpperCase())+'</span><div><b class="pv">'+cbEsc(m.name||(m.email||'').split('@')[0])+'</b>'+(me?' <span class="acp-tag">tu</span>':'')+(m.role==='owner'?' <span class="acp-tag">administrator</span>':'')+'<small class="pv">'+cbEsc(m.email||'')+'</small></div>'+(own&&!me?'<button type="button" class="acp-ed acp-rm" data-cbgo="famrm" data-uid="'+cbEsc(m.user_id)+'">Scoate</button>':'')+'</div>';}).join('')+'</div>';
+    h+='<section class="acp-box"><div class="acp-code"><div><small>Codul familiei</small><b class="pv">'+cbEsc(f.code)+'</b></div><button type="button" class="acp-ed" data-cbgo="famcopy">Copiază</button></div>';
+    h+='<p class="acp-note">Trimite codul celui pe care vrei să-l adaugi. El deschide meniul → Plan de familie și scrie codul.</p>';
+    if(CB_FAM.leave)h+='<div class="acp-warn"><b>Ieși din planul de familie?</b><br>Păstrezi o copie a planului de acum în contul tău, dar nu mai vezi schimbările celorlalți.</div><div class="acp-two"><button type="button" class="acp-btn" data-cbgo="famleaveno">Rămân</button><button type="button" class="acp-del" data-cbgo="famleave">Da, ies</button></div>';
+    else h+='<button type="button" class="acp-btn acp-leave" data-cbgo="famleaveask">'+cbIc('out')+'<span>Ieși din planul de familie</span></button>';
+    h+='</section>';
+    h+='<section class="acp-box"><h3>Membri</h3><p class="acp-sub">Planul și lista de cumpărături sunt comune. Ce schimbă cineva se salvează singur și apare la ceilalți în câteva secunde.</p><div class="acp-mem">'+f.members.map(function(mm){var me=mm.user_id===ACCT.user.id;return '<div class="acp-m"><span class="cbav on">'+cbEsc(((mm.name||mm.email||'?').charAt(0)).toUpperCase())+'</span><div><b class="pv">'+cbEsc(mm.name||(mm.email||'').split('@')[0])+'</b>'+(me?' <span class="acp-tag">tu</span>':'')+(mm.role==='owner'?' <span class="acp-tag">administrator</span>':'')+'<small class="pv">'+cbEsc(mm.email||'')+'</small></div>'+(own&&!me?'<button type="button" class="acp-ed acp-rm" data-cbgo="famrm" data-uid="'+cbEsc(mm.user_id)+'">Scoate</button>':'')+'</div>';}).join('')+'</div>';
     if(own)h+='<button type="button" class="acp-btn" data-cbgo="famcode">Fă un cod nou</button>';
-    if(CB_FAM.leave)h+='<div class="acp-warn"><b>Ieși din familie?</b><br>Păstrezi o copie a planului de acum în contul tău, dar nu mai vezi schimbările celorlalți.</div><button type="button" class="acp-del" data-cbgo="famleave">Da, ies din familie</button><button type="button" class="acp-btn" data-cbgo="famleaveno">Renunță</button>';
-    else h+='<button type="button" class="acp-btn acp-leave" data-cbgo="famleaveask">Ieși din familie</button>';
+    h+='</section>';
   }
-  return h+'</section>';
+  m.innerHTML=h+'</div>';
 }
 function cbFamGo(g,t){
   if(CB_FAM.busy)return;
   var done=function(){CB_FAM.busy=false;};
-  var run=function(p){CB_FAM.busy=true;ACCT.msg='';Promise.resolve(p).then(done,function(){done();ACCT.msg='Nu a mers. Încearcă din nou.';acctRender();});};
-  if(g==='famjoinshow'){CB_FAM.join=true;ACCT.msg='';acctRender();var i=el('cbFamCode');if(i)i.focus();}
-  else if(g==='famjoinno'){CB_FAM.join=false;acctRender();}
-  else if(g==='famjoin'){var c=(el('cbFamCode')&&el('cbFamCode').value||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();if(c.length<6){ACCT.msg='Scrie codul de familie primit.';acctRender();return;}CB_FAM.join=false;run(famJoin(c,cbNick()));}
+  var run=function(p){CB_FAM.busy=true;ACCT.msg='';Promise.resolve(p).then(done,function(){done();ACCT.msg='Nu a mers. Încearcă din nou.';cbFamRender();});};
+  if(g==='famclose'){cbFamClose();}
+  else if(g==='famjoin'){var c=(el('cbFamCode')&&el('cbFamCode').value||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();if(c.length<6){ACCT.msg='Scrie codul de familie primit.';cbFamRender();return;}CB_FAM.join=false;run(famJoin(c,cbNick()));}
   else if(g==='famcreate'){run(famCreate(cbNick()));}
   else if(g==='famcopy'){var code=ACCT.fam&&ACCT.fam.code;try{navigator.clipboard.writeText(code).then(function(){toast('Codul a fost copiat');},function(){toast('Codul: '+code);});}catch(e){toast('Codul: '+code);}}
-  else if(g==='famleaveask'){CB_FAM.leave=true;acctRender();}
-  else if(g==='famleaveno'){CB_FAM.leave=false;acctRender();}
+  else if(g==='famleaveask'){CB_FAM.leave=true;cbFamRender();}
+  else if(g==='famleaveno'){CB_FAM.leave=false;cbFamRender();}
   else if(g==='famleave'){CB_FAM.leave=false;run(famLeave());}
   else if(g==='famrm'){run(famRemove(t.dataset.uid));}
   else if(g==='famcode'){run(famNewCode());}
@@ -189,6 +195,7 @@ document.addEventListener('click',function(e){
   var g=t.dataset.cbgo;
   if(g==='theme'){cbSetTheme(cbIsDark()?'light':'dark');return;}
   if(g==='lang'){cbLangUI();cbOpen('cbLangPop');return;}
+  if(g==='fam'){cbClose();if(ACCT.user)cbFamOpen();else{ACCT.msg='';acctOpen();}return;}
   if(g&&g.indexOf('fam')===0){cbFamGo(g,t);return;}
   if(g==='nickedit'){CB_EDIT=true;acctRender();var i=el('cbNickIn');if(i)i.focus();return;}
   if(g==='nicksave'){
@@ -203,9 +210,9 @@ document.addEventListener('click',function(e){
   else if(g&&g.indexOf('tab:')===0){var v2=g.slice(4);show(v2);if(v2==='setari'&&typeof syncSettings==='function')syncSettings();}
   else if(g==='out'&&ACCT.sb){if(acctDirty()){ACCT.askOut=true;ACCT.msg='';acctOpen();}else acctDoOut();}
 });
-document.addEventListener('keydown',function(e){if(e.key==='Escape')cbClose();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){cbClose();cbFamClose();}});
 /* după schimbarea limbii, actualizăm steagul */
-document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-l]'))setTimeout(function(){cbLangUI();cbMenuRender();var m=el('acct');if(m&&!m.hidden&&ACCT.user)acctRender();},0);});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-l]'))setTimeout(function(){cbLangUI();cbMenuRender();var m=el('acct');if(m&&!m.hidden&&ACCT.user)acctRender();cbFamRender();},0);});
 
 /* Bara de jos: dispare la derulare în jos, revine la derulare în sus */
 var CB_Y=window.pageYOffset||0,CB_ACC=0;

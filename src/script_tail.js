@@ -363,7 +363,7 @@ function packLabel(i){
 }
 function srcLabel(i){
   if(i.src==='u')return 'prețul tău';
-  if(i.src==='r'){var g=ING[i.id]||{},d=(g.rd||'').split('-');return (g.rl?g.rl+' · ':'')+'preț '+storeName()+(d.length===3?' din '+d[2]+'.'+d[1]+'.'+d[0]:'')+' (Monitorul Prețurilor)';}
+  if(i.src==='r'){var g=ING[i.id]||{},d=(g.rd||'').split('-');if(g.rc)return g.rl;return (g.rl?g.rl+' · ':'')+'preț '+storeName()+(d.length===3?' din '+d[2]+'.'+d[1]+'.'+d[0]:'')+' (Monitorul Prețurilor)';}
   if(i.src==='x')return 'preț estimat pentru '+storeName()+' (preț Lidl × '+String(storeF()).replace('.',',')+')';
   if(i.src==='l')return (i.lbl?i.lbl+' · ':'')+'preț Lidl din '+priceDate();
   if(i.src==='c')return 'preț Lidl '+(i.thu?'17–20 dec., oferta de joi':'14–20 dec.')+(i.plus?', cu Lidl Plus':'');

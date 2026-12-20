@@ -13,6 +13,9 @@ for k, v in M['items'].items():
     pk = pack(v['lbl'])
     if pk and pk[0] > 0 and not (v['per'] in ('kg', 'l') and re.search(r'\b(vrac|kg)\b', v['lbl'].lower())):
         it['pack'] = round(pk[0])
+    if not v.get('pid'):
+        it['cat'] = 1
+        it.pop('pack', None)
     items[k] = it
 st = M.get('store') or {}
 P.setdefault('stores', {})[key] = {'date': d, 'store': st.get('name', ''), 'addr': st.get('addr', ''),

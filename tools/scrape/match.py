@@ -39,25 +39,41 @@ def conv(v, u):
     if u == 'ml': return (v, 'ml')
     return (v, 'buc')
 
-def unit_price(p, kind):
+# greutatea medie a unei bucăți (g), pentru produse vândute la bucată / la kg
+PIECE_G = {'iceberg': 500, 'grapefruit': 400, 'rodie': 350, 'avocado': 200, 'castraveti': 300, 'ananas': 1200,
+           'telina': 600, 'conopida': 900, 'varza': 1800, 'dovleac': 2500, 'kiwi': 90, 'lamaie': 120, 'ardei': 180,
+           'vinete': 350, 'dovlecei': 300, 'praz': 300, 'fenicul': 300, 'pastarnac': 200, 'mango': 350, 'pere': 180,
+           'mar': 180, 'portocale': 220, 'kaki': 200, 'cartofid': 300, 'ghimbir': 100, 'sfecla': 250, 'ridichi': 150}
+
+def unit_kind(u, name):
+    u = (u or '').lower()
+    if u.startswith('kg') or u.startswith('kilogram'): return 'kg'
+    if u in ('l', 'litru', 'litri'): return 'l'
+    if re.search(r"\bkg\b|\bvrac\b", norm(name)) and not re.search(r"\d ?kg", norm(name)): return 'kg'
+    return 'buc'
+
+def unit_price(p, kind, ing_id=None):
     """preț pe kg / l / bucată, sau None"""
-    u = (p.get('u') or '').lower()
+    uk = unit_kind(p.get('u'), p['n'])
     pk = pack(p['n'])
-    if not pk and u in ('kg', 'kilogram') and kind in ('g', 'ml'):
-        return p['p'], 'kg'
-    if not pk and u in ('l', 'litru') and kind in ('g', 'ml'):
-        return p['p'], 'l'
+    w = PIECE_G.get(ing_id)
+    n = norm(p['n'])
     if not pk:
-        if kind == 'buc' and u in ('buc', 'bucata', ''):
-            return p['p'], 'buc'
+        if uk in ('kg', 'l'):
+            if kind == 'buc':
+                return (p['p'] * w / 1000, 'buc') if w else None
+            return p['p'], uk
+        if re.search(r"\bbuc(ata|ati)?\b|/ ?buc|\bbucata\b", n) or uk == 'buc':
+            if kind == 'buc': return p['p'], 'buc'
+            if w and re.search(r"\bbuc|bucata", n): return p['p'] / w * 1000, 'kg'
         return None
     q, t = pk
     if q <= 0: return None
     if kind == 'buc':
         if t == 'buc': return p['p'] / q, 'buc'
-        return None  # bucăți cerute, dar pachetul e în grame: nu putem ști câte bucăți
+        return (p['p'] / q * w, 'buc') if w else None
     if t == 'buc':
-        return None
+        return (p['p'] / (q * w) * 1000, 'kg') if w else None
     return p['p'] / q * 1000, ('kg' if t == 'g' else 'l')
 
 def main():
@@ -78,11 +94,11 @@ def main():
         for pid, n in names.items():
             if not ri.search(n) or (rx and rx.search(n)) or xc.search(n) or (x['id'] not in X_PROC_SKIP and xp.search(n)):
                 continue
-            up = unit_price(prods[pid], kind)
+            up = unit_price(prods[pid], kind, x['id'])
             if not up: continue
             v, per = up
             if v <= 0 or (per in ('kg', 'l') and v > 1500): continue
-            if x['p'] > 0 and not (x['p'] * 0.3 <= v <= x['p'] * 4): continue  # prea departe de prețul de referință
+            if x['p'] > 0 and not (x["p"] * 0.3 <= v <= x["p"] * 5): continue  # prea departe de prețul de referință
             cands.append((v, per, pid, prods[pid]))
         if not cands:
             miss.append(x['id']); continue

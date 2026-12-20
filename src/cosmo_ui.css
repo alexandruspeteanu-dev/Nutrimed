@@ -130,15 +130,77 @@ header.cbhdr h1{display:flex;align-items:center;gap:8px}
 .masc-say .lnk{margin-top:4px;font-size:13px;font-weight:700;color:var(--accent)}
 .masc-worry{border-color:rgba(220,38,38,.45)}.masc-worry .masc-say{background:var(--bad-bg)}.masc-worry .masc-say::before{border-right-color:var(--bad-bg)}
 .masc-flex{border-color:rgba(22,163,74,.45)}.masc-flex .masc-say{background:var(--good-bg)}.masc-flex .masc-say::before{border-right-color:var(--good-bg)}
-.masc-worry .masc-img{animation:mascShake 2.6s ease-in-out infinite}
-.masc-flex .masc-img{animation:mascFlex 1.4s ease-in-out infinite}
-.masc-ok .masc-img{animation:mascBob 3s ease-in-out infinite}
-.masc-sad .masc-img{animation:mascHuff 3.2s ease-in-out infinite}
-.masc.pop .masc-img{animation:mascPop .45s cubic-bezier(.3,1.6,.6,1) 1}
+.masc-rope{border-color:rgba(245,165,36,.5)}.masc-rope .masc-say{background:var(--warn-bg)}.masc-rope .masc-say::before{border-right-color:var(--warn-bg)}
+.masc-trophy,.masc-belly{border-color:rgba(22,163,74,.45)}.masc-trophy .masc-say,.masc-belly .masc-say,.masc-jump .masc-say{background:var(--good-bg)}.masc-trophy .masc-say::before,.masc-belly .masc-say::before,.masc-jump .masc-say::before{border-right-color:var(--good-bg)}
+.masc-lost .masc-say{background:var(--chip)}
+.masc .btn{margin-top:8px}
+/* animații pe ipostază */
+.mi-ok{animation:aBob 3s ease-in-out infinite}
+.mi-worry{animation:aShake 2.6s ease-in-out infinite}
+.mi-flex{animation:aFlex 1.4s ease-in-out infinite}
+.mi-sad{animation:aHuff 3.2s ease-in-out infinite}
+.mi-chef{animation:aToss .9s ease-in-out infinite}
+.mi-calc{animation:aTap .5s steps(2,end) infinite}
+.mi-fly{animation:aFly 2.4s ease-in-out infinite}
+.mi-sleep{animation:aSleep 4s ease-in-out infinite}
+.mi-cart{animation:aRoll 1.8s ease-in-out infinite}
+.mi-rope{animation:aSway 2.2s ease-in-out infinite}
+.mi-jump{animation:aJump 1s cubic-bezier(.3,.7,.4,1) infinite}
+.mi-lost{animation:aDizzy 2.8s ease-in-out infinite}
+.mi-think{animation:aThink 3.4s ease-in-out infinite}
+.mi-trophy{animation:aRaise 1.6s ease-in-out infinite}
+.mi-belly{animation:aBelly 2.4s ease-in-out infinite}
+.mi-shield{animation:aGlow 2.4s ease-in-out infinite}
+.mi-coin{animation:aSeek 2.6s ease-in-out infinite}
+.mi-gym{animation:aCurl 1.3s ease-in-out infinite}
+.mi-search{animation:aSeek 3s ease-in-out infinite}
+.mi-chill{animation:aChill 3.6s ease-in-out infinite}
+.mi-lift{animation:aStrain .5s ease-in-out infinite}
+.mi-tired{animation:aFlop 3s ease-in-out infinite}
+.mi-run{animation:aRun .45s ease-in-out infinite}
+.mi-selfie{animation:aBob 1.6s ease-in-out infinite}
+@keyframes aSeek{0%,100%{transform:translateX(0) rotate(0)}30%{transform:translateX(-3px) rotate(-3deg)}60%{transform:translateX(3px) rotate(2deg)}}
+@keyframes aCurl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-3deg)}}
+@keyframes aChill{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-2px)}}
+@keyframes aStrain{0%,100%{transform:translate(0,0)}25%{transform:translate(-1px,1px)}75%{transform:translate(1px,-1px)}}
+@keyframes aFlop{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(-3deg) scale(1.02,.97)}}
+@keyframes aRun{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.mi-chill,.mi-tired,.mi-lift{transform-origin:50% 100%}
+.masc-lift,.masc-tired{border-color:rgba(245,165,36,.5)}.masc-lift .masc-say,.masc-tired .masc-say{background:var(--warn-bg)}.masc-lift .masc-say::before,.masc-tired .masc-say::before{border-right-color:var(--warn-bg)}
+.masc-gym,.masc-run{border-color:rgba(22,163,74,.45)}.masc-gym .masc-say,.masc-run .masc-say{background:var(--good-bg)}.masc-gym .masc-say::before,.masc-run .masc-say::before{border-right-color:var(--good-bg)}
+.pickm{display:flex;align-items:center;gap:10px;margin:6px 0 2px;color:var(--muted);font-size:13px;font-weight:600}.pickm .masc-img{width:52px;height:52px}
+@keyframes aBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes aShake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}85%{transform:rotate(-4deg)}90%{transform:rotate(3deg)}}
+@keyframes aFlex{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.06) translateY(-4px)}}
+@keyframes aHuff{0%,80%,100%{transform:scale(1)}86%{transform:scale(1.05,.96)}92%{transform:scale(1)}}
+@keyframes aToss{0%,100%{transform:rotate(0) translateY(0)}30%{transform:rotate(-5deg) translateY(-4px)}60%{transform:rotate(3deg) translateY(0)}}
+@keyframes aTap{0%{transform:translateY(0)}100%{transform:translateY(1.5px)}}
+@keyframes aFly{0%,100%{transform:translate(-3px,3px) rotate(-2deg)}50%{transform:translate(4px,-6px) rotate(2deg)}}
+@keyframes aSleep{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.03,.98) rotate(-2deg)}}
+@keyframes aRoll{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+@keyframes aSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes aJump{0%,100%{transform:translateY(0) scale(1)}10%{transform:translateY(0) scale(1.06,.94)}45%{transform:translateY(-12px) scale(.98,1.03)}80%{transform:translateY(0) scale(1.04,.96)}}
+@keyframes aDizzy{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes aThink{0%,100%{transform:rotate(0)}40%{transform:rotate(-4deg)}70%{transform:rotate(2deg)}}
+@keyframes aRaise{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes aBelly{0%,100%{transform:scale(1)}50%{transform:scale(1.05,.97)}}
+@keyframes aGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(34,197,94,0))}50%{filter:drop-shadow(0 0 10px rgba(34,197,94,.65))}}
+.mi-rope,.mi-sway{transform-origin:50% 100%}
+/* mascota în chestionar și banner sănătate */
+.wz-masc{display:flex;justify-content:center;margin:4px 0 14px}
+.wz-masc .masc-img{width:min(210px,52vw);height:auto;aspect-ratio:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.28))}
+.hmasc{display:flex;gap:12px;align-items:flex-start}.hmasc>.masc-img{width:72px;height:72px}.hmasc>div{flex:1;min-width:0}
+/* scenă scurtă: gătește / calculează */
+.cbflash{position:fixed;left:50%;top:42%;z-index:45;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 22px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.35);transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.3,1.5,.6,1)}
+.cbflash.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cbflash .masc-img{width:150px;height:150px}
+.cbflash p{margin:0;font-weight:700}
+.masc.pop{animation:mascPopBox .45s cubic-bezier(.3,1.6,.6,1) 1}
+@keyframes mascPopBox{from{transform:scale(.94);opacity:.4}to{transform:scale(1);opacity:1}}
 @keyframes mascShake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}85%{transform:rotate(-4deg)}90%{transform:rotate(3deg)}}
 @keyframes mascFlex{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.06) translateY(-4px)}}
 @keyframes mascBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes mascHuff{0%,80%,100%{transform:scale(1)}86%{transform:scale(1.05,.96)}92%{transform:scale(1)}}
 @keyframes mascPop{from{transform:scale(.6);opacity:.3}to{transform:scale(1);opacity:1}}
-@media (prefers-reduced-motion:reduce){.masc-img{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.masc-img{animation:none!important}.cbflash{transition:none}}
 @media (prefers-reduced-motion:reduce){.cbday.focus{animation:none;box-shadow:0 0 16px 3px rgba(var(--glow),.6)}.tabs{transition:none}}

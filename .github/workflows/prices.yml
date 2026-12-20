@@ -15,10 +15,7 @@ jobs:
       max-parallel: 6
       matrix:
         include:
-          - {net: KAUFLAND, loc: balotesti, store: ""}
-          - {net: "5940475006709", loc: balotesti, store: ""}
-          - {net: PENNY, loc: voluntari, store: "Pipera"}
-          - {net: "5940475870003", loc: voluntari, store: "MI VOLUNTARI"}
+          - {net: "5940475006709", loc: bucuresti, store: "CARREFOUR BANEASA"}
     steps:
       - uses: actions/checkout@v4
       - name: CA

@@ -106,7 +106,26 @@ function cbAcctPage(){
 
 
 /* ===== Super Portocala: imagini și animații ===== */
-function mascImg(n,cls){return '<img src="img/m-'+n+'.webp" width="96" height="96" alt="" loading="lazy" decoding="async" class="masc-img mi-'+n+(cls?' '+cls:'')+'">';}
+function mascImg(n,cls){
+  var src='img/m-'+n+'.webp',im='<img src="'+src+'" alt="" loading="lazy" decoding="async" draggable="false"';
+  /* 3D: două copii întunecate în spate dau grosime când se rotește, plus luciu și umbră pe sol */
+  return '<span class="masc-img m3d'+(cls?' '+cls:'')+'" style="--src:url('+src+')" aria-hidden="true"><span class="m3d-in">'+im+' class="m3d-b m3d-b2 mi-'+n+'">'+im+' class="m3d-b m3d-b1 mi-'+n+'">'+im+' class="m3d-img mi-'+n+'"><i class="m3d-gl"></i></span><i class="m3d-sh"></i></span>';
+}
+/* înclinare după deget, mouse sau giroscop; atingerea o face să se învârtă */
+var CB3={x:0,y:0,raf:0,base:null,asked:false};
+function cb3Set(rx,ry){CB3.x=Math.max(-16,Math.min(16,rx));CB3.y=Math.max(-22,Math.min(22,ry));if(!CB3.raf)CB3.raf=requestAnimationFrame(function(){CB3.raf=0;var r=document.documentElement.style;r.setProperty('--m3x',CB3.x.toFixed(1)+'deg');r.setProperty('--m3y',CB3.y.toFixed(1)+'deg');r.setProperty('--m3l',(50+CB3.y*1.6).toFixed(0)+'%');r.setProperty('--m3t',(40-CB3.x*1.6).toFixed(0)+'%');});}
+window.addEventListener('pointermove',function(e){if(CB3.gyro)return;cb3Set(-(e.clientY/window.innerHeight-.5)*20,(e.clientX/window.innerWidth-.5)*30);},{passive:true});
+function cb3Orient(e){if(e.beta==null||e.gamma==null)return;if(!CB3.base)CB3.base={b:e.beta,g:e.gamma};CB3.gyro=true;cb3Set(-(e.beta-CB3.base.b)*0.6,(e.gamma-CB3.base.g)*0.8);}
+function cb3Gyro(){
+  if(CB3.asked)return;CB3.asked=true;
+  try{
+    if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){DeviceOrientationEvent.requestPermission().then(function(st){if(st==='granted')window.addEventListener('deviceorientation',cb3Orient,{passive:true});}).catch(function(){});}
+    else if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',cb3Orient,{passive:true});
+  }catch(e){}
+}
+if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=='function'){CB3.asked=true;window.addEventListener('deviceorientation',cb3Orient,{passive:true});}
+document.addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('.m3d');if(!m)return;cb3Gyro();m.classList.remove('spin');void m.offsetWidth;m.classList.add('spin');setTimeout(function(){m.classList.remove('spin');},900);});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)CB3.base=null;});
 function mascSay(n,txt,btn,mod){return '<div class="masc masc-'+(mod||n)+'" role="status">'+mascImg(n)+'<div class="masc-say"><p>'+txt+'</p>'+(btn||'')+'</div></div>';}
 var CB_FLT=0;
 function mascFlash(n,txt){

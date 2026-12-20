@@ -546,7 +546,24 @@ header.cbhdr h1{font-size:22px;font-weight:800}
 header.cbhdr h1{display:flex;align-items:center;gap:8px}
 /* Mascota */
 .masc{display:flex;align-items:center;gap:12px;margin:14px 0 6px;padding:8px 10px 8px 2px;background:transparent;border:1px solid var(--line);border-radius:18px}
-.masc-img{width:96px;height:96px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25));transform-origin:50% 90%}
+.masc-img{width:96px;height:96px;flex:none}
+/* ===== 3D Super Portocala ===== */
+@property --m3s{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --m3p{syntax:'<angle>';inherits:false;initial-value:0deg}
+.m3d{position:relative;display:inline-block;perspective:520px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.m3d-in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--m3x,0deg)) rotateY(calc(var(--m3y,0deg) + var(--m3s) + var(--m3p)));transition:transform .25s ease-out;animation:m3sway 6s ease-in-out infinite}
+.m3d-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-user-select:none;user-select:none;pointer-events:none}
+.m3d-in img{transform-origin:50% 90%}.m3d-img{filter:drop-shadow(0 6px 6px rgba(0,0,0,.22))}
+.m3d-b{filter:brightness(.42) saturate(1.2)}
+.m3d-b1{translate:0 0 -3px}.m3d-b2{translate:0 0 -6px}
+.m3d-gl{position:absolute;inset:0;transform:translateZ(1px);pointer-events:none;background:radial-gradient(circle at var(--m3l,50%) var(--m3t,40%),rgba(255,255,255,.55),rgba(255,255,255,0) 42%);mix-blend-mode:soft-light;-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
+.m3d-sh{position:absolute;left:18%;right:18%;bottom:-2%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.38),rgba(0,0,0,0));transform:translateY(40%);animation:m3shadow 6s ease-in-out infinite;pointer-events:none}
+@keyframes m3sway{0%,100%{--m3s:-14deg}50%{--m3s:14deg}}
+@keyframes m3shadow{0%,100%{transform:translateY(40%) scaleX(.92)}50%{transform:translateY(40%) scaleX(1.05)}}
+.m3d.spin .m3d-in{animation:m3spin .85s cubic-bezier(.3,.7,.3,1) 1,m3sway 6s ease-in-out infinite}
+.m3d.spin .m3d-sh{animation:m3shjump .85s ease-in-out 1}
+@keyframes m3spin{0%{--m3p:0deg;translate:0 0}40%{translate:0 -18%}100%{--m3p:360deg;translate:0 0}}
+@keyframes m3shjump{0%,100%{transform:translateY(40%) scale(1);opacity:1}40%{transform:translateY(40%) scale(.6);opacity:.5}}
 .masc-say{position:relative;flex:1;min-width:0;background:var(--chip);border-radius:14px;padding:10px 12px}
 .masc-say::before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:0;border-right-color:var(--chip)}
 .masc-say p{margin:0;font-weight:600;font-size:14px;line-height:1.4}
@@ -611,7 +628,7 @@ header.cbhdr h1{display:flex;align-items:center;gap:8px}
 .mi-rope,.mi-sway{transform-origin:50% 100%}
 /* mascota în chestionar și banner sănătate */
 .wz-masc{display:flex;justify-content:center;margin:4px 0 14px}
-.wz-masc .masc-img{width:min(210px,52vw);height:auto;aspect-ratio:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.28))}
+.wz-masc .masc-img{width:min(210px,52vw);height:min(210px,52vw)}
 .hmasc{display:flex;gap:12px;align-items:flex-start}.hmasc>.masc-img{width:72px;height:72px}.hmasc>div{flex:1;min-width:0}
 /* scenă scurtă: gătește / calculează */
 .cbflash{position:fixed;left:50%;top:42%;z-index:45;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 22px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.35);transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.3,1.5,.6,1)}
@@ -625,7 +642,7 @@ header.cbhdr h1{display:flex;align-items:center;gap:8px}
 @keyframes mascBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes mascHuff{0%,80%,100%{transform:scale(1)}86%{transform:scale(1.05,.96)}92%{transform:scale(1)}}
 @keyframes mascPop{from{transform:scale(.6);opacity:.3}to{transform:scale(1);opacity:1}}
-@media (prefers-reduced-motion:reduce){.masc-img{animation:none!important}.cbflash{transition:none}}
+@media (prefers-reduced-motion:reduce){.masc-img,.m3d-img,.m3d-in,.m3d-sh{animation:none!important}.m3d-in{transition:none}.cbflash{transition:none}}
 @media (prefers-reduced-motion:reduce){.cbday.focus{animation:none;box-shadow:0 0 16px 3px rgba(var(--glow),.6)}.tabs{transition:none}}
 </style></head><body>
 
@@ -3849,7 +3866,26 @@ function cbAcctPage(){
 
 
 /* ===== Super Portocala: imagini și animații ===== */
-function mascImg(n,cls){return '<img src="img/m-'+n+'.webp" width="96" height="96" alt="" loading="lazy" decoding="async" class="masc-img mi-'+n+(cls?' '+cls:'')+'">';}
+function mascImg(n,cls){
+  var src='img/m-'+n+'.webp',im='<img src="'+src+'" alt="" loading="lazy" decoding="async" draggable="false"';
+  /* 3D: două copii întunecate în spate dau grosime când se rotește, plus luciu și umbră pe sol */
+  return '<span class="masc-img m3d'+(cls?' '+cls:'')+'" style="--src:url('+src+')" aria-hidden="true"><span class="m3d-in">'+im+' class="m3d-b m3d-b2 mi-'+n+'">'+im+' class="m3d-b m3d-b1 mi-'+n+'">'+im+' class="m3d-img mi-'+n+'"><i class="m3d-gl"></i></span><i class="m3d-sh"></i></span>';
+}
+/* înclinare după deget, mouse sau giroscop; atingerea o face să se învârtă */
+var CB3={x:0,y:0,raf:0,base:null,asked:false};
+function cb3Set(rx,ry){CB3.x=Math.max(-16,Math.min(16,rx));CB3.y=Math.max(-22,Math.min(22,ry));if(!CB3.raf)CB3.raf=requestAnimationFrame(function(){CB3.raf=0;var r=document.documentElement.style;r.setProperty('--m3x',CB3.x.toFixed(1)+'deg');r.setProperty('--m3y',CB3.y.toFixed(1)+'deg');r.setProperty('--m3l',(50+CB3.y*1.6).toFixed(0)+'%');r.setProperty('--m3t',(40-CB3.x*1.6).toFixed(0)+'%');});}
+window.addEventListener('pointermove',function(e){if(CB3.gyro)return;cb3Set(-(e.clientY/window.innerHeight-.5)*20,(e.clientX/window.innerWidth-.5)*30);},{passive:true});
+function cb3Orient(e){if(e.beta==null||e.gamma==null)return;if(!CB3.base)CB3.base={b:e.beta,g:e.gamma};CB3.gyro=true;cb3Set(-(e.beta-CB3.base.b)*0.6,(e.gamma-CB3.base.g)*0.8);}
+function cb3Gyro(){
+  if(CB3.asked)return;CB3.asked=true;
+  try{
+    if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){DeviceOrientationEvent.requestPermission().then(function(st){if(st==='granted')window.addEventListener('deviceorientation',cb3Orient,{passive:true});}).catch(function(){});}
+    else if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',cb3Orient,{passive:true});
+  }catch(e){}
+}
+if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=='function'){CB3.asked=true;window.addEventListener('deviceorientation',cb3Orient,{passive:true});}
+document.addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('.m3d');if(!m)return;cb3Gyro();m.classList.remove('spin');void m.offsetWidth;m.classList.add('spin');setTimeout(function(){m.classList.remove('spin');},900);});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)CB3.base=null;});
 function mascSay(n,txt,btn,mod){return '<div class="masc masc-'+(mod||n)+'" role="status">'+mascImg(n)+'<div class="masc-say"><p>'+txt+'</p>'+(btn||'')+'</div></div>';}
 var CB_FLT=0;
 function mascFlash(n,txt){

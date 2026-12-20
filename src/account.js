@@ -1,5 +1,5 @@
 /* Conturi (Supabase). Se activează când config.js conține adresa și cheia publică. */
-var ACCT={ready:false,user:null,sb:null,timer:0,pulling:false,tab:'in',msg:'',cloud:null,ts:''};
+var ACCT={ready:false,user:null,sb:null,timer:0,pulling:false,tab:'in',msg:'',cloud:null,ts:'',fam:null,famOk:false};
 function acctCfg(){var c=window.NUTRIMED_CONFIG||{};return c.supabaseUrl&&c.supabaseKey?c:null;}
 function acctUrlErr(){
   try{
@@ -33,13 +33,16 @@ function acctClean(){ACCT.changed=false;try{localStorage.removeItem(KEY+'-dirty'
 function acctPayload(){return {S:S,plan:plan,locks:locks,sig:sig,checked:checked,hist:hist,hv:2};}
 function acctPush(){
   if(ACCT.user&&!ACCT.syncing&&!ACCT.pulling&&!ACCT.quiet){ACCT.changed=true;try{localStorage.setItem(KEY+'-dirty','1');}catch(e){}}
-  acctBtn();return;
+  acctBtn();
+  if(ACCT.fam&&ACCT.user&&ACCT.sb&&!ACCT.syncing&&!ACCT.pulling&&!ACCT.quiet){clearTimeout(ACCT.timer);ACCT.timer=setTimeout(function(){acctSave();},1500);}
+  return;
   if(!ACCT.user||!ACCT.sb||ACCT.pulling||ACCT.cloud||ACCT.syncing)return;
   clearTimeout(ACCT.timer);
   ACCT.timer=setTimeout(function(){acctSave();},1200);
 }
 function acctSave(){
   if(!ACCT.user||!ACCT.sb)return Promise.resolve();
+  if(ACCT.fam)return famSave();
   return ACCT.sb.from('profiles').upsert({id:ACCT.user.id,data:acctPayload(),updated_at:new Date().toISOString()}).then(function(r){
     ACCT.ok=!r.error;
     if(!r.error){acctMark();acctClean();acctBtn();var d=new Date();ACCT.ts=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
@@ -50,9 +53,14 @@ function acctSave(){
 function acctDoOut(){
   ACCT.sb.auth.signOut().then(function(){ACCT.user=null;ACCT.msg='';ACCT.askOut=false;try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-tab');localStorage.removeItem(KEY+'-uid');localStorage.removeItem(KEY+'-ts');localStorage.removeItem(KEY+'-base');localStorage.removeItem(KEY+'-dirty');}catch(e){}location.reload();}).catch(function(){});
 }
-function acctMark(){try{localStorage.setItem(KEY+'-uid',ACCT.user.id);localStorage.setItem(KEY+'-ts',new Date().toISOString());}catch(e){}}
+function acctSrc(){return ACCT.fam?'fam:'+ACCT.fam.id:ACCT.user.id;}
+function acctMark(ts){try{localStorage.setItem(KEY+'-uid',acctSrc());localStorage.setItem(KEY+'-ts',ts||new Date().toISOString());}catch(e){}}
 function acctSync(){
   ACCT.syncing=true;clearTimeout(ACCT.timer);
+  famLoad().then(function(){if(ACCT.fam)famPull('first');else acctSyncProfile();});
+}
+function acctSyncProfile(){
+  ACCT.syncing=true;
   ACCT.sb.from('profiles').select('data,updated_at').eq('id',ACCT.user.id).maybeSingle().then(function(r){
     ACCT.syncing=false;
     if(r.error){try{console.warn('read',r.error);}catch(e){}ACCT.msg='Nu am putut citi contul. Încearcă din nou.';acctGate();acctRender();return;}
@@ -62,7 +70,7 @@ function acctSync(){
     acctApply(r.data.data);
   }).catch(function(){ACCT.syncing=false;acctGate();});
 }
-function acctApply(d){
+function acctApply(d,note){
   ACCT.pulling=true;ACCT.cloud=null;
   try{
     localStorage.setItem(KEY,JSON.stringify(d));plan=null;locks={};checked={};
@@ -71,7 +79,7 @@ function acctApply(d){
     buildSettings();syncSettings();refresh();
     localStorage.setItem(KEY,JSON.stringify(acctPayload()));
   }catch(e){}
-  ACCT.pulling=false;acctMark();acctClean();acctBtn();ACCT.msg='';acctRender();toast('Datele din cont au fost încărcate');
+  ACCT.pulling=false;acctMark();acctClean();acctBtn();ACCT.msg='';acctRender();toast(note||'Datele din cont au fost încărcate');
 }
 function acctErr(m){
   var t={'Invalid login credentials':'Email sau parolă greșite.','User already registered':'Există deja un cont cu acest email.','Email not confirmed':'Confirmă mai întâi emailul din mesajul primit.'};
@@ -155,6 +163,103 @@ document.addEventListener('click',function(e){
   else if(a==='acctdelno'){ACCT.askDel=false;acctRender();}
   else if(a==='acctdel'&&ACCT.sb){ACCT.askDel=false;ACCT.sb.from('profiles').delete().eq('id',ACCT.user.id).then(function(r){ACCT.msg=r&&r.error?'Nu am putut șterge datele. Încearcă din nou.':'Datele din cont au fost șterse.';acctRender();});}
 });
+
+/* ===== Plan de familie: mai multe conturi văd și modifică același plan ===== */
+function famMissing(e){return /PGRST20[25]|42P01|42883|does not exist|schema cache|Could not find/i.test(((e&&e.code)||'')+' '+((e&&e.message)||''));}
+function famLoad(){
+  if(!ACCT.sb||!ACCT.user)return Promise.resolve(null);
+  return ACCT.sb.from('family_members').select('family_id,role').eq('user_id',ACCT.user.id).maybeSingle().then(function(r){
+    if(r.error){if(famMissing(r.error)){ACCT.famOk=false;ACCT.fam=null;}return ACCT.fam;}
+    ACCT.famOk=true;
+    if(!r.data){ACCT.fam=null;return null;}
+    var role=r.data.role;
+    return ACCT.sb.from('families').select('id,code,owner,updated_at,updated_by').eq('id',r.data.family_id).maybeSingle().then(function(f){
+      if(f.error)return ACCT.fam;
+      if(!f.data){ACCT.fam=null;return null;}
+      ACCT.fam={id:f.data.id,code:f.data.code,owner:f.data.owner,role:role,updated_at:f.data.updated_at,members:[]};
+      return ACCT.sb.from('family_members').select('user_id,email,name,role,joined_at').eq('family_id',f.data.id).order('joined_at').then(function(m){if(ACCT.fam)ACCT.fam.members=(m&&m.data)||[];return ACCT.fam;});
+    });
+  }).catch(function(){return ACCT.fam;});
+}
+function famT(x){var t=Date.parse(x||'');return isNaN(t)?0:t;}
+function famLts(){try{return localStorage.getItem(KEY+'-uid')===acctSrc()?(localStorage.getItem(KEY+'-ts')||''):'';}catch(e){return '';}}
+function famWho(id){if(!ACCT.fam||!id)return '';var m=ACCT.fam.members.filter(function(x){return x.user_id===id;})[0];return m?(m.name||(m.email||'').split('@')[0]):'';}
+/* mode: 'first' la deschidere, 'poll' verificare automată, 'force' încarcă oricum, 'conflict' după o salvare refuzată */
+function famPull(mode){
+  if(!ACCT.fam)return Promise.resolve();
+  return ACCT.sb.from('families').select('data,updated_at,updated_by').eq('id',ACCT.fam.id).maybeSingle().then(function(r){
+    ACCT.syncing=false;
+    if(r.error||!r.data){
+      if(mode==='poll')return;
+      if(!r.error&&!r.data){ACCT.fam=null;acctSyncProfile();return;}
+      ACCT.msg='Nu am putut citi planul familiei. Încearcă din nou.';acctGate();acctRender();return;
+    }
+    var lts=famLts(),newer=!lts||famT(r.data.updated_at)>famT(lts);
+    if(!r.data.data){acctGate();famSave();return;}
+    if(mode!=='force'&&mode!=='conflict'&&!newer){acctGate();acctBtn();return;}
+    if(mode==='poll'&&acctDirty())return;
+    var note=mode==='conflict'?'Altcineva din familie a modificat planul între timp. Am încărcat varianta nouă; refă ultima schimbare.':
+             mode==='first'||mode==='force'?'Planul familiei a fost încărcat':'Planul familiei a fost actualizat';
+    acctApply(r.data.data,note);acctMark(r.data.updated_at);
+  }).catch(function(){ACCT.syncing=false;if(mode!=='poll')acctGate();});
+}
+function famSave(){
+  if(!ACCT.fam||!ACCT.user)return Promise.resolve();
+  clearTimeout(ACCT.timer);
+  var lts=famLts(),uid=ACCT.user.id;
+  return ACCT.sb.from('families').select('updated_at,updated_by').eq('id',ACCT.fam.id).maybeSingle().then(function(c){
+    if(c.error||!c.data){ACCT.ok=false;ACCT.msg='Nu am putut salva planul familiei. Verifică internetul.';acctRender();return;}
+    if(lts&&famT(c.data.updated_at)>famT(lts)&&c.data.updated_by!==uid){ACCT.ok=true;return famPull('conflict');}
+    return ACCT.sb.from('families').update({data:acctPayload()}).eq('id',ACCT.fam.id).select('updated_at').then(function(r){
+      ACCT.ok=!r.error;
+      if(!r.error){var ts=r.data&&r.data[0]?r.data[0].updated_at:'';acctMark(ts);acctClean();acctBtn();var d=new Date();ACCT.ts=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+      else{try{console.warn('famsave',r.error);}catch(e){}ACCT.msg='Nu am putut salva planul familiei. Încearcă din nou.';}
+      acctRender();
+    });
+  }).catch(function(){ACCT.ok=false;ACCT.msg='Nu am putut salva planul familiei. Verifică internetul.';acctRender();});
+}
+function famErr(e){
+  var m=((e&&e.message)||'')+'';
+  if(/nocode/.test(m))return 'Codul nu e corect. Verifică-l și încearcă din nou.';
+  if(/already/.test(m))return 'Ești deja într-o familie.';
+  if(/full/.test(m))return 'Familia are deja 8 membri.';
+  if(/notowner/.test(m))return 'Doar administratorul familiei poate face asta.';
+  if(famMissing(e))return 'Planul de familie nu e pornit încă în baza de date.';
+  return 'Nu a mers. Încearcă din nou.';
+}
+function famAfter(note){return famLoad().then(function(){if(ACCT.fam)return famPull('force').then(function(){if(note)toast(note);});acctRender();});}
+function famCreate(name){
+  return ACCT.sb.rpc('create_family',{p_data:acctPayload(),p_name:name||null}).then(function(r){
+    if(r.error){ACCT.msg=famErr(r.error);acctRender();return;}
+    ACCT.msg='';return famLoad().then(function(){if(ACCT.fam){acctMark(ACCT.fam.updated_at);acctClean();acctBtn();}acctRender();toast('Planul de familie a fost creat');});
+  });
+}
+function famJoin(code,name){
+  return ACCT.sb.rpc('join_family',{p_code:code,p_name:name||null}).then(function(r){
+    if(r.error){ACCT.msg=famErr(r.error);acctRender();return;}
+    ACCT.msg='';return famAfter();
+  });
+}
+function famLeave(){
+  return ACCT.sb.rpc('leave_family').then(function(r){
+    if(r.error){ACCT.msg=famErr(r.error);acctRender();return;}
+    ACCT.fam=null;ACCT.msg='';ACCT.changed=true;return acctSave().then(function(){toast('Ai ieșit din familie. Planul curent rămâne în contul tău.');acctRender();});
+  });
+}
+function famRemove(uid){return ACCT.sb.rpc('remove_family_member',{p_user:uid}).then(function(r){if(r.error){ACCT.msg=famErr(r.error);acctRender();return;}return famLoad().then(acctRender);});}
+function famNewCode(){return ACCT.sb.rpc('new_family_code').then(function(r){if(r.error){ACCT.msg=famErr(r.error);acctRender();return;}if(ACCT.fam)ACCT.fam.code=r.data;acctRender();toast('Cod nou creat');});}
+/* verifică singur dacă altcineva din familie a schimbat planul */
+function famPoll(){
+  if(!ACCT.fam||!ACCT.user||ACCT.syncing||ACCT.pulling||document.hidden||acctDirty())return;
+  var n0=ACCT.fam.members.length;
+  famLoad().then(function(){
+    if(!ACCT.fam){acctBtn();return;}
+    var m=el('acct');if(m&&!m.hidden&&ACCT.fam.members.length!==n0&&typeof CB_FAM!=='undefined'&&!CB_FAM.join&&!CB_EDIT)acctRender();
+    return famPull('poll');
+  });
+}
+setInterval(famPoll,20000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)famPoll();});
 if(window.__MPB_TEST)window.__MPB_ACCT={ACCT:ACCT,gate:acctGate,locked:shopLocked,DN:DN};
 
 

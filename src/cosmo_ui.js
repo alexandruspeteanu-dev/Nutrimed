@@ -41,6 +41,7 @@ cbApplyTheme();
 function cbNick(){var u=ACCT.user;if(!u)return '';var md=u.user_metadata||{};return md.nick||md.full_name||md.name||(u.email||'').split('@')[0];}
 function cbUserUI(){
   var t=el('cbAvTxt');if(!t)return;
+  el('cbUserBtn').classList.toggle('dirty',!!(ACCT.user&&acctDirty()));
   if(ACCT.user){t.textContent=(cbNick().charAt(0)||'?').toUpperCase();el('cbUserBtn').classList.add('on');}
   else{t.innerHTML=cbIc('user');el('cbUserBtn').classList.remove('on');}
   cbMenuRender();
@@ -67,7 +68,7 @@ function cbClose(){['cbLangPop','cbUserPop','cbScrim'].forEach(function(i){var x
 function cbMenuRender(){
   var b=el('cbMenuBody');if(!b)return;
   var u=ACCT.user,h='';
-  if(u)h+='<div class="cbuh"><span class="cbav on">'+cbEsc((cbNick().charAt(0)||'?').toUpperCase())+'</span><div><b>'+cbEsc(cbNick())+'</b><small class="pv">'+cbEsc(u.email||'')+'</small></div><button type="button" class="x" data-cbclose aria-label="Închide">×</button></div>';
+  if(u)h+='<div class="cbuh"><span class="cbav on">'+cbEsc((cbNick().charAt(0)||'?').toUpperCase())+'</span><div><b>'+cbEsc(cbNick())+'</b><small class="pv">'+cbEsc(u.email||'')+'</small>'+(ACCT.fam?'<small class="cbfamtag">Plan de familie · '+ACCT.fam.members.length+' membri</small>':'')+'</div><button type="button" class="x" data-cbclose aria-label="Închide">×</button></div>';
   else h+='<div class="cbuh"><span class="cbav">'+cbIc('user')+'</span><div><b>Bine ai venit</b><small>Intră ca să salvezi planul pe orice telefon</small></div><button type="button" class="x" data-cbclose aria-label="Închide">×</button></div>';
   var it=[['acc','acct',u?'Setări cont':'Intră în cont'],['plan','tab:plan','Planul meu'],['shop','tab:cump','Lista de cumpărături'],['set','tab:setari','Setările planului'],['scan','scan','Scanează masa'],[cbIsDark()?'sun':'moon','theme',cbIsDark()?'Mod luminos':'Mod întunecat']];
   h+=it.map(function(x){return '<button type="button" class="cbmi" data-cbgo="'+x[1]+'"><span class="cbic">'+cbIc(x[0])+'</span><span>'+x[2]+'</span></button>';}).join('');
@@ -90,6 +91,7 @@ function cbAcctPage(){
   h+='<div class="acp-f"><div><small>Email</small><div class="pv">'+cbEsc(u.email||'')+'</div></div></div>';
   if(cr)h+='<div class="acp-f"><div><small>Cont creat</small><div class="pv">'+cr+'</div></div></div>';
   h+='</section>';
+  h+=cbFamBox();
   h+='<section class="acp-box"><h3>Salvare în cont</h3><p class="acp-sub">'+(acctDirty()?'Ai modificări nesalvate.':(ACCT.ts?'Salvat în cont la '+ACCT.ts+'.':'Totul e salvat în cont.'))+'</p><button type="button" class="acp-btn" data-x="acctsave">Salvează acum</button></section>';
   h+='<section class="acp-box"><h3>Aspect</h3><p class="acp-sub">Alege tema aplicației</p><div class="acp-seg"><button type="button" data-cbtheme="light" aria-pressed="'+(CB_THEME==='light')+'">Luminos</button><button type="button" data-cbtheme="dark" aria-pressed="'+(CB_THEME==='dark')+'">Întunecat</button><button type="button" data-cbtheme="auto" aria-pressed="'+(CB_THEME==='auto')+'">Automat</button></div></section>';
   h+='<section class="acp-box"><h3>Limba</h3><div class="acp-langs">'+CB_LANGS.map(function(l){return '<button type="button" class="cbopt" data-l="'+l[0]+'" aria-pressed="'+(l[0]===LANG)+'">'+CB_FLAGS[l[0]]+'<span class="pv">'+l[1]+'</span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>';}).join('')+'</div></section>';
@@ -100,6 +102,48 @@ function cbAcctPage(){
   else h+='<button type="button" class="acp-del" data-x="acctdelask">Șterge datele din cont</button>';
   h+='</section><div class="acp-foot"><button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button></div></div>';
   return h;
+}
+
+/* Plan de familie */
+var CB_FAM={join:false,leave:false,busy:false};
+function cbFamBox(){
+  if(!ACCT.famOk)return '';
+  var f=ACCT.fam,h='<section class="acp-box acp-fam"><h3>Plan de familie</h3>';
+  if(!f){
+    h+='<p class="acp-sub">Vedeți și modificați același plan de mese și aceeași listă de cumpărături, fiecare de pe contul lui.</p>';
+    if(CB_FAM.join){
+      h+='<label class="acp-lbl" for="cbFamCode">Codul primit de la familie</label><input id="cbFamCode" class="acp-code-in" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD2345">';
+      h+='<p class="acp-note">Planul tău de acum va fi înlocuit cu planul familiei.</p>';
+      h+='<button type="button" class="acp-btn acp-pri" data-cbgo="famjoin">Intră în familie</button><button type="button" class="acp-btn" data-cbgo="famjoinno">Renunță</button>';
+    }else{
+      h+='<button type="button" class="acp-btn acp-pri" data-cbgo="famcreate">Creează un plan de familie</button><button type="button" class="acp-btn" data-cbgo="famjoinshow">Am un cod de familie</button>';
+    }
+  }else{
+    var own=f.role==='owner';
+    h+='<p class="acp-sub">Planul și lista de cumpărături sunt comune. Ce schimbă cineva se salvează singur și apare la ceilalți în câteva secunde.</p>';
+    h+='<div class="acp-code"><div><small>Codul familiei</small><b class="pv">'+cbEsc(f.code)+'</b></div><button type="button" class="acp-ed" data-cbgo="famcopy">Copiază</button></div>';
+    h+='<p class="acp-note">Trimite codul celui pe care vrei să-l adaugi. El intră în Setări cont → Am un cod de familie.</p>';
+    h+='<div class="acp-mem">'+f.members.map(function(m){var me=m.user_id===ACCT.user.id;return '<div class="acp-m"><span class="cbav on">'+cbEsc(((m.name||m.email||'?').charAt(0)).toUpperCase())+'</span><div><b class="pv">'+cbEsc(m.name||(m.email||'').split('@')[0])+'</b>'+(me?' <span class="acp-tag">tu</span>':'')+(m.role==='owner'?' <span class="acp-tag">administrator</span>':'')+'<small class="pv">'+cbEsc(m.email||'')+'</small></div>'+(own&&!me?'<button type="button" class="acp-ed acp-rm" data-cbgo="famrm" data-uid="'+cbEsc(m.user_id)+'">Scoate</button>':'')+'</div>';}).join('')+'</div>';
+    if(own)h+='<button type="button" class="acp-btn" data-cbgo="famcode">Fă un cod nou</button>';
+    if(CB_FAM.leave)h+='<div class="acp-warn"><b>Ieși din familie?</b><br>Păstrezi o copie a planului de acum în contul tău, dar nu mai vezi schimbările celorlalți.</div><button type="button" class="acp-del" data-cbgo="famleave">Da, ies din familie</button><button type="button" class="acp-btn" data-cbgo="famleaveno">Renunță</button>';
+    else h+='<button type="button" class="acp-btn acp-leave" data-cbgo="famleaveask">Ieși din familie</button>';
+  }
+  return h+'</section>';
+}
+function cbFamGo(g,t){
+  if(CB_FAM.busy)return;
+  var done=function(){CB_FAM.busy=false;};
+  var run=function(p){CB_FAM.busy=true;ACCT.msg='';Promise.resolve(p).then(done,function(){done();ACCT.msg='Nu a mers. Încearcă din nou.';acctRender();});};
+  if(g==='famjoinshow'){CB_FAM.join=true;ACCT.msg='';acctRender();var i=el('cbFamCode');if(i)i.focus();}
+  else if(g==='famjoinno'){CB_FAM.join=false;acctRender();}
+  else if(g==='famjoin'){var c=(el('cbFamCode')&&el('cbFamCode').value||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();if(c.length<6){ACCT.msg='Scrie codul de familie primit.';acctRender();return;}CB_FAM.join=false;run(famJoin(c,cbNick()));}
+  else if(g==='famcreate'){run(famCreate(cbNick()));}
+  else if(g==='famcopy'){var code=ACCT.fam&&ACCT.fam.code;try{navigator.clipboard.writeText(code).then(function(){toast('Codul a fost copiat');},function(){toast('Codul: '+code);});}catch(e){toast('Codul: '+code);}}
+  else if(g==='famleaveask'){CB_FAM.leave=true;acctRender();}
+  else if(g==='famleaveno'){CB_FAM.leave=false;acctRender();}
+  else if(g==='famleave'){CB_FAM.leave=false;run(famLeave());}
+  else if(g==='famrm'){run(famRemove(t.dataset.uid));}
+  else if(g==='famcode'){run(famNewCode());}
 }
 
 /* Clicuri */
@@ -114,6 +158,7 @@ document.addEventListener('click',function(e){
   var g=t.dataset.cbgo;
   if(g==='theme'){cbSetTheme(cbIsDark()?'light':'dark');return;}
   if(g==='lang'){cbLangUI();cbOpen('cbLangPop');return;}
+  if(g&&g.indexOf('fam')===0){cbFamGo(g,t);return;}
   if(g==='nickedit'){CB_EDIT=true;acctRender();var i=el('cbNickIn');if(i)i.focus();return;}
   if(g==='nicksave'){
     var v=(el('cbNickIn')&&el('cbNickIn').value||'').trim();CB_EDIT=false;
@@ -153,4 +198,4 @@ window.addEventListener('resize',function(){cbFocus();});
 
 cbPops();
 setTimeout(function(){cbLangUI();cbUserUI();cbFocus();},0);
-if(window.__CB_DEBUG)window.__CB={ACCT:ACCT,acctOpen:acctOpen,acctBtn:acctBtn,acctRender:acctRender};
+if(window.__CB_DEBUG)window.__CB={ACCT:ACCT,acctOpen:acctOpen,acctBtn:acctBtn,acctRender:acctRender,famLoad:famLoad,famPull:famPull,famSave:famSave,acctSync:acctSync,acctPayload:acctPayload};

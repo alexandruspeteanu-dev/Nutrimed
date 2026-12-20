@@ -4572,6 +4572,232 @@
      "pack": 600
     }
    }
+  },
+  "lidl": {
+   "date": "2026-12-20",
+   "store": "Otopeni/Bucurestilor",
+   "addr": "Calea Bucurestilor, nr. 50B - 52",
+   "source": "Monitorul Prețurilor (Consiliul Concurenței)",
+   "items": {
+    "masline": {
+     "p": 18.98,
+     "lbl": "MERVE MASLINE NEGRE 205G",
+     "pack": 205
+    },
+    "ananas": {
+     "p": 9.99,
+     "lbl": "Ananas/kg"
+    },
+    "lamaie": {
+     "p": 11.99,
+     "lbl": "Lamai plasa 750g",
+     "pack": 750
+    },
+    "praz": {
+     "p": 15.98,
+     "lbl": "Praz 500g",
+     "pack": 500
+    },
+    "pere": {
+     "p": 7.99,
+     "lbl": "Pere 1.5kg",
+     "pack": 1500
+    },
+    "lapte": {
+     "p": 9.66,
+     "lbl": "OLYMPUS LAPTE 3.7% 1.5 L",
+     "pack": 1500
+    },
+    "banana": {
+     "p": 6.99,
+     "lbl": "Bio banane kg"
+    },
+    "mar": {
+     "p": 5.49,
+     "lbl": "Mere rosii RO kg"
+    },
+    "portocale": {
+     "p": 6.33,
+     "lbl": "Portocale Plasa 3kg",
+     "pack": 3000
+    },
+    "avocado": {
+     "p": 15.99,
+     "lbl": "Avocado Hass"
+    },
+    "paine": {
+     "p": 13.7,
+     "lbl": "PAINE BOIEREASCA ALBA 700G VEL PITAR",
+     "pack": 700
+    },
+    "telemea": {
+     "p": 52.26,
+     "lbl": "HOCHLAND TELEMEA 350G",
+     "pack": 350
+    },
+    "rosii": {
+     "p": 49.97,
+     "lbl": "Rosii Primora cas. 300g",
+     "pack": 300
+    },
+    "castraveti": {
+     "p": 29.98,
+     "lbl": "Castraveti Cornison 500g",
+     "pack": 500
+    },
+    "ardei": {
+     "p": 6.0,
+     "lbl": "Ardei capia rosu 5kg",
+     "pack": 5000
+    },
+    "ceapa": {
+     "p": 2.2,
+     "lbl": "Ceapa galbena 5 kg"
+    },
+    "usturoi": {
+     "p": 23.96,
+     "lbl": "Usturoi 250g",
+     "pack": 250
+    },
+    "cartofi": {
+     "p": 2.0,
+     "lbl": "Cartofi albi 10kg",
+     "pack": 10000
+    },
+    "morcovi": {
+     "p": 2.79,
+     "lbl": "Morcovi 2kg",
+     "pack": 2000
+    },
+    "ciuperci": {
+     "p": 16.99,
+     "lbl": "CIUPERCI AMB 1KG",
+     "pack": 1000
+    },
+    "paste": {
+     "p": 11.3,
+     "lbl": "BARILLA FUSILLI 500G",
+     "pack": 500
+    },
+    "malai": {
+     "p": 4.19,
+     "lbl": "MALAI EXTRA 1KG COMBAVIPOR",
+     "pack": 1000
+    },
+    "linte": {
+     "p": 10.59,
+     "lbl": "Deroni Linte verde 1kg",
+     "pack": 1000
+    },
+    "nut": {
+     "p": 9.69,
+     "lbl": "DERONI NAUT 1 KG"
+    },
+    "ulei": {
+     "p": 7.49,
+     "lbl": "DELICIA ULEI FLOAREA SOARELUI 1L",
+     "pack": 1000
+    },
+    "passata": {
+     "p": 8.84,
+     "lbl": "Rosii pasate Rustica 700g Freshona Premium/Italiamo",
+     "pack": 700
+    },
+    "nuci": {
+     "p": 55.98,
+     "lbl": "TRANSILVANIA NUTS MIEZ DE NUCA 500G",
+     "pack": 500
+    },
+    "clementine": {
+     "p": 15.98,
+     "lbl": "Bio Mandarine 500g",
+     "pack": 500
+    },
+    "kaki": {
+     "p": 29.98,
+     "lbl": "Bio Kaki 500g",
+     "pack": 500
+    },
+    "musli": {
+     "p": 21.52,
+     "lbl": "ACTIVIA MUSLI 125G",
+     "pack": 125
+    },
+    "bagel": {
+     "p": 9.99,
+     "lbl": "Bagel"
+    },
+    "unt": {
+     "p": 39.95,
+     "lbl": "ALBALACT UNT 65% 200G",
+     "pack": 200
+    },
+    "miere": {
+     "p": 35.35,
+     "lbl": "Miere poliflora BIO.400 g camara Noastra",
+     "pack": 400
+    },
+    "stafide": {
+     "p": 25.27,
+     "lbl": "DOBROGEA POALE- BRAU CU STAFIDE 150G",
+     "pack": 150
+    },
+    "arahide": {
+     "p": 86.56,
+     "lbl": "M&M ARAHIDE 90G",
+     "pack": 90
+    },
+    "branzacrema": {
+     "p": 82.95,
+     "lbl": "OCEAN FISH SUSHI PHILADELPHIA 241G",
+     "pack": 241
+    },
+    "chefir": {
+     "p": 15.63,
+     "lbl": "CHEFIR DE CAPRA 300G",
+     "pack": 300
+    },
+    "feta": {
+     "p": 94.26,
+     "lbl": "FETA 350G OLYMPUS",
+     "pack": 350
+    },
+    "struguri": {
+     "p": 9.98,
+     "lbl": "Struguri negri 500g",
+     "pack": 500
+    },
+    "grapefruit": {
+     "p": 2.66,
+     "lbl": "Grapefruit 1.5 kg plasa",
+     "pack": 1500
+    },
+    "bacon": {
+     "p": 55.92,
+     "lbl": "BRIOSA MIC DEJUN OU,BACON 125G",
+     "pack": 125
+    },
+    "castravetimurati": {
+     "p": 7.76,
+     "lbl": "ALTCEVA CASTRAVETI IN OTET 720ML",
+     "pack": 720
+    },
+    "ardeicopt": {
+     "p": 8.74,
+     "lbl": "ALTCEVA GOGOSARI TAIATI IN OTET 720ML",
+     "pack": 720
+    },
+    "carnati": {
+     "p": 32.48,
+     "lbl": "Carnati oltenesti 400g Baroni",
+     "pack": 400
+    },
+    "zahar": {
+     "p": 3.79,
+     "lbl": "MARGARITAR ZAHAR CRISTAL ALB ROM. 1KG",
+     "pack": 1000
+    }
+   }
   }
  }
 }

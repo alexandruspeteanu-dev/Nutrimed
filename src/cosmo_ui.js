@@ -142,9 +142,9 @@ function cbNight(){var h=new Date().getHours();return h>=22||h<6;}
 function cbFamLink(code){return location.origin+location.pathname+'#fam-'+code;}
 function cbFamText(code){
   var u=cbFamLink(code);
-  if(LANG==='pt')return 'Entre no nosso plano familiar do CosmoBite Budget! Abra o link e o código entra sozinho: '+u+'\nOu abra o app → menu → Plano familiar e digite o código: '+code;
-  if(LANG==='en')return 'Join our family plan in CosmoBite Budget! Open the link and the code fills in by itself: '+u+'\nOr open the app → menu → Family plan and type the code: '+code;
-  return 'Intră în planul nostru de familie din CosmoBite Budget! Deschide linkul și codul se completează singur: '+u+'\nSau deschide aplicația → meniu → Plan de familie și scrie codul: '+code;
+  if(LANG==='pt')return 'Entre no nosso plano familiar CosmoBite!\n\nAbra o app *CosmoBite*, vá ao menu em *Plano familiar* e digite o código: *'+code+'*\n\nOu acesse o link: '+u;
+  if(LANG==='en')return 'Join our CosmoBite family plan!\n\nOpen the *CosmoBite* app, go to the menu, tap *Family plan* and enter the code: *'+code+'*\n\nOr open the link: '+u;
+  return 'Intră în planul nostru de familie CosmoBite!\n\nDeschide aplicația *CosmoBite*, intră în meniu la *Plan de familie* și introdu codul: *'+code+'*\n\nSau accesează linkul: '+u;
 }
 function cbFamShare(){
   var code=ACCT.fam&&ACCT.fam.code;if(!code)return;

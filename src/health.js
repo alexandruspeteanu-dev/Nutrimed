@@ -35,7 +35,7 @@ function hDay(day){
   var t={k:0,p:0,c:0,na:0,sf:0,fi:0,su:0,f:0,fish:0},k,n;
   for(k in day){if(!day[k])continue;var rec=RBY[day[k]];n=nutr(rec,k);
     t.k+=n.k;t.p+=n.p;t.c+=n.c;t.na+=n.na;t.sf+=n.sf;t.fi+=n.fi;t.su+=n.su;
-    t.f+=Math.max(0,(n.k-4*n.p-4*n.c)/9);
+    t.f+=n.f;
     if(rec.ing.some(function(x){return x.id==='somon'||x.id==='peste'||x.id==='macrou'||x.id==='ton'||ING[x.id].f.indexOf('fish')>-1;}))t.fish=1;}
   return t;
 }

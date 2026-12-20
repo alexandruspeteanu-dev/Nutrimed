@@ -499,6 +499,27 @@ function potHtml(id){
   return h+'</ul></details>';
 }
 function mealName(k){return MEALS.filter(function(m){return m.k===k;})[0].n;}
+/* Mascota: îngrijorată peste buget, supărată când îi schimbi meniul, își arată mușchii când obiectivele sunt atinse */
+var MASC_LAST='';
+function mascotState(cls,kd){
+  if(cls==='bad')return 'worry';
+  var edited=Object.keys(locks).length>0||plan.some(function(day){return selMeals().some(function(m){return !Object.prototype.hasOwnProperty.call(day,m.k)&&poolFor(m.k).length>0;});});
+  if(edited)return 'sad';
+  var kOk=!S.kcal||Math.abs(kd-S.kcal)<=S.kcal*0.1;
+  var pOk=!S.prot||plan.every(function(day){var p=0;for(var k in day)if(day[k])p+=nutr(RBY[day[k]],k).p;return p>=S.prot*0.97;});
+  if(cls==='good'&&kOk&&pOk)return 'flex';
+  return 'ok';
+}
+function mascotHtml(cls,kd){
+  var st=mascotState(cls,kd),txt,btn='';
+  if(st==='worry'){txt='Of! Planul trece peste buget.';btn='<button type="button" class="lnk" data-a="editbudget">Mărește suma</button>';}
+  else if(st==='sad'){txt='Hmm… mi-ai schimbat meniul. Sper că știi ce faci.';btn='<button type="button" class="lnk" data-a="mascreset">Pune la loc meniul meu</button>';}
+  else if(st==='flex')txt=S.prot?'Toate obiectivele sunt atinse: în buget și cu proteinele la zi!':'Toate obiectivele sunt atinse: planul încape în buget!';
+  else txt=cls==='warn'?'Încape, dar am folosit din rezerva de 10%.':'Planul e gata! Atinge o masă ca să vezi rețeta.';
+  var pop=st!==MASC_LAST&&MASC_LAST!=='';MASC_LAST=st;
+  return '<div class="masc masc-'+st+(pop?' pop':'')+'" role="status"><img src="img/m-'+st+'.webp" width="96" height="96" alt="" class="masc-img"><div class="masc-say"><p>'+txt+'</p>'+btn+'</div></div>';
+}
+
 function renderPlan(){
   var box=el('v-plan'),sy=window.pageYOffset||0,wasOpen={};
   [].forEach.call(box.querySelectorAll('details.meal[open][data-ok]'),function(x){wasOpen[x.getAttribute('data-ok')]=1;});
@@ -513,6 +534,7 @@ function renderPlan(){
   var h='<div class="sum"><div class="sumtop"><div><div class="lbl">Cost la casă</div><div class="tot">'+money(total)+' <small>lei</small></div></div><span class="pill '+cls+'">'+pill+'</span></div>';
   h+='<div class="bar '+cls+'"><i style="width:'+pct+'%"></i><b></b></div>';
   h+='<div class="barnote"><span>din '+money(B)+' lei · <button type="button" class="lnk" data-a="editbudget">schimbă suma</button></span><span>'+(left>=0?'rămân '+money(left)+' lei':'lipsesc '+money(-left)+' lei')+'</span></div>';
+  h+='@@MASC@@';
   h+='<div class="budrow"><label for="budget2">Suma ta</label><input id="budget2" type="number" inputmode="decimal" step="any" min="1" value="'+S.budget+'" aria-label="Suma în lei"><span>lei</span><button type="button" class="btn" data-a="applybudget">Refă planul</button></div>';
   h+='<p class="hint">Totalul e calculat pe ambalaje întregi, așa cum le cumperi. Restul dintr-un ambalaj e refolosit în alte mese din plan. Neutilizat la final: ≈ '+money(waste)+' lei din produse care se strică.</p>';
   h+='<p class="hint">Linia marcată este limita de 90%. Ultimele 10% ('+money(B*0.1)+' lei) acoperă diferențele de preț din magazin.</p>';
@@ -525,6 +547,7 @@ function renderPlan(){
   else if(kd<1500)h+='<p class="hint wn">Planul are ≈ '+Math.round(kd/10)*10+' kcal pe zi pe persoană, sub nevoile obișnuite ale unui adult. Alege o țintă de calorii din Setări sau mărește bugetul.</p>';
   if(shopLocked())h+='<p class="hint wn">Fără cont poți planifica până la 3 zile și nu vezi lista de cumpărături. <button type="button" class="lnk" data-x="acct">Creează cont gratuit</button> pentru 7 zile și lista completă.</p>';
   h+='</div>';
+  h=h.replace('@@MASC@@',mascotHtml(cls,kd));
   if(sig!==curSig()){
     h+='<div class="note">Ai schimbat setările după ultimul plan.<button type="button" class="btn" data-a="gen">Regenerează planul</button></div>';
   }
@@ -781,6 +804,7 @@ document.addEventListener('click',function(e){
   else if(a==='restr'){S.restr[t.dataset.r]=!S.restr[t.dataset.r];save();syncSettings();refresh();}
   else if(a==='pantry'){S.pantry[t.dataset.p]=!S.pantry[t.dataset.p];save();syncSettings();refresh();}
   else if(a==='gen')gen();
+  else if(a==='mascreset'){locks={};gen();toast('Am pus la loc meniul meu');}
   else if(a==='rmmeal'){e.preventDefault();var rmd=t.dataset.d,rmk=t.dataset.k;if(plan[rmd]){delete plan[rmd][rmk];delete locks[rmd+'-'+rmk];keepOpen=null;save();refresh();toast('Masa a fost scoasă din meniu.');}}
   else if(a==='shshare')shopShare(false);
   else if(a==='shcopy')shopShare(true);

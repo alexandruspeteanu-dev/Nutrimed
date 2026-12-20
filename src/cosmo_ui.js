@@ -18,7 +18,8 @@ var CB_IC={
   inn:'<path d="M14 4h5v16h-5M9 8l4 4-4 4M13 12H3"/>',
   fam:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6M14.5 14.6c.8-.3 1.6-.4 2.5-.4 2 0 3.6 1.2 4.2 3.6"/>',
   user:'<circle cx="12" cy="9" r="3.5"/><path d="M5.5 19c1.2-3 3.6-4.5 6.5-4.5s5.3 1.5 6.5 4.5"/>',
-  back:'<path d="M15 5l-7 7 7 7"/>'
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>'
 };
 function cbIc(k,cls){return '<svg class="'+(cls||'')+'" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CB_IC[k]+'</svg>';}
 function cbEsc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -42,6 +43,7 @@ cbApplyTheme();
 function cbNick(){var u=ACCT.user;if(!u)return '';var md=u.user_metadata||{};return md.nick||md.full_name||md.name||(u.email||'').split('@')[0];}
 function cbUserUI(){
   var t=el('cbAvTxt');if(!t)return;
+  if(CB_FAMCODE)setTimeout(cbFamPending,400);
   el('cbUserBtn').classList.toggle('dirty',!!(ACCT.user&&acctDirty()));
   if(ACCT.user){t.textContent=(cbNick().charAt(0)||'?').toUpperCase();el('cbUserBtn').classList.add('on');}
   else{t.innerHTML=cbIc('user');el('cbUserBtn').classList.remove('on');}
@@ -135,6 +137,40 @@ function mascFlash(n,txt){
 }
 function cbNight(){var h=new Date().getHours();return h>=22||h<6;}
 
+
+/* Distribuie codul familiei: meniul de partajare al telefonului, cu link care completează codul */
+function cbFamLink(code){return location.origin+location.pathname+'#fam-'+code;}
+function cbFamText(code){
+  var u=cbFamLink(code);
+  if(LANG==='pt')return 'Entre no nosso plano familiar do CosmoBite Budget! Abra o link e o código entra sozinho: '+u+'\nOu abra o app → menu → Plano familiar e digite o código: '+code;
+  if(LANG==='en')return 'Join our family plan in CosmoBite Budget! Open the link and the code fills in by itself: '+u+'\nOr open the app → menu → Family plan and type the code: '+code;
+  return 'Intră în planul nostru de familie din CosmoBite Budget! Deschide linkul și codul se completează singur: '+u+'\nSau deschide aplicația → meniu → Plan de familie și scrie codul: '+code;
+}
+function cbFamShare(){
+  var code=ACCT.fam&&ACCT.fam.code;if(!code)return;
+  var txt=cbFamText(code);
+  if(navigator.share){navigator.share({title:'CosmoBite Budget',text:txt}).catch(function(e){if(e&&e.name!=='AbortError')cbFamShareMenu(txt);});return;}
+  cbFamShareMenu(txt);
+}
+function cbFamShareMenu(txt){
+  var m=el('fam');if(!m)return;var box=m.querySelector('.acp-sharebox');if(box){box.remove();return;}
+  var t=encodeURIComponent(txt);
+  var h='<div class="acp-sharebox"><a class="acp-btn" href="https://wa.me/?text='+t+'" target="_blank" rel="noopener">WhatsApp</a><a class="acp-btn" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(cbFamLink(ACCT.fam.code))+'" target="_blank" rel="noopener">Facebook</a><a class="acp-btn" href="mailto:?subject='+encodeURIComponent('CosmoBite Budget')+'&body='+t+'">Email</a><button type="button" class="acp-btn" data-cbgo="famcopytext">Copiază mesajul</button></div>';
+  var b=m.querySelector('.acp-share');if(b)b.insertAdjacentHTML('afterend',h);
+}
+/* linkul primit: #fam-COD deschide planul de familie cu codul completat */
+var CB_FAMCODE='';
+(function(){var mm=/^#fam-([A-Za-z0-9]{6,12})$/.exec(location.hash||'');if(mm){CB_FAMCODE=mm[1].toUpperCase();try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}else{try{CB_FAMCODE=localStorage.getItem('cb-famcode')||'';}catch(e){}}})();
+function cbFamPending(){
+  if(!CB_FAMCODE)return;
+  if(!ACCT.user){try{localStorage.setItem('cb-famcode',CB_FAMCODE);}catch(e){}if(ACCT.ready&&!CB_FAM.asked){CB_FAM.asked=true;ACCT.msg='Intră în cont ca să te alături familiei.';acctOpen();}return;}
+  var code=CB_FAMCODE;CB_FAMCODE='';try{localStorage.removeItem('cb-famcode');}catch(e){}
+  if(ACCT.fam)return;
+  var w=el('wiz');if(w&&!w.hidden)return setTimeout(function(){CB_FAMCODE=code;cbFamPending();},1500);
+  cbFamOpen();
+  setTimeout(function(){var i=el('cbFamCode');if(i){i.value=code;i.focus();}},300);
+}
+
 /* Plan de familie */
 var CB_FAM={join:false,leave:false,busy:false};
 function cbMem(n){return n===1?'1 membru':n+' membri';}
@@ -158,6 +194,7 @@ function cbFamRender(){
   }else{
     var own=f.role==='owner';
     h+='<section class="acp-box"><div class="acp-code"><div><small>Codul familiei</small><b class="pv">'+cbEsc(f.code)+'</b></div><button type="button" class="acp-ed" data-cbgo="famcopy">Copiază</button></div>';
+    h+='<button type="button" class="acp-btn acp-pri acp-share" data-cbgo="famshare">'+cbIc('share')+'<span>Distribuie codul</span></button>';
     h+='<p class="acp-note">Trimite codul celui pe care vrei să-l adaugi. El deschide meniul → Plan de familie și scrie codul.</p>';
     if(CB_FAM.leave)h+='<div class="acp-warn"><b>Ieși din planul de familie?</b><br>Păstrezi o copie a planului de acum în contul tău, dar nu mai vezi schimbările celorlalți.</div><div class="acp-two"><button type="button" class="acp-btn" data-cbgo="famleaveno">Rămân</button><button type="button" class="acp-del" data-cbgo="famleave">Da, ies</button></div>';
     else h+='<button type="button" class="acp-btn acp-leave" data-cbgo="famleaveask">'+cbIc('out')+'<span>Ieși din planul de familie</span></button>';
@@ -175,6 +212,8 @@ function cbFamGo(g,t){
   if(g==='famclose'){cbFamClose();}
   else if(g==='famjoin'){var c=(el('cbFamCode')&&el('cbFamCode').value||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();if(c.length<6){ACCT.msg='Scrie codul de familie primit.';cbFamRender();return;}CB_FAM.join=false;run(famJoin(c,cbNick()));}
   else if(g==='famcreate'){run(famCreate(cbNick()));}
+  else if(g==='famshare'){cbFamShare();}
+  else if(g==='famcopytext'){var tx=cbFamText(ACCT.fam.code);try{navigator.clipboard.writeText(tx).then(function(){toast('Mesajul a fost copiat');},function(){toast(tx);});}catch(e){toast(tx);}}
   else if(g==='famcopy'){var code=ACCT.fam&&ACCT.fam.code;try{navigator.clipboard.writeText(code).then(function(){toast('Codul a fost copiat');},function(){toast('Codul: '+code);});}catch(e){toast('Codul: '+code);}}
   else if(g==='famleaveask'){CB_FAM.leave=true;cbFamRender();}
   else if(g==='famleaveno'){CB_FAM.leave=false;cbFamRender();}

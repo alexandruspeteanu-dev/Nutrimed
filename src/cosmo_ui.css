@@ -119,6 +119,8 @@ header.cbhdr h1{font-size:22px;font-weight:800}
 .acp-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--chip);color:var(--muted);margin-left:4px}
 .acp-rm{color:var(--bad)}
 .acp-leave{color:var(--bad);border-color:rgba(220,38,38,.45);gap:8px;margin-top:12px}
+.acp-share{gap:8px;margin-top:12px}
+.acp-sharebox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.acp-sharebox .acp-btn{margin-top:0}
 .acp-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acp-two .acp-btn,.acp-two .acp-del{margin-top:0}
 .acp-hero{display:flex;align-items:center;gap:12px;margin:0 0 14px}.acp-hero .masc-img{width:96px;height:96px}.acp-hero p{margin:0;font-weight:600;line-height:1.45}
 .cblogo{width:34px;height:34px;object-fit:contain;flex:none}

@@ -15,7 +15,7 @@ jobs:
       max-parallel: 4
       matrix:
         include:
-          - {net: PROFI, loc: bucuresti}
+          - {net: "5940475006709", loc: balotesti}
     steps:
       - uses: actions/checkout@v4
       - name: CA

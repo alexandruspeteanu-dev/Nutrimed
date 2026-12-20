@@ -166,6 +166,7 @@ document.addEventListener('click',function(e){
 });
 
 /* ===== Plan de familie: mai multe conturi văd și modifică același plan ===== */
+function famUI(){acctRender();if(typeof cbFamRender==='function')cbFamRender();}
 function famMissing(e){return /PGRST20[25]|42P01|42883|does not exist|schema cache|Could not find/i.test(((e&&e.code)||'')+' '+((e&&e.message)||''));}
 function famLoad(){
   if(!ACCT.sb||!ACCT.user)return Promise.resolve(null);
@@ -193,7 +194,7 @@ function famPull(mode){
     if(r.error||!r.data){
       if(mode==='poll')return;
       if(!r.error&&!r.data){ACCT.fam=null;acctSyncProfile();return;}
-      ACCT.msg='Nu am putut citi planul familiei. Încearcă din nou.';acctGate();acctRender();return;
+      ACCT.msg='Nu am putut citi planul familiei. Încearcă din nou.';acctGate();famUI();return;
     }
     var lts=famLts(),newer=!lts||famT(r.data.updated_at)>famT(lts);
     if(!r.data.data){acctGate();famSave();return;}
@@ -209,15 +210,15 @@ function famSave(){
   clearTimeout(ACCT.timer);
   var lts=famLts(),uid=ACCT.user.id;
   return ACCT.sb.from('families').select('updated_at,updated_by').eq('id',ACCT.fam.id).maybeSingle().then(function(c){
-    if(c.error||!c.data){ACCT.ok=false;ACCT.msg='Nu am putut salva planul familiei. Verifică internetul.';acctRender();return;}
+    if(c.error||!c.data){ACCT.ok=false;ACCT.msg='Nu am putut salva planul familiei. Verifică internetul.';famUI();return;}
     if(lts&&famT(c.data.updated_at)>famT(lts)&&c.data.updated_by!==uid){ACCT.ok=true;return famPull('conflict');}
     return ACCT.sb.from('families').update({data:acctPayload()}).eq('id',ACCT.fam.id).select('updated_at').then(function(r){
       ACCT.ok=!r.error;
       if(!r.error){var ts=r.data&&r.data[0]?r.data[0].updated_at:'';acctMark(ts);acctClean();acctBtn();var d=new Date();ACCT.ts=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
       else{try{console.warn('famsave',r.error);}catch(e){}ACCT.msg='Nu am putut salva planul familiei. Încearcă din nou.';}
-      acctRender();
+      famUI();
     });
-  }).catch(function(){ACCT.ok=false;ACCT.msg='Nu am putut salva planul familiei. Verifică internetul.';acctRender();});
+  }).catch(function(){ACCT.ok=false;ACCT.msg='Nu am putut salva planul familiei. Verifică internetul.';famUI();});
 }
 function famErr(e){
   var m=((e&&e.message)||'')+'';
@@ -228,34 +229,34 @@ function famErr(e){
   if(famMissing(e))return 'Planul de familie nu e pornit încă în baza de date.';
   return 'Nu a mers. Încearcă din nou.';
 }
-function famAfter(note){return famLoad().then(function(){if(ACCT.fam)return famPull('force').then(function(){if(note)toast(note);});acctRender();});}
+function famAfter(note){return famLoad().then(function(){if(ACCT.fam)return famPull('force').then(function(){if(note)toast(note);});famUI();});}
 function famCreate(name){
   return ACCT.sb.rpc('create_family',{p_data:acctPayload(),p_name:name||null}).then(function(r){
-    if(r.error){ACCT.msg=famErr(r.error);acctRender();return;}
-    ACCT.msg='';return famLoad().then(function(){if(ACCT.fam){acctMark(ACCT.fam.updated_at);acctClean();acctBtn();}acctRender();toast('Planul de familie a fost creat');});
+    if(r.error){ACCT.msg=famErr(r.error);famUI();return;}
+    ACCT.msg='';return famLoad().then(function(){if(ACCT.fam){acctMark(ACCT.fam.updated_at);acctClean();acctBtn();}famUI();toast('Planul de familie a fost creat');});
   });
 }
 function famJoin(code,name){
   return ACCT.sb.rpc('join_family',{p_code:code,p_name:name||null}).then(function(r){
-    if(r.error){ACCT.msg=famErr(r.error);acctRender();return;}
+    if(r.error){ACCT.msg=famErr(r.error);famUI();return;}
     ACCT.msg='';return famAfter();
   });
 }
 function famLeave(){
   return ACCT.sb.rpc('leave_family').then(function(r){
-    if(r.error){ACCT.msg=famErr(r.error);acctRender();return;}
-    ACCT.fam=null;ACCT.msg='';ACCT.changed=true;return acctSave().then(function(){toast('Ai ieșit din familie. Planul curent rămâne în contul tău.');acctRender();});
+    if(r.error){ACCT.msg=famErr(r.error);famUI();return;}
+    ACCT.fam=null;ACCT.msg='';ACCT.changed=true;return acctSave().then(function(){toast('Ai ieșit din familie. Planul curent rămâne în contul tău.');famUI();});
   });
 }
-function famRemove(uid){return ACCT.sb.rpc('remove_family_member',{p_user:uid}).then(function(r){if(r.error){ACCT.msg=famErr(r.error);acctRender();return;}return famLoad().then(acctRender);});}
-function famNewCode(){return ACCT.sb.rpc('new_family_code').then(function(r){if(r.error){ACCT.msg=famErr(r.error);acctRender();return;}if(ACCT.fam)ACCT.fam.code=r.data;acctRender();toast('Cod nou creat');});}
+function famRemove(uid){return ACCT.sb.rpc('remove_family_member',{p_user:uid}).then(function(r){if(r.error){ACCT.msg=famErr(r.error);famUI();return;}return famLoad().then(famUI);});}
+function famNewCode(){return ACCT.sb.rpc('new_family_code').then(function(r){if(r.error){ACCT.msg=famErr(r.error);famUI();return;}if(ACCT.fam)ACCT.fam.code=r.data;famUI();toast('Cod nou creat');});}
 /* verifică singur dacă altcineva din familie a schimbat planul */
 function famPoll(){
   if(!ACCT.fam||!ACCT.user||ACCT.syncing||ACCT.pulling||document.hidden||acctDirty())return;
   var n0=ACCT.fam.members.length;
   famLoad().then(function(){
     if(!ACCT.fam){acctBtn();return;}
-    var m=el('acct');if(m&&!m.hidden&&ACCT.fam.members.length!==n0&&typeof CB_FAM!=='undefined'&&!CB_FAM.join&&!CB_EDIT)acctRender();
+    var m=el('acct');if(m&&!m.hidden&&ACCT.fam.members.length!==n0&&typeof CB_FAM!=='undefined'&&!CB_FAM.join&&!CB_EDIT)famUI();
     return famPull('poll');
   });
 }

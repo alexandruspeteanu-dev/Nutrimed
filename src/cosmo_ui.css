@@ -106,7 +106,7 @@ header.cbhdr h1{font-size:22px;font-weight:800}
 .cbav.dirty::after{content:"";position:absolute;top:-1px;right:-1px;width:11px;height:11px;border-radius:50%;background:var(--warn);border:2px solid var(--bg)}
 .cbfamtag{color:var(--accent)!important;font-weight:600}
 .acp-pri{background:var(--accent);border-color:var(--accent);color:#fff}
-.acp-lbl{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.acp-lbl{display:block;font-size:13px;font-weight:600;margin:10px 0 6px;color:var(--muted)}
 .acp-code-in{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);font:700 20px var(--body);letter-spacing:.12em;text-transform:uppercase}
 .acp-note{color:var(--muted);font-size:12px;margin:8px 0 4px}
 .acp-code{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--accent-soft);border-radius:12px;padding:12px 14px}
@@ -118,7 +118,9 @@ header.cbhdr h1{font-size:22px;font-weight:800}
 .acp-m .cbav{width:34px;height:34px;font-size:14px}
 .acp-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--chip);color:var(--muted);margin-left:4px}
 .acp-rm{color:var(--bad)}
-.acp-leave{color:var(--bad)}
+.acp-leave{color:var(--bad);border-color:rgba(220,38,38,.45);gap:8px;margin-top:12px}
+.acp-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acp-two .acp-btn,.acp-two .acp-del{margin-top:0}
+.acp-hero{display:flex;align-items:center;gap:12px;margin:0 0 14px}.acp-hero .masc-img{width:96px;height:96px}.acp-hero p{margin:0;font-weight:600;line-height:1.45}
 .cblogo{width:34px;height:34px;object-fit:contain;flex:none}
 header.cbhdr h1{display:flex;align-items:center;gap:8px}
 /* Mascota */

@@ -149,7 +149,17 @@ function cbFamText(code){
 function cbFamShare(){
   var code=ACCT.fam&&ACCT.fam.code;if(!code)return;
   var txt=cbFamText(code);
-  if(navigator.share){navigator.share({title:'CosmoBite Budget',text:txt}).catch(function(e){if(e&&e.name!=='AbortError')cbFamShareMenu(txt);});return;}
+  if(navigator.share){
+    var fail=function(e){if(e&&e.name!=='AbortError')cbFamShareMenu(txt);};
+    var plain=function(){return navigator.share({title:'CosmoBite Budget',text:txt}).catch(fail);};
+    /* cu captura de ecran atașată, unde telefonul permite */
+    fetch('img/invite-ro.jpg').then(function(r){return r.blob();}).then(function(b){
+      var f=new File([b],'CosmoBite-plan-de-familie.jpg',{type:'image/jpeg'});
+      if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],text:txt}).catch(function(e){if(e&&e.name==='AbortError')return;return plain();});
+      return plain();
+    }).catch(plain);
+    return;
+  }
   cbFamShareMenu(txt);
 }
 function cbFamShareMenu(txt){

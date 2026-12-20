@@ -524,5 +524,616 @@
    "lbl": "Pilos Cascaval Dalia 300g",
    "pack": 300
   }
+ },
+ "stores": {
+  "kaufland": {
+   "date": "2026-12-20",
+   "store": "KAUFLAND OTOPENI",
+   "addr": "str 23 August FN",
+   "source": "Monitorul Prețurilor (Consiliul Concurenței)",
+   "items": {
+    "soia": {
+     "p": 63.11,
+     "lbl": "SOS SOIA 190 ML MAGGI",
+     "pack": 190
+    },
+    "cocos": {
+     "p": 16.23,
+     "lbl": "K-BIO LAPTE DE COCOS LIGHT 400ML",
+     "pack": 400
+    },
+    "taitei": {
+     "p": 15.5,
+     "lbl": "KLC TAITEI CU 4OUA/SPETZLE 500G",
+     "pack": 500
+    },
+    "mozzarella": {
+     "p": 33.96,
+     "lbl": "P KLC MOZZARELLA XXL 45% 2x125G",
+     "pack": 250
+    },
+    "masline": {
+     "p": 12.63,
+     "lbl": "LIDAS PAINE RASUCITA CU MASLINE 300G",
+     "pack": 300
+    },
+    "creveti": {
+     "p": 91.38,
+     "lbl": "Creveti decorticati 21/30 DaySeady, 500g",
+     "pack": 500
+    },
+    "humus": {
+     "p": 49.9,
+     "lbl": "HUMMUS MASLINE 100G",
+     "pack": 100
+    },
+    "porumb": {
+     "p": 14.68,
+     "lbl": "KLC PORUMB DULCE 340 G",
+     "pack": 340
+    },
+    "burger": {
+     "p": 32.55,
+     "lbl": "HAMBURGER DE VITA 400G",
+     "pack": 400
+    },
+    "chilid": {
+     "p": 19.98,
+     "lbl": "UNIVER SOS SWEET CHILI 500G",
+     "pack": 500
+    },
+    "curcan": {
+     "p": 57.89,
+     "lbl": "PENES PIEPT DE CURCAN DEZOSAT"
+    },
+    "curcant": {
+     "p": 31.98,
+     "lbl": "PENES CARNE TOCATA DE CURCAN 500G",
+     "pack": 500
+    },
+    "cotlet": {
+     "p": 19.99,
+     "lbl": "COTLET DE PORC FARA OS VACUUM"
+    },
+    "ceafa": {
+     "p": 30.44,
+     "lbl": "VDR CEAFA DE PORC FARA OS BUCATA"
+    },
+    "musch": {
+     "p": 39.99,
+     "lbl": "RO-MUSCHIULET DE PORC"
+    },
+    "ficat": {
+     "p": 14.58,
+     "lbl": "SEARA FICAT DE PUI 500G",
+     "pack": 500
+    },
+    "pulpede": {
+     "p": 25.35,
+     "lbl": "VDR PULPE DE PUI SUP. DEZOSATE FP"
+    },
+    "aripi": {
+     "p": 14.99,
+     "lbl": "GUSTAVI ARIPI DE PUI SECTIONATE"
+    },
+    "basmati": {
+     "p": 11.98,
+     "lbl": "KLC OREZ BASMATI 500G",
+     "pack": 500
+    },
+    "cascaval": {
+     "p": 29.9,
+     "lbl": "P JOSI CASCAVAL DE VACA 40%GR. VRAC"
+    },
+    "sfecla": {
+     "p": 23.3,
+     "lbl": "KLC SFECLA ROSIE BUC ROTUND 330G",
+     "pack": 330
+    },
+    "somon": {
+     "p": 98.9,
+     "lbl": "K-BLUE BAY SOMON FILE. CU PIELE KG"
+    },
+    "macrou": {
+     "p": 41.12,
+     "lbl": "KLC FILE MACROU SOS TOMAT 170G",
+     "pack": 170
+    },
+    "cartofid": {
+     "p": 19.98,
+     "lbl": "KLC CARTOFI DULCI 500G",
+     "pack": 500
+    },
+    "ricotta": {
+     "p": 51.96,
+     "lbl": "Branza proaspata Ricotta Galbani 250g",
+     "pack": 250
+    },
+    "iaurtn": {
+     "p": 8.6,
+     "lbl": "KLC IAURT NATUR 1.5%150G",
+     "pack": 150
+    },
+    "tocpui": {
+     "p": 24.58,
+     "lbl": "LA PROVINCIA CARNE TOCATA DE PUI 500 GR",
+     "pack": 500
+    },
+    "chia": {
+     "p": 36.63,
+     "lbl": "K-BIO SEMINTE DE CHIA 300 G",
+     "pack": 300
+    },
+    "dovleacs": {
+     "p": 69.95,
+     "lbl": "K-BIO BIOL.GUSTARE SEMINTE DOVLEAC 200G",
+     "pack": 200
+    },
+    "migdale": {
+     "p": 59.9,
+     "lbl": "KLC MIGDALE MACINATE100G",
+     "pack": 100
+    },
+    "capsuni": {
+     "p": 17.48,
+     "lbl": "CAPSUNI CONGELATE 400G",
+     "pack": 400
+    },
+    "ovaz": {
+     "p": 13.38,
+     "lbl": "FULGI DE OVAZ INSTANT 500G",
+     "pack": 500
+    },
+    "lapte": {
+     "p": 4.39,
+     "lbl": "VDR LAPTE 1.5% 1L",
+     "pack": 1000
+    },
+    "laptev": {
+     "p": 15.69,
+     "lbl": "ALPRO BAUTURA DIN SOIA NEINDULCITA 1L",
+     "pack": 1000
+    },
+    "paine": {
+     "p": 7.18,
+     "lbl": "STELA PAINE ALBA FEL. 500G",
+     "pack": 500
+    },
+    "paineint": {
+     "p": 8.99,
+     "lbl": "KLC MIX PAINE CU CEREALE INTEGRALE 1KG",
+     "pack": 1000
+    },
+    "telemea": {
+     "p": 21.9,
+     "lbl": "P LACTO FRESH TELEMEA SEMISAR. VACA37%VR"
+    },
+    "branzavaci": {
+     "p": 31.5,
+     "lbl": "RARAUL BRANZA DE VACI USOARA 0.5% VRAC"
+    },
+    "iaurtg": {
+     "p": 10.95,
+     "lbl": "KLC IAURT IN STIL GRECESC 2% 1KG",
+     "pack": 1000
+    },
+    "smantana": {
+     "p": 11.45,
+     "lbl": "VDR SMANTANA 12% 200G",
+     "pack": 200
+    },
+    "spanac": {
+     "p": 8.49,
+     "lbl": "GRADENA SPANAC TOCAT 1KG",
+     "pack": 1000
+    },
+    "orez": {
+     "p": 10.39,
+     "lbl": "DERONI OREZ BRUN 1KG",
+     "pack": 1000
+    },
+    "paste": {
+     "p": 6.32,
+     "lbl": "KLC SPAGHETE 100% GRAU DUR 600G XXL",
+     "pack": 600
+    },
+    "pastefg": {
+     "p": 13.98,
+     "lbl": "K-FREE PASTE PENNE FARA GLUTEN 500GR",
+     "pack": 500
+    },
+    "malai": {
+     "p": 1.99,
+     "lbl": "KLC MALAI 1 KG"
+    },
+    "fasole": {
+     "p": 7.87,
+     "lbl": "KLC FASOLE ALBA 850ML",
+     "pack": 850
+    },
+    "linte": {
+     "p": 9.38,
+     "lbl": "K-CLASSIC LINTE 400 G",
+     "pack": 400
+    },
+    "nut": {
+     "p": 7.04,
+     "lbl": "KLC NAUT 425ML",
+     "pack": 425
+    },
+    "pui": {
+     "p": 29.69,
+     "lbl": "MG PIEPT DE PUI DEZOSAT. FP"
+    },
+    "pulpe": {
+     "p": 11.49,
+     "lbl": "MG PULPE DE PUI CU SPATE"
+    },
+    "tocata": {
+     "p": 22.38,
+     "lbl": "VDR CARNE TOCATA DE PORC 500G",
+     "pack": 500
+    },
+    "peste": {
+     "p": 42.9,
+     "lbl": "OCEAN FISH PASTRAV PROAS. ACVA EVIS. AMB"
+    },
+    "ton": {
+     "p": 29.94,
+     "lbl": "GIANA TON MARUNTIT IN SUC PROPRIU 160G",
+     "pack": 160
+    },
+    "ulei": {
+     "p": 7.99,
+     "lbl": "CLAS ULEI DE FLOAREA SOARELUI 1L",
+     "pack": 1000
+    },
+    "passata": {
+     "p": 9.41,
+     "lbl": "KLC ROSII PASATE 690 G",
+     "pack": 690
+    },
+    "tofu": {
+     "p": 36.3,
+     "lbl": "INEDIT TOFU CU BUSUIOC 300G",
+     "pack": 300
+    },
+    "nuci": {
+     "p": 63.96,
+     "lbl": "VDR MIEZ DE NUCA 250 G",
+     "pack": 250
+    },
+    "varzam": {
+     "p": 13.22,
+     "lbl": "CONSERVFRUCT VARZA MURATA 680G",
+     "pack": 680
+    },
+    "spata": {
+     "p": 18.9,
+     "lbl": "K-PURLAND SPATA PORC FARA OS VACUUM SB"
+    },
+    "musli": {
+     "p": 19.98,
+     "lbl": "K-BIO MUSLI INTEGRALE 10% SEMINTE 500 G",
+     "pack": 500
+    },
+    "granola": {
+     "p": 45.98,
+     "lbl": "K-BIO GRANOLA NUCA COCOS SI MIGDALE 500G",
+     "pack": 500
+    },
+    "quinoa": {
+     "p": 53.28,
+     "lbl": "Panzani Quinoa 180g",
+     "pack": 180
+    },
+    "hrisca": {
+     "p": 13.98,
+     "lbl": "KLC HRISCA 500 G",
+     "pack": 500
+    },
+    "gris": {
+     "p": 3.98,
+     "lbl": "KLC GRIS DE GRAU 500G",
+     "pack": 500
+    },
+    "painesecara": {
+     "p": 8.22,
+     "lbl": "DOBROGEA PAINE DIN F. SECARA FEL. 400G",
+     "pack": 400
+    },
+    "tarate": {
+     "p": 13.0,
+     "lbl": "Pirifan tarate de grau 250g",
+     "pack": 250
+    },
+    "fainaint": {
+     "p": 2.99,
+     "lbl": "VDR FAINA INTEGRALA DE GRAU 1 KG"
+    },
+    "unt": {
+     "p": 31.96,
+     "lbl": "KLC UNT  82%GR. 250G",
+     "pack": 250
+    },
+    "miere": {
+     "p": 24.99,
+     "lbl": "STROP DE SOARE MIERE POLIFLORA 900G",
+     "pack": 900
+    },
+    "untarahide": {
+     "p": 29.0,
+     "lbl": "KLC UNT DE ARAHIDE CREAMY 350G",
+     "pack": 350
+    },
+    "cacao": {
+     "p": 103.92,
+     "lbl": "K-BIO CACAO PUDRA 125G FTI",
+     "pack": 125
+    },
+    "seminteinul": {
+     "p": 14.76,
+     "lbl": "KLC SEMINTE DE IN 250G",
+     "pack": 250
+    },
+    "susan": {
+     "p": 69.9,
+     "lbl": "ORLANDO MAESTRO SEMINTE SUSAN NEGRU100G",
+     "pack": 100
+    },
+    "stafide": {
+     "p": 27.96,
+     "lbl": "KLC STAFIDE 250 G",
+     "pack": 250
+    },
+    "branzacrema": {
+     "p": 32.45,
+     "lbl": "KLC CREMA DE BRANZA NATUR.65% 200G",
+     "pack": 200
+    },
+    "chefir": {
+     "p": 6.79,
+     "lbl": "VDR CHEFIR 3.3% 1KG",
+     "pack": 1000
+    },
+    "urda": {
+     "p": 29.98,
+     "lbl": "FIVE CONTINENTS URDA CR.OMOG 25% 500G",
+     "pack": 500
+    },
+    "cottage": {
+     "p": 38.83,
+     "lbl": "OLYMPUS BRANZA COTTAGE LIGHT 180G",
+     "pack": 180
+    },
+    "feta": {
+     "p": 60.95,
+     "lbl": "K-GOLD FETA 200G",
+     "pack": 200
+    },
+    "parmezan": {
+     "p": 86.45,
+     "lbl": "K-GOLD GRANA PADANO32%16M 200G",
+     "pack": 200
+    },
+    "sunca": {
+     "p": 79.9,
+     "lbl": "SABIN SUNCA DE CURCAN FELIATA 100G",
+     "pack": 100
+    },
+    "bacon": {
+     "p": 48.76,
+     "lbl": "KLC BACON CUBULETE 2x125GR",
+     "pack": 250
+    },
+    "sardine": {
+     "p": 43.92,
+     "lbl": "LOSOS SARDINE IN SOS TOMAT 125 G",
+     "pack": 125
+    },
+    "scortisoara": {
+     "p": 132.67,
+     "lbl": "COSMIN SCORTISOARA MACINATA 15G",
+     "pack": 15
+    },
+    "cocosfulgi": {
+     "p": 44.95,
+     "lbl": "K-BIO NUCA DE COCOS RASA 200 G",
+     "pack": 200
+    },
+    "merisoare": {
+     "p": 63.32,
+     "lbl": "TERARIUM MERISOARE ECO 600G",
+     "pack": 600
+    },
+    "mascarpone": {
+     "p": 34.98,
+     "lbl": "KLC MASCARPONE 80%GR 500G",
+     "pack": 500
+    },
+    "rosiiuscate": {
+     "p": 129.9,
+     "lbl": "FRUIT2GO ROSII USCATE 100G",
+     "pack": 100
+    },
+    "mustar": {
+     "p": 12.02,
+     "lbl": "KLC MUSTAR EXTRA 490G",
+     "pack": 490
+    },
+    "castravetimurati": {
+     "p": 7.76,
+     "lbl": "ALTCEVA CASTRAVETI IN OTET 720ML",
+     "pack": 720
+    },
+    "laptebatut": {
+     "p": 5.79,
+     "lbl": "VDR LAPTE BATUT 2% 1KG",
+     "pack": 1000
+    },
+    "ardeicopt": {
+     "p": 14.99,
+     "lbl": "LFB GOGOSARI SFERTURI IN OTET 680G",
+     "pack": 680
+    },
+    "fulgiporumb": {
+     "p": 11.58,
+     "lbl": "KLC CORNFLAKES 500G",
+     "pack": 500
+    },
+    "burduf": {
+     "p": 36.63,
+     "lbl": "VDR BRANZA BURDUF 45% GR.300 G",
+     "pack": 300
+    },
+    "orzperlat": {
+     "p": 3.49,
+     "lbl": "VDR ARPACAS 1KG",
+     "pack": 1000
+    },
+    "gem": {
+     "p": 16.19,
+     "lbl": "Gem extra Kandylas de cirese cornelian cu stevia, 370g",
+     "pack": 370
+    },
+    "untmigdale": {
+     "p": 115.96,
+     "lbl": "K-BIO UNT DE MIGDALE 250G",
+     "pack": 250
+    },
+    "zacusca": {
+     "p": 14.97,
+     "lbl": "VDR ZACUSCA VINETE PICANTA 300G",
+     "pack": 300
+    },
+    "visine": {
+     "p": 37.48,
+     "lbl": "PIRAMIDA VISINE CONGELATE 400G",
+     "pack": 400
+    },
+    "semdovleac": {
+     "p": 69.95,
+     "lbl": "K-BIO BIOL.GUSTARE SEMINTE DOVLEAC 200G",
+     "pack": 200
+    },
+    "branzatopita": {
+     "p": 24.9,
+     "lbl": "KLC BRANZA TOPITA CU PAPRIKA 45%100G",
+     "pack": 100
+    },
+    "cod": {
+     "p": 42.08,
+     "lbl": "KLC FILE COD ALASKA 475G",
+     "pack": 475
+    },
+    "calamar": {
+     "p": 63.98,
+     "lbl": "DSD CALAMAR TUB 25% GL. 500G",
+     "pack": 500
+    },
+    "carnati": {
+     "p": 23.32,
+     "lbl": "CARNATI DE PORC CU BUSUIOC 600G",
+     "pack": 600
+    },
+    "bulgur": {
+     "p": 13.18,
+     "lbl": "NATURA BULGUR 500 G",
+     "pack": 500
+    },
+    "laptecocos": {
+     "p": 16.23,
+     "lbl": "K-BIO LAPTE DE COCOS LIGHT 400ML",
+     "pack": 400
+    },
+    "costite": {
+     "p": 30.44,
+     "lbl": "COASTE DE PORC ST. LOUIS"
+    },
+    "dorada": {
+     "p": 57.9,
+     "lbl": "OCEAN FISH DORADA PROAS. EV. 300/450 AMB"
+    },
+    "sparanghel": {
+     "p": 70.97,
+     "lbl": "CASA TARANEASCA SPARANGHEL 300 G",
+     "pack": 300
+    },
+    "camembert": {
+     "p": 59.96,
+     "lbl": "K-GOLD CAMEMBERT 49% 250G",
+     "pack": 250
+    },
+    "gnocchi": {
+     "p": 15.18,
+     "lbl": "Barilla Gnocchi 500g",
+     "pack": 500
+    },
+    "zahar": {
+     "p": 4.19,
+     "lbl": "POLSKI CUKIER ZAHAR ALB 1KG",
+     "pack": 1000
+    },
+    "maioneza": {
+     "p": 22.58,
+     "lbl": "KLC MAIONEZA 500ML",
+     "pack": 500
+    },
+    "drojdie": {
+     "p": 18.9,
+     "lbl": "DROJDIE PROASPATA 100G",
+     "pack": 100
+    },
+    "ciocolata": {
+     "p": 52.9,
+     "lbl": "KATY CIOCOLATA AMARUIE 100G",
+     "pack": 100
+    },
+    "ciolan": {
+     "p": 27.9,
+     "lbl": "CIOLAN DE PORC AFUMAT"
+    },
+    "miel": {
+     "p": 79.9,
+     "lbl": "K-FAVOURITES PULPA DE MIEL NOUA ZEELANDA"
+    },
+    "antricot": {
+     "p": 126.9,
+     "lbl": "K-PURLAND ANTRICOT DE VITA CCA 250 G",
+     "pack": 250
+    },
+    "muschivita": {
+     "p": 69.9,
+     "lbl": "K-PURLAND MUSCHIULET DIN SPATA DE VITA"
+    },
+    "tonsteak": {
+     "p": 106.82,
+     "lbl": "P OCEAN FISH TON STEAK DECG. AMB. KG"
+    },
+    "rata": {
+     "p": 54.9,
+     "lbl": "P PIEPT DE RATA FARA OS CU PIELE"
+    },
+    "somonaf": {
+     "p": 118.14,
+     "lbl": "KLC SOMON AFUMAT XXL 220 G",
+     "pack": 220
+    },
+    "prosciutto": {
+     "p": 31.95,
+     "lbl": "WEIN SUNCA CRUD USCATA AF. FELII 200 GR",
+     "pack": 200
+    },
+    "afine": {
+     "p": 56.64,
+     "lbl": "EDENIA AFINE CONGELATE 450G",
+     "pack": 450
+    },
+    "biban": {
+     "p": 59.9,
+     "lbl": "OCEAN FISH BIBAN MARE EVIS. ACVA."
+    }
+   }
+  }
  }
 }

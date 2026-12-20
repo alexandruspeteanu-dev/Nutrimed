@@ -20,8 +20,13 @@ function applyStore(){
   var f=storeF();
   Object.keys(ING).forEach(function(id){
     var g=ING[id];if(g.p0===undefined){g.p0=g.p;g.s0=g.src;}
+    if(PK[id]){if(g.pk0===undefined)g.pk0=PK[id][0];PK[id][0]=g.pk0;}
     if(S.store==='lidl'){g.p=g.p0;g.src=g.s0;}
-    else{g.p=Math.round(g.p0*f*100)/100;g.src='x';}
+    else{
+      var R=PRICES&&PRICES.stores&&PRICES.stores[S.store],it=R&&R.items&&R.items[id];
+      if(it&&it.p>0){g.p=it.p;g.src='r';g.rl=it.lbl||'';g.rd=R.date||'';if(it.pack>0&&PK[id]&&(g.u==='buc')===(it.pack<100))PK[id][0]=it.pack;}
+      else{g.p=Math.round(g.p0*f*100)/100;g.src='x';}
+    }
     if(S.up&&S.up[id]&&PK[id]&&PK[id][0]>0){g.p=Math.round(S.up[id]/PK[id][0]*(g.u==='buc'?1:1000)*10000)/10000;g.src='u';}
   });
 }

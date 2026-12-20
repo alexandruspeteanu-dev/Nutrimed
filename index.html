@@ -3933,7 +3933,7 @@ function cbInviteImg(code){
       x.drawImage(im,0,H);
       c.toBlob(function(b){b?res(b):rej();},'image/jpeg',0.88);
     };
-    var go=function(){im.src='img/invite-ro.jpg';};
+    var go=function(){im.src='img/invite-'+(LANG==='pt'||LANG==='en'?LANG:'ro')+'.jpg';};
     try{Promise.all([document.fonts.load('800 34px Montserrat'),document.fonts.load('500 26px Montserrat')]).then(go,go);}catch(e){go();}
   });
 }

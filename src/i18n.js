@@ -205,7 +205,7 @@ var PT_UI={
 "Sedentar":"Sedentário",
 "Setări":"Ajustes",
 "CosmoBite Budget":"CosmoBite Budget",
-"Spui câți lei ai. CosmoBite Budget alege mesele și face lista de cumpărături, cu prețuri din cataloagele Lidl.":"Você diz quantos lei tem. O CosmoBite Budget escolhe as refeições e monta a lista de compras, com preços dos catálogos do Lidl.",
+"Spui câți lei ai. CosmoBite Budget alege mesele și face lista de cumpărături, cu prețuri reale din Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan și Profi.":"Você diz quantos lei tem. O CosmoBite Budget escolhe as refeições e monta a lista de compras, com preços reais do Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan e Profi.",
 "Strâns · {n} lei":"Econômico · {n} lei",
 "Suma ta":"Seu valor",
 "Suma în lei":"Valor em lei",

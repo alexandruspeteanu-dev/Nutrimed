@@ -537,6 +537,7 @@ function i18nStart(){
 function setLang(l){
   LANG=(l==='pt'||l==='en')?l:'ro';
   try{localStorage.setItem('spor-lang',LANG);}catch(e){}
+  try{if(typeof acctLang==='function')acctLang();}catch(e){}
   try{document.documentElement.lang=LANG==='pt'?'pt-BR':LANG;}catch(e){}
   if(I18N_OBS)I18N_OBS.disconnect();
   trTree(document.body);

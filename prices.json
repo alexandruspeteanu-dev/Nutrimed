@@ -527,7 +527,7 @@
  },
  "stores": {
   "kaufland": {
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "store": "Kaufland Balotesti",
    "addr": "Calea Bucuresti nr.1M",
    "source": "Monitorul Prețurilor (Consiliul Concurenței)",
@@ -1142,7 +1142,9 @@
     "afine": {
      "p": 56.64,
      "lbl": "EDENIA AFINE CONGELATE 450G",
-     "pack": 450
+     "pack": 450,
+     "st": "Kaufland Otopeni",
+     "d": "2026-12-21"
     },
     "portocale": {
      "p": 6.5,
@@ -1217,7 +1219,7 @@
    }
   },
   "penny": {
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "store": "B-dul Pipera, 2H",
    "addr": "Bdul Pipera, Nr. 2H, Oras Voluntari",
    "source": "Monitorul Prețurilor (Consiliul Concurenței)",
@@ -1479,9 +1481,9 @@
      "pack": 500
     },
     "pulpe": {
-     "p": 16.56,
-     "lbl": "HANUL BOIERESC PULPE PUI SUPER. 700G",
-     "pack": 700
+     "p": 18.15,
+     "lbl": "HANUL BOIERESC PULPE PUI INFERIOARE600G",
+     "pack": 600
     },
     "tocata": {
      "p": 33.98,
@@ -1514,9 +1516,9 @@
      "pack": 300
     },
     "nuci": {
-     "p": 45.41,
-     "lbl": "HB MIEZ DE NUCA TOCAT 220G",
-     "pack": 220
+     "p": 55.98,
+     "lbl": "TRANSILVANIA NUTS MIEZ DE NUCA 500G",
+     "pack": 500
     },
     "varzam": {
      "p": 6.49,
@@ -1788,7 +1790,9 @@
     "taitei": {
      "p": 11.63,
      "lbl": "MEI TAI UDON/SOBA TAITEI 300G",
-     "pack": 300
+     "pack": 300,
+     "st": "Penny Otopeni",
+     "d": "2026-12-21"
     }
    }
   },
@@ -4611,7 +4615,7 @@
    }
   },
   "lidl": {
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "store": "Otopeni/Bucurestilor",
    "addr": "Calea Bucurestilor, nr. 50B - 52",
    "source": "Monitorul Prețurilor (Consiliul Concurenței)",

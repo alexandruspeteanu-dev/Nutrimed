@@ -1,6 +1,8 @@
 /* Conturi (Supabase). Se activează când config.js conține adresa și cheia publică. */
 var ACCT={ready:false,user:null,sb:null,timer:0,pulling:false,tab:'in',msg:'',cloud:null,ts:'',fam:null,famOk:null};
 function acctEsc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+/* Limba contului (user_metadata.lang), ca emailurile Supabase să vină în limba userului */
+function acctLang(){try{var u=ACCT.user;if(!u||!ACCT.sb)return;var md=u.user_metadata||{};if(md.lang===LANG)return;if(!u.user_metadata)u.user_metadata={};u.user_metadata.lang=LANG;ACCT.sb.auth.updateUser({data:{lang:LANG}}).then(function(r){if(r&&r.data&&r.data.user)ACCT.user=r.data.user;}).catch(function(){});}catch(e){}}
 function acctCfg(){var c=window.NUTRIMED_CONFIG||{};return c.supabaseUrl&&c.supabaseKey?c:null;}
 function acctUrlErr(){
   try{
@@ -19,8 +21,8 @@ function acctInit(){
   var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
   s.onload=function(){
     try{ACCT.sb=window.supabase.createClient(c.supabaseUrl,c.supabaseKey);}catch(e){ACCT.ready=true;acctGate();return;}
-    ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;ACCT.ready=true;if(ACCT.user)ACCT.syncing=true;acctBtn();acctGate();if(ACCT.openErr&&!ACCT.user){ACCT.openErr=false;acctOpen();}if(ACCT.recovery&&ACCT.user){ACCT.msg='';acctOpen();}if(ACCT.user)acctSync();acctRatings();});
-    ACCT.sb.auth.onAuthStateChange(function(ev,ses){if(ev==='PASSWORD_RECOVERY'){ACCT.recovery=true;ACCT.msg='';setTimeout(acctOpen,0);}var u=ses?ses.user:null;var was=ACCT.user&&ACCT.user.id;ACCT.user=u;ACCT.ready=true;if(u&&u.id!==was)ACCT.syncing=true;acctBtn();acctGate();if(u&&u.id!==was)acctSync();});
+    ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;ACCT.ready=true;if(ACCT.user)ACCT.syncing=true;acctBtn();acctGate();if(ACCT.openErr&&!ACCT.user){ACCT.openErr=false;acctOpen();}if(ACCT.recovery&&ACCT.user){ACCT.msg='';acctOpen();}if(ACCT.user){acctSync();acctLang();}acctRatings();});
+    ACCT.sb.auth.onAuthStateChange(function(ev,ses){if(ev==='PASSWORD_RECOVERY'){ACCT.recovery=true;ACCT.msg='';setTimeout(acctOpen,0);}var u=ses?ses.user:null;var was=ACCT.user&&ACCT.user.id;ACCT.user=u;ACCT.ready=true;if(u&&u.id!==was)ACCT.syncing=true;acctBtn();acctGate();if(u&&u.id!==was){acctSync();acctLang();}});
   };
   s.onerror=function(){ACCT.ready=true;acctGate();};
   document.head.appendChild(s);acctBtn();
@@ -168,7 +170,7 @@ document.addEventListener('click',function(e){
     if(!em||pw.length<6){ACCT.msg='Scrie emailul și o parolă de cel puțin 6 caractere.';acctRender();return;}
     if(up&&!el('ac-ok').checked){ACCT.msg='Bifează acordul ca să creezi contul.';acctRender();return;}
     ACCT.msg='Se verifică…';acctRender();
-    var pr=up?ACCT.sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname}}):ACCT.sb.auth.signInWithPassword({email:em,password:pw});
+    var pr=up?ACCT.sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname,data:{lang:LANG}}}):ACCT.sb.auth.signInWithPassword({email:em,password:pw});
     pr.then(function(r){
       if(r.error){ACCT.msg=acctErr(r.error.message);}
       else if(up&&!r.data.session){ACCT.msg='Ți-am trimis un email de confirmare. După ce apeși linkul din el, revino și intră.';ACCT.tab='in';}

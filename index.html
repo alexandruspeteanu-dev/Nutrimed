@@ -3462,7 +3462,8 @@ function acctRender(){
   }else if(ACCT.cloud){
     h+='<p>Ai deja date salvate în cont, dar și un plan nou în acest telefon. Pe care îl păstrezi?</p><div class="acts"><button type="button" class="btn" data-x="acctlocal">Păstrez planul nou din telefon</button><button type="button" class="btn ghost" data-x="acctcloud">Folosesc datele din cont</button></div>';
   }else if(ACCT.user&&ACCT.askOut){
-    h+='<p><b>Ești sigur că vrei să ieși?</b></p><p>Ai modificări nesalvate. Dacă ieși fără să salvezi, se pierd.</p><div class="acts"><button type="button" class="btn" data-x="acctoutsave">Salvează și ieși</button><button type="button" class="btn ghost" data-x="acctoutno">Ieși fără să salvez</button><button type="button" class="btn ghost" data-x="acctoutcancel">Rămân</button></div>'+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'');
+    if(!acctDirty()&&!ACCT.msg)h+='<p><b>Sigur vrei să ieși din cont?</b></p><p>Planul tău rămâne salvat în cont. Îl regăsești când te conectezi din nou.</p><div class="acts"><button type="button" class="btn" data-x="acctoutno">Da, ies din cont</button><button type="button" class="btn ghost" data-x="acctoutcancel">Rămân</button></div>';
+    else h+='<p><b>Ești sigur că vrei să ieși?</b></p><p>Ai modificări nesalvate. Dacă ieși fără să salvezi, se pierd.</p><div class="acts"><button type="button" class="btn" data-x="acctoutsave">Salvează și ieși</button><button type="button" class="btn ghost" data-x="acctoutno">Ieși fără să salvez</button><button type="button" class="btn ghost" data-x="acctoutcancel">Rămân</button></div>'+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'');
   }else if(ACCT.user){
     full=true;h=cbAcctPage();
   }else{
@@ -3484,7 +3485,7 @@ function acctRender(){
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-x]');if(!t)return;var a=t.dataset.x;
   if(a==='acct'){ACCT.msg='';acctOpen();}
-  else if(a==='acctx'){acctClose();}
+  else if(a==='acctx'){ACCT.askOut=false;ACCT.askMenu=false;acctClose();}
   else if(a==='accttab'){ACCT.tab=t.dataset.v;ACCT.msg='';acctRender();}
   else if(a==='acctgoogle'&&ACCT.sb){
     if(ACCT.tab==='up'&&el('ac-ok')&&!el('ac-ok').checked){ACCT.msg='Bifează acordul ca să creezi contul.';acctRender();return;}
@@ -3505,13 +3506,13 @@ document.addEventListener('click',function(e){
   }
   else if(a==='acctreset'&&ACCT.sb){var em2=el('ac-mail').value.trim();if(!em2){ACCT.msg='Scrie emailul, apoi apasă din nou.';acctRender();return;}ACCT.sb.auth.resetPasswordForEmail(em2).then(function(){ACCT.msg='Dacă există un cont cu acest email, ai primit un mesaj pentru parolă nouă.';acctRender();});}
   else if(a==='acctout'&&ACCT.sb){
-    if(acctDirty()){ACCT.askOut=true;ACCT.msg='';acctRender();}else acctDoOut();
+    ACCT.askOut=true;ACCT.askMenu=false;ACCT.msg='';acctRender();
   }
   else if(a==='acctoutsave'&&ACCT.sb){
     acctSave().then(function(){if(ACCT.ok===false){ACCT.askOut=true;ACCT.msg='Nu am putut salva. Verifică internetul și încearcă din nou.';acctRender();return;}acctDoOut();});
   }
   else if(a==='acctoutno'&&ACCT.sb){acctDoOut();}
-  else if(a==='acctoutcancel'){ACCT.askOut=false;acctRender();}
+  else if(a==='acctoutcancel'){ACCT.askOut=false;if(ACCT.askMenu){ACCT.askMenu=false;acctClose();}else acctRender();}
   else if(a==='acctsave'){acctSave();}
   else if(a==='acctpull'&&ACCT.sb){ACCT.sb.from('profiles').select('data').eq('id',ACCT.user.id).maybeSingle().then(function(r){if(r.data&&r.data.data)acctApply(r.data.data);else{ACCT.msg='Nu există încă date în cont.';acctRender();}});}
   else if(a==='acctcloud'){acctApply(ACCT.cloud);acctMark();}
@@ -4065,7 +4066,7 @@ document.addEventListener('click',function(e){
   if(g==='acct'){ACCT.msg='';acctOpen();}
   else if(g==='scan'){if(typeof scanOpen==='function')scanOpen();}
   else if(g&&g.indexOf('tab:')===0){var v2=g.slice(4);show(v2);if(v2==='setari'&&typeof syncSettings==='function')syncSettings();}
-  else if(g==='out'&&ACCT.sb){if(acctDirty()){ACCT.askOut=true;ACCT.msg='';acctOpen();}else acctDoOut();}
+  else if(g==='out'&&ACCT.sb){ACCT.askOut=true;ACCT.askMenu=true;ACCT.msg='';acctOpen();}
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){cbClose();cbFamClose();}});
 /* după schimbarea limbii, actualizăm steagul */
@@ -12741,6 +12742,8 @@ Object.keys(P).forEach(function(k){if(typeof PT_DATA!=='undefined')PT_DATA[k]=P[
 (function(){var P={"≈ {n} kcal · {n} g proteine · {n} g carbohidrați · {n} g lipide":"≈ {n} kcal · {n} g de proteínas · {n} g de carboidratos · {n} g de gorduras","Rețetele sunt orientate spre proteine și carbohidrați din legume, leguminoase și cereale integrale. Valorile nutriționale vin din tabelul Ciqual (ANSES, Franța) și din USDA FoodData Central și sunt orientative.":"As receitas privilegiam proteínas e carboidratos de legumes, leguminosas e cereais integrais. Os valores nutricionais vêm da tabela Ciqual (ANSES, França) e do USDA FoodData Central e são aproximados.","Prețurile sunt reale: Lidl din lista lor zilnică, celelalte magazine din Monitorul Prețurilor (Consiliul Concurenței). Unde un produs lipsește, folosim o estimare.":"Os preços são reais: Lidl pela lista diária, as outras lojas pelo Monitorul Prețurilor (comparador oficial da Romênia). Quando falta um produto, usamos uma estimativa.","Prețuri reale, din Monitorul Prețurilor":"Preços reais, do Monitorul Prețurilor"};
 var E={"≈ {n} kcal · {n} g proteine · {n} g carbohidrați · {n} g lipide":"≈ {n} kcal · {n} g protein · {n} g carbs · {n} g fat","Rețetele sunt orientate spre proteine și carbohidrați din legume, leguminoase și cereale integrale. Valorile nutriționale vin din tabelul Ciqual (ANSES, Franța) și din USDA FoodData Central și sunt orientative.":"Recipes favour protein and carbohydrates from vegetables, pulses and whole grains. Nutrition values come from the Ciqual table (ANSES, France) and USDA FoodData Central and are approximate.","Prețurile sunt reale: Lidl din lista lor zilnică, celelalte magazine din Monitorul Prețurilor (Consiliul Concurenței). Unde un produs lipsește, folosim o estimare.":"Prices are real: Lidl from its daily list, other stores from Monitorul Prețurilor (Romania's official price monitor). Where a product is missing, we use an estimate.","Prețuri reale, din Monitorul Prețurilor":"Real prices, from Monitorul Prețurilor"};
 if(typeof PT_UI!=="undefined")Object.keys(P).forEach(function(k){PT_UI[k]=P[k];});if(typeof EN_UI!=="undefined")Object.keys(E).forEach(function(k){EN_UI[k]=E[k];});})();
+/* Confirmare la deconectare */
+(function(){var A={'Sigur vrei să ieși din cont?':['Are you sure you want to sign out?','Tem certeza de que quer sair da conta?'],'Planul tău rămâne salvat în cont. Îl regăsești când te conectezi din nou.':['Your plan stays saved in your account. You will find it when you sign in again.','Seu plano continua salvo na conta. Você o encontra quando entrar de novo.'],'Da, ies din cont':['Yes, sign out','Sim, sair da conta'],'Rămân':['Stay','Ficar']};Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined'&&!EN_UI[k])EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined'&&!PT_UI[k])PT_UI[k]=A[k][1];});})();
 
 
 /* Chestionar de început (CosmoBite Budget) */

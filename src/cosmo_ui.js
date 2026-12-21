@@ -282,7 +282,7 @@ document.addEventListener('click',function(e){
   if(g==='acct'){ACCT.msg='';acctOpen();}
   else if(g==='scan'){if(typeof scanOpen==='function')scanOpen();}
   else if(g&&g.indexOf('tab:')===0){var v2=g.slice(4);show(v2);if(v2==='setari'&&typeof syncSettings==='function')syncSettings();}
-  else if(g==='out'&&ACCT.sb){if(acctDirty()){ACCT.askOut=true;ACCT.msg='';acctOpen();}else acctDoOut();}
+  else if(g==='out'&&ACCT.sb){ACCT.askOut=true;ACCT.askMenu=true;ACCT.msg='';acctOpen();}
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){cbClose();cbFamClose();}});
 /* după schimbarea limbii, actualizăm steagul */

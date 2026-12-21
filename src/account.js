@@ -106,7 +106,8 @@ function acctRender(){
   }else if(ACCT.cloud){
     h+='<p>Ai deja date salvate în cont, dar și un plan nou în acest telefon. Pe care îl păstrezi?</p><div class="acts"><button type="button" class="btn" data-x="acctlocal">Păstrez planul nou din telefon</button><button type="button" class="btn ghost" data-x="acctcloud">Folosesc datele din cont</button></div>';
   }else if(ACCT.user&&ACCT.askOut){
-    h+='<p><b>Ești sigur că vrei să ieși?</b></p><p>Ai modificări nesalvate. Dacă ieși fără să salvezi, se pierd.</p><div class="acts"><button type="button" class="btn" data-x="acctoutsave">Salvează și ieși</button><button type="button" class="btn ghost" data-x="acctoutno">Ieși fără să salvez</button><button type="button" class="btn ghost" data-x="acctoutcancel">Rămân</button></div>'+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'');
+    if(!acctDirty()&&!ACCT.msg)h+='<p><b>Sigur vrei să ieși din cont?</b></p><p>Planul tău rămâne salvat în cont. Îl regăsești când te conectezi din nou.</p><div class="acts"><button type="button" class="btn" data-x="acctoutno">Da, ies din cont</button><button type="button" class="btn ghost" data-x="acctoutcancel">Rămân</button></div>';
+    else h+='<p><b>Ești sigur că vrei să ieși?</b></p><p>Ai modificări nesalvate. Dacă ieși fără să salvezi, se pierd.</p><div class="acts"><button type="button" class="btn" data-x="acctoutsave">Salvează și ieși</button><button type="button" class="btn ghost" data-x="acctoutno">Ieși fără să salvez</button><button type="button" class="btn ghost" data-x="acctoutcancel">Rămân</button></div>'+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'');
   }else if(ACCT.user){
     full=true;h=cbAcctPage();
   }else{
@@ -128,7 +129,7 @@ function acctRender(){
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-x]');if(!t)return;var a=t.dataset.x;
   if(a==='acct'){ACCT.msg='';acctOpen();}
-  else if(a==='acctx'){acctClose();}
+  else if(a==='acctx'){ACCT.askOut=false;ACCT.askMenu=false;acctClose();}
   else if(a==='accttab'){ACCT.tab=t.dataset.v;ACCT.msg='';acctRender();}
   else if(a==='acctgoogle'&&ACCT.sb){
     if(ACCT.tab==='up'&&el('ac-ok')&&!el('ac-ok').checked){ACCT.msg='Bifează acordul ca să creezi contul.';acctRender();return;}
@@ -149,13 +150,13 @@ document.addEventListener('click',function(e){
   }
   else if(a==='acctreset'&&ACCT.sb){var em2=el('ac-mail').value.trim();if(!em2){ACCT.msg='Scrie emailul, apoi apasă din nou.';acctRender();return;}ACCT.sb.auth.resetPasswordForEmail(em2).then(function(){ACCT.msg='Dacă există un cont cu acest email, ai primit un mesaj pentru parolă nouă.';acctRender();});}
   else if(a==='acctout'&&ACCT.sb){
-    if(acctDirty()){ACCT.askOut=true;ACCT.msg='';acctRender();}else acctDoOut();
+    ACCT.askOut=true;ACCT.askMenu=false;ACCT.msg='';acctRender();
   }
   else if(a==='acctoutsave'&&ACCT.sb){
     acctSave().then(function(){if(ACCT.ok===false){ACCT.askOut=true;ACCT.msg='Nu am putut salva. Verifică internetul și încearcă din nou.';acctRender();return;}acctDoOut();});
   }
   else if(a==='acctoutno'&&ACCT.sb){acctDoOut();}
-  else if(a==='acctoutcancel'){ACCT.askOut=false;acctRender();}
+  else if(a==='acctoutcancel'){ACCT.askOut=false;if(ACCT.askMenu){ACCT.askMenu=false;acctClose();}else acctRender();}
   else if(a==='acctsave'){acctSave();}
   else if(a==='acctpull'&&ACCT.sb){ACCT.sb.from('profiles').select('data').eq('id',ACCT.user.id).maybeSingle().then(function(r){if(r.data&&r.data.data)acctApply(r.data.data);else{ACCT.msg='Nu există încă date în cont.';acctRender();}});}
   else if(a==='acctcloud'){acctApply(ACCT.cloud);acctMark();}

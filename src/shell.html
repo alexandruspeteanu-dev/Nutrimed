@@ -103,6 +103,10 @@ h3 small{font:500 14px var(--body);color:var(--muted);font-variant-numeric:tabul
 .more{grid-column:2/-1;font-size:13px;font-weight:500;color:var(--accent)}
 .more::before{content:"Vezi rețeta și pașii ›"}
 .meal[open] .more::before{content:"Ascunde rețeta ‹"}
+html[lang^=pt] .more::before{content:"Ver receita e passos ›"}
+html[lang^=pt] .meal[open] .more::before{content:"Ocultar receita ‹"}
+html[lang=en] .more::before{content:"See recipe and steps ›"}
+html[lang=en] .meal[open] .more::before{content:"Hide recipe ‹"}
 .mb{padding:0 0 16px 0}
 .mb h4{font:600 12px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px}
 .ing{list-style:none;margin:0;padding:0}

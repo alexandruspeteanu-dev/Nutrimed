@@ -45,16 +45,20 @@ PIECE_G = {'iceberg': 500, 'grapefruit': 400, 'rodie': 350, 'avocado': 200, 'cas
            'vinete': 350, 'dovlecei': 300, 'praz': 300, 'fenicul': 300, 'pastarnac': 200, 'mango': 350, 'pere': 180,
            'mar': 180, 'portocale': 220, 'kaki': 200, 'cartofid': 300, 'ghimbir': 100, 'sfecla': 250, 'ridichi': 150}
 
-def unit_kind(u, name):
+FRESH = re.compile(r"banan|citric|fruct|vegetal|legum|rosii|varza|conopid|ardei|castrave|salat|cartof|ceapa|usturoi|ciuperc|morcov|radacin|verdeat|pasare|pui|curcan|porc|vita|vitel|miel|rata|carne|peste|fructe de mare|mezel proaspat|exotic|mere|pere|struguri|kiwi|lamai|dovlec|mango|rodi|prune|visin|afin|capsun|zmeur|fenicul|telina|pastarnac|broccoli|ghimbir|cocos|kaki", re.I)
+
+def unit_kind(u, name, cat=''):
     u = (u or '').lower()
     if u.startswith('kg') or u.startswith('kilogram'): return 'kg'
+    # Carrefour: „K” = vândut la bucată SAU la kg; produsele proaspete fără gramaj în nume sunt la kg
+    if u == 'k' and cat and FRESH.search(cat) and not re.search(r"uscat|gatit|congel|conserv|salate|semipreparat|mezel", cat, re.I) and not re.search(r"\d", name): return 'kg'
     if u in ('l', 'litru', 'litri'): return 'l'
     if re.search(r"\bkg\b|\bvrac\b", norm(name)) and not re.search(r"\d ?kg", norm(name)): return 'kg'
     return 'buc'
 
 def unit_price(p, kind, ing_id=None):
     """preț pe kg / l / bucată, sau None"""
-    uk = unit_kind(p.get('u'), p['n'])
+    uk = unit_kind(p.get('u'), p['n'], (p.get('c') or '') + ' ' + (p.get('rc') or ''))
     pk = pack(p['n'])
     w = PIECE_G.get(ing_id)
     n = norm(p['n'])

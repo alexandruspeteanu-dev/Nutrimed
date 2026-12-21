@@ -24,7 +24,7 @@ function applyStore(){
     if(S.store==='lidl'&&(g.s0==='l'||g.s0==='c')){g.p=g.p0;g.src=g.s0;}
     else{
       var R=PRICES&&PRICES.stores&&PRICES.stores[S.store],it=R&&R.items&&R.items[id];
-      if(it&&it.p>0){g.p=it.p;g.src='r';g.rl=it.lbl||'';g.rd=R.date||'';g.rc=!!it.cat;if(it.pack>0&&PK[id]&&(g.u==='buc')===(it.pack<100))PK[id][0]=it.pack;}
+      if(it&&it.p>0){g.p=it.p;g.src='r';g.rl=it.lbl||'';g.rd=R.date||'';g.rc=!!it.cat;g.rs=it.st||'';if(it.d)g.rd=it.d;if(it.pack>0&&PK[id]&&(g.u==='buc')===(it.pack<100))PK[id][0]=it.pack;}
       else{
         var vs=[g.p0];if(PRICES&&PRICES.stores)Object.keys(PRICES.stores).forEach(function(k){var t=PRICES.stores[k].items&&PRICES.stores[k].items[id];if(k!==S.store&&k!=='lidl'&&t&&t.p>0&&!t.cat)vs.push(t.p);});
         vs.sort(function(a,b){return a-b;});

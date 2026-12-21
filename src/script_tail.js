@@ -363,7 +363,7 @@ function packLabel(i){
 }
 function srcLabel(i){
   if(i.src==='u')return 'prețul tău';
-  if(i.src==='r'){var g=ING[i.id]||{},d=(g.rd||'').split('-');if(g.rc)return g.rl;return (g.rl?g.rl+' · ':'')+'preț '+storeName()+(d.length===3?' din '+d[2]+'.'+d[1]+'.'+d[0]:'')+' (Monitorul Prețurilor)';}
+  if(i.src==='r'){var g=ING[i.id]||{},d=(g.rd||'').split('-');if(g.rc)return g.rl;return (g.rl?g.rl+' · ':'')+'preț '+(g.rs||storeName())+(d.length===3?' din '+d[2]+'.'+d[1]+'.'+d[0]:'')+' (Monitorul Prețurilor)';}
   if(i.src==='m')return 'preț estimat: mediana din '+((ING[i.id]||{}).mn||'')+' magazine (nu apare la '+storeName()+' în Monitorul Prețurilor)';
   if(i.src==='x')return 'preț estimat pentru '+storeName()+' (preț Lidl × '+String(storeF()).replace('.',',')+')';
   if(i.src==='l')return (i.lbl?i.lbl+' · ':'')+'preț Lidl din '+priceDate();

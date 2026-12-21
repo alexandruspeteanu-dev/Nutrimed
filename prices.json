@@ -3269,7 +3269,7 @@
    }
   },
   "carrefour": {
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "store": "CARREFOUR BANEASA",
    "addr": "Sos Buc-Ploiesti, nr 44A, Sector 1, Bucuresti",
    "source": "Monitorul Prețurilor (Consiliul Concurenței)",
@@ -3278,6 +3278,10 @@
      "p": 42.57,
      "lbl": "SOS DE SOIA 230ML VIFON",
      "pack": 230
+    },
+    "ghimbir": {
+     "p": 16.99,
+     "lbl": "GHIMBIR"
     },
     "taitei": {
      "p": 35.75,
@@ -3314,8 +3318,8 @@
      "pack": 400
     },
     "burger": {
-     "p": 46.9,
-     "lbl": "CARNE TOCATA DE VITA VRAC"
+     "p": 29.9,
+     "lbl": "CARNE TOCATA PORC VITA LS"
     },
     "chilid": {
      "p": 20.38,
@@ -3329,34 +3333,48 @@
     },
     "cotlet": {
      "p": 19.9,
-     "lbl": "COTLET PORC FARA OS,VRAC"
+     "lbl": "COTLET PORC FARA OS,BUCATA LS"
     },
     "ceafa": {
-     "p": 34.9,
-     "lbl": "FRIGARUI CEAFA PORC VRAC"
+     "p": 22.5,
+     "lbl": "PERIS CEAFA PORC FAR"
+    },
+    "musch": {
+     "p": 41.9,
+     "lbl": "MUSCHIULET DE PORC. LS"
+    },
+    "ficat": {
+     "p": 10.15,
+     "lbl": "FICAT DE PUI ATM"
     },
     "pulpede": {
-     "p": 25.38,
-     "lbl": "CRF LP Pulpe pui dezosate 650g",
-     "pack": 650
+     "p": 24.9,
+     "lbl": "PULPE PUI DEZOSATE SIMPL"
     },
     "aripi": {
-     "p": 13.9,
-     "lbl": "ARIPI PUI VRAC"
+     "p": 29.2,
+     "lbl": "ARIPI PUI PUIUL GOSPODARULUI"
     },
     "basmati": {
      "p": 15.98,
      "lbl": "OREZ BOB LUNG BASMATI 500G CRF",
      "pack": 500
     },
+    "fenicul": {
+     "p": 19.99,
+     "lbl": "FENICUL"
+    },
     "cascaval": {
      "p": 37.9,
      "lbl": "CASCAVAL VRAC CRF CLASIC"
     },
     "conopida": {
-     "p": 13.29,
-     "lbl": "CONOPIDA 1KG CRF CLASSIC",
-     "pack": 1000
+     "p": 12.99,
+     "lbl": "CONOPIDA IMPORT"
+    },
+    "telina": {
+     "p": 3.89,
+     "lbl": "TELINA RADACINA IMPORT"
     },
     "vinete": {
      "p": 18.56,
@@ -3384,9 +3402,8 @@
      "pack": 360
     },
     "cartofid": {
-     "p": 19.98,
-     "lbl": "CARTOFI DULCI 500G CRF EXTRA",
-     "pack": 500
+     "p": 8.99,
+     "lbl": "CARTOFI DULCI"
     },
     "ricotta": {
      "p": 38.6,
@@ -3412,10 +3429,13 @@
      "p": 59.99,
      "lbl": "MIGDALE CRUDE VRAC"
     },
+    "lamaie": {
+     "p": 7.99,
+     "lbl": "LAMAI"
+    },
     "praz": {
-     "p": 13.98,
-     "lbl": "PRAZ 500G RO",
-     "pack": 500
+     "p": 8.99,
+     "lbl": "PRAZ RO"
     },
     "rucola": {
      "p": 64.9,
@@ -3442,15 +3462,21 @@
      "lbl": "BAUTURA MIGDALE 1L CARREFOUR",
      "pack": 1000
     },
+    "banana": {
+     "p": 6.99,
+     "lbl": "BANANE."
+    },
     "mar": {
-     "p": 4.66,
-     "lbl": "MERE ROSII 1.5KG RO",
-     "pack": 1500
+     "p": 2.79,
+     "lbl": "MERE ROSII CAL II RO"
+    },
+    "kiwi": {
+     "p": 12.99,
+     "lbl": "KIWI"
     },
     "portocale": {
-     "p": 8.5,
-     "lbl": "PORTOCALE PLASA 6KG",
-     "pack": 6000
+     "p": 4.29,
+     "lbl": "PORTOCALE ECON."
     },
     "avocado": {
      "p": 2.8,
@@ -3502,13 +3528,12 @@
      "pack": 690
     },
     "ardei": {
-     "p": 6.66,
-     "lbl": "ARDEI KAPIA 3KG RO",
-     "pack": 3000
+     "p": 6.69,
+     "lbl": "ARDEI KAPIA VERDE RO"
     },
     "ceapa": {
-     "p": 3.99,
-     "lbl": "CEAPA GALBENA 1KG FCC RO",
+     "p": 3.49,
+     "lbl": "CEAPA GALBENA 1KG CRF",
      "pack": 1000
     },
     "usturoi": {
@@ -3517,19 +3542,20 @@
      "pack": 500
     },
     "cartofi": {
-     "p": 2.6,
-     "lbl": "CARTOFI ALBI 5KG RO",
-     "pack": 5000
+     "p": 3.49,
+     "lbl": "CARTOFI ROSII IMPORT"
     },
     "morcovi": {
-     "p": 3.49,
-     "lbl": "MORCOVI FCC 1KG RO",
-     "pack": 1000
+     "p": 2.99,
+     "lbl": "MORCOVI RO***"
+    },
+    "varza": {
+     "p": 2.49,
+     "lbl": "VARZA ALBA IMP"
     },
     "dovlecei": {
-     "p": 13.98,
-     "lbl": "DOVLECEI 500G RO",
-     "pack": 500
+     "p": 4.99,
+     "lbl": "DOVLECEI ROTUNZI RO"
     },
     "spanac": {
      "p": 7.99,
@@ -3537,8 +3563,8 @@
      "pack": 1000
     },
     "ciuperci": {
-     "p": 19.99,
-     "lbl": "CIUPERCI BRUNE GRATAR 1KG",
+     "p": 17.99,
+     "lbl": "CIUPERCI AMB 1KG",
      "pack": 1000
     },
     "orez": {
@@ -3575,18 +3601,20 @@
      "pack": 400
     },
     "pui": {
-     "p": 31.57,
-     "lbl": "CRF LP Piept pui dezosat 650g",
-     "pack": 650
+     "p": 29.79,
+     "lbl": "PIEPT PUI DEZOSAT SIMPL"
+    },
+    "pulpe": {
+     "p": 10.49,
+     "lbl": "PULPE SUP DE PUI DEZ"
     },
     "tocata": {
      "p": 19.3,
      "lbl": "CARNE TOCATA PORC VRAC"
     },
     "peste": {
-     "p": 53.15,
-     "lbl": "NEGRO PASTRAV INTREG EVISCERAT 1KG",
-     "pack": 1000
+     "p": 40.0,
+     "lbl": "PASTRAV EVISCERAT BULGARIA"
     },
     "ton": {
      "p": 41.81,
@@ -3618,13 +3646,12 @@
      "lbl": "VARZA MURATA KG RO"
     },
     "spata": {
-     "p": 18.9,
-     "lbl": "SPATA PORC FARA OS VRAC"
+     "p": 23.9,
+     "lbl": "SPATA DEZ PORC PARLIT TSE"
     },
     "clementine": {
-     "p": 8.99,
-     "lbl": "MANDARINE 1KG",
-     "pack": 1000
+     "p": 6.99,
+     "lbl": "MANDARINE ORTANIQUE"
     },
     "musli": {
      "p": 15.99,
@@ -3756,14 +3783,16 @@
      "pack": 80
     },
     "struguri": {
-     "p": 15.98,
-     "lbl": "STRUGURI NEGRI 500G",
-     "pack": 500
+     "p": 8.99,
+     "lbl": "STRUGURI MUSCAT RO"
     },
     "grapefruit": {
-     "p": 3.2,
-     "lbl": "GRAPEFRUIT ROSU 1.5KG.",
-     "pack": 1500
+     "p": 2.8,
+     "lbl": "GRAPEFRUIT ROSU"
+    },
+    "dovleac": {
+     "p": 2.49,
+     "lbl": "DOVLEAC PT COPT RO"
     },
     "verdeata": {
      "p": 70.0,
@@ -3920,9 +3949,8 @@
      "pack": 400
     },
     "dorada": {
-     "p": 88.84,
-     "lbl": "DORADA 700G NEGRO 2000",
-     "pack": 700
+     "p": 50.5,
+     "lbl": "DORADA ORIGINE GRECIA"
     },
     "sparanghel": {
      "p": 51.32,
@@ -3968,6 +3996,10 @@
      "lbl": "TON FILE ALBACORE 190 G CRF",
      "pack": 190
     },
+    "rata": {
+     "p": 73.2,
+     "lbl": "PIEPT DE RATA CU PIELE"
+    },
     "somonaf": {
      "p": 129.93,
      "lbl": "FILE DE SOMON AFUMAT140G",
@@ -3979,9 +4011,14 @@
      "pack": 160
     },
     "biban": {
-     "p": 96.7,
-     "lbl": "BIBAN 700G NEGRO 2000",
-     "pack": 700
+     "p": 32.0,
+     "lbl": "RONDELE MERLUCIUS HAKE"
+    },
+    "cotletmiel": {
+     "p": 147.9,
+     "lbl": "RACK COTLET MIEL MARIA",
+     "st": "Carrefour Orhideea",
+     "d": "2026-12-21"
     }
    }
   },

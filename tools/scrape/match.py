@@ -47,11 +47,13 @@ PIECE_G = {'iceberg': 500, 'grapefruit': 400, 'rodie': 350, 'avocado': 200, 'cas
 
 FRESH = re.compile(r"banan|citric|fruct|vegetal|legum|rosii|varza|conopid|ardei|castrave|salat|cartof|ceapa|usturoi|ciuperc|morcov|radacin|verdeat|pasare|pui|curcan|porc|vita|vitel|miel|rata|carne|peste|fructe de mare|mezel proaspat|exotic|mere|pere|struguri|kiwi|lamai|dovlec|mango|rodi|prune|visin|afin|capsun|zmeur|fenicul|telina|pastarnac|broccoli|ghimbir|cocos|kaki", re.I)
 
+K_IS_KG = False  # doar la Carrefour unitatea „K” poate însemna kg
+
 def unit_kind(u, name, cat=''):
     u = (u or '').lower()
     if u.startswith('kg') or u.startswith('kilogram'): return 'kg'
     # Carrefour: „K” = vândut la bucată SAU la kg; produsele proaspete fără gramaj în nume sunt la kg
-    if u == 'k' and cat and FRESH.search(cat) and not re.search(r"uscat|gatit|congel|conserv|salate|semipreparat|mezel", cat, re.I) and not re.search(r"\d", name): return 'kg'
+    if u == 'k' and K_IS_KG and cat and FRESH.search(cat) and not re.search(r"uscat|gatit|congel|conserv|salate|semipreparat|mezel", cat, re.I) and not re.search(r"\d", name): return 'kg'
     if u in ('l', 'litru', 'litri'): return 'l'
     if re.search(r"\bkg\b|\bvrac\b", norm(name)) and not re.search(r"\d ?kg", norm(name)): return 'kg'
     return 'buc'
@@ -81,9 +83,11 @@ def unit_price(p, kind, ing_id=None):
     return p['p'] / q * 1000, ('kg' if t == 'g' else 'l')
 
 def main():
+    global K_IS_KG
     data = json.load(open(sys.argv[1]))
+    K_IS_KG = (data.get('store') or {}).get('network') == '5940475006709'
     try:
-        PKD = json.load(open('/tmp/pk.json'))
+        PKD = json.load(open(__file__.rsplit('/', 1)[0] + '/ref/pk.json'))
     except Exception:
         PKD = {}
     ing = json.load(open(sys.argv[2]))

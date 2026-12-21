@@ -1,0 +1,88 @@
+# Actualizare automată a prețurilor din aplicație.
+#  - în fiecare zi lucrătoare: lista zilnică Lidl (PDF) + ofertele Lidl și Kaufland (pagini publice de oferte)
+#  - joia dimineața: în plus, prețurile din Monitorul Prețurilor pentru toate cele 7 lanțuri
+# Rezultatul (prices.json + index.html) se urcă pe main doar dacă s-a schimbat ceva.
+name: update-prices
+on:
+  schedule:
+    - cron: '40 11 * * 1-5'   # 13:40 ora României (Lidl actualizează lista după 12:00)
+    - cron: '15 3 * * 4'      # joi 05:15 ora României: Monitorul Prețurilor
+  workflow_dispatch:
+    inputs:
+      weekly: {description: 'Și Monitorul Prețurilor (durează ~45 min)', type: boolean, default: false}
+permissions:
+  contents: write
+concurrency: {group: update-prices, cancel-in-progress: false}
+jobs:
+  monitorul:
+    if: github.event.schedule == '15 3 * * 4' || inputs.weekly
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {net: KAUFLAND, loc: balotesti, store: "", tag: kaufland}
+          - {net: KAUFLAND, loc: otopeni, store: "", tag: kaufland-otopeni}
+          - {net: PENNY, loc: voluntari, store: "Pipera", tag: penny}
+          - {net: PENNY, loc: otopeni, store: "", tag: penny-otopeni}
+          - {net: "5940475870003", loc: voluntari, store: "MI VOLUNTARI", tag: mega}
+          - {net: AUCHAN, loc: otopeni, store: "", tag: auchan}
+          - {net: "5940475006709", loc: bucuresti, store: "CARREFOUR BANEASA", tag: "5940475006709"}
+          - {net: "5940475006709", loc: bucuresti, store: "CARREFOUR ORHIDEEA", tag: carrefour-orhideea}
+          - {net: "5940475006709", loc: bucuresti, store: "CARREFOUR COLOSSEUM", tag: carrefour-colosseum}
+          - {net: "5940475006709", loc: bucuresti, store: "CARREFOUR MEGA MALL", tag: carrefour-megamall}
+          - {net: PROFI, loc: bucuresti, store: "LIVEZILOR", tag: profi}
+          - {net: "4055329000008", loc: otopeni, store: "", tag: "4055329000008"}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Certificat intermediar pentru monitorulpreturilor.info
+        run: |
+          curl -sSL http://crt.sectigo.com/SectigoPublicServerAuthenticationCADVR36.crt -o r36.crt
+          openssl x509 -inform DER -in r36.crt -out r36.pem || cp r36.crt r36.pem
+          cat /etc/ssl/certs/ca-certificates.crt r36.pem > ca.pem
+      - name: Colectează
+        env: {MP_CA: ca.pem}
+        run: python3 tools/scrape/mp_scrape.py "${{ matrix.net }}" "${{ matrix.loc }}" "${{ matrix.store }}" "${{ matrix.tag }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "mp-${{ matrix.tag }}", path: out/*.json, if-no-files-found: ignore}
+
+  update:
+    needs: monitorul
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unelte
+        run: sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: Descarcă lista zilnică Lidl și paginile de oferte (Lidl, Kaufland)
+        run: |
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          mkdir -p /tmp/d/lidl /tmp/d/kaufland
+          curl -sSL --max-time 60 -A "$UA" "https://www.lidl.ro/explore/assets/webPriceData/ro/preturiZilniceLidl.pdf" -o /tmp/d/lidl/preturiZilniceLidl.pdf || true
+          # paginile de oferte alimentare Lidl, găsite în pagina principală
+          curl -sSL --max-time 60 -A "$UA" https://www.lidl.ro/ -o /tmp/d/home.html || true
+          for u in $(grep -oE 'href="/c/[a-z0-9-]+/a[0-9]+' /tmp/d/home.html | cut -d'"' -f2 | sort -u | head -25); do
+            curl -sSL --max-time 60 -A "$UA" "https://www.lidl.ro$u" -o "/tmp/d/lidl/$(echo $u | tr '/' '_').html" || true; sleep 1
+          done
+          curl -sSL --max-time 60 -A "$UA" "https://www.kaufland.ro/oferte/prezentare-generala-oferte.html" -o /tmp/d/kaufland/overview.html || true
+          ls -la /tmp/d/lidl /tmp/d/kaufland
+      - uses: actions/download-artifact@v4
+        if: needs.monitorul.result == 'success' || needs.monitorul.result == 'failure'
+        with: {path: /tmp/art}
+      - name: Actualizează prices.json
+        run: |
+          set -e
+          if [ -d /tmp/art ]; then mkdir -p /tmp/mp && find /tmp/art -name '*.json' -exec cp {} /tmp/mp/ \; && python3 tools/update_prices.py weekly /tmp/mp; fi
+          python3 tools/update_prices.py daily /tmp/d
+          python3 tools/build.py
+      - name: Urcă pe main dacă s-a schimbat ceva
+        run: |
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add prices.json index.html
+          if git diff --cached --quiet; then echo "Nimic nou"; exit 0; fi
+          git commit -qm "Prețuri actualizate automat $(date -u +%F)"
+          git pull -q --rebase origin main && git push -q origin HEAD:main

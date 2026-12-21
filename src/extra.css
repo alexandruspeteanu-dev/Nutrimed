@@ -97,3 +97,11 @@ html,body{overflow-x:hidden}
 .acf-who{margin:-4px 0 2px;font-weight:600;color:var(--ink);word-break:break-all}
 .acf-show{align-self:flex-start;margin-top:-6px}
 .acf .btn.ghost{width:100%;min-height:54px;border-radius:999px;font-size:17px}
+/* Logouri magazine */
+.slogo{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.slogo img{width:86%;height:86%;object-fit:contain}
+.slogo b{font:800 20px var(--display,inherit);color:#333}
+.wz-store{display:flex;align-items:center;gap:14px;text-align:left}
+.chip-store{display:inline-flex;align-items:center;gap:8px;padding-left:6px}
+.chip-store .slogo{width:28px;height:28px;border-radius:8px}
+.chip-store .slogo b{font-size:14px}

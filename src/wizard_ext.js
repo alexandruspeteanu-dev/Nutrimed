@@ -11,8 +11,8 @@ WB.health=function(){
    '<p class="hint">Pentru alte afecțiuni (rinichi, gută) nu avem reguli. Cere un meniu de la medic sau dietetician. Celiachia se alege la pasul „Cum mănânci?”, ca „Fără gluten”.</p><div class="wz-card"><p class="hint" style="margin:0">'+HDISC+'</p></div>':'');
 };
 WB.store=function(){
-  return '<h1 class="wz-h">Unde faci cumpărăturile?</h1><p class="wz-p">Prețurile reale sunt de la Lidl. Pentru celelalte magazine folosim estimări, până adăugăm listele lor.</p>'+
-   STORES.map(function(x){return '<button type="button" class="wz-opt" data-x="store" data-s="'+x[0]+'" aria-pressed="'+(S.store===x[0]?'true':'false')+'"><span><b>'+x[1]+'</b><i>'+(x[0]==='lidl'?'Prețuri reale, din lista Lidl':(PRICES&&PRICES.stores&&PRICES.stores[x[0]])?'Prețuri reale, din Monitorul Prețurilor':'Preț estimat, în jur de '+Math.round((x[2]-1)*100)+'% peste Lidl')+'</i></span><span class="ck" aria-hidden="true"></span></button>';}).join('');
+  return '<h1 class="wz-h">Unde faci cumpărăturile?</h1><p class="wz-p">Calculăm planul cu prețurile reale ale magazinului ales, plus ofertele săptămânii acolo unde le avem.</p>'+
+   STORES.map(function(x){return '<button type="button" class="wz-opt wz-store" data-x="store" data-s="'+x[0]+'" aria-pressed="'+(S.store===x[0]?'true':'false')+'">'+storeLogo(x[0],x[1])+'<span><b>'+x[1]+'</b><i>'+(x[0]==='lidl'?'Prețuri reale, din lista Lidl':(PRICES&&PRICES.stores&&PRICES.stores[x[0]])?'Prețuri reale, din Monitorul Prețurilor':'Preț estimat, în jur de '+Math.round((x[2]-1)*100)+'% peste Lidl')+'</i></span><span class="ck" aria-hidden="true"></span></button>';}).join('');
 };
 (function(){
   var av=WB.avoid;

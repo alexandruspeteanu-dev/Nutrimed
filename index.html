@@ -429,6 +429,14 @@ html,body{overflow-x:hidden}
 .acf-who{margin:-4px 0 2px;font-weight:600;color:var(--ink);word-break:break-all}
 .acf-show{align-self:flex-start;margin-top:-6px}
 .acf .btn.ghost{width:100%;min-height:54px;border-radius:999px;font-size:17px}
+/* Logouri magazine */
+.slogo{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.slogo img{width:86%;height:86%;object-fit:contain}
+.slogo b{font:800 20px var(--display,inherit);color:#333}
+.wz-store{display:flex;align-items:center;gap:14px;text-align:left}
+.chip-store{display:inline-flex;align-items:center;gap:8px;padding-left:6px}
+.chip-store .slogo{width:28px;height:28px;border-radius:8px}
+.chip-store .slogo b{font-size:14px}
 
 /* ===== Design nou (CosmoFood): negru + portocaliu, varianta luminoasă crem + portocaliu, font Montserrat ===== */
 :root:root:root{
@@ -3182,6 +3190,9 @@ var o=NUT[id]||[0,0,0,0];NUT[id]=[v[4]==null?o[0]:v[4],v[5]==null?o[1]:v[5],v[6]
 /* Magazine, prețuri reale Lidl (prices.json) și estimări pentru celelalte lanțuri */
 var STORES=[['lidl','Lidl',1],['kaufland','Kaufland',1.02],['penny','Penny',1.04],['auchan','Auchan',1.05],['carrefour','Carrefour',1.08],['profi','Profi',1.1],['mega','Mega Image',1.15],['altul','Alt magazin',1.1]];
 var PRICES=null;
+/* Logourile magazinelor (Wikimedia Commons, domeniu public / mărci înregistrate ale proprietarilor; folosite doar ca să identificăm magazinul) */
+var STORE_LOGO={lidl:'img/store-lidl.svg',kaufland:'img/store-kaufland.svg',penny:'img/store-penny.svg',auchan:'img/store-auchan.svg',profi:'img/store-profi.png'};
+function storeLogo(id,name){var u=STORE_LOGO[id];return '<span class="slogo" aria-hidden="true">'+(u?'<img src="'+u+'" alt="" loading="lazy">':'<b>'+(id==='altul'?'…':name.charAt(0))+'</b>')+'</span>';}
 function storeName(){return STORES.filter(function(x){return x[0]===S.store;})[0][1];}
 function storeF(){return STORES.filter(function(x){return x[0]===S.store;})[0][2];}
 function priceDate(){var m=((PRICES&&PRICES.date)||'').split('-');return m.length===3?m[2]+'.'+m[1]+'.'+m[0]:'';}
@@ -3330,7 +3341,7 @@ function settingsExtra(){
   '<div class="grp"><h2>Rețete excluse</h2><div id="disl"></div></div>'+
   '<div class="grp"><h2>Stil de meniu</h2>'+healthChips(HD)+'</div>'+
   '<div class="grp"><h2>Bucătării</h2><div class="chips">'+CUIS.map(function(c){return '<button type="button" class="chip" data-x="cu" data-c="'+c[0]+'" aria-pressed="'+(!!S.cuis[c[0]])+'">'+cuisShort(c[1])+'</button>';}).join('')+'</div><p class="hint">Se aplică prânzurilor și cinelor. Dacă nu alegi nimic, folosim toate. Deserturile apar doar cu „Patiserie”.</p></div>'+
-  '<div class="grp"><h2>Magazinul tău</h2><div class="chips">'+STORES.map(function(x){return '<button type="button" class="chip" data-x="store" data-s="'+x[0]+'" aria-pressed="'+(S.store===x[0]?'true':'false')+'">'+x[1]+'</button>';}).join('')+'</div><p class="hint">Prețurile sunt reale: Lidl din lista lor zilnică, celelalte magazine din Monitorul Prețurilor (Consiliul Concurenței). Unde un produs lipsește, folosim o estimare.</p></div>';
+  '<div class="grp"><h2>Magazinul tău</h2><div class="chips">'+STORES.map(function(x){return '<button type="button" class="chip chip-store" data-x="store" data-s="'+x[0]+'" aria-pressed="'+(S.store===x[0]?'true':'false')+'">'+storeLogo(x[0],x[1])+x[1]+'</button>';}).join('')+'</div><p class="hint">Prețurile sunt reale: Lidl din lista lor zilnică, celelalte magazine din Monitorul Prețurilor (Consiliul Concurenței). Plus ofertele săptămânii de la Lidl și Kaufland. Unde un produs lipsește, folosim o estimare. Logourile aparțin magazinelor; CosmoBite nu e partener al lor.</p></div>';
 }
 
 /* Căutare în orice aliment (pentru „Ce nu vrei să vezi niciodată”) */
@@ -12866,6 +12877,8 @@ if(typeof PT_UI!=="undefined")Object.keys(P).forEach(function(k){PT_UI[k]=P[k];}
 /* Oferte */
 (function(){var A={'ofertă':['offer','oferta'],'până la':['until','até'],'(cu Lidl Plus e și mai ieftin)':['(even cheaper with Lidl Plus)','(ainda mais barato com Lidl Plus)']};Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});})();
 (function(){var A={'(cu Kaufland Card e și mai ieftin)':['(even cheaper with Kaufland Card)','(ainda mais barato com Kaufland Card)']};Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});})();
+(function(){var A={'Calculăm planul cu prețurile reale ale magazinului ales, plus ofertele săptămânii acolo unde le avem.':['We build the plan with the real prices of the store you pick, plus this week\'s offers where we have them.','Montamos o plano com os preços reais da loja escolhida, mais as ofertas da semana quando as temos.'],
+'Prețurile sunt reale: Lidl din lista lor zilnică, celelalte magazine din Monitorul Prețurilor (Consiliul Concurenței). Plus ofertele săptămânii de la Lidl și Kaufland. Unde un produs lipsește, folosim o estimare. Logourile aparțin magazinelor; CosmoBite nu e partener al lor.':['Prices are real: Lidl from their daily list, the other stores from Monitorul Prețurilor (Romanian Competition Council). Plus this week\'s Lidl and Kaufland offers. Where a product is missing, we use an estimate. Logos belong to the stores; CosmoBite is not their partner.','Os preços são reais: Lidl da lista diária, as outras lojas do Monitorul Prețurilor (Conselho da Concorrência da Romênia). Mais as ofertas da semana do Lidl e do Kaufland. Quando falta um produto, usamos uma estimativa. Os logotipos pertencem às lojas; o CosmoBite não é parceiro delas.']};Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});})();
 
 
 /* Chestionar de început (CosmoBite Budget) */
@@ -13068,8 +13081,8 @@ WB.health=function(){
    '<p class="hint">Pentru alte afecțiuni (rinichi, gută) nu avem reguli. Cere un meniu de la medic sau dietetician. Celiachia se alege la pasul „Cum mănânci?”, ca „Fără gluten”.</p><div class="wz-card"><p class="hint" style="margin:0">'+HDISC+'</p></div>':'');
 };
 WB.store=function(){
-  return '<h1 class="wz-h">Unde faci cumpărăturile?</h1><p class="wz-p">Prețurile reale sunt de la Lidl. Pentru celelalte magazine folosim estimări, până adăugăm listele lor.</p>'+
-   STORES.map(function(x){return '<button type="button" class="wz-opt" data-x="store" data-s="'+x[0]+'" aria-pressed="'+(S.store===x[0]?'true':'false')+'"><span><b>'+x[1]+'</b><i>'+(x[0]==='lidl'?'Prețuri reale, din lista Lidl':(PRICES&&PRICES.stores&&PRICES.stores[x[0]])?'Prețuri reale, din Monitorul Prețurilor':'Preț estimat, în jur de '+Math.round((x[2]-1)*100)+'% peste Lidl')+'</i></span><span class="ck" aria-hidden="true"></span></button>';}).join('');
+  return '<h1 class="wz-h">Unde faci cumpărăturile?</h1><p class="wz-p">Calculăm planul cu prețurile reale ale magazinului ales, plus ofertele săptămânii acolo unde le avem.</p>'+
+   STORES.map(function(x){return '<button type="button" class="wz-opt wz-store" data-x="store" data-s="'+x[0]+'" aria-pressed="'+(S.store===x[0]?'true':'false')+'">'+storeLogo(x[0],x[1])+'<span><b>'+x[1]+'</b><i>'+(x[0]==='lidl'?'Prețuri reale, din lista Lidl':(PRICES&&PRICES.stores&&PRICES.stores[x[0]])?'Prețuri reale, din Monitorul Prețurilor':'Preț estimat, în jur de '+Math.round((x[2]-1)*100)+'% peste Lidl')+'</i></span><span class="ck" aria-hidden="true"></span></button>';}).join('');
 };
 (function(){
   var av=WB.avoid;

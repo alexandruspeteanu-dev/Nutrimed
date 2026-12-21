@@ -40,3 +40,4 @@ if(typeof PT_UI!=="undefined")Object.keys(P).forEach(function(k){PT_UI[k]=P[k];}
 };Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});})();
 /* Oferte */
 (function(){var A={'ofertă':['offer','oferta'],'până la':['until','até'],'(cu Lidl Plus e și mai ieftin)':['(even cheaper with Lidl Plus)','(ainda mais barato com Lidl Plus)']};Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});})();
+(function(){var A={'(cu Kaufland Card e și mai ieftin)':['(even cheaper with Kaufland Card)','(ainda mais barato com Kaufland Card)']};Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});})();

@@ -1,10 +1,16 @@
 /* Conturi (Supabase). Se activează când config.js conține adresa și cheia publică. */
 var ACCT={ready:false,user:null,sb:null,timer:0,pulling:false,tab:'in',msg:'',cloud:null,ts:'',fam:null,famOk:null};
+function acctEsc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function acctCfg(){var c=window.NUTRIMED_CONFIG||{};return c.supabaseUrl&&c.supabaseKey?c:null;}
 function acctUrlErr(){
   try{
     var q=(location.hash||'').replace(/^#/,'')+'&'+(location.search||'').replace(/^\?/,''),m=/(?:^|&)error_description=([^&]*)/.exec(q);
-    if(m){var d=decodeURIComponent(m[1].replace(/\+/g,' '));console.warn('oauth',d);ACCT.msg='Conectarea cu Google nu a reușit. ('+d+')';try{history.replaceState(null,'',location.pathname);}catch(e){}ACCT.openErr=true;}
+    if(/(?:^|&)type=recovery(?:&|$)/.test(q))ACCT.recovery=true;
+    if(m){var d=decodeURIComponent(m[1].replace(/\+/g,' '));console.warn('auth-url',d);
+      var ec=/(?:^|&)error_code=([^&]*)/.exec(q);ec=ec?ec[1]:'';
+      if(/otp_expired/.test(ec)||/expired|invalid/i.test(d)){ACCT.msg='Linkul din email a expirat sau a fost deja folosit. Cere unul nou.';ACCT.tab='reset';ACCT.resetSent='';}
+      else ACCT.msg='Conectarea nu a reușit. Încearcă din nou.';
+      try{history.replaceState(null,'',location.pathname);}catch(e){}ACCT.openErr=true;}
   }catch(e){}
 }
 function acctInit(){
@@ -13,8 +19,8 @@ function acctInit(){
   var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
   s.onload=function(){
     try{ACCT.sb=window.supabase.createClient(c.supabaseUrl,c.supabaseKey);}catch(e){ACCT.ready=true;acctGate();return;}
-    ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;ACCT.ready=true;if(ACCT.user)ACCT.syncing=true;acctBtn();acctGate();if(ACCT.openErr&&!ACCT.user){ACCT.openErr=false;acctOpen();}if(ACCT.user)acctSync();acctRatings();});
-    ACCT.sb.auth.onAuthStateChange(function(ev,ses){var u=ses?ses.user:null;var was=ACCT.user&&ACCT.user.id;ACCT.user=u;ACCT.ready=true;if(u&&u.id!==was)ACCT.syncing=true;acctBtn();acctGate();if(u&&u.id!==was)acctSync();});
+    ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;ACCT.ready=true;if(ACCT.user)ACCT.syncing=true;acctBtn();acctGate();if(ACCT.openErr&&!ACCT.user){ACCT.openErr=false;acctOpen();}if(ACCT.recovery&&ACCT.user){ACCT.msg='';acctOpen();}if(ACCT.user)acctSync();acctRatings();});
+    ACCT.sb.auth.onAuthStateChange(function(ev,ses){if(ev==='PASSWORD_RECOVERY'){ACCT.recovery=true;ACCT.msg='';setTimeout(acctOpen,0);}var u=ses?ses.user:null;var was=ACCT.user&&ACCT.user.id;ACCT.user=u;ACCT.ready=true;if(u&&u.id!==was)ACCT.syncing=true;acctBtn();acctGate();if(u&&u.id!==was)acctSync();});
   };
   s.onerror=function(){ACCT.ready=true;acctGate();};
   document.head.appendChild(s);acctBtn();
@@ -84,6 +90,9 @@ function acctApply(d,note){
 function acctErr(m){
   var t={'Invalid login credentials':'Email sau parolă greșite.','User already registered':'Există deja un cont cu acest email.','Email not confirmed':'Confirmă mai întâi emailul din mesajul primit.'};
   if(t[m])return t[m];
+  if(/different from the old/i.test(m))return 'Parola nouă trebuie să fie diferită de cea veche.';
+  if(/weak|pwned|leaked|easy to guess/i.test(m))return 'Parola e prea ușor de ghicit. Alege alta.';
+  if(/session missing|session_not_found|jwt expired/i.test(m))return 'Linkul a expirat. Cere un link nou din „Am uitat parola”.';
   if(/password/i.test(m))return 'Parola trebuie să aibă cel puțin 6 caractere.';
   if(/rate limit|too many|seconds/i.test(m))return 'Prea multe încercări. Așteaptă puțin și încearcă din nou.';
   if(/valid email|invalid.*email|email.*invalid/i.test(m))return 'Emailul nu pare corect.';
@@ -103,6 +112,25 @@ function acctRender(){
   var h='<div class="sh-back" data-x="acctx"></div><div class="sh-box acct-box"><div class="sh-head"><h3>Cont</h3><button type="button" class="x" data-x="acctx" aria-label="Închide">×</button></div>';
   if(!acctCfg()){
     h+='<p>Conturile nu sunt active încă. Pentru a le porni, aplicația are nevoie de o bază de date conectată (instrucțiunile sunt în fișierul README din proiect).</p><p class="hint">Până atunci, planul tău rămâne salvat în acest telefon.</p>';
+  }else if(ACCT.user&&(ACCT.recovery||ACCT.pwChange)){
+    full=true;var rec=!!ACCT.recovery;
+    h='<div class="acf"><button type="button" class="x acf-x" data-x="acctpwx" aria-label="Închide">×</button>'+
+     '<h2>'+(rec?'Alege o parolă nouă':'Schimbă parola')+'</h2>'+
+     '<p class="acf-sub">'+(rec?'Ai deschis linkul din email, așa că ești deja conectat. Alege acum parola cu care vei intra data viitoare.':'Scrie parola nouă de două ori. Data viitoare intri cu ea.')+'</p>'+
+     '<p class="acf-who pv">'+acctEsc(ACCT.user.email||'')+'</p>'+
+     '<input id="ac-np" type="password" data-pw autocomplete="new-password" minlength="6" placeholder="Parola nouă (minim 6 caractere)" aria-label="Parola nouă">'+
+     '<input id="ac-np2" type="password" data-pw autocomplete="new-password" minlength="6" placeholder="Scrie din nou parola nouă" aria-label="Confirmă parola nouă">'+
+     '<button type="button" class="lnk acf-show" data-x="acctpwshow">Arată parola</button>'+
+     (ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+
+     '<button type="button" class="btn" data-x="acctpwsave">Salvează parola nouă</button>'+
+     '<button type="button" class="lnk acf-sw" data-x="acctpwx">'+(rec?'Mai târziu':'Renunță')+'</button></div>';
+  }else if(!ACCT.user&&ACCT.tab==='reset'){
+    full=true;var sent=ACCT.resetSent;
+    h='<div class="acf"><button type="button" class="x acf-x" data-x="acctx" aria-label="Închide">×</button>'+
+     (sent?'<h2>Verifică-ți emailul</h2><p class="acf-sub">Dacă există un cont pentru adresa de mai jos, ți-am trimis un link cu care alegi o parolă nouă. Linkul e valabil o oră.</p><p class="acf-who pv">'+acctEsc(sent)+'</p><p class="hint">Nu îl găsești? Uită-te și în Spam sau Promoții.</p>'+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+'<button type="button" class="btn ghost" data-x="acctresetgo">Trimite din nou</button>'
+     :'<h2>Ai uitat parola?</h2><p class="acf-sub">Scrie emailul contului. Îți trimitem un link cu care alegi o parolă nouă.</p><input id="ac-mail" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email">'+(ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+'<button type="button" class="btn" data-x="acctresetgo">Trimite linkul</button><p class="hint acf-note">Dacă intri de obicei cu Google, nu ai nevoie de parolă: folosește „Continuă cu Google”.</p>')+
+     '<button type="button" class="lnk acf-sw" data-x="accttab" data-v="in">Înapoi la conectare</button></div>';
+    keepM=keepM||ACCT.resetMail||'';
   }else if(ACCT.cloud){
     h+='<p>Ai deja date salvate în cont, dar și un plan nou în acest telefon. Pe care îl păstrezi?</p><div class="acts"><button type="button" class="btn" data-x="acctlocal">Păstrez planul nou din telefon</button><button type="button" class="btn ghost" data-x="acctcloud">Folosesc datele din cont</button></div>';
   }else if(ACCT.user&&ACCT.askOut){
@@ -116,7 +144,7 @@ function acctRender(){
      '<h2>'+(up?'Creează-ți contul':'Bine ai revenit')+'</h2>'+
      '<p class="acf-sub">'+(up?'Cont gratuit: planuri pe 7 zile, lista de cumpărături și salvare pe orice telefon.':'Conectează-te și planurile tale te așteaptă exact unde le-ai lăsat.')+'</p>'+
      '<button type="button" class="gbtn" data-x="acctgoogle">'+GG+'<span>Continuă cu Google</span></button><div class="orsep">sau</div>'+
-     '<input id="ac-mail" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email"><input id="ac-pass" type="password" autocomplete="'+(up?'new-password':'current-password')+'" minlength="6" placeholder="Parolă (minim 6 caractere)" aria-label="Parolă">'+
+     '<input id="ac-mail" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email"><input id="ac-pass" type="password" data-pw autocomplete="'+(up?'new-password':'current-password')+'" minlength="6" placeholder="Parolă (minim 6 caractere)" aria-label="Parolă">'+
      (up?'<label class="cons"><input id="ac-ok" type="checkbox"><span>Sunt de acord să se salveze în cont preferințele mele alimentare, inclusiv afecțiunile pe care le aleg (date despre sănătate), ca să le văd pe orice telefon. <button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button></span></label>':'<button type="button" class="lnk acf-fp" data-x="acctreset">Am uitat parola</button>')+
      (ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+
      '<button type="button" class="btn" data-x="acctgo">'+(up?'Creează cont':'Intră')+'</button>'+
@@ -148,7 +176,33 @@ document.addEventListener('click',function(e){
       acctRender();
     });
   }
-  else if(a==='acctreset'&&ACCT.sb){var em2=el('ac-mail').value.trim();if(!em2){ACCT.msg='Scrie emailul, apoi apasă din nou.';acctRender();return;}ACCT.sb.auth.resetPasswordForEmail(em2).then(function(){ACCT.msg='Dacă există un cont cu acest email, ai primit un mesaj pentru parolă nouă.';acctRender();});}
+  else if(a==='acctreset'){ACCT.resetMail=el('ac-mail')?el('ac-mail').value.trim():'';ACCT.resetSent='';ACCT.tab='reset';ACCT.msg='';acctRender();}
+  else if(a==='acctresetgo'&&ACCT.sb){
+    var em3=ACCT.resetSent||(el('ac-mail')?el('ac-mail').value.trim():'');
+    if(!em3||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em3)){ACCT.msg='Scrie un email corect.';acctRender();return;}
+    if(ACCT.resetAt&&Date.now()-ACCT.resetAt<60000){ACCT.msg='Poți cere un link nou peste un minut.';acctRender();return;}
+    ACCT.msg='Se trimite…';acctRender();
+    ACCT.sb.auth.resetPasswordForEmail(em3,{redirectTo:location.origin+location.pathname}).then(function(r){
+      if(r.error){ACCT.msg=acctErr(r.error.message);}else{ACCT.resetAt=Date.now();ACCT.resetSent=em3;ACCT.resetMail=em3;ACCT.msg='';}
+      acctRender();
+    });
+  }
+  else if(a==='acctpwshow'){var on=!t.dataset.on;document.querySelectorAll('#acct [data-pw]').forEach(function(i){i.type=on?'text':'password';});if(on)t.dataset.on='1';else delete t.dataset.on;t.textContent=on?'Ascunde parola':'Arată parola';}
+  else if(a==='acctpwchange'){ACCT.pwChange=true;ACCT.msg='';acctRender();}
+  else if(a==='acctpwx'){var wasRec=ACCT.recovery;ACCT.recovery=false;ACCT.pwChange=false;ACCT.msg='';if(wasRec)acctClose();else acctRender();}
+  else if(a==='acctpwsave'&&ACCT.sb&&ACCT.user){
+    var n1=el('ac-np').value,n2=el('ac-np2').value;
+    if(n1.length<6){ACCT.msg='Parola trebuie să aibă cel puțin 6 caractere.';acctRender();return;}
+    if(n1!==n2){ACCT.msg='Cele două parole nu sunt la fel.';acctRender();return;}
+    ACCT.msg='Se salvează…';acctRender();
+    ACCT.sb.auth.updateUser({password:n1}).then(function(r){
+      if(r.error){ACCT.msg=acctErr(r.error.message);acctRender();return;}
+      var wasRec=ACCT.recovery;ACCT.recovery=false;ACCT.pwChange=false;ACCT.msg='';
+      if(wasRec)acctClose();else acctRender();
+      try{toast(typeof T==='function'?T('Parola a fost schimbată.'):'Parola a fost schimbată.');}catch(e){}
+    });
+  }
+  else if(a==='acctresetold'&&ACCT.sb){var em2=el('ac-mail').value.trim();if(!em2){ACCT.msg='Scrie emailul, apoi apasă din nou.';acctRender();return;}ACCT.sb.auth.resetPasswordForEmail(em2).then(function(){ACCT.msg='Dacă există un cont cu acest email, ai primit un mesaj pentru parolă nouă.';acctRender();});}
   else if(a==='acctout'&&ACCT.sb){
     ACCT.askOut=true;ACCT.askMenu=false;ACCT.msg='';acctRender();
   }

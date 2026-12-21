@@ -4843,41 +4843,22 @@
  },
  "offers": {
   "lidl": {
-   "porumb": {
-    "p": 10.99,
-    "lbl": "FRESHONA Porumb dulce 3 x 212 ml",
+   "mozzarella": {
+    "p": 75.96,
+    "lbl": "Mozzarella din lapte de bivoliță 250 g",
     "from": "2026-12-21",
     "until": "2026-12-24"
    },
-   "cotlet": {
-    "p": 18.9,
-    "lbl": "Cotlet de porc, fără os",
-    "from": "2026-12-21",
-    "until": "2026-12-24",
-    "plus": 1
-   },
-   "musch": {
-    "p": 28.9,
-    "lbl": "Mușchiuleț de porc",
-    "from": "2026-12-23",
-    "until": "2026-12-24"
-   },
-   "pulpede": {
-    "p": 36.9,
-    "lbl": "LA PROVINCIA Pulpe de pui superioare, dezosate",
+   "masline": {
+    "p": 49.98,
+    "lbl": "Selecție de măsline verzi 400 g",
     "from": "2026-12-21",
     "until": "2026-12-24"
    },
-   "aripi": {
-    "p": 10.9,
-    "lbl": "Aripi de pui, întregi",
-    "from": "2026-12-21",
-    "until": "2026-12-24"
-   },
-   "cascaval": {
-    "p": 29.98,
-    "lbl": "PILOS Cașcaval Rucăr 500 g",
-    "from": "2026-12-21",
+   "migdale": {
+    "p": 159.92,
+    "lbl": "FAVORINA Florentine cu migdale 125 g",
+    "from": "2026-11-19",
     "until": "2026-12-24"
    },
    "lamaie": {
@@ -4889,12 +4870,6 @@
    "pere": {
     "p": 6.49,
     "lbl": "Pere",
-    "from": "2026-12-21",
-    "until": "2026-12-24"
-   },
-   "lapte": {
-    "p": 8.49,
-    "lbl": "Lapte de consum 1 L",
     "from": "2026-12-21",
     "until": "2026-12-24"
    },
@@ -4922,19 +4897,6 @@
     "from": "2026-12-21",
     "until": "2026-12-24"
    },
-   "telemea": {
-    "p": 27.47,
-    "lbl": "PILOS Telemea de vacă 400 g",
-    "from": "2026-12-23",
-    "until": "2026-12-24"
-   },
-   "smantana": {
-    "p": 15.29,
-    "lbl": "PILOS Smântână 1 kg",
-    "from": "2026-12-21",
-    "until": "2026-12-24",
-    "plus": 1
-   },
    "ardei": {
     "p": 19.98,
     "lbl": "Ardei kapia roșu 500 g",
@@ -4947,25 +4909,29 @@
     "from": "2026-12-21",
     "until": "2026-12-24"
    },
+   "paste": {
+    "p": 18.98,
+    "lbl": "DELUXE Tagliatelle 500 g",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "tocata": {
+    "p": 21.58,
+    "lbl": "Carne tocată porc 500 g",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
    "clementine": {
     "p": 7.49,
     "lbl": "Mandarine 1 kg",
     "from": "2026-12-21",
     "until": "2026-12-24"
    },
-   "branzacrema": {
-    "p": 33.3,
-    "lbl": "MILBONA Cremă de brânză proaspătă 300 g",
+   "calamar": {
+    "p": 99.93,
+    "lbl": "DELUXE Calamar în stil mediteranean 150 g",
     "from": "2026-12-21",
-    "until": "2026-12-24",
-    "plus": 1
-   },
-   "ardeicopt": {
-    "p": 21.31,
-    "lbl": "Piquillo Ardei copt întregi 314 ml",
-    "from": "2026-12-21",
-    "until": "2026-12-24",
-    "plus": 1
+    "until": "2026-12-24"
    }
   },
   "kaufland": {

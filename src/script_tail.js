@@ -364,7 +364,7 @@ function packLabel(i){
 function srcLabel(i){
   if(i.src==='u')return 'prețul tău';
   if(i.src==='r'){var g=ING[i.id]||{},d=(g.rd||'').split('-');if(g.rc)return g.rl;return (g.rl?g.rl+' · ':'')+'preț '+(g.rs||storeName())+(d.length===3?' din '+d[2]+'.'+d[1]+'.'+d[0]:'')+' (Monitorul Prețurilor)';}
-  if(i.src==='f'){var g2=ING[i.id]||{},dm=function(x){var p=(x||'').split('-');return p.length===3?p[2]+'.'+p[1]:'';};return (g2.ol?g2.ol+' · ':'')+'ofertă '+storeName()+(g2.of?' '+dm(g2.of)+'–':' până la ')+dm(g2.ou)+(g2.oplus?' (cu Lidl Plus e și mai ieftin)':'');}
+  if(i.src==='f'){var g2=ING[i.id]||{},dm=function(x){var p=(x||'').split('-');return p.length===3?p[2]+'.'+p[1]:'';};return (g2.ol?g2.ol+' · ':'')+'ofertă '+storeName()+(g2.of?' '+dm(g2.of)+'–':' până la ')+dm(g2.ou)+(g2.oplus?(S.store==='kaufland'?' (cu Kaufland Card e și mai ieftin)':' (cu Lidl Plus e și mai ieftin)'):'');}
   if(i.src==='m')return 'preț estimat: mediana din '+((ING[i.id]||{}).mn||'')+' magazine (nu apare la '+storeName()+' în Monitorul Prețurilor)';
   if(i.src==='x')return 'preț estimat pentru '+storeName()+' (preț Lidl × '+String(storeF()).replace('.',',')+')';
   if(i.src==='l')return (i.lbl?i.lbl+' · ':'')+'preț Lidl din '+priceDate();

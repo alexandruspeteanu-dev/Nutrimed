@@ -65,7 +65,7 @@ jobs:
           curl -sSL --max-time 60 -A "$UA" "https://www.lidl.ro/explore/assets/webPriceData/ro/preturiZilniceLidl.pdf" -o /tmp/d/lidl/preturiZilniceLidl.pdf || true
           # paginile de oferte alimentare Lidl, găsite în pagina principală
           curl -sSL --max-time 60 -A "$UA" https://www.lidl.ro/ -o /tmp/d/home.html || true
-          for u in $(grep -oE 'href="/c/[a-z0-9-]+/a[0-9]+' /tmp/d/home.html | cut -d'"' -f2 | sort -u | head -25); do
+          for u in $(grep -oE 'href="/c/[a-z0-9/-]+/a[0-9]+' /tmp/d/home.html | cut -d'"' -f2 | sort -u | head -40); do
             curl -sSL --max-time 60 -A "$UA" "https://www.lidl.ro$u" -o "/tmp/d/lidl/$(echo $u | tr '/' '_').html" || true; sleep 1
           done
           curl -sSL --max-time 60 -A "$UA" "https://www.kaufland.ro/oferte/prezentare-generala-oferte.html" -o /tmp/d/kaufland/overview.html || true

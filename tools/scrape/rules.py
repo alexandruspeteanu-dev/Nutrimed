@@ -268,3 +268,7 @@ for _k, _v in {'curcan': r"fasole", 'telina': r"bors", 'sfecla': r"rondele", 'la
 for _k, _v in {'ficat': r"pasta", 'peste': r"ulei|legume", 'telina': r"otet|rasa", 'ardei': r"fas\d", 'rosii': r"intregi",
                'cacao': r"\bcorn\b", 'prosciutto': r"mousse|mouse", 'ceafa': r"\bmar\.|herbal"}.items():
     i, e, t = R[_k]; R[_k] = (i, e + '|' + _v, t)
+
+# Carrefour: pieptul de curcan e doar BIO/ECO (de 3× mai scump) – nu e prețul obișnuit
+R['curcan'] = (R['curcan'][0], R['curcan'][1] + r"|\bbio\b|\beco\b", R['curcan'][2])
+R['rucola'] = (R['rucola'][0], R['rucola'][1] + r"|\bpui\b|salata", R['rucola'][2])

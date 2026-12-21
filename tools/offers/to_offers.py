@@ -4,7 +4,7 @@ Folosire: to_offers.py prices.json <magazin> match.json oferte_brute.json"""
 import json, sys
 P = json.load(open(sys.argv[1])); key = sys.argv[2]
 M = json.load(open(sys.argv[3])); raw = json.load(open(sys.argv[4]))['products']
-O = {}
+O = dict((P.get('offers') or {}).get(key, {}))   # ofertele încă valabile din rulările trecute rămân
 for k, v in M['items'].items():
     r = raw.get(str(v.get('pid')), {})
     if not r.get('until'): continue
@@ -14,4 +14,4 @@ for k, v in M['items'].items():
     O[k] = o
 P.setdefault('offers', {})[key] = O
 json.dump(P, open(sys.argv[1], 'w'), ensure_ascii=False, indent=1)
-print(key, len(O), 'oferte')
+print(key, len(O), 'oferte (', len(M['items']), 'noi sau actualizate )')

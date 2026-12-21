@@ -4932,6 +4932,76 @@
     "lbl": "DELUXE Calamar în stil mediteranean 150 g",
     "from": "2026-12-21",
     "until": "2026-12-24"
+   },
+   "porumb": {
+    "p": 10.99,
+    "lbl": "FRESHONA Porumb dulce 3 x 212 ml",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "cotlet": {
+    "p": 18.9,
+    "lbl": "Cotlet de porc, fără os",
+    "from": "2026-12-21",
+    "until": "2026-12-24",
+    "plus": 1
+   },
+   "musch": {
+    "p": 28.9,
+    "lbl": "Mușchiuleț de porc",
+    "from": "2026-12-23",
+    "until": "2026-12-24"
+   },
+   "pulpede": {
+    "p": 36.9,
+    "lbl": "LA PROVINCIA Pulpe de pui superioare, dezosate",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "aripi": {
+    "p": 10.9,
+    "lbl": "Aripi de pui, întregi",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "cascaval": {
+    "p": 29.98,
+    "lbl": "PILOS Cașcaval Rucăr 500 g",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "lapte": {
+    "p": 8.49,
+    "lbl": "Lapte de consum 1 L",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "telemea": {
+    "p": 27.47,
+    "lbl": "PILOS Telemea de vacă 400 g",
+    "from": "2026-12-23",
+    "until": "2026-12-24"
+   },
+   "smantana": {
+    "p": 15.29,
+    "lbl": "PILOS Smântână 1 kg",
+    "from": "2026-12-21",
+    "until": "2026-12-24",
+    "plus": 1
+   },
+   "branzacrema": {
+    "p": 33.3,
+    "lbl": "MILBONA Cremă de brânză proaspătă 300 g",
+    "from": "2026-12-21",
+    "until": "2026-12-24",
+    "plus": 1
+   },
+   "ardeicopt": {
+    "p": 21.31,
+    "lbl": "Piquillo Ardei copt întregi 314 ml",
+    "from": "2026-12-21",
+    "until": "2026-12-24",
+    "plus": 1
    }
   },
   "kaufland": {

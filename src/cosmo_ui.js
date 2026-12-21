@@ -312,4 +312,4 @@ window.addEventListener('resize',function(){cbFocus();});
 
 cbPops();
 setTimeout(function(){cbLangUI();cbUserUI();cbFocus();},0);
-if(window.__CB_DEBUG)window.__CB={cbInviteImg:cbInviteImg,ACCT:ACCT,acctOpen:acctOpen,acctBtn:acctBtn,acctRender:acctRender,famLoad:famLoad,famPull:famPull,famSave:famSave,acctSync:acctSync,acctPayload:acctPayload};
+if(window.__CB_DEBUG)window.__CB={ING:ING,srcLabel:srcLabel,S:S,cbInviteImg:cbInviteImg,ACCT:ACCT,acctOpen:acctOpen,acctBtn:acctBtn,acctRender:acctRender,famLoad:famLoad,famPull:famPull,famSave:famSave,acctSync:acctSync,acctPayload:acctPayload};

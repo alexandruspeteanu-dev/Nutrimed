@@ -1,5 +1,5 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-22",
  "source": "Lista zilnică de prețuri Lidl România",
  "items": {
   "ovaz": {
@@ -26,13 +26,13 @@
    "lbl": "Banane"
   },
   "mar": {
-   "p": 4.99,
+   "p": 5.49,
    "src": "l",
    "lbl": "Mere Golden kg"
   },
   "kiwi": {
-   "p": 8.99,
-   "src": "l",
+   "p": 9.99,
+   "src": "c",
    "lbl": "Kiwi caserola 1kg",
    "pack": 1000
   },
@@ -66,7 +66,7 @@
    "pack": 600
   },
   "telemea": {
-   "p": 34.98,
+   "p": 34.38,
    "src": "l",
    "lbl": "Pilos Telemea de vaca 40% 400g",
    "pack": 400
@@ -90,7 +90,7 @@
    "pack": 200
   },
   "rosii": {
-   "p": 12.49,
+   "p": 10.99,
    "src": "l",
    "lbl": "Rosii"
   },
@@ -101,13 +101,13 @@
    "pack": 400
   },
   "ardei": {
-   "p": 13.99,
+   "p": 10.49,
    "src": "l",
    "lbl": "Ardei gras verde"
   },
   "iceberg": {
    "p": 5.49,
-   "src": "l",
+   "src": "c",
    "lbl": "Salata Iceberg 1buc",
    "pack": 1
   },
@@ -148,7 +148,7 @@
    "pack": 450
   },
   "ciuperci": {
-   "p": 13.98,
+   "p": 17.98,
    "src": "l",
    "lbl": "Ciuperci Champignon albe 500g",
    "pack": 500
@@ -257,7 +257,7 @@
   },
   "kaki": {
    "p": 9.99,
-   "src": "c",
+   "src": "l",
    "lbl": "Kaki / Sharon 1kg",
    "pack": 1000
   },
@@ -268,7 +268,7 @@
    "pack": 450
   },
   "conopida": {
-   "p": 11.99,
+   "p": 13.99,
    "src": "l",
    "lbl": "Conopida"
   },
@@ -278,7 +278,7 @@
    "lbl": "Telina"
   },
   "vinete": {
-   "p": 11.99,
+   "p": 8.99,
    "src": "l",
    "lbl": "Vinete"
   },
@@ -341,7 +341,7 @@
    "pack": 250
   },
   "dovleacs": {
-   "p": 59.9,
+   "p": 44.9,
    "src": "l",
    "lbl": "Alesto Seminte dovleac descojite 100g",
    "pack": 100
@@ -375,7 +375,7 @@
    "lbl": "Pere Santa Maria"
   },
   "capsuni": {
-   "p": 18.65,
+   "p": 17.32,
    "src": "l",
    "lbl": "Capsuni congelate 750g",
    "pack": 750
@@ -417,7 +417,7 @@
    "pack": 125
   },
   "masline": {
-   "p": 22.33,
+   "p": 23.76,
    "src": "l",
    "lbl": "Defne Masline intregi, ATG: 200g 210g",
    "pack": 210
@@ -446,7 +446,7 @@
    "pack": 400
   },
   "burger": {
-   "p": 32.58,
+   "p": 39.98,
    "src": "l",
    "lbl": "Hamburger vita 500g",
    "pack": 500
@@ -481,7 +481,7 @@
    "lbl": "Cotlet de porc fara os"
   },
   "ceafa": {
-   "p": 23.9,
+   "p": 21.9,
    "src": "l",
    "lbl": "Ceafa de porc fara os"
   },
@@ -4838,6 +4838,134 @@
      "lbl": "MARGARITAR ZAHAR CRISTAL ALB ROM. 1KG",
      "pack": 1000
     }
+   }
+  }
+ },
+ "offers": {
+  "lidl": {
+   "porumb": {
+    "p": 10.99,
+    "lbl": "FRESHONA Porumb dulce 3 x 212 ml",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "cotlet": {
+    "p": 18.9,
+    "lbl": "Cotlet de porc, fără os",
+    "from": "2026-12-21",
+    "until": "2026-12-24",
+    "plus": 1
+   },
+   "musch": {
+    "p": 28.9,
+    "lbl": "Mușchiuleț de porc",
+    "from": "2026-12-23",
+    "until": "2026-12-24"
+   },
+   "pulpede": {
+    "p": 36.9,
+    "lbl": "LA PROVINCIA Pulpe de pui superioare, dezosate",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "aripi": {
+    "p": 10.9,
+    "lbl": "Aripi de pui, întregi",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "cascaval": {
+    "p": 29.98,
+    "lbl": "PILOS Cașcaval Rucăr 500 g",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "lamaie": {
+    "p": 10.98,
+    "lbl": "Lămâi bio 500 g",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "pere": {
+    "p": 6.49,
+    "lbl": "Pere",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "lapte": {
+    "p": 8.49,
+    "lbl": "Lapte de consum 1 L",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "mar": {
+    "p": 3.49,
+    "lbl": "Mere roșii",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "portocale": {
+    "p": 4.25,
+    "lbl": "Portocale 2 kg",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "avocado": {
+    "p": 3.49,
+    "lbl": "Avocado",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "paine": {
+    "p": 8.72,
+    "lbl": "Pâine multicereale 400 g",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "telemea": {
+    "p": 27.47,
+    "lbl": "PILOS Telemea de vacă 400 g",
+    "from": "2026-12-23",
+    "until": "2026-12-24"
+   },
+   "smantana": {
+    "p": 15.29,
+    "lbl": "PILOS Smântână 1 kg",
+    "from": "2026-12-21",
+    "until": "2026-12-24",
+    "plus": 1
+   },
+   "ardei": {
+    "p": 19.98,
+    "lbl": "Ardei kapia roșu 500 g",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "cartofi": {
+    "p": 6.0,
+    "lbl": "Cartofi spălați 2,5 kg",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "clementine": {
+    "p": 7.49,
+    "lbl": "Mandarine 1 kg",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
+   },
+   "branzacrema": {
+    "p": 33.3,
+    "lbl": "MILBONA Cremă de brânză proaspătă 300 g",
+    "from": "2026-12-21",
+    "until": "2026-12-24",
+    "plus": 1
+   },
+   "ardeicopt": {
+    "p": 21.31,
+    "lbl": "Piquillo Ardei copt întregi 314 ml",
+    "from": "2026-12-21",
+    "until": "2026-12-24",
+    "plus": 1
    }
   }
  }

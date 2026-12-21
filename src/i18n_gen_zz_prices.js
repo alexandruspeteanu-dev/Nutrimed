@@ -38,3 +38,5 @@ if(typeof PT_UI!=="undefined")Object.keys(P).forEach(function(k){PT_UI[k]=P[k];}
 'Te conectezi cu Google. Poți seta și o parolă, ca să intri și cu emailul.':['You sign in with Google. You can also set a password to sign in with email.','Você entra com o Google. Também pode definir uma senha para entrar com e-mail.'],
 'Setează o parolă':['Set a password','Definir uma senha']
 };Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});})();
+/* Oferte */
+(function(){var A={'ofertă':['offer','oferta'],'până la':['until','até'],'(cu Lidl Plus e și mai ieftin)':['(even cheaper with Lidl Plus)','(ainda mais barato com Lidl Plus)']};Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});})();

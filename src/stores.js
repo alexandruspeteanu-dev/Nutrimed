@@ -5,6 +5,7 @@ function storeName(){return STORES.filter(function(x){return x[0]===S.store;})[0
 function storeF(){return STORES.filter(function(x){return x[0]===S.store;})[0][2];}
 function priceDate(){var m=((PRICES&&PRICES.date)||'').split('-');return m.length===3?m[2]+'.'+m[1]+'.'+m[0]:'';}
 function clockSvg(){return '<svg class="clk" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';}
+function todayIso(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 function applyPrices(P){
   if(!P||!P.items)return;
   PRICES=P;
@@ -33,6 +34,9 @@ function applyStore(){
         else{g.p=Math.round(g.p0*f*100)/100;g.src='x';}
       }
     }
+    /* Oferta săptămânii (din paginile de oferte ale magazinului), doar cât e valabilă și doar dacă e mai ieftină */
+    var OF=PRICES&&PRICES.offers&&PRICES.offers[S.store],of=OF&&OF[id],td=todayIso();
+    if(of&&of.p>0&&(!of.from||of.from<=td)&&of.until>=td&&of.p<g.p){g.p=of.p;g.src='f';g.ol=of.lbl||'';g.of=of.from||'';g.ou=of.until;g.oplus=!!of.plus;}
     if(S.up&&S.up[id]&&PK[id]&&PK[id][0]>0){g.p=Math.round(S.up[id]/PK[id][0]*(g.u==='buc'?1:1000)*10000)/10000;g.src='u';}
   });
 }

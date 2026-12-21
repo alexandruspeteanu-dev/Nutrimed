@@ -1,6 +1,9 @@
 /* Magazine, prețuri reale Lidl (prices.json) și estimări pentru celelalte lanțuri */
 var STORES=[['lidl','Lidl',1],['kaufland','Kaufland',1.02],['penny','Penny',1.04],['auchan','Auchan',1.05],['carrefour','Carrefour',1.08],['profi','Profi',1.1],['mega','Mega Image',1.15],['altul','Alt magazin',1.1]];
 var PRICES=null;
+/* Logourile magazinelor (Wikimedia Commons, domeniu public / mărci înregistrate ale proprietarilor; folosite doar ca să identificăm magazinul) */
+var STORE_LOGO={lidl:'img/store-lidl.svg',kaufland:'img/store-kaufland.svg',penny:'img/store-penny.svg',auchan:'img/store-auchan.svg',profi:'img/store-profi.png'};
+function storeLogo(id,name){var u=STORE_LOGO[id];return '<span class="slogo" aria-hidden="true">'+(u?'<img src="'+u+'" alt="" loading="lazy">':'<b>'+(id==='altul'?'…':name.charAt(0))+'</b>')+'</span>';}
 function storeName(){return STORES.filter(function(x){return x[0]===S.store;})[0][1];}
 function storeF(){return STORES.filter(function(x){return x[0]===S.store;})[0][2];}
 function priceDate(){var m=((PRICES&&PRICES.date)||'').split('-');return m.length===3?m[2]+'.'+m[1]+'.'+m[0]:'';}

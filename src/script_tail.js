@@ -25,7 +25,9 @@ function money(x){return x.toFixed(2).replace('.',',');}
 function trim(n){return String(+n.toFixed(2)).replace('.',',');}
 function rnd(n){return Math.floor(Math.random()*n);}
 function clampInt(v,a,b,d){v=parseInt(v,10);return isFinite(v)?Math.min(b,Math.max(a,v)):d;}
-function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,DN(),S.kcal,S.prot,S.carb,S.fat,S.hol,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health,S.cuis,S.dis,S.meat,S.lightL,S.whey||0]);}
+/* Semnătura setărilor: mesele noi (e, u, f) și shake-ul intră doar când sunt folosite, ca planurile salvate înainte să rămână valide */
+function sigMW(){var m={},w={};['b','l','s','t','d','e','u','f'].forEach(function(k){var on=!!S.meals[k];if(on||'bsltd'.indexOf(k)>-1){m[k]=on;w[k]=S.w[k];}});return [m,w];}
+function curSig(){var mw=sigMW(),a=[S.budget,S.persons,S.pf,DN(),S.kcal,S.prot,S.carb,S.fat,S.hol,S.dislike,mw[0],mw[1],S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health,S.cuis,S.dis,S.meat,S.lightL];if(S.whey)a.push(S.whey);return JSON.stringify(a);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({S:S,plan:plan,locks:locks,sig:sig,checked:checked,hist:hist,hv:2}));}catch(e){}if(typeof acctPush==='function')acctPush();}
 function validPlan(p){
   if(!Array.isArray(p)||!p.length||p.length>14)return false;

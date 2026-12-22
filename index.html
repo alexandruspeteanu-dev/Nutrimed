@@ -732,7 +732,9 @@ header.cbhdr h1{display:flex;align-items:center;gap:8px}
 var KEY='masa-pe-buget-v1';
 var LF='Legume și fructe',LO='Lactate și ouă',CP='Carne și pește',CM='Cămară';
 var CATS=[LF,LO,CP,CM];
-var MEALS=[{k:'b',n:'Mic dejun'},{k:'s',n:'Gustare'},{k:'l',n:'Prânz'},{k:'t',n:'Gustare'},{k:'d',n:'Cină'}];
+var MEALS=[{k:'b',n:'Mic dejun'},{k:'s',n:'Gustare'},{k:'l',n:'Prânz'},{k:'t',n:'Gustare'},{k:'e',n:'Masă extra'},{k:'d',n:'Cină'},{k:'u',n:'Gustare 3'},{k:'f',n:'Masă extra 2'}];
+/* Shake-ul de proteine nu e o masă de ales: apare în zi doar dacă S.whey > 0. */
+var MEALSX=MEALS.concat([{k:'p',n:'Shake de proteine'}]);
 var RESTR=[['veg','Vegetarian'],['vegan','Vegan'],['gluten','Fără gluten'],['lact','Fără lactoză'],['ou','Fără ouă'],['porc','Fără porc'],['peste','Fără pește'],['nuci','Fără nuci']];
 var HOL={};
 var BAN={veg:['meat','fish'],vegan:['meat','fish','dairy','egg','honey'],gluten:['gluten'],lact:['dairy'],ou:['egg'],porc:['pork'],peste:['fish'],nuci:['nuts']};
@@ -4237,9 +4239,9 @@ for(var pk_ in PK_MORE)PK[pk_]=PK_MORE[pk_];
 /* Stare */
 var EQUIP=[['aragaz','Aragaz'],['cuptor','Cuptor'],['micro','Cuptor cu microunde'],['aer','Friteuză cu aer cald'],['lenta','Oală lentă'],['presiune','Oală sub presiune'],['gratar','Grătar'],['blender','Blender']];
 var pfEdit=null;
-var DEF={up:{},recent:[],carb:0,fat:0,mu:'g',gym:false,hol:'',budget:360,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true},w:{b:20,l:35,s:10,t:10,d:35},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
+var DEF={up:{},recent:[],carb:0,fat:0,mu:'g',gym:false,hol:'',budget:360,persons:2,days:7,meals:{b:true,l:true,s:true,t:false,d:true,e:false,u:false,f:false},w:{b:20,l:35,s:10,t:10,d:35,e:30,u:10,f:25},whey:0,noAuto:{},autoM:{},restr:{},pantry:{ulei:true},kcal:0,dislike:{linte:true},
   onb:false,pf:0,prof:{goal:'buget',sex:'f',age:30,h:165,w:65,act:1.375},prot:0,adults:2,kids:[0,0,0],taste:{},equip:{aragaz:1,cuptor:1,micro:1},rep:'mix',dayset:[1,1,1,1,1,1,1],startOff:1,fast:false,meat:true,lightL:false,store:'lidl',health:{},cuis:{},like:{},dis:{},fav:{},rate:{}};
-var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},hist=[],keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,t:0.1,d:0.3};
+var S=JSON.parse(JSON.stringify(DEF)),plan=null,locks={},sig='',checked={},hist=[],keepOpen=null,toastT=0,pick=null,TT={},NC={},BN={},KSH={b:0.23,l:0.37,s:0.1,t:0.1,d:0.3,e:0.27,u:0.08,f:0.22};
 function capDays(){if(typeof acctCfg!=='function'||!acctCfg())return 14;if(typeof ACCT==='undefined'||!ACCT.ready||ACCT.user)return 7;return 3;}
 function DN(){return Math.min(S.days,capDays());}
 function shopLocked(){return typeof acctCfg==='function'&&!!acctCfg()&&ACCT.ready&&!ACCT.user;}
@@ -4250,7 +4252,7 @@ function money(x){return x.toFixed(2).replace('.',',');}
 function trim(n){return String(+n.toFixed(2)).replace('.',',');}
 function rnd(n){return Math.floor(Math.random()*n);}
 function clampInt(v,a,b,d){v=parseInt(v,10);return isFinite(v)?Math.min(b,Math.max(a,v)):d;}
-function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,DN(),S.kcal,S.prot,S.carb,S.fat,S.hol,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health,S.cuis,S.dis,S.meat,S.lightL]);}
+function curSig(){return JSON.stringify([S.budget,S.persons,S.pf,DN(),S.kcal,S.prot,S.carb,S.fat,S.hol,S.dislike,S.meals,S.w,S.restr,S.pantry,S.taste,S.equip,S.rep,S.dayset,S.fast,S.store,S.health,S.cuis,S.dis,S.meat,S.lightL,S.whey||0]);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({S:S,plan:plan,locks:locks,sig:sig,checked:checked,hist:hist,hv:2}));}catch(e){}if(typeof acctPush==='function')acctPush();}
 function validPlan(p){
   if(!Array.isArray(p)||!p.length||p.length>14)return false;
@@ -4290,6 +4292,7 @@ function load(){
     S.taste={};if(s.taste&&typeof s.taste==='object')Object.keys(s.taste).forEach(function(t){if(s.taste[t]===1||s.taste[t]===-1)S.taste[t]=s.taste[t];});
     S.equip={};EQUIP.forEach(function(x){if(s.equip&&s.equip[x[0]])S.equip[x[0]]=1;});
     S.econ=!!s.econ;S.meat=s.meat!==false;S.lightL=!!s.lightL;
+    S.whey=Math.round(clampInt(s.whey,0,120,0)/5)*5;S.noAuto={};S.autoM={};['noAuto','autoM'].forEach(function(f){if(s[f]&&typeof s[f]==='object')MEALS.forEach(function(m){if(s[f][m.k])S[f][m.k]=1;});});
     S.rep=/^(var|mix|same)$/.test(s.rep)?s.rep:'mix';
     S.dayset=(Array.isArray(s.dayset)&&s.dayset.length===7&&s.dayset.some(function(v){return v;}))?s.dayset.map(function(v){return v?1:0;}):[1,1,1,1,1,1,1];
     S.startOff=clampInt(s.startOff,0,7,1);S.fast=!!s.fast;
@@ -4302,7 +4305,7 @@ function load(){
     if(validPlan(d.plan)){
       plan=d.plan;sig=typeof d.sig==='string'?d.sig:'';
       if(d.locks&&typeof d.locks==='object')Object.keys(d.locks).forEach(function(key){
-        if(/^\d+-[bldst]$/.test(key)&&RBY[d.locks[key]])locks[key]=d.locks[key];
+        if(/^\d+-[bldstefu]$/.test(key)&&RBY[d.locks[key]])locks[key]=d.locks[key];
       });
     }
     if(d.checked&&typeof d.checked==='object')checked=d.checked;
@@ -4325,9 +4328,9 @@ function slotScale(rec,k){
   if(!S.kcal||!KSH[k])return 1;
   var tot=MEALS.reduce(function(a,m){return a+(S.meals[m.k]?KSH[m.k]:0);},0);
   var base=baseN(rec).k;if(base<=0||!tot)return 1;
-  var sc=S.kcal*(KSH[k]/tot)/base;
+  var sc=Math.max(S.kcal*0.5,S.kcal-shakeK())*(KSH[k]/tot)/base;
   sc=Math.round(sc*4)/4;
-  return Math.max(0.75,Math.min(1.75,sc));
+  return Math.max(0.75,Math.min(1.5,sc));
 }
 function nutr(rec,k){
   var sc=k?slotScale(rec,k):1,key=rec.id+'|'+sc;
@@ -4368,14 +4371,16 @@ function allowed(rec){
   var ht=HOL[rec.id];if(ht&&(!S.hol||(ht!=='any'&&ht!==S.hol)))return false;
   return eqOK(rec)&&!S.dis[rec.id]&&!dislikeHit(rec)&&rec.ing.every(function(x){return !S.dislike[x.id]&&ING[x.id].f.every(function(f){return !ban[f];});});
 }
-function mk(k){return k==='t'?'s':k;}
-function cuisOK(x,k){var id=cuisId(x);if(id==='pt')return !!S.cuis.pt;if(k==='b'||k==='s'||k==='t'||!cuisAny())return true;return !!S.cuis[id];}
+function mk(k){return (k==='t'||k==='u')?'s':k==='e'?'l':k==='f'?'d':k;}
+function isMain(k){return k==='l'||k==='d'||k==='e'||k==='f';}
+function isSnack(k){return k==='s'||k==='t'||k==='u';}
+function cuisOK(x,k){var id=cuisId(x);if(id==='pt')return !!S.cuis.pt;if(k==='b'||isSnack(k)||!cuisAny())return true;return !!S.cuis[id];}
 function hasMeat(rec){return rec.ing.some(function(x){var f=ING[x.id].f;return f.indexOf('meat')>-1||f.indexOf('pork')>-1||f.indexOf('fish')>-1;});}
 var ECON=false;
 function hasProt(rec){return hasMeat(rec)||rec.ing.some(function(x){return x.id==='oua';});}
-function needMeat(k,f){return S.meat!==false&&!f&&(k==='d'||(k==='l'&&!S.lightL))&&!S.restr.veg&&!S.restr.vegan;}
+function needMeat(k,f){return S.meat!==false&&!f&&(k==='d'||k==='e'||k==='f'||(k==='l'&&!S.lightL))&&!S.restr.veg&&!S.restr.vegan;}
 function poolFor(k,d,ff){var f=ff||(d!=null&&isFast(d));var nm=needMeat(k,f);var base=RECIPES.filter(function(x){return (x.meals.indexOf(mk(k))>-1||(k==='l'&&S.lightL&&x.meals.indexOf('b')>-1&&!hasMeat(x)))&&allowed(x)&&(!f||fastOK(x))&&(cuisId(x)!=='pt'||S.cuis.pt);});if(nm){var mb=base.filter(ECON?hasProt:hasMeat);if(mb.length>=3)base=mb;}
-  if(ECON&&(k==='l'||k==='d')&&base.length>8){var cs={};base.forEach(function(x){cs[x.id]=pcost(x,k);});base=base.slice().sort(function(a,b){return cs[a.id]-cs[b.id];}).slice(0,Math.max(8,Math.ceil(base.length*0.35)));}var c=base.filter(function(x){return cuisOK(x,k);});return healthPool(c.length>=3?c:base);}
+  if(ECON&&isMain(k)&&base.length>8){var cs={};base.forEach(function(x){cs[x.id]=pcost(x,k);});base=base.slice().sort(function(a,b){return cs[a.id]-cs[b.id];}).slice(0,Math.max(8,Math.ceil(base.length*0.35)));}var c=base.filter(function(x){return cuisOK(x,k);});return healthPool(c.length>=3?c:base);}
 function selMeals(){return MEALS.filter(function(m){return S.meals[m.k];});}
 function targets(){
   var sel=selMeals(),sw=sel.reduce(function(a,m){return a+S.w[m.k];},0)||1,usable=S.budget*0.9,t={};
@@ -4419,7 +4424,7 @@ var STAPLE={ulei:1,usturoi:1,ceapa:1,lamaie:1,soia:1,ghimbir:1,passata:1,morcovi
 function mainIng(rid){var rec=RBY[rid];if(!rec)return [];if(rec._mi)return rec._mi;var o=[];rec.ing.forEach(function(x){if(!STAPLE[x.id]&&o.indexOf(x.id)<0)o.push(x.id);});rec._mi=o;return o;}
 function sharedPen(day){
   var seen={},pen=0,k,w;
-  for(k in day){if(!day[k])continue;w=(k==='s'||k==='t')?0.5:1;
+  for(k in day){if(!day[k])continue;w=isSnack(k)?0.5:(k==='p'?0:1);
     mainIng(day[k]).forEach(function(id){if(seen[id])pen+=(ECON?40:25)*Math.min(w,seen[id].w);else seen[id]={w:w};});
   }
   return pen;
@@ -4461,7 +4466,8 @@ function evalPlan(p){
     if(S.kcal){var dk=0;for(k in day){if(day[k])dk+=nutr(RBY[day[k]],k).k;}wk+=dk;pen+=Math.abs(dk-S.kcal)/S.kcal*6*PF();}
     pen+=healthPen(day);
     if(S.prot){var dpp=0;for(k in day){if(day[k])dpp+=nutr(RBY[day[k]],k).p;}if(dpp<S.prot)pen+=(S.prot-dpp)*((S.carb||S.fat)?0.35:0.12)*PF();}
-    if(S.carb||S.fat){var dcc=0,dff=0,nn2;for(k in day){if(day[k]){nn2=nutr(RBY[day[k]],k);dcc+=nn2.c;dff+=nn2.f;}}if(S.carb)pen+=Math.abs(dcc-S.carb)/S.carb*24*PF();if(S.fat)pen+=Math.abs(dff-S.fat)/S.fat*24*PF();}
+    if(S.carb||S.fat){var dcc=0,dff=0,nn2;for(k in day){if(day[k]){nn2=nutr(RBY[day[k]],k);dcc+=nn2.c;dff+=nn2.f;}}if(S.carb)pen+=Math.abs(dcc-S.carb)/S.carb*24*PF();if(S.fat)pen+=(dff>S.fat?(60+(dff-S.fat)*30):(S.fat-dff)/S.fat*24)*PF();}
+    pen+=capPen(day)*PF();
   }
   if(S.kcal&&p.length)pen+=Math.abs(wk/p.length-S.kcal)/S.kcal*10*PF();
   (function(){var gc={},tot=0,gk;p.forEach(function(day){['l','d'].forEach(function(mk2){if(!day[mk2])return;gk=pgrp(day[mk2]);if(gk){gc[gk]=(gc[gk]||0)+1;tot++;}});});
@@ -4495,15 +4501,16 @@ function generate(lk){
     return gp;}finally{AVOID={};RICH=false;}
 }
 function generate1(lk){
-  ECON=false;RICH=false;
+  ECON=false;RICH=false;autoMeals();
   if(S.budget>0&&selMeals().length){ECON=true;var pc=generateCore(lk,500);ECON=false;if(pc&&realCost(pc)*1.5<S.budget*0.9)RICH=true;}
   var p=generate0(lk);S.econ=false;
   if(S.budget>0&&realCost(p)>S.budget*0.9){
     RICH=false;ECON=true;
-    for(var tr=0;tr<8;tr++){var p2=generate0(lk);if(realCost(p2)<realCost(p)){p=p2;S.econ=true;}if(realCost(p)<=S.budget*0.9)break;}
+    var t0=Date.now();
+    for(var tr=0;tr<8&&Date.now()-t0<2000;tr++){var p2=generate0(lk);if(realCost(p2)<realCost(p)){p=p2;S.econ=true;}if(realCost(p)<=S.budget*0.9)break;}
     ECON=false;
   }
-  return p;
+  return fixDays(p,lk);
 }
 function cloneP(p){return p.map(function(d){var o={};for(var k in d)o[k]=d[k];return o;});}
 function lockedMap(){
@@ -4550,6 +4557,7 @@ function generateCore(lk,its){
         if(!pl.length){day[m.k]=null;return;}
         day[m.k]=pl[rnd(pl.length)].id;slots.push([d,m.k]);
       });
+      if(shakeOn())day.p='shake';
       p.push(day);
     }
     if(!slots.length)return p;
@@ -4614,6 +4622,7 @@ function buildSettings(){
   h+='<div class="grp" id="gymgrp" hidden><h2>Calorii pe zi</h2><p class="hint" id="gymnote"></p><button type="button" class="btn ghost" data-a="gymoff">Calorii libere</button></div>';
   h+='<div class="grp" id="kgrp"><h2>Calorii pe zi</h2><div class="chips">'+[[0,'Fără țintă'],[1500,'1500 kcal'],[1800,'1800 kcal'],[2000,'2000 kcal'],[2500,'2500 kcal']].map(function(x){return '<button type="button" class="chip" data-a="kcal" data-v="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>';}).join('')+'</div><label class="big small" style="margin-top:12px"><input id="kcal" type="number" inputmode="numeric" min="800" max="4500" step="any" placeholder="Altă valoare" aria-label="Calorii pe zi pentru fiecare persoană"><span>kcal</span></label><p class="hint">Calorii pe zi pentru fiecare persoană. Porțiile fiecărei mese se măresc sau se micșorează ca să ajungi la țintă, în limita bugetului.</p></div>';
   h+='<div class="grp"><h2>Macronutrienți pe zi</h2><p class="hint" style="margin-top:0">Pentru sport: proteine pe kilogram, lipide 1 g pe kilogram, iar restul caloriilor din carbohidrați.</p><label class="big small"><input id="macw" type="number" inputmode="numeric" min="35" max="200" placeholder="Greutatea ta" aria-label="Greutatea ta în kg"><span>kg</span></label><div class="chips" style="margin:12px 0">'+[2,2.1,2.2].map(function(r){return '<button type="button" class="chip" data-a="pkg" data-v="'+r+'" aria-pressed="false">'+String(r).replace('.',',')+' g proteine/kg</button>';}).join('')+'</div><div class="chips"><button type="button" class="chip" data-a="mu" data-v="g" aria-pressed="false">Grame</button><button type="button" class="chip" data-a="mu" data-v="pct" aria-pressed="false">Procente</button></div>'+[['macc','Carbohidrați'],['macp','Proteine'],['macf','Lipide']].map(function(x){return '<label class="big small" style="margin-top:12px"><input id="'+x[0]+'" type="number" inputmode="decimal" min="0" step="any" placeholder="'+x[1]+'" aria-label="'+x[1]+'"><span class="mu"></span></label>';}).join('')+'<p class="hint">Lasă câmpul gol dacă nu vrei țintă. Planul se apropie în fiecare zi de valorile tale, pe persoană. La procente, valorile se calculează din ținta de calorii.</p><p class="hint" id="machint"></p></div>';
+  h+=wheyHtml();
   h+=settingsExtra();
   h+='<div class="grp"><h2>Alimente pe care nu le vreau</h2>'+foodSearchHtml('set')+CATS.map(function(c){var ids=Object.keys(ING).filter(function(id){return ING[id].c===c&&id!=='ulei';}).sort(function(a,b){return ING[a].n.localeCompare(ING[b].n,'ro');});return '<h4 class="sub">'+c+'</h4><div class="chips">'+ids.map(function(id){return '<button type="button" class="chip sm" data-a="dis" data-i="'+id+'" aria-pressed="false">'+ING[id].n+'</button>';}).join('')+'</div>';}).join('')+'<p class="hint">Rețetele care conțin aceste alimente nu apar în plan și nici în lista de rețete.</p></div>';
   h+='<div class="grp"><h2>Restricții alimentare</h2><div class="chips">'+RESTR.map(function(x){return '<button type="button" class="chip" data-a="restr" data-r="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>';}).join('')+'</div><p class="hint">Pentru alergii serioase, verifică și etichetele produselor.</p><p class="hint">Rețetele sunt orientate spre proteine și carbohidrați din legume, leguminoase și cereale integrale. Valorile nutriționale vin din tabelul Ciqual (ANSES, Franța) și din USDA FoodData Central și sunt orientative.</p></div>';
@@ -4726,7 +4735,7 @@ function potHtml(id){
   Object.keys(tot).forEach(function(i){h+='<li><span>'+ING[i].n+'</span><span>'+fmtAmt(tot[i],ING[i].u)+'</span></li>';});
   return h+'</ul></details>';
 }
-function mealName(k){return MEALS.filter(function(m){return m.k===k;})[0].n;}
+function mealName(k){return MEALSX.filter(function(m){return m.k===k;})[0].n;}
 /* Mascota de la buget */
 var MASC_LAST='';
 function mascotState(cls,kd,left){
@@ -4791,12 +4800,13 @@ function renderPlan(){
   if(cls==='bad'&&!S.econ)h+='<p class="hint">Bugetul e prea mic pentru aceste setări. Încearcă mai puține mese, mai puține zile sau mai puține restricții.</p>';
   var kt=0;plan.forEach(function(day){for(var k in day)if(day[k])kt+=nutr(RBY[day[k]],k).k;});
   var kd=kt/plan.length;
-  if(S.carb||S.fat){var mcs=0,mps=0,mfs=0;plan.forEach(function(day){for(var k in day)if(day[k]){var nm=nutr(RBY[day[k]],k);mcs+=nm.c;mps+=nm.p;mfs+=Math.max(0,(nm.k-4*nm.p-4*nm.c)/9);}});h+='<p class="hint">Media planului pe zi, pe persoană: '+Math.round(mcs/plan.length)+' g carbohidrați, '+Math.round(mps/plan.length)+' g proteine, '+Math.round(mfs/plan.length)+' g lipide.</p>';}
+  if(S.carb||S.fat){var mcs=0,mps=0,mfs=0;plan.forEach(function(day){for(var k in day)if(day[k]){var nm=nutr(RBY[day[k]],k);mcs+=nm.c;mps+=nm.p;mfs+=nm.f;}});h+='<p class="hint">Media planului pe zi, pe persoană: '+Math.round(mcs/plan.length)+' g carbohidrați, '+Math.round(mps/plan.length)+' g proteine, '+Math.round(mfs/plan.length)+' g lipide.</p>';}
   if(S.kcal)h+='<p class="hint'+(cls==='bad'?' wn':'')+'">Țintă: '+S.kcal+' kcal pe zi pe persoană. Planul are ≈ '+Math.round(kd/10)*10+' kcal.'+(cls==='bad'?' Cu suma aleasă nu încape: mărește suma sau scade ținta.':'')+'</p>';
   else if(kd<1500)h+='<p class="hint wn">Planul are ≈ '+Math.round(kd/10)*10+' kcal pe zi pe persoană, sub nevoile obișnuite ale unui adult. Alege o țintă de calorii din Setări sau mărește bugetul.</p>';
   if(shopLocked())h+='<p class="hint wn">Fără cont poți planifica până la 3 zile și nu vezi lista de cumpărături. <button type="button" class="lnk" data-x="acct">Creează cont gratuit</button> pentru 7 zile și lista completă.</p>';
   h+='</div>';
   h=h.replace('@@MASC@@',mascotHtml(cls,kd,left));
+  h+=autoNote();
   if(sig!==curSig()){
     h+=mascSay('think','Ai schimbat setările după ultimul plan. Mă gândesc la un meniu nou?','<button type="button" class="btn" data-a="gen">Regenerează planul</button>');
   }
@@ -4805,20 +4815,21 @@ function renderPlan(){
     if(n===0)h+=mascSay('lost','Pentru '+m.n.toLowerCase()+' nu am nicio rețetă potrivită restricțiilor și alimentelor excluse. Acea masă lipsește din plan.');
     else if(n<3)h+='<div class="note">Pentru '+m.n.toLowerCase()+' am doar '+n+(n===1?' rețetă potrivită':' rețete potrivite')+' restricțiilor și alimentelor excluse, așa că se repetă des.</div>';
   });
-  var cntR={},tm=0;plan.forEach(function(day){for(var k in day)if(day[k]){cntR[day[k]]=(cntR[day[k]]||0)+1;tm++;}});
+  var cntR={},tm=0;plan.forEach(function(day){for(var k in day)if(day[k]&&k!=='p'){cntR[day[k]]=(cntR[day[k]]||0)+1;tm++;}});
   var nf=Object.keys(cntR).length,nrep=Object.keys(cntR).filter(function(i){return cntR[i]>1;}).length;
   h+='<div class="stats"><div><b>'+nf+'</b><span>feluri</span></div><div><b>'+tm+'</b><span>mese</span></div><div><b>'+nrep+'</b><span>se repetă</span></div></div>';
   h+=healthBanner();
   h+='<p class="hint">Atinge o masă ca să vezi ingredientele și pașii. Poți alege rețeta dorită din listă la fiecare masă.</p>';
   plan.forEach(function(day,d){
-    var ks=MEALS.filter(function(m){return Object.prototype.hasOwnProperty.call(day,m.k);});
+    var ks=MEALSX.filter(function(m){return Object.prototype.hasOwnProperty.call(day,m.k);});
     var dc=0,dn={k:0,p:0,c:0,na:0,sf:0,fi:0,su:0,f:0};
-    ks.forEach(function(m){if(day[m.k]){var rr=RBY[day[m.k]],nn=nutr(rr,m.k);dc+=pcost(rr,m.k)*PF();dn.k+=nn.k;dn.p+=nn.p;dn.c+=nn.c;dn.na+=nn.na;dn.sf+=nn.sf;dn.fi+=nn.fi;dn.su+=nn.su;dn.f+=Math.max(0,(nn.k-4*nn.p-4*nn.c)/9);}});
+    ks.forEach(function(m){if(day[m.k]){var rr=RBY[day[m.k]],nn=nutr(rr,m.k);dc+=pcost(rr,m.k)*PF();dn.k+=nn.k;dn.p+=nn.p;dn.c+=nn.c;dn.na+=nn.na;dn.sf+=nn.sf;dn.fi+=nn.fi;dn.su+=nn.su;dn.f+=nn.f;}});
     var di=dayInfo(d),fa=isFast(d),pok=!S.prot||dn.p>=S.prot*0.97;
     var tdy=new Date(),isT=di.wd===tdy.getDay()&&di.date===tdy.getDate()+' '+MON[tdy.getMonth()];
     var mainId=day.l||day.d||day.b||day.s||day.t,heroRec=mainId?RBY[mainId]:null;
     h+='<section class="day cbday'+(isT?' today':'')+'"'+(isT?' aria-current="date"':'')+'><div class="dhero">'+(heroRec?art(heroRec,'hero'):'')+'<span class="dbadge"><b>'+(di.wd>=0?WDS[di.wd]:String(d+1))+'</b><small>'+(di.date?di.date.split(' ')[0]:'')+'</small></span>'+(isT?'<span class="dtoday">Azi</span>':'')+'</div><h3><span>'+di.name.charAt(0).toUpperCase()+di.name.slice(1)+(di.date?' <span class="dd">'+di.date+'</span>':'')+(fa?' <span class="own">post</span>':'')+'</span><small>≈ '+money(dc)+' lei</small></h3><p class="hint daym"><span class="dp '+(pok?'ok':'lo2')+'">'+Math.round(dn.p)+' g proteine'+(S.prot?(pok?' ✓':' · sub pragul de '+S.prot+' g'):'')+'</span> · '+Math.round(dn.k/10)*10+' kcal · '+Math.round(dn.c)+' g carbohidrați'+((S.carb||S.fat)?' · '+Math.round(dn.f)+' g lipide':'')+' · pe persoană</p>';
     if(S.kcal&&dn.k<S.kcal*0.88)h+='<p class="hint daym">Îți mai lipsesc ≈ '+Math.round((S.kcal-dn.k)/10)*10+' kcal față de țintă. Poți adăuga o gustare (un pumn de semințe sau nuci ≈ 150–350 kcal) sau recuperezi în zilele următoare. <button type="button" class="lnk" data-a="addsnack" data-d="'+d+'">Adaugă o gustare</button></p>';
+    if(S.fat&&dn.f>S.fat+0.5)h+='<p class="hint daym wn">Ziua are '+Math.round(dn.f)+' g lipide, peste ținta ta de '+S.fat+' g. Schimbă o masă din listă sau scade porția de ulei.</p>';
     h+=healthDayHtml(dn,day);
     ks.forEach(function(m){
       var id=day[m.k];
@@ -4832,7 +4843,7 @@ function renderPlan(){
       });
       h+='</ul>'+condHtml(rec)+potHtml(id)+'<h4>Pași</h4><ol class="steps">'+rec.steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol><p class="hint">Pe porție: '+nfmt(nutr(rec,m.k))+'. Valori orientative.</p>';
       h+='<div class="mfoot"><span>'+rec.min+' min · ≈ '+money(pc)+' lei / porție'+(S.kcal&&slotScale(rec,m.k)!==1?' · porție ×'+trim(slotScale(rec,m.k)):'')+'</span></div>';
-      h+='<div class="acts"><button type="button" class="btn ghost" data-a="pick" data-d="'+d+'" data-k="'+m.k+'">Alege din listă</button><button type="button" class="btn ghost" data-a="swap" data-d="'+d+'" data-k="'+m.k+'">Altă rețetă</button>'+(own?'<button type="button" class="btn ghost" data-a="unlock" data-d="'+d+'" data-k="'+m.k+'">Lasă aplicația să aleagă</button>':'')+'</div>';
+      if(m.k!=='p')h+='<div class="acts"><button type="button" class="btn ghost" data-a="pick" data-d="'+d+'" data-k="'+m.k+'">Alege din listă</button><button type="button" class="btn ghost" data-a="swap" data-d="'+d+'" data-k="'+m.k+'">Altă rețetă</button>'+(own?'<button type="button" class="btn ghost" data-a="unlock" data-d="'+d+'" data-k="'+m.k+'">Lasă aplicația să aleagă</button>':'')+'</div>';
       h+='</div></details>';
     });
     h+='</section>';
@@ -5051,8 +5062,8 @@ document.addEventListener('click',function(e){
     S[f]=Math.min(max,Math.max(1,S[f]+parseInt(t.dataset.d,10)));if(f==='persons')S.pf=0;
     save();syncSettings();refresh();
   }
-  else if(a==='addsnack'){var dd=parseInt(t.dataset.d,10),day=plan[dd];if(day){var kk=!day.s?'s':!day.t?'t':null;if(kk){var dk=0,x;for(x in day)if(day[x])dk+=nutr(RBY[day[x]],x).k;var need=S.kcal-dk,pl=poolFor(kk).slice().sort(function(a,b){return Math.abs(nutr(a,kk).k-need)-Math.abs(nutr(b,kk).k-need);}).slice(0,4);if(pl.length){day[kk]=pl[rnd(pl.length)].id;save();refresh();toast('Gustare adăugată');}}else toast('Ai deja două gustări în ziua asta.');}}
-  else if(a==='meal'){S.meals[t.dataset.k]=!S.meals[t.dataset.k];save();syncSettings();refresh();}
+  else if(a==='addsnack'){var dd=parseInt(t.dataset.d,10),day=plan[dd];if(day){if(SNACKS.every(function(k){return day[k];}))toast('Ai deja trei gustări în ziua asta.');else if(addSnackTo(day)){save();refresh();toast('Gustare adăugată');}else toast('Nu am găsit o gustare care să încapă în lipidele zilei.');}}
+  else if(a==='meal'){mealToggle(t.dataset.k);save();syncSettings();refresh();}
   else if(a==='restr'){S.restr[t.dataset.r]=!S.restr[t.dataset.r];save();syncSettings();refresh();}
   else if(a==='pantry'){S.pantry[t.dataset.p]=!S.pantry[t.dataset.p];save();syncSettings();refresh();}
   else if(a==='gen')gen();
@@ -12916,6 +12927,24 @@ if(typeof PT_UI!=="undefined")Object.keys(P).forEach(function(k){PT_UI[k]=P[k];}
 'Există deja un cont cu adresa asta. Intră cu parola ta sau alege mai jos.':['There is already an account with this address. Sign in with your password or choose below.','Já existe uma conta com este endereço. Entre com a sua senha ou escolha abaixo.'],
 'Ți-am trimis un email de confirmare. Apasă linkul din el, apoi revino și intră. Nu-l găsești? Uită-te și în Spam sau Promoții.':['We sent you a confirmation email. Tap the link in it, then come back and sign in. Can\'t find it? Check Spam or Promotions too.','Enviamos um e-mail de confirmação. Toque no link, depois volte e entre. Não encontrou? Veja também em Spam ou Promoções.']};Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});})();
 (function(){var A={'Există deja un cont cu adresa asta. Intră cu parola ta sau alege mai jos.':['There is already an account with this address. Sign in with your password or choose below.','Já existe uma conta com este endereço. Entre com a sua senha ou escolha abaixo.']};Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});})();
+(function(){var A={'Masă extra':['Extra meal','Refeição extra'],'Masă extra 2':['Extra meal 2','Refeição extra 2'],'Gustare 3':['Snack 3','Lanche 3'],
+'Shake de proteine':['Protein shake','Shake de proteína'],'Pudră proteică (whey)':['Protein powder (whey)','Proteína em pó (whey)'],
+'Pune pudra în shaker cu 300 ml apă rece.':['Put the powder in a shaker with 300 ml of cold water.','Coloque o pó numa coqueteleira com 300 ml de água fria.'],
+'Agită 20 de secunde și bea-l după antrenament sau între mese.':['Shake for 20 seconds and drink it after training or between meals.','Agite por 20 segundos e beba depois do treino ou entre as refeições.'],
+'Ca să nu-ți măresc exagerat porțiile, am adăugat automat mese în plan:':['So your portions don\'t get oversized, I automatically added meals to the plan:','Para não aumentar demais as porções, adicionei refeições ao plano automaticamente:'],
+'Le poți scoate din Setări.':['You can remove them in Settings.','Pode removê-las nos Ajustes.'],
+'Ziua are {n} g lipide, peste ținta ta de {n} g. Schimbă o masă din listă sau scade porția de ulei.':['This day has {n} g of fat, above your {n} g target. Swap a meal from the list or use less oil.','O dia tem {n} g de gordura, acima da sua meta de {n} g. Troque uma refeição da lista ou use menos óleo.'],
+'Câtă pudră proteică pui pe zi. Intră în proteine, calorii, cost și pe lista de cumpărături.':['How much protein powder you take per day. It counts toward protein, calories, cost and the shopping list.','Quanta proteína em pó você toma por dia. Entra nas proteínas, calorias, custo e na lista de compras.'],
+'Fără':['None','Sem'],'{n} g':['{n} g','{n} g'],'Alt număr':['Other amount','Outro valor'],'Grame de pudră pe zi':['Grams of powder per day','Gramas de pó por dia'],'g pe zi':['g per day','g por dia'],
+'Pudra whey are lactoză, așa că nu intră în plan cu restricțiile alese.':['Whey powder contains lactose, so it isn\'t added with your chosen restrictions.','A proteína whey tem lactose, por isso não entra no plano com as restrições escolhidas.'],
+'Shake de {n} g pe zi adăugat în plan':['{n} g daily shake added to the plan','Shake de {n} g por dia adicionado ao plano'],'Shake-ul a fost scos din plan':['The shake was removed from the plan','O shake foi retirado do plano'],
+'Ai deja trei gustări în ziua asta.':['You already have three snacks on this day.','Já tem três lanches neste dia.'],
+'Nu am găsit o gustare care să încapă în lipidele zilei.':['I couldn\'t find a snack that fits the day\'s fat target.','Não encontrei um lanche que caiba na gordura do dia.'],
+'Câte mese mănânci pe zi?':['How many meals do you eat per day?','Quantas refeições você come por dia?'],
+'Pentru sală: alegi câte mese principale și câte gustări vrei. Caloriile se împart pe toate, așa că porțiile rămân normale.':['For the gym: choose how many main meals and snacks you want. Calories are split across all of them, so portions stay normal.','Para a academia: escolha quantas refeições principais e lanches quer. As calorias são divididas entre todas, então as porções ficam normais.'],
+'Mese principale pe zi':['Main meals per day','Refeições principais por dia'],'Gustări pe zi':['Snacks per day','Lanches por dia'],'Pudră proteică pe zi':['Protein powder per day','Proteína em pó por dia'],
+'Pune 0 dacă nu iei shake. Intră în proteine, calorii, cost și pe lista de cumpărături.':['Set 0 if you don\'t take a shake. It counts toward protein, calories, cost and the shopping list.','Coloque 0 se não toma shake. Entra nas proteínas, calorias, custo e na lista de compras.'],
+'≈ {n} kcal pe masă principală':['≈ {n} kcal per main meal','≈ {n} kcal por refeição principal']};Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});})();
 
 
 /* Chestionar de început (CosmoBite Budget) */
@@ -12978,7 +13007,13 @@ targ:function(){if(S.gym&&S.prof.goal==='masa'){return '<h1 class="wz-h">Țintel
  var t=calcT(),p=S.prof,adjT=t.adj?(t.adj>0?' + ':' − ')+Math.abs(Math.round(t.adj*100))+'%':'';return '<h1 class="wz-h">Țintele tale zilnice</h1><p class="wz-p">Le poți schimba oricând. Sunt estimări orientative, nu sfat medical.</p>'+
  '<div class="wz-card"><label class="wz-big">Calorii pe zi<span><input id="wz-kcal" type="number" inputmode="numeric" min="800" max="4500" value="'+S.kcal+'"> kcal</span></label><label class="wz-big">Proteine minime pe zi<span><input id="wz-prot" type="number" inputmode="numeric" min="20" max="300" value="'+S.prot+'"> g</span></label><label class="wz-big">Carbohidrați pe zi (opțional)<span><input id="wz-carb" type="number" inputmode="numeric" min="20" max="800" placeholder="Fără țintă" value="'+(S.carb||'')+'"> g</span></label><label class="wz-big">Lipide pe zi (opțional)<span><input id="wz-fat" type="number" inputmode="numeric" min="15" max="300" placeholder="Fără țintă" value="'+(S.fat||'')+'"> g</span></label></div><p class="wz-p">Meniul se calculează ca să se apropie de aceste valori. Procente poți alege din Setări.</p>'+
  '<details class="wz-how"><summary>Cum calculăm asta</summary><p>Metabolism de bază (formula Mifflin-St Jeor): 10 × '+p.w+' + 6,25 × '+p.h+' − 5 × '+p.age+(p.sex==='m'?' + 5':' − 161')+' = <b>'+t.bmr+' kcal</b>.</p><p>Înmulțit cu activitatea ('+String(p.act).replace('.',',')+') = <b>'+t.tdee+' kcal</b>'+(adjT?', apoi'+adjT+' pentru obiectiv':'')+'.</p><p>Proteine: 1,8 g pentru fiecare kg ('+p.w+' kg) = <b>'+t.p+' g</b>.</p></details>';},
-meals:function(){var sel=wMeals(),tot=sel.reduce(function(a,m){return a+KSH[m.k];},0)||1;return '<h1 class="wz-h">Ce mese vrei în plan?</h1><p class="wz-p">Dacă nu mănânci dimineața sau îți faci singur ceva, lasă masa nebifată.</p>'+MEALS.map(function(m){var on=!!S.meals[m.k],sub=(on?'≈ '+Math.round(S.kcal*KSH[m.k]/tot/10)*10+' kcal · '+Math.round(S.prot*KSH[m.k]/tot)+' g proteine':'Nu intră în plan')+(m.k==='s'?' · între mic dejun și prânz':m.k==='t'?' · între prânz și cină':'');return opt('meal','data-k="'+m.k+'"',on,m.n,sub);}).join('');},
+meals:function(){var sel=wMeals(),tot=sel.reduce(function(a,m){return a+KSH[m.k];},0)||1;
+ if(gymMode()){var nm=mainsN(),ns=snacksN();return '<h1 class="wz-h">Câte mese mănânci pe zi?</h1><p class="wz-p">Pentru sală: alegi câte mese principale și câte gustări vrei. Caloriile se împart pe toate, așa că porțiile rămân normale.</p>'+
+  '<div class="wz-card"><div class="wz-row"><span>Mese principale pe zi</span>'+stepper2('mains','m',nm,2,5,'')+'</div><p class="hint">'+sel.filter(function(m){return MAINS.indexOf(m.k)>-1;}).map(function(m){return '<span>'+m.n+'</span>';}).join(' · ')+'</p>'+
+  '<div class="wz-row"><span>Gustări pe zi</span>'+stepper2('snacks','s',ns,0,3,'')+'</div></div>'+
+  '<h2 class="wz-h2">Shake de proteine</h2><div class="wz-card"><div class="wz-row"><span>Pudră proteică pe zi</span>'+stepper2('whey','w',S.whey||0,0,120,'g')+'</div><p class="hint">Pune 0 dacă nu iei shake. Intră în proteine, calorii, cost și pe lista de cumpărături.</p></div>'+
+  (S.kcal?'<p class="wz-p">≈ '+Math.round(Math.max(S.kcal*0.5,S.kcal-shakeK())/(nm+ns*0.4)/10)*10+' kcal pe masă principală</p>':'');}
+ return '<h1 class="wz-h">Ce mese vrei în plan?</h1><p class="wz-p">Dacă nu mănânci dimineața sau îți faci singur ceva, lasă masa nebifată.</p>'+MEALS.filter(function(m){return 'bsltd'.indexOf(m.k)>-1||S.meals[m.k];}).map(function(m){var on=!!S.meals[m.k],sub=(on?'≈ '+Math.round(S.kcal*KSH[m.k]/tot/10)*10+' kcal · '+Math.round(S.prot*KSH[m.k]/tot)+' g proteine':'Nu intră în plan')+(m.k==='s'?' · între mic dejun și prânz':m.k==='t'?' · între prânz și cină':'');return opt('meal','data-k="'+m.k+'"',on,m.n,sub);}).join('');},
 diet:function(){function rc(k){return chipw('restr','data-r="'+k+'"',!!S.restr[k],RESTR.filter(function(x){return x[0]===k;})[0][1]);}return '<h1 class="wz-h">Cum mănânci?</h1><p class="wz-p">Aceste alegeri sunt reguli: nicio rețetă nu le încalcă.</p><h2 class="wz-h2">Mod de alimentație</h2><div class="chips">'+rc('veg')+rc('vegan')+rc('porc')+'</div><h2 class="wz-h2">Alergii și intoleranțe</h2><div class="chips">'+rc('gluten')+rc('lact')+rc('ou')+rc('nuci')+rc('peste')+'</div><h2 class="wz-h2">Post</h2>'+opt('fast','',S.fast,'Post ortodox miercuri și vineri','În aceste zile mesele sunt fără carne, pește, ouă și lactate');},
 avoid:function(){var ids=Object.keys(ING).filter(function(i){return i!=='ulei';}).sort(function(a,b){return ING[a].n.localeCompare(ING[b].n,'ro');});var n=Object.keys(S.dislike).length;return '<h1 class="wz-h">Ce nu vrei să vezi niciodată?</h1><p class="wz-p">Bifează alimentele care nu-ți plac. <span id="wz-dn">'+(n?n+' excluse':'Nimic exclus încă')+'</span></p><input id="wz-find" class="wz-find" type="search" placeholder="Caută un aliment" autocomplete="off" aria-label="Caută un aliment"><div class="chips" id="wz-chips">'+ids.map(function(i){return '<button type="button" class="chip" data-w="dis" data-i="'+i+'" data-n="'+ING[i].n.toLowerCase()+'" aria-pressed="'+(S.dislike[i]?'true':'false')+'">'+ING[i].n+'</button>';}).join('')+'</div>';},
 taste:function(){
@@ -13063,7 +13098,10 @@ document.addEventListener('click',function(e){
   else if(a==='goal'){S.prof.goal=v;wzRender(true);}
   else if(a==='sex'){S.prof.sex=v;wzRender(true);}
   else if(a==='act'){S.prof.act=parseFloat(v);wzRender(true);}
-  else if(a==='meal'){S.meals[t.dataset.k]=!S.meals[t.dataset.k];wzRender(true);}
+  else if(a==='meal'){mealToggle(t.dataset.k);wzRender(true);}
+  else if(a==='mains'){setMains(Math.min(5,Math.max(2,mainsN()+parseInt(t.dataset.d,10))));wzRender(true);}
+  else if(a==='snacks'){setSnacks(Math.min(3,Math.max(0,snacksN()+parseInt(t.dataset.d,10))));wzRender(true);}
+  else if(a==='whey'){S.whey=Math.min(120,Math.max(0,(S.whey||0)+5*parseInt(t.dataset.d,10)));shakeSync();wzRender(true);}
   else if(a==='restr'){S.restr[t.dataset.r]=!S.restr[t.dataset.r];wzRender(true);}
   else if(a==='fast'){S.fast=!S.fast;wzRender(true);}
   else if(a==='dis'){var i=t.dataset.i;if(S.dislike[i])delete S.dislike[i];else S.dislike[i]=true;t.setAttribute('aria-pressed',String(!!S.dislike[i]));var n=Object.keys(S.dislike).length,dn=el('wz-dn');if(dn)dn.textContent=n?n+' excluse':'Nimic exclus încă';}
@@ -13203,6 +13241,168 @@ document.addEventListener('click',function(e){
 /* Super Portocala gătește planul la final */
 (function(){var f=WB.final;WB.final=function(){return '<div class="wz-masc">'+mascImg('chef','big')+'</div>'+f();};})();
 
+/* Sală: mese și gustări în plus, shake de proteine, plafon de lipide, plafoane zilnice pe ingrediente, mese adăugate automat. */
+I('whey','Pudră proteică (whey)','g',140,'dairy',CM,'e',380,75,8);
+ING.whey.li=6;
+PK.whey=[1000,365];
+if(typeof NUT!=='undefined')NUT.whey=[150,3,0,5];
+RBY.shake={id:'shake',name:'Shake de proteine',meals:'p',min:2,ing:[{id:'whey',q:30}],
+  steps:['Pune pudra în shaker cu 300 ml apă rece.','Agită 20 de secunde și bea-l după antrenament sau între mese.']};
+function shakeSync(){
+  var q=S.whey||0,r=RBY.shake;
+  if(r.ing[0].q===q)return;
+  r.ing[0].q=q;delete BN.shake;
+  Object.keys(NC).forEach(function(k){if(k.indexOf('shake|')===0)delete NC[k];});
+}
+var SHK={key:'',on:false,k:0};
+function shakeMemo(){
+  var key=(S.whey||0)+'|'+(S.restr.lact||S.restr.vegan?1:0)+(S.dislike.whey?1:0);
+  if(SHK.key!==key){shakeSync();SHK.key=key;SHK.on=S.whey>0&&allowed(RBY.shake);SHK.k=SHK.on?baseN(RBY.shake).k:0;}
+  return SHK;
+}
+function shakeOn(){return shakeMemo().on;}
+function shakeK(){return shakeMemo().k;}
+function gymMode(){return !!S.gym||S.prof.goal==='masa';}
+
+/* Mese principale și gustări, în ordinea în care le pornim */
+var MAINS=['l','d','b','e','f'],SNACKS=['s','t','u'];
+function mainsN(){return MAINS.filter(function(k){return S.meals[k];}).length;}
+function snacksN(){return SNACKS.filter(function(k){return S.meals[k];}).length;}
+function setMains(n){MAINS.forEach(function(k,i){S.meals[k]=i<n;delete S.autoM[k];if(i<n)delete S.noAuto[k];else S.noAuto[k]=1;});}
+function setSnacks(n){SNACKS.forEach(function(k,i){S.meals[k]=i<n;delete S.autoM[k];if(i<n)delete S.noAuto[k];else S.noAuto[k]=1;});}
+function mealToggle(k){
+  S.meals[k]=!S.meals[k];
+  if(S.meals[k])delete S.noAuto[k];else if(S.autoM[k]){delete S.autoM[k];S.noAuto[k]=1;}
+}
+
+/* Dacă ținta de calorii ar umfla porțiile, adăugăm o masă în loc să mărim porția */
+var TYPK={};
+function typK(k){
+  var key=k+'|'+JSON.stringify(S.restr)+Object.keys(S.dislike).length;
+  if(TYPK[key])return TYPK[key];
+  var a=poolFor(k).map(function(r){return baseN(r).k;}).filter(function(x){return x>0;}).sort(function(x,y){return x-y;});
+  return (TYPK[key]=a.length?a[Math.floor(a.length/2)]:400);
+}
+function projScale(){
+  var sel=selMeals(),tot=sel.reduce(function(a,m){return a+KSH[m.k];},0),avail=Math.max(S.kcal*0.5,S.kcal-shakeK()),mx=0;
+  if(!tot)return 9;
+  sel.forEach(function(m){var sc=avail*KSH[m.k]/tot/typK(m.k);if(sc>mx)mx=sc;});
+  return mx;
+}
+function autoMeals(){
+  if(!S.autoM)S.autoM={};if(!S.noAuto)S.noAuto={};
+  Object.keys(S.autoM).forEach(function(k){S.meals[k]=false;});S.autoM={};
+  if(!S.kcal||!selMeals().length)return;
+  var order=gymMode()?['s','t','e','u','f']:['s','t','e','u'],i;
+  for(i=0;i<5&&projScale()>1.3;i++){
+    var k=order.filter(function(x){return !S.meals[x]&&!S.noAuto[x]&&(x!=='t'||S.meals.s)&&(x!=='u'||S.meals.t)&&(x!=='f'||S.meals.e);})[0];
+    if(!k)break;
+    S.meals[k]=true;S.autoM[k]=1;
+  }
+}
+function autoNote(){
+  var ks=MEALS.filter(function(m){return S.autoM&&S.autoM[m.k]&&S.meals[m.k];});
+  if(!ks.length)return '';
+  return '<div class="note"><span>Ca să nu-ți măresc exagerat porțiile, am adăugat automat mese în plan:</span> '+ks.map(function(m){return '<b>'+m.n+'</b>';}).join(', ')+'. <span>Le poți scoate din Setări.</span></div>';
+}
+
+/* Plafoane pe zi, de persoană: nimeni nu mănâncă 500 g de iaurt într-o zi */
+var CAPG=[[['iaurtg','iaurtn'],300],[['branzavaci','cottage','ricotta'],250],[['telemea','feta','cascaval','mozzarella','parmezan'],120],
+  [['nuci','migdale','untarahide','chia','dovleacs','semdovleac','floarea','seminteinul'],60],[['oua'],5],[['lapte'],500]];
+function dayAmt(day){
+  var a={},k,rec,sc;
+  for(k in day){if(!day[k]||k==='p')continue;rec=RBY[day[k]];if(!rec)continue;sc=slotScale(rec,k);
+    rec.ing.forEach(function(x){a[x.id]=(a[x.id]||0)+x.q*sc;});}
+  return a;
+}
+var CAPI={};CAPG.forEach(function(g,i){g[0].forEach(function(id){CAPI[id]=i;});});
+function capVec(rec,k){
+  var sc=slotScale(rec,k),key='_cv'+sc,v=rec[key];if(v)return v;
+  v=[];CAPG.forEach(function(){v.push(0);});var any=false;
+  rec.ing.forEach(function(x){var i=CAPI[x.id];if(i!==undefined){v[i]+=x.q*sc;any=true;}});
+  return (rec[key]=any?v:0);
+}
+function capPen(day){
+  var t=null,k,v,i,pen=0;
+  for(k in day){if(!day[k]||k==='p')continue;v=capVec(RBY[day[k]],k);if(!v)continue;if(!t)t=v.slice();else for(i=0;i<v.length;i++)t[i]+=v[i];}
+  if(!t)return 0;
+  for(i=0;i<t.length;i++)if(t[i]>CAPG[i][1]*1.001)pen+=60+(t[i]-CAPG[i][1])/CAPG[i][1]*300;
+  return pen;
+}
+function capOver(day){
+  var a=dayAmt(day),o=[];
+  CAPG.forEach(function(g){var t=0;g[0].forEach(function(id){t+=a[id]||0;});if(t>g[1]*1.001)o.push([g[0][0],t,g[1]]);});
+  return o;
+}
+function dayF(day){var f=0,k;for(k in day)if(day[k])f+=nutr(RBY[day[k]],k).f;return f;}
+function dayK(day){var t=0,k;for(k in day)if(day[k])t+=nutr(RBY[day[k]],k).k;return t;}
+function dayP(day){var t=0,k;for(k in day)if(day[k])t+=nutr(RBY[day[k]],k).p;return t;}
+function dayBad(day){
+  var b=capPen(day);
+  if(S.fat){var f=dayF(day);if(f>S.fat)b+=200+(f-S.fat)*100;}
+  return b;
+}
+/* După optimizare: repară zilele care trec de lipide sau de plafoane, schimbând câte o masă */
+function fixDays(p,lk){
+  if(!p)return p;
+  p.forEach(function(day,d){
+    var it,inDay;
+    for(it=0;it<10;it++){
+      var cur=dayBad(day);if(cur<=0)break;
+      var k0=dayK(day),p0=dayP(day),best=null,bs=cur,k;
+      for(k in day){
+        if(k==='p'||!day[k]||(lk&&lk[d+'-'+k]))continue;
+        var old=day[k],pool=poolFor(k,d),fo=nutr(RBY[old],k).f,fatOver=S.fat&&dayF(day)>S.fat,capBad=capPen(day)>0;
+        if(fatOver&&!capBad)pool=pool.filter(function(r){return nutr(r,k).f<fo;});
+        if(pool.length>120)pool=pool.slice().sort(function(a,b){return nutr(a,k).f-nutr(b,k).f;}).slice(0,120);
+        inDay={};for(var z in day)if(day[z]&&z!==k)inDay[day[z]]=1;
+        for(var i=0;i<pool.length;i++){
+          var c=pool[i].id;if(c===old||inDay[c])continue;
+          day[k]=c;
+          var sc=dayBad(day);
+          if(S.kcal)sc+=Math.abs(dayK(day)-S.kcal)/S.kcal*40;else sc+=Math.max(0,k0-dayK(day))/100;
+          if(S.prot)sc+=Math.max(0,S.prot-dayP(day))*0.5;else sc+=Math.max(0,p0-dayP(day))*0.2;
+          sc+=pcost(pool[i],k)*PF()*0.3;
+          if(sc<bs){bs=sc;best=[k,c];}
+        }
+        day[k]=old;
+      }
+      if(!best)break;
+      day[best[0]]=best[1];
+    }
+  });
+  return p;
+}
+/* Gustare adăugată la cerere: nu trece de lipide și de plafoane */
+function addSnackTo(day){
+  var kk=SNACKS.filter(function(k){return !day[k];})[0];if(!kk)return '';
+  var need=S.kcal-dayK(day),inDay={},z;for(z in day)if(day[z])inDay[day[z]]=1;
+  var pl=poolFor(kk).filter(function(r){if(inDay[r.id])return false;day[kk]=r.id;var ok=dayBad(day)<=0;delete day[kk];return ok;});
+  if(!pl.length)return '';
+  pl=pl.slice().sort(function(a,b){return Math.abs(nutr(a,kk).k-need)-Math.abs(nutr(b,kk).k-need);}).slice(0,4);
+  day[kk]=pl[rnd(pl.length)].id;return kk;
+}
+
+/* Setări: shake de proteine */
+function wheyHtml(){
+  return '<div class="grp" id="wheygrp"><h2>Shake de proteine</h2><p class="hint" style="margin-top:0">Câtă pudră proteică pui pe zi. Intră în proteine, calorii, cost și pe lista de cumpărături.</p><div class="chips">'+
+    [0,25,30,50,60].map(function(v){return '<button type="button" class="chip" data-a="whey" data-v="'+v+'" aria-pressed="'+(S.whey===v)+'">'+(v?v+' g':'Fără')+'</button>';}).join('')+
+    '</div><label class="big small" style="margin-top:10px"><input id="wheyg" type="number" inputmode="numeric" min="0" max="120" step="5" value="'+(S.whey||'')+'" placeholder="Alt număr" aria-label="Grame de pudră pe zi"><span>g</span></label>'+
+    (S.restr.lact||S.restr.vegan?'<p class="hint wn">Pudra whey are lactoză, așa că nu intră în plan cu restricțiile alese.</p>':'')+'</div>';
+}
+function wheySet(v){
+  v=Math.round(Math.max(0,Math.min(120,v||0))/5)*5;S.whey=v;shakeSync();
+  if(plan)plan.forEach(function(day){if(shakeOn())day.p='shake';else delete day.p;});
+  sig=curSig();save();refresh();
+  var g=el('wheygrp');if(g)g.outerHTML=wheyHtml();
+  toast(v?'Shake de '+v+' g pe zi adăugat în plan':'Shake-ul a fost scos din plan');
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('[data-a="whey"]');if(!t)return;
+  wheySet(parseFloat(t.dataset.v));
+});
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='wheyg'){var v=parseFloat(e.target.value);wheySet(isFinite(v)?v:0);}});
+
 applyPrices(PRICES_DEFAULT);load();applyStore();
 if(plan&&plan.some(function(day){return Object.keys(day).some(function(k){return day[k]&&!allowed(RBY[day[k]]);});})){plan=null;}
 if(!plan){TT=targets();plan=generate(lockedMap());sig=curSig();}
@@ -13210,7 +13410,7 @@ else TT=targets();
 keepOpen=null;
 buildSettings();syncSettings();refresh();(function(){var t='plan';try{t=localStorage.getItem(KEY+'-tab')||'plan';}catch(e){}show(/^(setari|plan|cump)$/.test(t)?t:'plan');})();save();loadRemotePrices();
 if(!window.__MPB_TEST){wizInit();i18nStart();setLang(LANG);acctInit();}
-if(window.__MPB_TEST)window.__MPB_TEST={tx:tx,setLang:setLang,getLang:function(){return LANG;},S:S,get plan(){return plan;},set plan(v){plan=v;},locks:locks,generate:generate,lockedMap:lockedMap,shopping:shopping,realCost:realCost,evalPlan:evalPlan,RECIPES:RECIPES,RBY:RBY,ING:ING,PK:PK,targets:targets,setTT:function(){TT=targets();},nutr:nutr,allowed:allowed,hDay:hDay,hLimits:hLimits,poolFor:poolFor,applyStore:applyStore,renderPick:renderPick,openPick:openPick,choose:choose};
+if(window.__MPB_TEST)window.__MPB_TEST={tx:tx,setLang:setLang,getLang:function(){return LANG;},S:S,get plan(){return plan;},set plan(v){plan=v;},locks:locks,generate:generate,lockedMap:lockedMap,shopping:shopping,realCost:realCost,evalPlan:evalPlan,RECIPES:RECIPES,RBY:RBY,ING:ING,PK:PK,targets:targets,setTT:function(){TT=targets();},nutr:nutr,allowed:allowed,hDay:hDay,hLimits:hLimits,poolFor:poolFor,applyStore:applyStore,renderPick:renderPick,openPick:openPick,choose:choose,slotScale:slotScale,capOver:capOver,dayF:dayF};
 })();
 
 </script>

@@ -1,0 +1,13 @@
+.git
+.github
+.wrangler
+node_modules
+src
+tools
+gen
+supabase
+README.md
+CNAME
+wrangler.jsonc
+.assetsignore
+**/__pycache__

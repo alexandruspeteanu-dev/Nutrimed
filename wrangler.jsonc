@@ -1,0 +1,9 @@
+// Cloudflare Workers (static assets) – publică site-ul din rădăcina depozitului.
+// Ce nu se publică e listat în .assetsignore.
+{
+  "name": "cosmobitebudget",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./"
+  }
+}

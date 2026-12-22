@@ -42,8 +42,8 @@
    "lbl": "Portocale"
   },
   "avocado": {
-   "p": 3.99,
-   "src": "c",
+   "p": 3.49,
+   "src": "l",
    "lbl": "Avocado buc 1buc",
    "pack": 1
   },
@@ -241,7 +241,7 @@
    "pack": 200
   },
   "varzam": {
-   "p": 4.99,
+   "p": 7.89,
    "src": "l",
    "lbl": "Varza murata"
   },
@@ -257,7 +257,7 @@
   },
   "kaki": {
    "p": 9.99,
-   "src": "l",
+   "src": "c",
    "lbl": "Kaki / Sharon 1kg",
    "pack": 1000
   },
@@ -492,8 +492,8 @@
   },
   "ficat": {
    "p": 16.38,
-   "src": "l",
-   "lbl": "Ficat de pui 500g",
+   "src": "c",
+   "lbl": "Ficat de pui (hranit porumb) 500g",
    "pack": 500
   },
   "pulpede": {
@@ -5002,6 +5002,12 @@
     "from": "2026-12-21",
     "until": "2026-12-24",
     "plus": 1
+   },
+   "ceapa": {
+    "p": 2.49,
+    "lbl": "Ceapă roșie",
+    "from": "2026-12-21",
+    "until": "2026-12-24"
    }
   },
   "kaufland": {
@@ -5186,6 +5192,12 @@
     "lbl": "Fox Ciolan afumat dezosat 100gr",
     "from": "2026-12-16",
     "until": "2026-12-22"
+   },
+   "arahide": {
+    "p": 19.98,
+    "lbl": "Soltino Arahide 500 g",
+    "from": "2026-12-23",
+    "until": "2026-12-31"
    }
   }
  }

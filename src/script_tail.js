@@ -64,7 +64,7 @@ function load(){
     S.kids=(Array.isArray(s.kids)&&s.kids.length===3)?s.kids.map(function(v){return clampInt(v,0,6,0);}):[0,0,0];
     S.taste={};if(s.taste&&typeof s.taste==='object')Object.keys(s.taste).forEach(function(t){if(s.taste[t]===1||s.taste[t]===-1)S.taste[t]=s.taste[t];});
     S.equip={};EQUIP.forEach(function(x){if(s.equip&&s.equip[x[0]])S.equip[x[0]]=1;});
-    S.econ=!!s.econ;S.meat=s.meat!==false;S.lightL=false;
+    S.econ=!!s.econ;S.meat=s.meat!==false;S.lightL=!!s.lightL;
     S.rep=/^(var|mix|same)$/.test(s.rep)?s.rep:'mix';
     S.dayset=(Array.isArray(s.dayset)&&s.dayset.length===7&&s.dayset.some(function(v){return v;}))?s.dayset.map(function(v){return v?1:0;}):[1,1,1,1,1,1,1];
     S.startOff=clampInt(s.startOff,0,7,1);S.fast=!!s.fast;

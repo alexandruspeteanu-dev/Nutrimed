@@ -3440,7 +3440,7 @@ function acctInit(){
   s.onload=function(){
     try{ACCT.sb=window.supabase.createClient(c.supabaseUrl,c.supabaseKey);}catch(e){ACCT.ready=true;acctGate();return;}
     ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;ACCT.ready=true;if(ACCT.user)ACCT.syncing=true;acctBtn();acctGate();if(ACCT.openErr&&!ACCT.user){ACCT.openErr=false;acctOpen();}if(ACCT.recovery&&ACCT.user){ACCT.msg='';acctOpen();}if(ACCT.user){acctSync();acctLang();}acctRatings();});
-    ACCT.sb.auth.onAuthStateChange(function(ev,ses){if(ev==='PASSWORD_RECOVERY'){ACCT.recovery=true;ACCT.msg='';setTimeout(acctOpen,0);}var u=ses?ses.user:null;var was=ACCT.user&&ACCT.user.id;ACCT.user=u;ACCT.ready=true;if(u&&u.id!==was)ACCT.syncing=true;acctBtn();acctGate();if(u&&u.id!==was){acctSync();acctLang();}});
+    ACCT.sb.auth.onAuthStateChange(function(ev,ses){if(ev==='PASSWORD_RECOVERY'){ACCT.recovery=true;ACCT.msg='';setTimeout(acctOpen,0);}var u=ses?ses.user:null;var was=ACCT.user&&ACCT.user.id;ACCT.user=u;ACCT.ready=true;if(u&&u.id!==was)ACCT.syncing=true;acctBtn();acctGate();if(u&&u.id!==was){setTimeout(function(){acctSync();acctLang();},0);}});
   };
   s.onerror=function(){ACCT.ready=true;acctGate();};
   document.head.appendChild(s);acctBtn();
@@ -3483,7 +3483,12 @@ function acctSrc(){return ACCT.fam?'fam:'+ACCT.fam.id:ACCT.user.id;}
 function acctMark(ts){try{localStorage.setItem(KEY+'-uid',acctSrc());localStorage.setItem(KEY+'-ts',ts||new Date().toISOString());}catch(e){}}
 function acctSync(){
   ACCT.syncing=true;clearTimeout(ACCT.timer);
-  famLoad().then(function(){if(ACCT.fam)famPull('first');else acctSyncProfile();});
+  /* A doua verificare a familiei: imediat după logare cererea poate pleca fără sesiune și nu găsește familia;
+     atunci s-ar încărca profilul personal vechi peste planul familiei. */
+  famLoad().then(function(){
+    if(ACCT.fam)return famPull('first');
+    return new Promise(function(ok){setTimeout(ok,700);}).then(famLoad).then(function(){if(ACCT.fam)famPull('first');else acctSyncProfile();});
+  });
 }
 function acctSyncProfile(){
   ACCT.syncing=true;
@@ -4283,7 +4288,7 @@ function load(){
     S.kids=(Array.isArray(s.kids)&&s.kids.length===3)?s.kids.map(function(v){return clampInt(v,0,6,0);}):[0,0,0];
     S.taste={};if(s.taste&&typeof s.taste==='object')Object.keys(s.taste).forEach(function(t){if(s.taste[t]===1||s.taste[t]===-1)S.taste[t]=s.taste[t];});
     S.equip={};EQUIP.forEach(function(x){if(s.equip&&s.equip[x[0]])S.equip[x[0]]=1;});
-    S.econ=!!s.econ;S.meat=s.meat!==false;S.lightL=false;
+    S.econ=!!s.econ;S.meat=s.meat!==false;S.lightL=!!s.lightL;
     S.rep=/^(var|mix|same)$/.test(s.rep)?s.rep:'mix';
     S.dayset=(Array.isArray(s.dayset)&&s.dayset.length===7&&s.dayset.some(function(v){return v;}))?s.dayset.map(function(v){return v?1:0;}):[1,1,1,1,1,1,1];
     S.startOff=clampInt(s.startOff,0,7,1);S.fast=!!s.fast;

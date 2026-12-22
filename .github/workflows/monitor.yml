@@ -1,0 +1,50 @@
+# Verifică la fiecare 30 de minute că site-ul, prețurile și conturile (Supabase) merg.
+# Dacă ceva pică, rularea iese cu eroare și GitHub trimite email proprietarului depozitului.
+# Interogarea Supabase ține și proiectul gratuit activ (nu intră în pauză după 7 zile fără trafic).
+name: Monitorizare site
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verificări
+        env:
+          SB_URL: https://ogxcuxvbpkxcmuavckri.supabase.co
+          SB_KEY: sb_publishable_wv7wvxxtBdGBihm679sAkw_mYbxCtLr
+        run: |
+          set -u
+          fail=0
+          get(){ # url, text așteptat; două încercări
+            for i in 1 2; do
+              body=$(curl -sS -L --max-time 20 -w '\n%{http_code}' "$1" 2>&1) && code=$(echo "$body" | tail -n1) && body=$(echo "$body" | sed '$d')
+              if [ "${code:-0}" = "200" ] && echo "$body" | grep -q "$2"; then echo "OK   $1"; return 0; fi
+              sleep 20
+            done
+            echo "::error::PICAT $1 (cod ${code:-?})"; return 1
+          }
+          get "https://cosmobitebudget.ro/" "CosmoBite" || fail=1
+          get "https://cosmobitebudget.ro/termeni" "CosmoBite" || fail=1
+          get "https://cosmobitebudget.ro/confidentialitate" "CosmoBite" || fail=1
+          # Prețurile: fișier valid și actualizat în ultimele 5 zile
+          p=$(curl -sS --max-time 20 "https://cosmobitebudget.ro/prices.json") || p=''
+          d=$(echo "$p" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("date",""))' 2>/dev/null || true)
+          if [ -z "$d" ]; then echo "::error::prices.json lipsește sau e invalid"; fail=1
+          else
+            age=$(( ( $(date -u +%s) - $(date -u -d "${d:0:10}" +%s) ) / 86400 ))
+            if [ "$age" -gt 5 ]; then echo "::error::Prețurile au $age zile (ultima actualizare $d)"; fail=1; else echo "OK   prețuri din $d"; fi
+          fi
+          # Conturile: serviciul de autentificare și baza de date răspund
+          a=$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' -H "apikey: $SB_KEY" "$SB_URL/auth/v1/health" || echo 0)
+          if [ "$a" = "200" ]; then echo "OK   Supabase auth"; else echo "::error::Supabase auth răspunde $a"; fail=1; fi
+          r=$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' -H "apikey: $SB_KEY" "$SB_URL/rest/v1/recipe_ratings?select=*&limit=1" || echo 0)
+          if [ "$r" = "200" ]; then echo "OK   Supabase baza de date"; else echo "::error::Supabase baza de date răspunde $r"; fail=1; fi
+          exit $fail

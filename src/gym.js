@@ -91,11 +91,20 @@ function capOver(day){
   CAPG.forEach(function(g){var t=0;g[0].forEach(function(id){t+=a[id]||0;});if(t>g[1]*1.001)o.push([g[0][0],t,g[1]]);});
   return o;
 }
+/* Același aliment principal (carne, pește, ouă, iaurt, brânză) cel mult o dată pe zi */
+var DUPI={};'iaurtg iaurtn branzavaci cottage ricotta telemea feta cascaval mozzarella parmezan oua'.split(' ').forEach(function(id){DUPI[id]=1;});
+Object.keys(PGM).forEach(function(id){DUPI[id]=1;});
+function dupIds(rec){if(rec._du)return rec._du;var o=[];rec.ing.forEach(function(x){var id=x.id;if(DUPI[id]){var g=PGM[id]||id;if(o.indexOf(g)<0)o.push(g);}});return (rec._du=o);}
+function dupPen(day){
+  var seen={},pen=0,k;
+  for(k in day){if(!day[k]||k==='p')continue;dupIds(RBY[day[k]]).forEach(function(g){if(seen[g])pen+=400;seen[g]=1;});}
+  return pen;
+}
 function dayF(day){var f=0,k;for(k in day)if(day[k])f+=nutr(RBY[day[k]],k).f;return f;}
 function dayK(day){var t=0,k;for(k in day)if(day[k])t+=nutr(RBY[day[k]],k).k;return t;}
 function dayP(day){var t=0,k;for(k in day)if(day[k])t+=nutr(RBY[day[k]],k).p;return t;}
 function dayBad(day){
-  var b=capPen(day);
+  var b=capPen(day)+dupPen(day);
   if(S.fat){var f=dayF(day);if(f>S.fat)b+=200+(f-S.fat)*100;}
   return b;
 }

@@ -240,7 +240,7 @@ function evalPlan(p){
     pen+=healthPen(day);
     if(S.prot){var dpp=0;for(k in day){if(day[k])dpp+=nutr(RBY[day[k]],k).p;}if(dpp<S.prot)pen+=(S.prot-dpp)*((S.carb||S.fat)?0.35:0.12)*PF();}
     if(S.carb||S.fat){var dcc=0,dff=0,nn2;for(k in day){if(day[k]){nn2=nutr(RBY[day[k]],k);dcc+=nn2.c;dff+=nn2.f;}}if(S.carb)pen+=Math.abs(dcc-S.carb)/S.carb*24*PF();if(S.fat)pen+=(dff>S.fat?(60+(dff-S.fat)*30):(S.fat-dff)/S.fat*24)*PF();}
-    pen+=capPen(day)*PF();
+    pen+=(capPen(day)+dupPen(day))*PF();
   }
   if(S.kcal&&p.length)pen+=Math.abs(wk/p.length-S.kcal)/S.kcal*10*PF();
   (function(){var gc={},tot=0,gk;p.forEach(function(day){['l','d'].forEach(function(mk2){if(!day[mk2])return;gk=pgrp(day[mk2]);if(gk){gc[gk]=(gc[gk]||0)+1;tot++;}});});

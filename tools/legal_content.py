@@ -34,7 +34,7 @@ T['ro'] = {
 <li><b>Date despre sănătate:</b> afecțiunile și restricțiile pe care le alegi (de exemplu diabet, tensiune, alergii, fără lactoză). Sunt date sensibile; le salvăm în cont doar cu acordul tău explicit.</li>
 <li><b>Planurile:</b> meniurile generate, istoricul lor, lista de cumpărături bifată, rețetele favorite și notele date rețetelor (1–5 stele).</li>
 <li><b>Planul de familie:</b> dacă îl folosești, membrii familiei văd planul și setările comune, precum și numele și adresa de email ale celorlalți membri.</li>
-<li><b>Date tehnice:</b> furnizorii noștri de găzduire și autentificare înregistrează, pentru securitate, adresa IP, tipul de browser și momentul accesului.</li>
+<li><b>Date tehnice:</b> furnizorii noștri de găzduire și autentificare înregistrează, pentru securitate, adresa IP, tipul de browser și momentul accesului. Când ceva nu merge în aplicație, ea trimite automat un raport de eroare (mesajul erorii, pagina, tipul de browser, versiunea aplicației), fără emailul tău sau alte date din cont; rapoartele se șterg după 30 de zile.</li>
 </ul>
 <h4>3. De ce le folosim și pe ce bază legală</h4>
 <ul>
@@ -116,7 +116,7 @@ T['pt'] = {
 <li><b>Dados de saúde:</b> as condições e restrições que escolher (por exemplo diabetes, tensão arterial, alergias, sem lactose). São dados sensíveis; só os guardamos na conta com o seu consentimento explícito.</li>
 <li><b>Planos:</b> os menus gerados, o histórico, a lista de compras marcada, as receitas favoritas e as notas dadas às receitas (1–5 estrelas).</li>
 <li><b>Plano familiar:</b> se o usar, os membros da família veem o plano e os ajustes comuns, bem como o nome e o e-mail dos outros membros.</li>
-<li><b>Dados técnicos:</b> os nossos fornecedores de alojamento e autenticação registam, por segurança, o endereço IP, o tipo de navegador e a hora do acesso.</li>
+<li><b>Dados técnicos:</b> os nossos fornecedores de alojamento e autenticação registam, por segurança, o endereço IP, o tipo de navegador e a hora do acesso. Quando algo falha na aplicação, ela envia automaticamente um relatório de erro (mensagem do erro, página, tipo de navegador, versão da aplicação), sem o seu e-mail nem outros dados da conta; os relatórios são apagados após 30 dias.</li>
 </ul>
 <h4>3. Porque os usamos e com que base legal</h4>
 <ul>
@@ -198,7 +198,7 @@ T['en'] = {
 <li><b>Health data:</b> the conditions and restrictions you choose (for example diabetes, blood pressure, allergies, lactose-free). These are sensitive data; we save them in your account only with your explicit consent.</li>
 <li><b>Plans:</b> generated menus, their history, the ticked shopping list, favourite recipes and the ratings you give recipes (1–5 stars).</li>
 <li><b>Family plan:</b> if you use it, family members see the shared plan and settings, as well as the names and email addresses of the other members.</li>
-<li><b>Technical data:</b> our hosting and authentication providers log, for security, your IP address, browser type and time of access.</li>
+<li><b>Technical data:</b> our hosting and authentication providers log, for security, your IP address, browser type and time of access. When something breaks in the app, it automatically sends an error report (error message, page, browser type, app version), without your email or other account data; reports are deleted after 30 days.</li>
 </ul>
 <h4>3. Why we use them and on what legal basis</h4>
 <ul>

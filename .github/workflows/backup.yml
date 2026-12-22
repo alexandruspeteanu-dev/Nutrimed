@@ -1,0 +1,69 @@
+# Copie de siguranță zilnică a bazei de date (proiectul Supabase real), criptată, plus o restaurare de probă.
+# Are nevoie de două secrete în GitHub (Settings → Secrets and variables → Actions):
+#   SUPABASE_DB_URL    – adresa de conectare „Session pooler” din Supabase (cu parola bazei de date)
+#   BACKUP_PASSPHRASE  – o frază lungă, aleasă de tine; fără ea copia NU se poate deschide. Păstreaz-o în managerul de parole.
+# Depozitul e public, așa că fișierul e criptat (AES-256) înainte de a fi salvat ca artefact (păstrat 30 de zile).
+# Restaurare manuală: descarci artefactul, apoi
+#   gpg -d backup.tar.gpg > backup.tar && tar xf backup.tar && pg_restore --no-owner --no-acl -d "<adresa bazei noi>" db.dump
+name: Copie de siguranță
+on:
+  schedule:
+    - cron: '23 1 * * *'     # zilnic, 03:23 ora României
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: {group: backup, cancel-in-progress: false}
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      pg:
+        image: postgres:17
+        env: {POSTGRES_PASSWORD: probe}
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - name: Verifică secretele
+        id: chk
+        env: {U: '${{ secrets.SUPABASE_DB_URL }}', P: '${{ secrets.BACKUP_PASSPHRASE }}'}
+        run: |
+          if [ -z "$U" ] || [ -z "$P" ]; then echo "::warning::Lipsesc secretele SUPABASE_DB_URL / BACKUP_PASSPHRASE; nu fac copia."; echo "ok=0" >> $GITHUB_OUTPUT; else echo "ok=1" >> $GITHUB_OUTPUT; fi
+      - name: Copiază baza de date
+        if: steps.chk.outputs.ok == '1'
+        env: {U: '${{ secrets.SUPABASE_DB_URL }}'}
+        run: |
+          set -euo pipefail
+          mkdir -p b
+          docker run --rm --network host -v "$PWD/b:/b" -e U="$U" postgres:17 bash -c '
+            set -euo pipefail
+            pg_dump "$U" -Fc --no-owner --no-acl -n public -n auth -f /b/db.dump
+            for t in $(psql "$U" -At -c "select tablename from pg_tables where schemaname='\''public'\'' order by 1"); do echo "public.$t|$(psql "$U" -At -c "select count(*) from public.\"$t\"")"; done > /b/exact.txt
+            echo "auth.users|$(psql "$U" -At -c "select count(*) from auth.users")" >> /b/exact.txt'
+          ls -la b; cat b/exact.txt
+      - name: Restaurare de probă (într-o bază goală, temporară)
+        if: steps.chk.outputs.ok == '1'
+        run: |
+          set -uo pipefail
+          L=postgresql://postgres:probe@localhost:5432/postgres
+          docker run --rm --network host -v "$PWD/b:/b" -e L="$L" postgres:17 bash -c '
+            psql "$L" -q -c "create role anon nologin; create role authenticated nologin; create role service_role nologin; create role authenticator nologin; create role supabase_auth_admin nologin; create schema if not exists extensions; create extension if not exists pgcrypto schema extensions; create extension if not exists \"uuid-ossp\" schema extensions;" >/dev/null 2>&1
+            pg_restore --no-owner --no-acl -d "$L" /b/db.dump 2> /b/restore.log || true
+            : > /b/restored.txt
+            while IFS="|" read -r t n; do r=$(psql "$L" -At -c "select count(*) from $t" 2>/dev/null || echo X); echo "$t|$n|$r" >> /b/restored.txt; done < /b/exact.txt'
+          echo "tabel | în copie | după restaurare"; cat b/restored.txt
+          bad=$(awk -F'|' '$2!=$3' b/restored.txt | wc -l)
+          if [ "$bad" -gt 0 ]; then echo "::error::Restaurarea de probă nu a refăcut toate rândurile"; tail -30 b/restore.log; exit 1; fi
+          echo "Restaurarea de probă a reușit: toate tabelele au același număr de rânduri."
+      - name: Criptează
+        if: steps.chk.outputs.ok == '1'
+        env: {P: '${{ secrets.BACKUP_PASSPHRASE }}'}
+        run: |
+          set -euo pipefail
+          tar cf backup.tar -C b db.dump exact.txt
+          echo "$P" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --symmetric --cipher-algo AES256 -o backup.tar.gpg backup.tar
+          rm -rf b backup.tar
+          ls -la backup.tar.gpg
+      - uses: actions/upload-artifact@v4
+        if: steps.chk.outputs.ok == '1'
+        with: {name: 'backup-${{ github.run_number }}', path: backup.tar.gpg, retention-days: 30, if-no-files-found: error}

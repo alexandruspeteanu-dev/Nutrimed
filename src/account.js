@@ -164,9 +164,10 @@ function acctRender(){
      '<input id="ac-mail" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email"><input id="ac-pass" type="password" data-pw autocomplete="'+(up?'new-password':'current-password')+'" minlength="6" placeholder="Parolă (minim 6 caractere)" aria-label="Parolă">'+
      (up?'<label class="cons'+(ACCT.needOk?' need':'')+'"><input id="ac-ok" type="checkbox"'+(ACCT.okC?' checked':'')+'><span>Sunt de acord să se salveze în cont preferințele mele alimentare, inclusiv afecțiunile pe care le aleg (date despre sănătate), ca să le văd pe orice telefon. <button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button></span></label>':'<button type="button" class="lnk acf-fp" data-x="acctreset">Am uitat parola</button>')+
      (ACCT.msg?acctMsgHtml(ACCT.msg):'')+
+     (up?'<p class="hint acf-note">Creând contul, accepți <button type="button" class="lnk" data-x="terms">Termenii și condițiile</button> și <button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button>.</p>':'')+
      '<button type="button" class="btn" data-x="acctgo">'+(up?'Creează cont':'Intră')+'</button>'+
      '<button type="button" class="lnk acf-sw" data-x="accttab" data-v="'+(up?'in':'up')+'">'+(up?'Ai deja cont? Intră':'Prima dată aici? Creează un cont')+'</button>'+
-     (up?'':'<p class="hint acf-note">Dacă intri prima dată cu Google, ești de acord cu <button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button> și cu salvarea în cont a preferințelor tale, inclusiv a afecțiunilor alese.</p>')+'</div>';
+     (up?'':'<p class="hint acf-note">Dacă intri prima dată cu Google, accepți <button type="button" class="lnk" data-x="terms">Termenii și condițiile</button>, <button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button> și salvarea în cont a preferințelor tale, inclusiv a afecțiunilor alese.</p>')+'</div>';
   }
   m.className='sheet'+(full?' full':'');m.innerHTML=full?h:h+'</div>';
   if(full){if(el('ac-mail')&&keepM)el('ac-mail').value=keepM;if(el('ac-pass')&&keepP)el('ac-pass').value=keepP;}

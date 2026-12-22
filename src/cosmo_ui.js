@@ -104,7 +104,7 @@ function cbAcctPage(){
   h+='<section class="acp-box acp-danger"><h3>Ștergerea datelor</h3><p class="acp-sub">Șterge din cont tot ce ai salvat în aplicație.</p>';
   if(ACCT.askDel)h+='<div class="acp-warn"><b>Atenție! Se șterg definitiv:</b><ul><li>Planul curent și planurile anterioare</li><li>Setările și preferințele alimentare</li><li>Afecțiunile alese</li><li>Lista de cumpărături bifată</li></ul></div><button type="button" class="acp-del" data-x="acctdel">Da, șterge datele</button><button type="button" class="acp-btn" data-x="acctdelno">Renunță</button>';
   else h+='<button type="button" class="acp-del" data-x="acctdelask">Șterge datele din cont</button>';
-  h+='</section><div class="acp-foot"><button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button></div></div>';
+  h+='</section><div class="acp-foot">'+legalLinks()+'</div></div>';
   return h;
 }
 

@@ -31,7 +31,7 @@ function acctInit(){
   s.onload=function(){
     try{ACCT.sb=window.supabase.createClient(c.supabaseUrl,c.supabaseKey);}catch(e){ACCT.ready=true;acctGate();return;}
     ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;ACCT.ready=true;if(ACCT.user)ACCT.syncing=true;acctBtn();acctGate();if(ACCT.openErr&&!ACCT.user){ACCT.openErr=false;acctOpen();}if(ACCT.recovery&&ACCT.user){ACCT.msg='';acctOpen();}if(ACCT.user){acctSync();acctLang();}acctRatings();});
-    ACCT.sb.auth.onAuthStateChange(function(ev,ses){if(ev==='PASSWORD_RECOVERY'){ACCT.recovery=true;ACCT.msg='';setTimeout(acctOpen,0);}var u=ses?ses.user:null;var was=ACCT.user&&ACCT.user.id;ACCT.user=u;ACCT.ready=true;if(u&&u.id!==was)ACCT.syncing=true;acctBtn();acctGate();if(u&&u.id!==was){acctSync();acctLang();}});
+    ACCT.sb.auth.onAuthStateChange(function(ev,ses){if(ev==='PASSWORD_RECOVERY'){ACCT.recovery=true;ACCT.msg='';setTimeout(acctOpen,0);}var u=ses?ses.user:null;var was=ACCT.user&&ACCT.user.id;ACCT.user=u;ACCT.ready=true;if(u&&u.id!==was)ACCT.syncing=true;acctBtn();acctGate();if(u&&u.id!==was){setTimeout(function(){acctSync();acctLang();},0);}});
   };
   s.onerror=function(){ACCT.ready=true;acctGate();};
   document.head.appendChild(s);acctBtn();
@@ -74,7 +74,12 @@ function acctSrc(){return ACCT.fam?'fam:'+ACCT.fam.id:ACCT.user.id;}
 function acctMark(ts){try{localStorage.setItem(KEY+'-uid',acctSrc());localStorage.setItem(KEY+'-ts',ts||new Date().toISOString());}catch(e){}}
 function acctSync(){
   ACCT.syncing=true;clearTimeout(ACCT.timer);
-  famLoad().then(function(){if(ACCT.fam)famPull('first');else acctSyncProfile();});
+  /* A doua verificare a familiei: imediat după logare cererea poate pleca fără sesiune și nu găsește familia;
+     atunci s-ar încărca profilul personal vechi peste planul familiei. */
+  famLoad().then(function(){
+    if(ACCT.fam)return famPull('first');
+    return new Promise(function(ok){setTimeout(ok,700);}).then(famLoad).then(function(){if(ACCT.fam)famPull('first');else acctSyncProfile();});
+  });
 }
 function acctSyncProfile(){
   ACCT.syncing=true;

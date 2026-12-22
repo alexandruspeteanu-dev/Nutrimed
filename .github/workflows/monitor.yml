@@ -47,4 +47,8 @@ jobs:
           if [ "$a" = "200" ]; then echo "OK   Supabase auth"; else echo "::error::Supabase auth răspunde $a"; fail=1; fi
           r=$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' -H "apikey: $SB_KEY" "$SB_URL/rest/v1/recipe_ratings?select=*&limit=1" || echo 0)
           if [ "$r" = "200" ]; then echo "OK   Supabase baza de date"; else echo "::error::Supabase baza de date răspunde $r"; fail=1; fi
+          # Proiectul de test (cosmobite-test): ținut activ și verificat că schema există
+          TU=https://dgbbucuborzpwxjugdkm.supabase.co; TK=sb_publishable_3qA9356ZfRm11z6IaetWmw_xlWba-Gr
+          t=$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' -H "apikey: $TK" "$TU/rest/v1/recipe_ratings?select=*&limit=1" || echo 0)
+          if [ "$t" = "200" ]; then echo "OK   Supabase test"; else echo "::warning::Proiectul de test răspunde $t"; fi
           exit $fail

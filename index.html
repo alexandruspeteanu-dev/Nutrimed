@@ -3446,7 +3446,7 @@ function acctInit(){
   document.head.appendChild(s);acctBtn();
 }
 /* Limite: fără cont 3 zile și fără listă de cumpărături; cu cont 7 zile și lista. */
-function acctGate(){ACCT.quiet=true;try{if(ACCT.syncing){refresh();}else{if(plan&&plan.length!==DN()){TT=targets();plan=generate(lockedMap());sig=curSig();save();}refresh();}}catch(e){}ACCT.quiet=false;}
+function acctGate(){if(ACCT.leaving)return;ACCT.quiet=true;try{if(ACCT.syncing){refresh();}else{if(plan&&plan.length!==DN()){TT=targets();plan=generate(lockedMap());sig=curSig();save();}refresh();}}catch(e){}ACCT.quiet=false;}
 function acctBtn(){
   if(typeof cbUserUI==='function')cbUserUI();
   var b=document.querySelector('.acctbtn[data-x="acct"]');if(!b)return;
@@ -3477,7 +3477,8 @@ function acctSave(){
   });
 }
 function acctDoOut(){
-  ACCT.sb.auth.signOut().then(function(){ACCT.user=null;ACCT.msg='';ACCT.askOut=false;try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-tab');localStorage.removeItem(KEY+'-uid');localStorage.removeItem(KEY+'-ts');localStorage.removeItem(KEY+'-base');localStorage.removeItem(KEY+'-dirty');}catch(e){}location.reload();}).catch(function(){});
+  ACCT.leaving=true;clearTimeout(ACCT.timer);
+  ACCT.sb.auth.signOut().then(function(){ACCT.user=null;ACCT.msg='';ACCT.askOut=false;try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-tab');localStorage.removeItem(KEY+'-uid');localStorage.removeItem(KEY+'-ts');localStorage.removeItem(KEY+'-base');localStorage.removeItem(KEY+'-dirty');}catch(e){}location.reload();}).catch(function(){ACCT.leaving=false;});
 }
 function acctSrc(){return ACCT.fam?'fam:'+ACCT.fam.id:ACCT.user.id;}
 function acctMark(ts){try{localStorage.setItem(KEY+'-uid',acctSrc());localStorage.setItem(KEY+'-ts',ts||new Date().toISOString());}catch(e){}}

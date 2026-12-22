@@ -111,3 +111,14 @@ html,body{overflow-x:hidden}
 .acf .cons.shake{animation:cbShake .45s}
 @keyframes cbShake{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){.acf .cons.shake{animation:none}}
+/* Mesaje în fereastra de cont */
+.acmsg{display:flex;gap:12px;align-items:flex-start;margin:4px 0 2px;padding:14px 16px;border-radius:14px;font-size:15px;line-height:1.45;text-align:left}
+.acmsg.err{background:rgba(255,90,79,.12);border:1.5px solid #ff5a4f;color:var(--ink,#fff)}
+.acmsg.ok{background:rgba(46,180,110,.13);border:1.5px solid #2eb46e;color:var(--ink,#fff)}
+.acmsg.busy{background:rgba(127,127,127,.12);border:1.5px solid rgba(127,127,127,.4)}
+.acmsg-i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-weight:800;font-size:15px;color:#fff;background:#ff5a4f}
+.acmsg.ok .acmsg-i{background:#2eb46e}.acmsg.busy .acmsg-i{background:#888}
+.acmsg-t{flex:1;min-width:0}
+.acmsg-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acmsg-a .btn{min-height:40px;padding:0 14px;font-size:14px;width:auto;flex:1 1 140px}
+.acf>input,.acf>.btn,.acf>button{flex:none}

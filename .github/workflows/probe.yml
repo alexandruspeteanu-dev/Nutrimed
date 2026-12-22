@@ -10,18 +10,4 @@ jobs:
           openssl x509 -inform DER -in r36.crt -out r36.pem || cp r36.crt r36.pem
           cat /etc/ssl/certs/ca-certificates.crt r36.pem > ca.pem
           B=https://monitorulpreturilor.info/pmonsvc/Retail
-          for ep in GetRetailNetworks GetNetworks GetRetailers; do echo "== $ep"; curl -sS --cacert ca.pem "$B/$ep" | head -c 1500; echo; done
-          python3 - <<'PY'
-          import urllib.request,ssl,re,xml.etree.ElementTree as ET
-          ctx=ssl.create_default_context(cafile='ca.pem')
-          B='https://monitorulpreturilor.info/pmonsvc/Retail'
-          g=lambda u:urllib.request.urlopen(u,context=ctx,timeout=60).read().decode('utf-8','replace')
-          cat=g(B+'/GetCatalogProductsByNameNetwork')
-          ids=re.findall(r'<Id>(\d+)</Id>',cat)[:150]
-          x=g(B+'/GetStoresForProductsByUat?uatId=179132&OrderBy=price&csvnetworkids=&csvprodids='+','.join(ids))
-          print(len(x)); 
-          nets=set(re.findall(r'<Retailnetwork>.*?</Retailnetwork>',x,re.S)) or set(re.findall(r'<Network[^>]*>.*?</Network[^>]*>',x,re.S))
-          print('NETS',list(nets)[:30])
-          i=x.find('SELGROS'); i = i if i>=0 else x.lower().find('selgros')
-          print('SELGROS at',i); print(x[max(0,i-1500):i+500] if i>=0 else x[:2500])
-          PY
+          curl -sS --cacert ca.pem "$B/GetRetailNetworks" | python3 -c "import sys,re;x=sys.stdin.read();[print(a,b) for a,b in re.findall(r'<RetailNetwork><Id>([^<]*)</Id>.*?<Name>([^<]*)</Name>',x)]"

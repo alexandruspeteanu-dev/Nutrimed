@@ -403,7 +403,7 @@ function buildSettings(){
   h+='<div class="grp"><h2>Restricții alimentare</h2><div class="chips">'+RESTR.map(function(x){return '<button type="button" class="chip" data-a="restr" data-r="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>';}).join('')+'</div><p class="hint">Pentru alergii serioase, verifică și etichetele produselor.</p><p class="hint">Rețetele sunt orientate spre proteine și carbohidrați din legume, leguminoase și cereale integrale. Valorile nutriționale vin din tabelul Ciqual (ANSES, Franța) și din USDA FoodData Central și sunt orientative.</p></div>';
   h+='<div class="grp"><h2>Am deja în casă</h2><div class="chips">'+PANTRY.map(function(id){return '<button type="button" class="chip" data-a="pantry" data-p="'+id+'" aria-pressed="false">'+ING[id].n+'</button>';}).join('')+'</div><p class="hint">Aceste produse nu intră în cost și nu apar pe lista de cumpărături. Sarea, piperul și condimentele sunt presupuse din casă.</p></div>';
   h+='<div class="grp"><button type="button" class="btn" id="genbtn" data-a="gen">Generează planul</button><p class="hint">Rețetele alese de tine din listă rămân în plan. Prototip: o parte din prețuri sunt din oferta Lidl 14–20 decembrie, restul sunt estimări.</p></div>';
-  h+='<div class="grp"><button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button></div>';
+  h+='<div class="grp lg-set"><p class="hint">'+LEGAL.ro.brand+'</p><p>'+legalLinks()+'</p></div>';
   el('v-setari').innerHTML=h;
 }
 function renderAlloc(){
@@ -634,6 +634,7 @@ function renderPlan(){
     h+='</div><div class="lockbox"><h3>Încă '+(7-DN())+' zile te așteaptă</h3><p>Cu un cont gratuit planifici toată săptămâna și primești lista de cumpărături.</p><button type="button" class="btn" data-x="acct">Creează cont gratuit</button></div>';
   }
   h+='<div style="margin-top:28px"><button type="button" class="btn ghost" data-a="gen">Generează alt plan</button><p class="hint">Rețetele alese de tine rămân în plan, restul se refac.</p><button type="button" class="btn ghost" data-w="redo" style="margin-top:10px">Refă chestionarul</button><p class="hint">Obiectiv, gusturi, bucătărie, zile și buget, de la capăt. Planul de acum rămâne salvat în „Planuri anterioare”.</p></div>'+histHtml();
+  h+=legalFoot();
   box.innerHTML=h;
   keepOpen=null;
   if(sy>0){window.scrollTo(0,sy);}
@@ -712,6 +713,7 @@ function renderShop(){
   h+='<p class="hint">Totalul include ambalajele întregi. Prețurile reale diferă puțin de la magazin la magazin.</p>';
   var home=PANTRY.filter(function(id){return S.pantry[id];}).map(function(id){return ING[id].n.toLowerCase();});
   if(home.length)h+='<p class="hint">Nu am inclus ce ai în casă: '+home.join(', ')+'.</p>';
+  h+=legalFoot();
   box.innerHTML=h;
 }
 

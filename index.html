@@ -5048,10 +5048,12 @@ function histBack(i){
 function gen(){
   if(!selMeals().length){toast('Alege cel puțin o masă.');show('setari');return;}
   if(typeof mascFlash==='function')mascFlash('chef','Gătesc un plan nou…');
+  histSnap();
   plan=generate(lockedMap());sig=curSig();checked={};save();refresh();show('plan');
 }
 function regenQuiet(){
   if(!selMeals().length){syncSettings();refresh();return;}
+  histSnap();
   plan=generate(lockedMap());sig=curSig();checked={};save();syncSettings();refresh();pulse();
 }
 function regenAll(){locks={};if(window.__MPB_TEST)window.__MPB_TEST.locks=locks;regenQuiet();}

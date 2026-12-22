@@ -10,4 +10,22 @@ jobs:
           openssl x509 -inform DER -in r36.crt -out r36.pem || cp r36.crt r36.pem
           cat /etc/ssl/certs/ca-certificates.crt r36.pem > ca.pem
           B=https://monitorulpreturilor.info/pmonsvc/Retail
-          curl -sS --cacert ca.pem "$B/GetRetailNetworks" | python3 -c "import sys,re;x=sys.stdin.read();[print(a,b) for a,b in re.findall(r'<RetailNetwork><Id>([^<]*)</Id>.*?<Name>([^<]*)</Name>',x)]"
+          python3 - <<'PY'
+          import urllib.request,ssl,re
+          ctx=ssl.create_default_context(cafile='ca.pem')
+          B='https://monitorulpreturilor.info/pmonsvc/Retail'
+          g=lambda u:urllib.request.urlopen(u,context=ctx,timeout=90).read().decode('utf-8','replace')
+          ids=re.findall(r'<Id>(\d+)</Id>',g(B+'/GetCatalogProductsByNameNetwork'))
+          print('catalog',len(ids))
+          for uat in ('179551','179132','179481','102160'):
+            cnt={}
+            for k in range(0,600,150):
+              x=g(B+'/GetStoresForProductsByUat?uatId=%s&OrderBy=price&csvnetworkids=SELGROS&csvprodids=%s'%(uat,','.join(ids[k:k+150])))
+              for st in re.findall(r'<RetailStore>.*?</RetailStore>',x,re.S):
+                nm=re.search(r'<Name>([^<]*)</Name>\s*<Products',st) or re.findall(r'<Name>([^<]*)</Name>',st)
+                name=nm.group(1) if hasattr(nm,'group') else (nm[-1] if nm else '?')
+                addr=(re.search(r'<Addrstring>([^<]*)',st) or [None,''])[1]
+                n=len([1 for pr in re.findall(r'<Price>([^<]*)</Price>',st) if pr not in ('0','')])
+                cnt.setdefault((name,addr),0);cnt[(name,addr)]+=n
+            print('UAT',uat,cnt)
+          PY

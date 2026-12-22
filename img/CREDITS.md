@@ -14,3 +14,6 @@
 ## Logouri magazine (img/store-*) – Wikimedia Commons, „Public domain” (logo text), mărci înregistrate ale proprietarilor
 Lidl-Logo.svg, Kaufland_Logo.svg, Penny-Logo.svg, Auchan_Retail_logo.svg, Logo_PROFI_nou_OK.png.
 Folosite doar ca să identificăm magazinul (utilizare nominativă), nemodificate. Carrefour și Mega Image nu au logo liber pe Commons.
+
+## Logourile Mega Image, Carrefour, Selgros
+`img/store-mega.png`, `img/store-carrefour.png`, `img/store-selgros.png`: furnizate de proprietarul aplicației (22.12.2026). Sunt mărci înregistrate ale deținătorilor lor, folosite doar ca să identificăm magazinul; CosmoBite nu este afiliat cu ei.

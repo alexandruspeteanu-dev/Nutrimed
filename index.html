@@ -3216,7 +3216,7 @@ var o=NUT[id]||[0,0,0,0];NUT[id]=[v[4]==null?o[0]:v[4],v[5]==null?o[1]:v[5],v[6]
 var STORES=[['lidl','Lidl',1],['kaufland','Kaufland',1.02],['penny','Penny',1.04],['auchan','Auchan',1.05],['selgros','Selgros',1.03],['carrefour','Carrefour',1.08],['profi','Profi',1.1],['mega','Mega Image',1.15],['altul','Alt magazin',1.1]];
 var PRICES=null;
 /* Logourile magazinelor (Wikimedia Commons, domeniu public / mărci înregistrate ale proprietarilor; folosite doar ca să identificăm magazinul) */
-var STORE_LOGO={lidl:'img/store-lidl.svg',kaufland:'img/store-kaufland.svg',penny:'img/store-penny.svg',auchan:'img/store-auchan.svg',profi:'img/store-profi.png'};
+var STORE_LOGO={lidl:'img/store-lidl.svg',kaufland:'img/store-kaufland.svg',penny:'img/store-penny.svg',auchan:'img/store-auchan.svg',profi:'img/store-profi.png',mega:'img/store-mega.png',carrefour:'img/store-carrefour.png',selgros:'img/store-selgros.png'};
 function storeLogo(id,name){var u=STORE_LOGO[id];return '<span class="slogo" aria-hidden="true">'+(u?'<img src="'+u+'" alt="" loading="lazy">':'<b>'+(id==='altul'?'…':name.charAt(0))+'</b>')+'</span>';}
 /* Magazine cu intrare pe bază de card de client */
 function storeNote(id){return id==='selgros'?'<p class="hint wn">Selgros e magazin cash & carry: intri doar cu card de client (îl poți avea și în aplicația Selgros).</p>':'';}

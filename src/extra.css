@@ -105,3 +105,9 @@ html,body{overflow-x:hidden}
 .chip-store{display:inline-flex;align-items:center;gap:8px;padding-left:6px}
 .chip-store .slogo{width:28px;height:28px;border-radius:8px}
 .chip-store .slogo b{font-size:14px}
+/* Acordul de date nebifat */
+.acf .cons.need{outline:2px solid #ff5a4f;outline-offset:4px;border-radius:12px;background:rgba(255,90,79,.08)}
+.acf .cons.need input{outline:2px solid #ff5a4f;outline-offset:2px}
+.acf .cons.shake{animation:cbShake .45s}
+@keyframes cbShake{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.acf .cons.shake{animation:none}}

@@ -3,6 +3,9 @@ var ACCT={ready:false,user:null,sb:null,timer:0,pulling:false,tab:'in',msg:'',cl
 function acctEsc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 /* Limba contului (user_metadata.lang), ca emailurile Supabase să vină în limba userului */
 function acctLang(){try{var u=ACCT.user;if(!u||!ACCT.sb)return;var md=u.user_metadata||{};if(md.lang===LANG)return;if(!u.user_metadata)u.user_metadata={};u.user_metadata.lang=LANG;ACCT.sb.auth.updateUser({data:{lang:LANG}}).then(function(r){if(r&&r.data&&r.data.user)ACCT.user=r.data.user;}).catch(function(){});}catch(e){}}
+/* Acordul pentru date nu e bifat: arătăm clar unde trebuie bifat */
+function acctNeedOk(){ACCT.needOk=true;ACCT.msg='Ca să creezi contul, bifează căsuța de acord de mai sus.';var em=el('ac-mail')&&el('ac-mail').value;acctRender();if(em&&el('ac-mail')&&!el('ac-mail').value)el('ac-mail').value=em;var c=document.querySelector('#acct .cons');if(c){try{c.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');}}
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='ac-ok'){ACCT.okC=e.target.checked;if(e.target.checked&&ACCT.needOk){ACCT.needOk=false;var c=e.target.closest('.cons');if(c)c.classList.remove('need','shake');var w=document.querySelector('#acct .wn, #acct .hint');if(w&&/bifează căsuța|tick the box|marque a caixa/i.test(w.textContent))w.remove();ACCT.msg='';}}});
 function acctCfg(){var c=window.NUTRIMED_CONFIG||{};return c.supabaseUrl&&c.supabaseKey?c:null;}
 function acctUrlErr(){
   try{
@@ -147,7 +150,7 @@ function acctRender(){
      '<p class="acf-sub">'+(up?'Cont gratuit: planuri pe 7 zile, lista de cumpărături și salvare pe orice telefon.':'Conectează-te și planurile tale te așteaptă exact unde le-ai lăsat.')+'</p>'+
      '<button type="button" class="gbtn" data-x="acctgoogle">'+GG+'<span>Continuă cu Google</span></button><div class="orsep">sau</div>'+
      '<input id="ac-mail" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email"><input id="ac-pass" type="password" data-pw autocomplete="'+(up?'new-password':'current-password')+'" minlength="6" placeholder="Parolă (minim 6 caractere)" aria-label="Parolă">'+
-     (up?'<label class="cons"><input id="ac-ok" type="checkbox"><span>Sunt de acord să se salveze în cont preferințele mele alimentare, inclusiv afecțiunile pe care le aleg (date despre sănătate), ca să le văd pe orice telefon. <button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button></span></label>':'<button type="button" class="lnk acf-fp" data-x="acctreset">Am uitat parola</button>')+
+     (up?'<label class="cons'+(ACCT.needOk?' need':'')+'"><input id="ac-ok" type="checkbox"'+(ACCT.okC?' checked':'')+'><span>Sunt de acord să se salveze în cont preferințele mele alimentare, inclusiv afecțiunile pe care le aleg (date despre sănătate), ca să le văd pe orice telefon. <button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button></span></label>':'<button type="button" class="lnk acf-fp" data-x="acctreset">Am uitat parola</button>')+
      (ACCT.msg?'<p class="hint wn">'+ACCT.msg+'</p>':'')+
      '<button type="button" class="btn" data-x="acctgo">'+(up?'Creează cont':'Intră')+'</button>'+
      '<button type="button" class="lnk acf-sw" data-x="accttab" data-v="'+(up?'in':'up')+'">'+(up?'Ai deja cont? Intră':'Prima dată aici? Creează un cont')+'</button>'+
@@ -160,20 +163,21 @@ document.addEventListener('click',function(e){
   var t=e.target.closest('[data-x]');if(!t)return;var a=t.dataset.x;
   if(a==='acct'){ACCT.msg='';acctOpen();}
   else if(a==='acctx'){ACCT.askOut=false;ACCT.askMenu=false;acctClose();}
-  else if(a==='accttab'){ACCT.tab=t.dataset.v;ACCT.msg='';acctRender();}
+  else if(a==='accttab'){ACCT.needOk=false;ACCT.tab=t.dataset.v;ACCT.msg='';acctRender();}
   else if(a==='acctgoogle'&&ACCT.sb){
-    if(ACCT.tab==='up'&&el('ac-ok')&&!el('ac-ok').checked){ACCT.msg='Bifează acordul ca să creezi contul.';acctRender();return;}
+    if(ACCT.tab==='up'&&el('ac-ok')&&!el('ac-ok').checked){acctNeedOk();return;}
     ACCT.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}}).then(function(r){if(r&&r.error){ACCT.msg='Nu am putut porni conectarea cu Google.';acctRender();}});
   }
   else if(a==='acctgo'&&ACCT.sb){
     var em=el('ac-mail').value.trim(),pw=el('ac-pass').value,up=ACCT.tab==='up';
     if(!em||pw.length<6){ACCT.msg='Scrie emailul și o parolă de cel puțin 6 caractere.';acctRender();return;}
-    if(up&&!el('ac-ok').checked){ACCT.msg='Bifează acordul ca să creezi contul.';acctRender();return;}
+    if(up&&!el('ac-ok').checked){acctNeedOk();return;}
     ACCT.msg='Se verifică…';acctRender();
     var pr=up?ACCT.sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname,data:{lang:LANG}}}):ACCT.sb.auth.signInWithPassword({email:em,password:pw});
     pr.then(function(r){
       if(r.error){ACCT.msg=acctErr(r.error.message);}
-      else if(up&&!r.data.session){ACCT.msg='Ți-am trimis un email de confirmare. După ce apeși linkul din el, revino și intră.';ACCT.tab='in';}
+      else if(up&&r.data&&r.data.user&&r.data.user.identities&&r.data.user.identities.length===0){ACCT.msg='Există deja un cont cu adresa asta. Intră cu parola ta. Dacă de obicei intri cu Google, apasă „Continuă cu Google”, iar dacă ai uitat parola, apasă „Am uitat parola”.';ACCT.tab='in';}
+      else if(up&&!r.data.session){ACCT.msg='Ți-am trimis un email de confirmare. Apasă linkul din el, apoi revino și intră. Nu-l găsești? Uită-te și în Spam sau Promoții.';ACCT.tab='in';ACCT.okC=false;}
       else{ACCT.msg='';acctClose();}
       acctRender();
     });

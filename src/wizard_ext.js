@@ -12,7 +12,7 @@ WB.health=function(){
 };
 WB.store=function(){
   return '<h1 class="wz-h">Unde faci cumpărăturile?</h1><p class="wz-p">Calculăm planul cu prețurile reale ale magazinului ales, plus ofertele săptămânii acolo unde le avem.</p>'+
-   STORES.map(function(x){return '<button type="button" class="wz-opt wz-store" data-x="store" data-s="'+x[0]+'" aria-pressed="'+(S.store===x[0]?'true':'false')+'">'+storeLogo(x[0],x[1])+'<span><b>'+x[1]+'</b><i>'+(x[0]==='lidl'?'Prețuri reale, din lista Lidl':(PRICES&&PRICES.stores&&PRICES.stores[x[0]])?'Prețuri reale, din Monitorul Prețurilor':'Preț estimat, în jur de '+Math.round((x[2]-1)*100)+'% peste Lidl')+'</i></span><span class="ck" aria-hidden="true"></span></button>';}).join('');
+   STORES.map(function(x){return '<button type="button" class="wz-opt wz-store" data-x="store" data-s="'+x[0]+'" aria-pressed="'+(S.store===x[0]?'true':'false')+'">'+storeLogo(x[0],x[1])+'<span><b>'+x[1]+'</b><i>'+(x[0]==='lidl'?'Prețuri reale, din lista Lidl':(PRICES&&PRICES.stores&&PRICES.stores[x[0]])?'Prețuri reale, din Monitorul Prețurilor':'Preț estimat, în jur de '+Math.round((x[2]-1)*100)+'% peste Lidl')+'</i></span><span class="ck" aria-hidden="true"></span></button>';}).join('')+storeNote(S.store);
 };
 (function(){
   var av=WB.avoid;

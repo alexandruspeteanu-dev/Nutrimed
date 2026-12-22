@@ -1,6 +1,6 @@
 # Actualizare automată a prețurilor din aplicație.
 #  - în fiecare zi lucrătoare: lista zilnică Lidl (PDF) + ofertele Lidl și Kaufland (pagini publice de oferte)
-#  - joia dimineața: în plus, prețurile din Monitorul Prețurilor pentru toate cele 7 lanțuri
+#  - joia dimineața: în plus, prețurile din Monitorul Prețurilor pentru toate cele 8 lanțuri
 # Rezultatul (prices.json + index.html) se urcă pe main doar dacă s-a schimbat ceva.
 name: update-prices
 on:
@@ -29,6 +29,8 @@ jobs:
           - {net: PENNY, loc: otopeni, store: "", tag: penny-otopeni}
           - {net: "5940475870003", loc: voluntari, store: "MI VOLUNTARI", tag: mega}
           - {net: AUCHAN, loc: otopeni, store: "", tag: auchan}
+          - {net: SELGROS, loc: bucuresti, store: "Baneasa", tag: selgros}
+          - {net: SELGROS, loc: bucuresti, store: "Berceni", tag: selgros-berceni}
           - {net: "5940475006709", loc: bucuresti, store: "CARREFOUR BANEASA", tag: "5940475006709"}
           - {net: "5940475006709", loc: bucuresti, store: "CARREFOUR ORHIDEEA", tag: carrefour-orhideea}
           - {net: "5940475006709", loc: bucuresti, store: "CARREFOUR COLOSSEUM", tag: carrefour-colosseum}

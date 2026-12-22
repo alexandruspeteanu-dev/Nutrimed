@@ -12,7 +12,7 @@ OP = {
 }
 MAIL = 'contact@cosmobitebudget.ro'
 DATE = {'ro': '22 decembrie 2026', 'pt': '22 de dezembro de 2026', 'en': '22 December 2026'}
-STORES = 'Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan și Profi'
+STORES = 'Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan, Selgros și Profi'
 
 T = {}
 
@@ -20,7 +20,7 @@ T = {}
 T['ro'] = {
 'title_priv': 'Politica de confidențialitate și cookie-uri',
 'title_terms': 'Termeni și condiții',
-'brand': 'CosmoBite Budget este o platformă independentă și nu este afiliată, asociată sau sponsorizată de Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan sau Profi. Mărcile menționate aparțin deținătorilor legali.',
+'brand': 'CosmoBite Budget este o platformă independentă și nu este afiliată, asociată sau sponsorizată de Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan, Selgros sau Profi. Mărcile menționate aparțin deținătorilor legali.',
 'price': 'Prețurile afișate sunt orientative, preluate din surse publice și oferte periodice, și pot diferi de prețul final de la raft în funcție de magazin și stoc.',
 'med': 'Informațiile nutriționale și meniurile generate au scop exclusiv informativ și nu înlocuiesc sfatul unui medic sau nutriționist autorizat.',
 'priv': '''
@@ -102,7 +102,7 @@ T['ro'] = {
 T['pt'] = {
 'title_priv': 'Política de privacidade e cookies',
 'title_terms': 'Termos e condições',
-'brand': 'O CosmoBite Budget é uma plataforma independente e não é afiliado, associado nem patrocinado pela Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan ou Profi. As marcas mencionadas pertencem aos respetivos titulares.',
+'brand': 'O CosmoBite Budget é uma plataforma independente e não é afiliado, associado nem patrocinado pela Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan, Selgros ou Profi. As marcas mencionadas pertencem aos respetivos titulares.',
 'price': 'Os preços apresentados são indicativos, obtidos de fontes públicas e ofertas periódicas, e podem diferir do preço final na prateleira conforme a loja e o stock.',
 'med': 'As informações nutricionais e os menus gerados têm fins exclusivamente informativos e não substituem o conselho de um médico ou nutricionista autorizado.',
 'priv': '''
@@ -166,7 +166,7 @@ T['pt'] = {
 <li>As metas de calorias e macronutrientes calculadas pela aplicação são aproximações gerais, não recomendações personalizadas.</li>
 </ul>
 <h4>6. Marcas das lojas</h4>
-<p>O CosmoBite Budget é uma plataforma independente e não é afiliado, associado nem patrocinado pela Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan ou Profi. As marcas e logótipos mencionados pertencem aos respetivos titulares e são usados apenas para indicar a origem de um preço.</p>
+<p>O CosmoBite Budget é uma plataforma independente e não é afiliado, associado nem patrocinado pela Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan, Selgros ou Profi. As marcas e logótipos mencionados pertencem aos respetivos titulares e são usados apenas para indicar a origem de um preço.</p>
 <h4>7. O que não pode fazer</h4>
 <p>Não pode usar a aplicação para fins ilegais, tentar aceder a contas de terceiros, perturbar o funcionamento do serviço ou copiar automaticamente o conteúdo para fins comerciais.</p>
 <h4>8. Propriedade intelectual</h4>
@@ -184,7 +184,7 @@ T['pt'] = {
 T['en'] = {
 'title_priv': 'Privacy and cookie policy',
 'title_terms': 'Terms and conditions',
-'brand': 'CosmoBite Budget is an independent platform and is not affiliated with, associated with or sponsored by Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan or Profi. The trademarks mentioned belong to their respective owners.',
+'brand': 'CosmoBite Budget is an independent platform and is not affiliated with, associated with or sponsored by Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan, Selgros or Profi. The trademarks mentioned belong to their respective owners.',
 'price': 'Prices shown are indicative, taken from public sources and periodic offers, and may differ from the final shelf price depending on the store and stock.',
 'med': 'Nutritional information and generated menus are for information only and do not replace the advice of a licensed doctor or nutritionist.',
 'priv': '''
@@ -248,7 +248,7 @@ T['en'] = {
 <li>Calorie and macronutrient targets calculated by the app are general approximations, not personalised recommendations.</li>
 </ul>
 <h4>6. Store trademarks</h4>
-<p>CosmoBite Budget is an independent platform and is not affiliated with, associated with or sponsored by Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan or Profi. The trademarks and logos mentioned belong to their respective owners and are used only to show where a price comes from.</p>
+<p>CosmoBite Budget is an independent platform and is not affiliated with, associated with or sponsored by Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan, Selgros or Profi. The trademarks and logos mentioned belong to their respective owners and are used only to show where a price comes from.</p>
 <h4>7. What you may not do</h4>
 <p>You may not use the app for illegal purposes, try to access other people's accounts, disrupt the service or automatically copy the app's content for commercial purposes.</p>
 <h4>8. Intellectual property</h4>

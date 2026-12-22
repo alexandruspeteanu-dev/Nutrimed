@@ -20,6 +20,7 @@ WEEKLY = {
     'penny': ['penny', ('penny-otopeni', 'Penny Otopeni')],
     'mega': ['mega'],
     'auchan': ['auchan'],
+    'selgros': ['selgros', ('selgros-berceni', 'Selgros Berceni')],
     'carrefour': ['5940475006709', ('carrefour-orhideea', 'Carrefour Orhideea'), ('carrefour-colosseum', 'Carrefour Colosseum'), ('carrefour-megamall', 'Carrefour Mega Mall')],
     'profi': ['profi'],
     'lidl': ['4055329000008'],

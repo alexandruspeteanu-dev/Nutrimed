@@ -34,6 +34,24 @@ jobs:
           get "https://cosmobitebudget.ro/" "CosmoBite" || fail=1
           get "https://cosmobitebudget.ro/termeni" "CosmoBite" || fail=1
           get "https://cosmobitebudget.ro/confidentialitate" "CosmoBite" || fail=1
+          # Antetele de securitate și potrivirea CSP cu scripturile din pagină (dacă nu se potrivesc, site-ul nu pornește)
+          python3 - <<'PY' || fail=1
+          import urllib.request,re,hashlib,base64,sys
+          ok=True
+          for u in ['https://cosmobitebudget.ro/','https://cosmobitebudget.ro/termeni']:
+              r=urllib.request.urlopen(urllib.request.Request(u+'?m=1',headers={'User-Agent':'cb-monitor'}),timeout=20)
+              csp=r.headers.get('Content-Security-Policy') or ''
+              for h in ['Strict-Transport-Security','X-Content-Type-Options','X-Frame-Options','Referrer-Policy']:
+                  if not r.headers.get(h): print('::error::Lipsește antetul %s pe %s'%(h,u)); ok=False
+              if not csp: print('::error::Lipsește Content-Security-Policy pe '+u); ok=False; continue
+              body=r.read().decode('utf-8')
+              for a,b in re.findall(r'<script([^>]*)>(.*?)</script>',body,re.S):
+                  if 'src=' in a or 'ld+json' in a or not b.strip(): continue
+                  h="sha256-"+base64.b64encode(hashlib.sha256(b.encode()).digest()).decode()
+                  if h not in csp: print('::error::CSP nu conține amprenta unui script din %s: site-ul nu pornește'%u); ok=False
+          print('OK   antete de securitate și CSP' if ok else '')
+          sys.exit(0 if ok else 1)
+          PY
           # Prețurile: fișier valid și actualizat în ultimele 5 zile
           p=$(curl -sS --max-time 20 "https://cosmobitebudget.ro/prices.json") || p=''
           d=$(echo "$p" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("date",""))' 2>/dev/null || true)

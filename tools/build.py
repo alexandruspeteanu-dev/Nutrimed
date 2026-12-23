@@ -23,4 +23,5 @@ NOSCRIPT=open(os.path.join(D,'seo_noscript.html'),encoding='utf-8').read() if os
 out=pre+shell[:i]+'</head><body>'+NOSCRIPT+shell[i:]+'</body></html>'
 out=out.replace('__VER__',__import__('hashlib').md5(out.encode()).hexdigest()[:8])
 open(os.path.join(D,'..','index.html'),'w',encoding='utf-8').write(out)
+import subprocess,sys;subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'headers_build.py')],check=True)
 print('index.html',len(out))

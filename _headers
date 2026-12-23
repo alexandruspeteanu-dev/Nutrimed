@@ -1,10 +1,12 @@
-# Antete de securitate pentru Cloudflare Pages (GitHub Pages ignoră acest fișier)
+# Generat de tools/headers_build.py la fiecare build. Nu edita de mână.
 /*
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  X-Frame-Options: SAMEORIGIN
-  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-bG18CNi9KwC7pw2mDdf97vrAH1No59pCSwuuQaenguE=' 'sha256-e9uO3AMptDeSsl8RANm+224YQ4h5zIoW9RVa7EdbzCs=' 'sha256-VNiNTK3H8BqLK7FTdbXnHF0eI8l3blBG+VMyyiQB+hk=' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' https://cdn.jsdelivr.net/npm/@supabase/ https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://cosmobitebudget.ro data: blob:; connect-src 'self' https://ogxcuxvbpkxcmuavckri.supabase.co https://dgbbucuborzpwxjugdkm.supabase.co wss://ogxcuxvbpkxcmuavckri.supabase.co wss://dgbbucuborzpwxjugdkm.supabase.co https://cloudflareinsights.com; manifest-src 'self'; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
 
 /index.html
   Cache-Control: no-cache

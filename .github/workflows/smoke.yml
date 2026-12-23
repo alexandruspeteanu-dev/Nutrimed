@@ -1,0 +1,14 @@
+name: Verificare în browser (consolă și CSP)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['_headers']
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: sleep 90 && python tools/smoke/smoke.py https://cosmobitebudget.ro/ https://cosmobitebudget.ro/termeni https://cosmobitebudget.alexandru-speteanu.workers.dev/

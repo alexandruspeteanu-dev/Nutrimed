@@ -491,7 +491,7 @@ function artSvg(rec,cls){
   });
   var hot=!/Salată|Iaurt|Ovăz peste|Brânză de vaci|Bowl cu năut|Terci de ovăz cu|Fructe/i.test(name)||/Supă|Ciorbă/i.test(name);
   if(hot&&cls!=='xs'&&cls!=='sm')svg+='<g class="steam" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M82 30c-6-6 6-10 0-18"/><path d="M100 28c-6-6 6-10 0-18"/><path d="M118 30c-6-6 6-10 0-18"/></g>';
-  return '<span class="art '+cls+'" aria-hidden="true"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" focusable="false">'+svg+'</svg><img class="phimg" src="img/'+rec.id+'.jpg" alt="" loading="lazy" onerror="this.remove()"></span>';
+  return '<span class="art '+cls+'" aria-hidden="true"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" focusable="false">'+svg+'</svg>'+(typeof PHOTOS!=='undefined'&&PHOTOS[rec.id]?'<img class="phimg" src="img/'+(cls==='xs'||cls==='sm'?'t/':'')+rec.id+'.webp" alt="" loading="lazy" decoding="async">':'')+'</span>';
 }
 function art(rec,cls){return artSvg(rec,cls);}
 function pulse(){

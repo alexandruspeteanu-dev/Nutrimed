@@ -6,6 +6,6 @@ function cuisId(rec){var c=CU[rec.id]||'ro';return CUMAP[c]||c;}
 function cuisShort(n){return n.replace(/ \(.*\)$/,'');}
 function cuisName(rec){if(rec.meals==='s'&&cuisId(rec)!=='pt')return 'Gustare';var id=cuisId(rec),n=id;CUIS.forEach(function(c){if(c[0]===id)n=c[1];});return cuisShort(n);}
 function cuisAny(){return CUIS.some(function(c){return S.cuis[c[0]];});}
-function cuisTile(c){var on=!!S.cuis[c[0]];return '<button type="button" class="tile" data-x="cu" data-c="'+c[0]+'" aria-pressed="'+on+'" style="--c1:'+c[2]+';--c2:'+c[3]+'"><img src="img/cuis-'+c[0]+'.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="tl">'+cuisShort(c[1])+'</span><span class="dot" aria-hidden="true"></span></button>';}
+function cuisTile(c){var on=!!S.cuis[c[0]];return '<button type="button" class="tile" data-x="cu" data-c="'+c[0]+'" aria-pressed="'+on+'" style="--c1:'+c[2]+';--c2:'+c[3]+'"><img src="img/cuis-'+c[0]+'.webp" alt="" loading="lazy" decoding="async"><span class="tl">'+cuisShort(c[1])+'</span><span class="dot" aria-hidden="true"></span></button>';}
 function cuisGrid(){return '<div class="tg">'+CUIS.map(cuisTile).join('')+'</div>';}
 function cuisSummary(){var on=CUIS.filter(function(c){return S.cuis[c[0]];});return on.length?on.map(function(c){return cuisShort(c[1]);}).join(', '):'Nimic ales (folosim toate bucătăriile)';}

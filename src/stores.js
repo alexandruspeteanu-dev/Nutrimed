@@ -47,8 +47,9 @@ function applyStore(){
 }
 function loadRemotePrices(){
   try{
-    fetch('prices.json?'+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(P){
+    /* Prețurile sunt deja în pagină; verificăm doar dacă între timp au apărut altele noi (după 15 s, cu revalidare: 304 dacă nu s-a schimbat nimic) */
+    setTimeout(function(){fetch('prices.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(P){
       if(P&&P.items&&P.date&&(!PRICES||P.date>PRICES.date)){applyPrices(P);applyStore();NC={};refresh();}
-    }).catch(function(){});
+    }).catch(function(){});},15000);
   }catch(e){}
 }

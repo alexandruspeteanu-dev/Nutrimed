@@ -25,8 +25,8 @@ csp = '; '.join([
     "default-src 'self'",
     "script-src 'self' " + ' '.join(hashes) + (" 'unsafe-hashes' " + ' '.join(h(x) for x in sorted(handlers)) if handlers else '') +
     " https://cdn.jsdelivr.net/npm/@supabase/ https://static.cloudflareinsights.com",
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src 'self' https://fonts.gstatic.com data:",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self' data:",
     "img-src 'self' https://cosmobitebudget.ro data: blob:",
     "connect-src 'self' " + ' '.join(SB + [u.replace('https', 'wss') for u in SB]) + " https://cloudflareinsights.com",
     "manifest-src 'self'", "worker-src 'self'", "media-src 'self' blob:",
@@ -51,6 +51,12 @@ out = """# Generat de tools/headers_build.py la fiecare build. Nu edita de mÃ¢nÄ
 
 /img/*
   Cache-Control: public, max-age=604800
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/i18n-*
+  Cache-Control: public, max-age=31536000, immutable
 """ % csp
 open(os.path.join(R, '_headers'), 'w', encoding='utf-8').write(out)
 print('_headers: %d scripturi, %d handlere' % (len(hashes), len(handlers)))

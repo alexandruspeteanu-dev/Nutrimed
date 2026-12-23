@@ -84,7 +84,7 @@ jobs:
       - name: Urcă pe main dacă s-a schimbat ceva
         run: |
           git config user.name "Claude"; git config user.email "noreply@anthropic.com"
-          git add prices.json index.html _headers termeni.html confidentialitate.html
+          git add -A prices.json index.html _headers termeni.html confidentialitate.html ':(glob)i18n-*.js'
           if git diff --cached --quiet; then echo "Nimic nou"; exit 0; fi
           git commit -qm "Prețuri actualizate automat $(date -u +%F)"
           git pull -q --rebase origin main && git push -q origin HEAD:main

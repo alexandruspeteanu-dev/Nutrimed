@@ -1,6 +1,6 @@
 # Generat de tools/headers_build.py la fiecare build. Nu edita de mână.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-bG18CNi9KwC7pw2mDdf97vrAH1No59pCSwuuQaenguE=' 'sha256-e9uO3AMptDeSsl8RANm+224YQ4h5zIoW9RVa7EdbzCs=' 'sha256-VNiNTK3H8BqLK7FTdbXnHF0eI8l3blBG+VMyyiQB+hk=' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' https://cdn.jsdelivr.net/npm/@supabase/ https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://cosmobitebudget.ro data: blob:; connect-src 'self' https://ogxcuxvbpkxcmuavckri.supabase.co https://dgbbucuborzpwxjugdkm.supabase.co wss://ogxcuxvbpkxcmuavckri.supabase.co wss://dgbbucuborzpwxjugdkm.supabase.co https://cloudflareinsights.com; manifest-src 'self'; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-znlLkRwyDIssRaWXwH4eqiKouuwek8RooShw1IlWPgw=' 'sha256-+MoRjrUmzbzzN+q9512EZBa+2sxEOOjJ3Rd+wiTDp3o=' 'sha256-ivk5EhCsgckMONPiWo0uvFTdoYt3/qvDCwcRrGD+DHM=' 'sha256-VNiNTK3H8BqLK7FTdbXnHF0eI8l3blBG+VMyyiQB+hk=' https://cdn.jsdelivr.net/npm/@supabase/ https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' https://cosmobitebudget.ro data: blob:; connect-src 'self' https://ogxcuxvbpkxcmuavckri.supabase.co https://dgbbucuborzpwxjugdkm.supabase.co wss://ogxcuxvbpkxcmuavckri.supabase.co wss://dgbbucuborzpwxjugdkm.supabase.co https://cloudflareinsights.com; manifest-src 'self'; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -16,3 +16,9 @@
 
 /img/*
   Cache-Control: public, max-age=604800
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/i18n-*
+  Cache-Control: public, max-age=31536000, immutable

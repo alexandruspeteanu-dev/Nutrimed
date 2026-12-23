@@ -10,6 +10,7 @@ with sync_playwright() as p:
         msgs = []
         pg.on('console', lambda m: msgs.append('%s: %s' % (m.type, m.text)) if m.type in ('error', 'warning') else None)
         pg.on('pageerror', lambda e: msgs.append('pageerror: %s' % e))
+        pg.on('response', lambda r: msgs.append('404: %s' % r.url) if r.status == 404 else None)
         pg.goto(u, wait_until='networkidle'); pg.wait_for_timeout(3000)
         ok = pg.evaluate("()=>!!(window.supabase&&window.supabase.createClient)")
         print('==', u, '| supabase-js încărcat:', ok)

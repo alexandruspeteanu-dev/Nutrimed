@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "source": "Lista zilnică de prețuri Lidl România",
  "items": {
   "ovaz": {
@@ -5381,10 +5381,10 @@
  "offers": {
   "lidl": {
    "mozzarella": {
-    "p": 75.96,
-    "lbl": "Mozzarella din lapte de bivoliță 250 g",
-    "from": "2026-12-21",
-    "until": "2026-12-24"
+    "p": 27.92,
+    "lbl": "MILBONA Mozzarella Classic 125 g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
    },
    "masline": {
     "p": 49.98,
@@ -5417,10 +5417,10 @@
     "until": "2026-12-24"
    },
    "portocale": {
-    "p": 4.25,
-    "lbl": "Portocale 2 kg",
-    "from": "2026-12-21",
-    "until": "2026-12-24"
+    "p": 3.49,
+    "lbl": "Portocale",
+    "from": "2026-12-27",
+    "until": "2026-12-31"
    },
    "avocado": {
     "p": 3.49,
@@ -5534,188 +5534,141 @@
     "plus": 1
    },
    "ardeicopt": {
-    "p": 21.31,
-    "lbl": "Piquillo Ardei copt întregi 314 ml",
-    "from": "2026-12-21",
-    "until": "2026-12-24",
-    "plus": 1
+    "p": 7.63,
+    "lbl": "Gogoșari murați 720 ml",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
    },
    "ceapa": {
     "p": 2.49,
     "lbl": "Ceapă roșie",
     "from": "2026-12-21",
     "until": "2026-12-24"
+   },
+   "ananas": {
+    "p": 7.49,
+    "lbl": "Ananas",
+    "from": "2026-12-27",
+    "until": "2026-12-31"
+   },
+   "somon": {
+    "p": 92.9,
+    "lbl": "FRESH FISH TODAY File de somon norvegian cu piele",
+    "from": "2026-12-27",
+    "until": "2027-01-03",
+    "plus": 1
+   },
+   "kiwi": {
+    "p": 22.19,
+    "lbl": "Kiwi cu miez roșu 3 buc.",
+    "from": "2026-12-27",
+    "until": "2026-12-31"
+   },
+   "ciuperci": {
+    "p": 13.98,
+    "lbl": "Ciuperci Champignon albe 500 g",
+    "from": "2026-12-27",
+    "until": "2026-12-31"
+   },
+   "nut": {
+    "p": 12.46,
+    "lbl": "Năut 240 g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "pui": {
+    "p": 28.9,
+    "lbl": "Piept de pui",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "pulpe": {
+    "p": 13.9,
+    "lbl": "Pulpe de pui, superioare și inferioare",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "ton": {
+    "p": 46.39,
+    "lbl": "NIXE File de ton în ulei de floarea-soarelui 4 x 70 g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "chefir": {
+    "p": 13.32,
+    "lbl": "Chefir 900 g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "struguri": {
+    "p": 7.99,
+    "lbl": "Struguri negri cu sâmburi",
+    "from": "2026-12-27",
+    "until": "2026-12-31"
+   },
+   "cocosfulgi": {
+    "p": 35.15,
+    "lbl": "Gogoașă cu umplutură și nucă de cocos 68 g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "mascarpone": {
+    "p": 79.95,
+    "lbl": "DELUXE Brânză Gorgonzola cu Mascarpone 200 g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "mustar": {
+    "p": 13.97,
+    "lbl": "LA MINUT Muștar 300 g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "castravetimurati": {
+    "p": 5.88,
+    "lbl": "FRESHONA Castraveți murați 1700 ml",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "cod": {
+    "p": 45.98,
+    "lbl": "OCEAN SEA Cod file de Alaska 500 g",
+    "from": "2026-12-27",
+    "until": "2027-01-03",
+    "plus": 1
+   },
+   "carnati": {
+    "p": 17.99,
+    "lbl": "Carnați groși de porc 1 kg",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "somonaf": {
+    "p": 199.9,
+    "lbl": "DELUXE Somon norvegian afumat, cu fistic 100 g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
    }
   },
   "kaufland": {
-   "masline": {
-    "p": 15.9,
-    "lbl": "Măsline verzi colosal 100 g",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "creveti": {
-    "p": 129.9,
-    "lbl": "Ocean Fish Creveți marinați 100 g",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "ananas": {
-    "p": 8.33,
-    "lbl": "Ananas calitatea I buc",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "porumb": {
-    "p": 14.68,
-    "lbl": "Alex Star Porumb dulce 340 g",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "curmale": {
-    "p": 99.9,
-    "lbl": "True Dates Curmale fără sâmburi pastă de fistic 100 g",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "cascaval": {
-    "p": 39.99,
-    "lbl": "Delaco Cașcaval desenviș 45 % grăsime 750 g 45% grăsime",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "sfecla": {
-    "p": 2.49,
-    "lbl": "Sfeclă roşie calitatea I kg",
-    "from": "2026-12-16",
-    "until": "2026-12-22",
-    "plus": 1
-   },
-   "lamaie": {
-    "p": 5.99,
-    "lbl": "Lămâi kg Nerec.consumul cojii",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "mar": {
-    "p": 3.79,
-    "lbl": "Mere Golden Delicious calitatea I kg",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "portocale": {
-    "p": 5.0,
-    "lbl": "Portocale plasă 2 kg Nerec.consumul cojii plasă 2kg",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "avocado": {
-    "p": 16.99,
-    "lbl": "Avocado Tropical Calitatea I buc",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "oua": {
-    "p": 0.67,
-    "lbl": "Ouă proaspete M cofraj 30 bucăţi",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "telemea": {
-    "p": 37.9,
-    "lbl": "Hochland Telemea de vacă 45% grăsime, 100 g",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
    "smantana": {
-    "p": 21.16,
-    "lbl": "Albalact Smântână 850 g",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
+    "p": 48.17,
+    "lbl": "Crasssh Arahide prăjite aromă de ceapă şi smântână 60 g",
+    "from": "2026-12-23",
+    "until": "2026-12-31"
    },
    "rosii": {
-    "p": 8.89,
-    "lbl": "Roşii",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "fasole": {
-    "p": 11.24,
-    "lbl": "Maxims Fasole albă extra 800 g",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
+    "p": 18.99,
+    "lbl": "Roșii San Marzano kg",
+    "from": "2026-12-21",
+    "until": "2026-12-27",
+    "plus": 1
    },
    "nut": {
-    "p": 16.65,
-    "lbl": "Roua Năut boabe în saramură 540 g",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "pui": {
-    "p": 27.49,
-    "lbl": "Gustavi Mușchiulet din piept de pui",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "pulpe": {
-    "p": 22.99,
-    "lbl": "Gustavi Pulpe de pui superioare, dezososate",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "passata": {
-    "p": 4.78,
-    "lbl": "K-Classic Roşii pasate 500 g",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "varzam": {
-    "p": 12.49,
-    "lbl": "Conservfruct Foi de varză murată 1600 g",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "clementine": {
-    "p": 4.99,
-    "lbl": "Clementine kg a nu se consuma coaja",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "unt": {
-    "p": 55.5,
-    "lbl": "Napolact Unt 180 g",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "stafide": {
-    "p": 32.95,
-    "lbl": "Mogyi Stafide brune 200 g",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "smochine": {
-    "p": 111.07,
-    "lbl": "Serano Smochine uscate Fără zahăr adăugat, 225 g",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "grapefruit": {
-    "p": 2.2,
-    "lbl": "Grapefruit alb kg Nerec.consumul cojii",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "castravetimurati": {
-    "p": 11.01,
-    "lbl": "Casa Gusto Castraveți în oțet 6- 9  cm  680 g",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
-   },
-   "ardeicopt": {
-    "p": 14.11,
-    "lbl": "Defne Gogoșari în oțet 1700ml",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
+    "p": 54.9,
+    "lbl": "Nucina Năut glazurat 100 g",
+    "from": "2026-12-23",
+    "until": "2026-12-31"
    },
    "branzatopita": {
     "p": 35.92,
@@ -5723,12 +5676,6 @@
     "from": "2026-12-21",
     "until": "2026-12-27",
     "plus": 1
-   },
-   "ciolan": {
-    "p": 49.9,
-    "lbl": "Fox Ciolan afumat dezosat 100gr",
-    "from": "2026-12-16",
-    "until": "2026-12-22"
    },
    "arahide": {
     "p": 19.98,

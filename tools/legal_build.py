@@ -45,7 +45,7 @@ def page(kind, slug, other_slug):
           "sh(l);window.addEventListener('hashchange',function(){var q=location.hash.slice(1);if(/^(ro|pt|en)$/.test(q))sh(q);});})();</script>")
     html = ('<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s – CosmoBite Budget</title><meta name="description" content="%s – CosmoBite Budget.">'
-            '<link rel="canonical" href="https://cosmobitebudget.ro/%s"><link rel="icon" type="image/png" href="img/favicon.png">'
+            '<link rel="canonical" href="https://cosmobitebudget.ro/%s"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="https://cosmobitebudget.ro/img/favicon-96.png">'
             '<meta name="theme-color" content="#000000"><style>%s</style></head><body><main>'
             '<header><img src="img/favicon.png" alt=""><b>CosmoBite Budget</b></header>'
             '<nav><a href="#ro">Română</a><a href="#pt">Português</a><a href="#en">English</a></nav>%s</main>%s</body></html>') % (

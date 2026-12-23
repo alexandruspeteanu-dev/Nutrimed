@@ -19,5 +19,9 @@ jobs:
         run: |
           { echo '## Test de încărcare'; echo '```'; sed -n '/THRESHOLDS/,$p' out.txt | head -80; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
-        with: { name: loadtest, path: 'summary.json
-out.txt', retention-days: 14 }
+        with:
+          name: loadtest
+          path: |
+            summary.json
+            out.txt
+          retention-days: 14

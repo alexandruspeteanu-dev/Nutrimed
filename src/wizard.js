@@ -89,7 +89,7 @@ function wzRender(keep){
   for(var i=3;i<WSTEPS.length-1;i++)segs+='<i class="'+(i<=wi?'on':'')+'"></i>';
   var h='<div class="wz-in"><div class="wz-top">'+(wi>0&&!fin?'<button type="button" class="wz-back" data-w="back" aria-label="Înapoi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>':'<span class="wz-sp"></span>')+'<div class="wz-prog" aria-hidden="true">'+(intro?'<i class="on"></i><i class="'+(wi>0?'on':'')+'"></i><i class="'+(wi>1?'on':'')+'"></i>':segs)+'</div>'+(S.onb&&!fin?'<button type="button" class="wz-x" data-w="close" aria-label="Închide chestionarul">×</button>':'<span class="wz-sp"></span>')+'</div>';
   h+='<div class="wz-body" id="wz-body">'+WB[st]()+'</div>';
-  if(!fin)h+='<div class="wz-cta"><button type="button" class="btn" data-w="next">'+(wi===0?'Începe':'Continuă')+'</button>'+(wi===0&&!S.onb?'<button type="button" class="lnk" data-w="skip">Sari peste chestionar</button>':'')+'</div>';
+  if(!fin)h+='<div class="wz-cta"><button type="button" class="btn" data-w="next">'+(wi===0?'Începe':'Continuă')+'</button>'+(wi===0&&!S.onb?'<button type="button" class="lnk" data-w="skip">Sari peste chestionar</button>':'')+'</div>'+(wi===0?'<p class="wz-sal">'+salBadge()+'</p>':'');
   w.innerHTML=h+'</div>';
   w.scrollTop=y;
   if(st==='budget')budHint();

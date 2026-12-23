@@ -273,16 +273,18 @@ function famPull(mode){
     var lts=famLts(),newer=!lts||famT(r.data.updated_at)>famT(lts);
     if(!r.data.data){acctGate();famSave();return;}
     if(mode!=='force'&&mode!=='conflict'&&!newer){acctGate();acctBtn();return;}
-    if(mode==='poll'&&acctDirty())return;
+    if((mode==='poll'||mode==='rt')&&acctDirty()){if(mode==='rt')famToast('Cineva din familie a modificat planul. Salvează-ți schimbarea și se încarcă varianta nouă.',famWho(r.data.updated_by));return;}
     var note=mode==='conflict'?'Altcineva din familie a modificat planul între timp. Am încărcat varianta nouă; refă ultima schimbare.':
              mode==='first'||mode==='force'?'Planul familiei a fost încărcat':'Planul familiei a fost actualizat';
+    if(mode==='rt'){ACCT.rtNote=r.data.updated_by===(ACCT.user&&ACCT.user.id)?'':famWho(r.data.updated_by);note='Planul familiei a fost actualizat';}
     acctApply(r.data.data,note);acctMark(r.data.updated_at);
+    if(mode==='rt'){if(ACCT.rtNote)famToast('Planul familiei a fost modificat',ACCT.rtNote);else famToast('Planul a fost actualizat de pe alt dispozitiv');}
   }).catch(function(){ACCT.syncing=false;if(mode!=='poll')acctGate();});
 }
 function famSave(){
   if(!ACCT.fam||!ACCT.user)return Promise.resolve();
   clearTimeout(ACCT.timer);
-  var lts=famLts(),uid=ACCT.user.id;
+  var lts=famLts(),uid=ACCT.user.id;ACCT.saving=Date.now();
   return ACCT.sb.from('families').select('updated_at,updated_by').eq('id',ACCT.fam.id).maybeSingle().then(function(c){
     if(c.error||!c.data){ACCT.ok=false;ACCT.msg='Nu am putut salva planul familiei. Verifică internetul.';famUI();return;}
     if(lts&&famT(c.data.updated_at)>famT(lts)&&c.data.updated_by!==uid){ACCT.ok=true;return famPull('conflict');}
@@ -290,9 +292,9 @@ function famSave(){
       ACCT.ok=!r.error;
       if(!r.error){var ts=r.data&&r.data[0]?r.data[0].updated_at:'';acctMark(ts);acctClean();acctBtn();var d=new Date();ACCT.ts=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
       else{try{console.warn('famsave',r.error);}catch(e){}ACCT.msg='Nu am putut salva planul familiei. Încearcă din nou.';}
-      famUI();
+      ACCT.saving=0;famUI();
     });
-  }).catch(function(){ACCT.ok=false;ACCT.msg='Nu am putut salva planul familiei. Verifică internetul.';famUI();});
+  }).catch(function(){ACCT.saving=0;ACCT.ok=false;ACCT.msg='Nu am putut salva planul familiei. Verifică internetul.';famUI();});
 }
 function famErr(e){
   var m=((e&&e.message)||'')+'';
@@ -334,9 +336,39 @@ function famPoll(){
     return famPull('poll');
   });
 }
-setInterval(famPoll,20000);
+/* Notificare instant: Supabase Realtime anunță orice schimbare a planului familiei; verificarea la 20 s rămâne ca rezervă */
+function famToast(msg,who){
+  var t=el('toast');if(!t)return;t.textContent='';
+  var a=document.createElement('span');a.textContent=msg;t.appendChild(a);
+  if(who){t.appendChild(document.createTextNode(' '));var b=document.createElement('b');b.className='pv';b.textContent='('+who+')';t.appendChild(b);}
+  t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true;},3500);
+}
+function famRtOff(){if(ACCT.rt){try{ACCT.sb.removeChannel(ACCT.rt);}catch(e){}}ACCT.rt=null;ACCT.rtId=null;ACCT.rtOk=false;}
+function famRt(){
+  if(!ACCT.sb||!ACCT.user||!ACCT.fam||!ACCT.sb.channel){famRtOff();return;}
+  if(ACCT.rt&&ACCT.rtId===ACCT.fam.id)return;
+  famRtOff();var id=ACCT.fam.id;ACCT.rtId=id;
+  try{
+    ACCT.rt=ACCT.sb.channel('fam-'+id)
+      .on('postgres_changes',{event:'UPDATE',schema:'public',table:'families',filter:'id=eq.'+id},function(p){
+        var n=(p&&p.new)||{},me=ACCT.user&&ACCT.user.id;
+        if(n.updated_by===me&&ACCT.saving&&Date.now()-ACCT.saving<15000)return;
+        if(n.updated_at&&famT(n.updated_at)<=famT(famLts()))return;
+        if(ACCT.syncing||ACCT.pulling)return;
+        famPull('rt');
+      })
+      .on('postgres_changes',{event:'INSERT',schema:'public',table:'family_members',filter:'family_id=eq.'+id},function(p){
+        var n=(p&&p.new)||{};if(n.user_id===(ACCT.user&&ACCT.user.id))return;
+        famLoad().then(function(){famUI();famToast('Un membru nou a intrat în familie.',n.name||(n.email||'').split('@')[0]);});
+      })
+      .subscribe(function(st){ACCT.rtOk=st==='SUBSCRIBED';});
+  }catch(e){ACCT.rt=null;ACCT.rtOk=false;}
+}
+(function(){var f=famLoad;famLoad=function(){return f.apply(this,arguments).then(function(r){famRt();return r;});};})();
+var famTick=0;
+setInterval(function(){famTick++;if(!ACCT.rtOk||famTick%3===0)famPoll();},20000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)famPoll();});
-if(window.__MPB_TEST)window.__MPB_ACCT={ACCT:ACCT,gate:acctGate,locked:shopLocked,DN:DN};
+if(window.__MPB_TEST)window.__MPB_ACCT={ACCT:ACCT,gate:acctGate,locked:shopLocked,DN:DN,famRt:famRt};
 
 
 

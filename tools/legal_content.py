@@ -11,7 +11,7 @@ OP = {
     'id_en': 'individual, Romania (sole proprietorship being registered)',
 }
 MAIL = 'contact@cosmobitebudget.ro'
-DATE = {'ro': '22 decembrie 2026', 'pt': '22 de dezembro de 2026', 'en': '22 December 2026'}
+DATE = {'ro': '24 decembrie 2026', 'pt': '24 de dezembro de 2026', 'en': '24 December 2026'}
 STORES = 'Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan, Selgros și Profi'
 
 T = {}
@@ -47,14 +47,14 @@ T['ro'] = {
 <p>Nu vindem datele și nu le folosim pentru reclame. Lucrăm cu furnizori care prelucrează datele doar ca să-și presteze serviciul pentru noi:</p>
 <ul>
 <li><b>Supabase</b>: autentificare și baza de date a conturilor;</li>
-<li><b>Cloudflare</b>: găzduirea site-ului, protecție și administrarea domeniului;</li>
+<li><b>Cloudflare</b>: găzduirea site-ului, protecție, administrarea domeniului și statistici de vizită (Cloudflare Web Analytics: numărul de vizite, paginile văzute, țara și tipul de dispozitiv, fără cookie-uri și fără să te identifice);</li>
 <li><b>Resend</b>: trimiterea emailurilor despre cont, din servere din Irlanda (UE);</li>
 <li><b>Google</b>: doar dacă alegi „Continuă cu Google”.</li>
 </ul>
 <p>Unii furnizori pot prelucra date și în afara Spațiului Economic European. În acest caz transferul se face cu garanțiile prevăzute de GDPR, de exemplu decizii de adecvare sau clauze contractuale standard. Putem divulga date autorităților doar dacă legea ne obligă.</p>
 <h4>5. Cookie-uri și stocare în browser</h4>
 <p>Aplicația <b>nu folosește cookie-uri de reclamă sau de analiză</b>. Folosim doar stocarea locală din browser (localStorage), strict necesară ca aplicația să funcționeze: limba, planul și setările tale, starea conectării la cont. Pentru acestea nu e nevoie de acord, dar te informăm la prima vizită. Le poți șterge oricând din setările browserului; vei pierde planul salvat local.</p>
-<p>Dacă alegi „Continuă cu Google”, Google poate folosi propriile cookie-uri pe paginile sale, conform politicii Google. Dacă vom introduce vreodată reclame sau statistici, îți vom cere înainte acordul, printr-un banner în care poți accepta sau refuza.</p>
+<p>Dacă alegi „Continuă cu Google”, Google poate folosi propriile cookie-uri pe paginile sale, conform politicii Google. Dacă vom introduce vreodată reclame sau statistici care folosesc cookie-uri, îți vom cere înainte acordul, printr-un banner în care poți accepta sau refuza.</p>
 <h4>6. Cât timp le păstrăm</h4>
 <p>Cât timp ai cont. Butonul „Șterge datele din cont” șterge imediat planul, preferințele și afecțiunile salvate în profilul tău. Din planul de familie ieși cu „Ieși din familie”. Pentru ștergerea completă a contului, inclusiv a adresei de email, scrie-ne la {MAIL} și o facem în cel mult 30 de zile. Copiile de siguranță ale furnizorilor se șterg automat în ciclul lor obișnuit.</p>
 <h4>7. Drepturile tale</h4>
@@ -129,14 +129,14 @@ T['pt'] = {
 <p>Não vendemos os dados nem os usamos para publicidade. Trabalhamos com fornecedores que só tratam os dados para nos prestar o serviço:</p>
 <ul>
 <li><b>Supabase</b>: autenticação e base de dados das contas;</li>
-<li><b>Cloudflare</b>: alojamento do site, proteção e gestão do domínio;</li>
+<li><b>Cloudflare</b>: alojamento do site, proteção, gestão do domínio e estatísticas de visitas (Cloudflare Web Analytics: número de visitas, páginas vistas, país e tipo de dispositivo, sem cookies e sem o identificar);</li>
 <li><b>Resend</b>: envio dos e-mails sobre a conta, a partir de servidores na Irlanda (UE);</li>
 <li><b>Google</b>: apenas se escolher “Continuar com Google”.</li>
 </ul>
 <p>Alguns fornecedores podem tratar dados fora do Espaço Económico Europeu. Nesse caso, a transferência é feita com as garantias previstas no RGPD, por exemplo decisões de adequação ou cláusulas contratuais-tipo. Só divulgamos dados às autoridades quando a lei o exige.</p>
 <h4>5. Cookies e armazenamento no navegador</h4>
 <p>A aplicação <b>não usa cookies de publicidade nem de análise</b>. Usamos apenas o armazenamento local do navegador (localStorage), estritamente necessário para a aplicação funcionar: idioma, plano e ajustes, estado da sessão. Para isto não é preciso consentimento, mas informamos na primeira visita. Pode apagá-lo a qualquer momento nos ajustes do navegador; perderá o plano guardado localmente.</p>
-<p>Se escolher “Continuar com Google”, o Google pode usar os seus próprios cookies nas suas páginas, segundo a política do Google. Se um dia introduzirmos publicidade ou estatísticas, pediremos antes o seu consentimento, através de um banner onde pode aceitar ou recusar.</p>
+<p>Se escolher “Continuar com Google”, o Google pode usar os seus próprios cookies nas suas páginas, segundo a política do Google. Se um dia introduzirmos publicidade ou estatísticas que usem cookies, pediremos antes o seu consentimento, através de um banner onde pode aceitar ou recusar.</p>
 <h4>6. Durante quanto tempo os guardamos</h4>
 <p>Enquanto tiver conta. O botão “Apagar os dados da conta” apaga de imediato o plano, as preferências e as condições guardadas no seu perfil. Do plano familiar sai com “Sair da família”. Para apagar completamente a conta, incluindo o e-mail, escreva para {MAIL} e fazemo-lo em até 30 dias. As cópias de segurança dos fornecedores são apagadas automaticamente no seu ciclo habitual.</p>
 <h4>7. Os seus direitos</h4>
@@ -211,14 +211,14 @@ T['en'] = {
 <p>We do not sell your data or use it for advertising. We work with providers that process data only to deliver their service to us:</p>
 <ul>
 <li><b>Supabase</b>: authentication and the account database;</li>
-<li><b>Cloudflare</b>: website hosting, protection and domain management;</li>
+<li><b>Cloudflare</b>: website hosting, protection, domain management and visit statistics (Cloudflare Web Analytics: number of visits, pages viewed, country and device type, without cookies and without identifying you);</li>
 <li><b>Resend</b>: sending account emails, from servers in Ireland (EU);</li>
 <li><b>Google</b>: only if you choose “Continue with Google”.</li>
 </ul>
 <p>Some providers may process data outside the European Economic Area. In that case the transfer is made with the safeguards required by the GDPR, for example adequacy decisions or standard contractual clauses. We disclose data to authorities only when the law requires it.</p>
 <h4>5. Cookies and browser storage</h4>
 <p>The app <b>does not use advertising or analytics cookies</b>. We only use the browser's local storage (localStorage), strictly necessary for the app to work: language, your plan and settings, sign-in state. No consent is required for this, but we inform you on your first visit. You can clear it at any time in your browser settings; you will lose the plan saved locally.</p>
-<p>If you choose “Continue with Google”, Google may use its own cookies on its pages, under Google's policy. If we ever introduce advertising or statistics, we will ask for your consent first, through a banner where you can accept or refuse.</p>
+<p>If you choose “Continue with Google”, Google may use its own cookies on its pages, under Google's policy. If we ever introduce advertising or statistics that use cookies, we will ask for your consent first, through a banner where you can accept or refuse.</p>
 <h4>6. How long we keep them</h4>
 <p>For as long as you have an account. The “Delete account data” button immediately deletes the plan, preferences and conditions saved in your profile. You leave the family plan with “Leave family”. To delete your account completely, including your email address, write to {MAIL} and we will do it within 30 days. Provider backups are deleted automatically in their normal cycle.</p>
 <h4>7. Your rights</h4>

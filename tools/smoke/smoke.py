@@ -11,6 +11,7 @@ with sync_playwright() as p:
         pg.on('console', lambda m: msgs.append('%s: %s' % (m.type, m.text)) if m.type in ('error', 'warning') else None)
         pg.on('pageerror', lambda e: msgs.append('pageerror: %s' % e))
         pg.on('response', lambda r: msgs.append('404: %s' % r.url) if r.status == 404 else None)
+        pg.on('request', lambda r: msgs.append('info: statistici %s' % r.url[:70]) if 'cloudflareinsights' in r.url else None)
         pg.goto(u, wait_until='networkidle'); pg.wait_for_timeout(3000)
         ok = pg.evaluate("()=>!!(window.supabase&&window.supabase.createClient)")
         print('==', u, '| supabase-js încărcat:', ok)

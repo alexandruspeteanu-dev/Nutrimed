@@ -65,6 +65,21 @@ DISC = ('<p>CosmoBite Budget este o platformă independentă și nu este afiliat
 
 FONTS = ''.join(l for l in open(os.path.join(R, 'src', 'fonts.css'), encoding='utf-8').read().splitlines() if l.startswith('@font-face')).replace('url(fonts/', 'url(/fonts/')
 
+import re as _re
+_shell = open(os.path.join(R, 'src', 'shell.html'), encoding='utf-8').read()
+def _ico(v):
+    m = _re.search(r'data-v="%s">(<svg.*?</svg>)' % v, _shell, _re.S); return m.group(1) if m else ''
+_rico = _re.search(r'<a class="tlink" href="/retete">(<svg.*?</svg>)', _shell, _re.S).group(1)
+NAV = ('<nav class="tabs" aria-label="Secțiuni"><div class="in">'
+       '<a href="/#setari">%s<span>Setări</span></a><a href="/#plan">%s<span>Plan</span></a>'
+       '<a href="/retete" aria-current="page">%s<span>Rețete</span></a><a href="/#cump">%s<span>Cumpărături</span></a></div></nav>'
+       % (_ico('setari'), _ico('plan'), _rico, _ico('cump')))
+CSS += ('body{padding-bottom:84px}.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid #e7e2dc;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px))}'
+        '.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}'
+        '.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:12px;color:#6b6b6b;text-decoration:none;font-size:12px;font-weight:500}'
+        '.tabs a[aria-current=page]{background:#ff6a1320;color:#e85d0c;font-weight:700}'
+        '@media (prefers-color-scheme:dark){.tabs{background:#141414;border-color:#2a2a2a}.tabs a{color:#9a9a9a}}')
+
 def head(title, desc, canon, img, extra=''):
     return ('<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s">'
@@ -124,7 +139,7 @@ for idx, p in enumerate(pages):
     if rel:
         h += '<h2>Alte rețete pe buget</h2><div class="grid">%s</div>' % ''.join(
             '<a href="/reteta/%s"><img src="/%s" alt="" loading="lazy" width="400" height="300"><span>%s</span></a>' % (q['sl'], q['imgs'][1], E(q['r']['name'])) for q in rel)
-    h += '<footer>%s</footer></main></body></html>\n' % DISC
+    h += '<footer>%s</footer></main>%s</body></html>\n' % (DISC, NAV)
     open(os.path.join(R, 'reteta', sl + '.html'), 'w', encoding='utf-8').write(h)
 
 # pagina /retete
@@ -137,7 +152,7 @@ h += '<div class="grid">%s</div>' % ''.join(
     '<a href="/reteta/%s"><img src="/%s" alt="" loading="lazy" width="400" height="300"><span>%s</span><small class="muted">%d min · ≈ %s lei</small></a>'
     % (p['sl'], p['imgs'][1], E(p['r']['name']), p['r']['min'], ('%.2f' % p['r']['cost']).replace('.', ',')) for p in pages)
 h += '<div class="card"><b>Toate rețetele, într-un meniu pe bugetul tău</b><p>Aplicația are peste 1.000 de rețete și le potrivește pe gustul, timpul și banii tăi.</p><a class="cta" href="/">Fă-ți meniul gratuit</a></div>'
-h += '<footer>%s</footer></main></body></html>\n' % DISC
+h += '<footer>%s</footer></main>%s</body></html>\n' % (DISC, NAV)
 open(os.path.join(R, 'retete.html'), 'w', encoding='utf-8').write(h)
 
 # sitemap

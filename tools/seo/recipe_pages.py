@@ -1,0 +1,151 @@
+"""Generează paginile publice de rețete (reteta/<slug>.html), pagina /retete, pozele pentru Google și sitemap.xml.
+Citește tools/seo/recipes_plan.json (ce e publicat) și tools/seo/recipes_data.json (datele exportate din aplicație).
+Rulează automat din tools/build.py. Pentru un lot nou: mută id-urile din 'queue' în 'published' (cu data),
+rulează tools/seo/export_recipes.py, apoi tools/build.py."""
+import html, json, os, re, unicodedata
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+R = os.path.abspath(os.path.join(HERE, '..', '..'))
+SITE = 'https://cosmobitebudget.ro'
+plan = json.load(open(os.path.join(HERE, 'recipes_plan.json'), encoding='utf-8'))
+data = json.load(open(os.path.join(HERE, 'recipes_data.json'), encoding='utf-8'))
+REC = data['recipes']
+PDATE = data['prices_date']
+MONTHS = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie']
+def ro_date(d): y, m, dd = d.split('-'); return '%d %s %s' % (int(dd), MONTHS[int(m) - 1], y)
+MEAL = {'b': 'Mic dejun', 'l': 'Prânz', 'd': 'Cină', 's': 'Gustare'}
+E = html.escape
+
+def slug(s):
+    s = unicodedata.normalize('NFKD', s.replace('ș', 's').replace('ț', 't').replace('Ș', 's').replace('Ț', 't'))
+    s = ''.join(c for c in s if not unicodedata.combining(c)).lower()
+    return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+
+def qty(i):
+    q = i['q']; q = int(q) if float(q).is_integer() else q
+    if i['u'] == 'buc': return '%s buc.' % q
+    return '%s %s' % (q, i['u'])
+
+def images(rid, sl):
+    src = os.path.join(R, 'src', 'photos', rid + '.jpg')
+    os.makedirs(os.path.join(R, 'img', 'r'), exist_ok=True)
+    out = []
+    names = ['img/r/%s-%s.webp' % (sl, n) for n in ('1x1', '4x3', '16x9')]
+    if all(os.path.exists(os.path.join(R, f)) for f in names): return names
+    from PIL import Image  # doar când trebuie create pozele
+    im = Image.open(src).convert('RGB'); W, H = im.size
+    for name, (aw, ah) in (('1x1', (1, 1)), ('4x3', (4, 3)), ('16x9', (16, 9))):
+        if W / H > aw / ah: w, h = int(H * aw / ah), H
+        else: w, h = W, int(W * ah / aw)
+        x, y = (W - w) // 2, (H - h) // 2
+        f = 'img/r/%s-%s.webp' % (sl, name)
+        p = os.path.join(R, f)
+        if not os.path.exists(p): im.crop((x, y, x + w, y + h)).save(p, 'WEBP', quality=80, method=5)
+        out.append(f)
+    return out
+
+CSS = (':root{color-scheme:light dark}body{margin:0;background:#f6f4f1;color:#1d1d1d;font:16px/1.6 Montserrat,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}'
+       '@media (prefers-color-scheme:dark){body{background:#0e0e0e;color:#e9e9e9}.card,.nut div{background:#181818!important;border-color:#2a2a2a!important}.muted{color:#9a9a9a!important}}'
+       'main{max-width:760px;margin:0 auto;padding:16px 18px 60px}a{color:#e85d0c}header{display:flex;align-items:center;gap:10px}'
+       'header img{width:34px;height:34px;border-radius:9px}header a{font-weight:700;color:#ff6a13;text-decoration:none;font-size:18px}'
+       '.crumb{font-size:13px;margin:12px 0 4px}.crumb a{color:inherit;opacity:.7}h1{font-size:27px;line-height:1.2;margin:6px 0 8px}'
+       '.hero{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block;margin:10px 0}'
+       '.meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.meta span{background:#ff6a131a;color:#c94f08;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}'
+       '.nut{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.nut div{background:#fff;border:1px solid #e7e2dc;border-radius:14px;padding:10px;text-align:center}'
+       '.nut b{display:block;font-size:20px}.nut small{font-size:12px;opacity:.75}h2{font-size:20px;margin:26px 0 8px}ul,ol{padding-left:22px}li{margin:6px 0}'
+       '.card{background:#fff;border:1px solid #e7e2dc;border-radius:16px;padding:16px;margin:24px 0}.cta{display:inline-block;background:#ff6a13;color:#fff;font-weight:700;'
+       'text-decoration:none;border-radius:999px;padding:12px 22px;margin-top:8px}.muted{color:#666;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}'
+       '.grid a{text-decoration:none;color:inherit}.grid img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}.grid span{display:block;font-size:14px;font-weight:600;margin-top:6px;line-height:1.3}'
+       'footer{margin-top:40px;font-size:13px}footer p{margin:6px 0}.sal img{width:201px;height:50px}')
+
+DISC = ('<p>CosmoBite Budget este o platformă independentă și nu este afiliată, asociată sau sponsorizată de Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan, Selgros sau Profi.</p>'
+        '<p>Prețurile sunt orientative, preluate din surse publice, și pot diferi de prețul de la raft. Informațiile nutriționale sunt estimative și nu înlocuiesc sfatul unui medic sau nutriționist.</p>'
+        '<p><a href="/termeni">Termeni și condiții</a> · <a href="/confidentialitate">Confidențialitate</a> · <a href="mailto:contact@cosmobitebudget.ro">contact@cosmobitebudget.ro</a></p>'
+        '<p><a class="sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener"><img src="/img/anpc-sal.png" width="201" height="50" alt="ANPC – Soluționarea alternativă a litigiilor"></a></p>')
+
+FONTS = ''.join(l for l in open(os.path.join(R, 'src', 'fonts.css'), encoding='utf-8').read().splitlines() if l.startswith('@font-face')).replace('url(fonts/', 'url(/fonts/')
+
+def head(title, desc, canon, img, extra=''):
+    return ('<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s">'
+            '<meta property="og:type" content="article"><meta property="og:title" content="%s"><meta property="og:description" content="%s">'
+            '<meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta property="og:locale" content="ro_RO">'
+            '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="%s/img/favicon-96.png">'
+            '<link rel="preload" href="/fonts/montserrat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>'
+            '<style>%s%s</style>%s</head><body><main>'
+            '<header><img src="/img/favicon-96.png" alt="" width="34" height="34"><a href="/">CosmoBite Budget</a></header>'
+            % (E(title), E(desc), canon, E(title), E(desc), canon, img, SITE, FONTS, CSS, extra))
+
+def ld(obj): return '<script type="application/ld+json">%s</script>' % json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+
+pub = []  # (date, id)
+for d, ids in sorted(plan['published'].items()):
+    for i in ids: pub.append((d, i))
+pages = []
+for d, rid in pub:
+    r = REC[rid]; sl = slug(r['name']); imgs = images(rid, sl)
+    pages.append({'r': r, 'sl': sl, 'imgs': imgs, 'date': d})
+os.makedirs(os.path.join(R, 'reteta'), exist_ok=True)
+keep = {p['sl'] + '.html' for p in pages}
+for f in os.listdir(os.path.join(R, 'reteta')):
+    if f not in keep: os.remove(os.path.join(R, 'reteta', f))
+
+for idx, p in enumerate(pages):
+    r, sl = p['r'], p['sl']; n = r['n']; url = '%s/reteta/%s' % (SITE, sl)
+    cat = ', '.join(MEAL[m] for m in r['meals'] if m in MEAL)
+    cost = ('%.2f' % r['cost']).replace('.', ',')
+    desc = '%s: rețetă simplă în %d minute, cu %d kcal și %d g proteine pe porție. Cost estimat ≈ %s lei pe porție, la prețuri reale din supermarketuri.' % (r['name'], r['min'], n['k'], n['p'], cost)
+    title = '%s – rețetă ieftină, %d min | CosmoBite Budget' % (r['name'], r['min'])
+    recipe = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': r['name'], 'image': ['%s/%s' % (SITE, x) for x in p['imgs']],
+              'description': desc, 'author': {'@type': 'Organization', 'name': 'CosmoBite Budget', 'url': SITE + '/'},
+              'datePublished': p['date'], 'inLanguage': 'ro', 'totalTime': 'PT%dM' % r['min'], 'recipeYield': '1 porție',
+              'recipeCategory': cat, 'keywords': ', '.join([r['name'].lower(), 'rețetă ieftină', 'meniu pe buget'] + (['rețetă rapidă'] if r['min'] <= 15 else [])),
+              'recipeIngredient': ['%s %s' % (qty(i), i['name'].lower()) for i in r['ing']],
+              'recipeInstructions': [{'@type': 'HowToStep', 'text': s} for s in r['steps']],
+              'nutrition': {'@type': 'NutritionInformation', 'servingSize': '1 porție', 'calories': '%d kcal' % n['k'], 'proteinContent': '%d g' % n['p'],
+                            'carbohydrateContent': '%d g' % n['c'], 'fatContent': '%d g' % n['f']}}
+    crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'CosmoBite Budget', 'item': SITE + '/'},
+        {'@type': 'ListItem', 'position': 2, 'name': 'Rețete', 'item': SITE + '/retete'},
+        {'@type': 'ListItem', 'position': 3, 'name': r['name'], 'item': url}]}
+    others = [q for q in pages if q is not p]
+    rel = [others[(idx + k) % len(others)] for k in range(4)] if others else []
+    h = head(title, desc, url, '%s/%s' % (SITE, p['imgs'][1]), ld(recipe) + ld(crumbs))
+    h += '<div class="crumb"><a href="/">Acasă</a> › <a href="/retete">Rețete</a></div><h1>%s</h1>' % E(r['name'])
+    h += '<div class="meta"><span>%d min</span><span>≈ %s lei / porție</span><span>%s</span></div>' % (r['min'], cost, E(cat))
+    h += '<img class="hero" src="/%s" alt="%s" width="800" height="600">' % (p['imgs'][1], E(r['name']))
+    h += '<div class="nut"><div><b>%d</b><small>kcal</small></div><div><b>%d g</b><small>proteine</small></div><div><b>%d g</b><small>carbohidrați</small></div><div><b>%d g</b><small>grăsimi</small></div></div>' % (n['k'], n['p'], n['c'], n['f'])
+    h += '<h2>Ingrediente pentru o porție</h2><ul>%s</ul>' % ''.join('<li>%s %s</li>' % (E(qty(i)), E(i['name'].lower())) for i in r['ing'])
+    h += '<p class="muted">Sarea, piperul, uleiul și condimentele de bază nu sunt incluse în cost.</p>'
+    h += '<h2>Mod de preparare</h2><ol>%s</ol>' % ''.join('<li>%s</li>' % E(s) for s in r['steps'])
+    h += ('<div class="card"><b>Vrei un meniu întreg pe bugetul tău?</b><p>Spui câți lei ai pentru o săptămână, iar CosmoBite Budget alege mesele, inclusiv rețete ca aceasta, și face lista de cumpărături cu prețuri reale din 8 magazine.</p>'
+          '<a class="cta" href="/">Fă-ți meniul gratuit</a></div>')
+    h += '<p class="muted">Costul e estimat la prețurile din %s, pentru cantitățile din rețetă, nu pe pachete întregi. Valorile nutriționale sunt calculate din baze de date publice și sunt orientative.</p>' % ro_date(PDATE)
+    if rel:
+        h += '<h2>Alte rețete pe buget</h2><div class="grid">%s</div>' % ''.join(
+            '<a href="/reteta/%s"><img src="/%s" alt="" loading="lazy" width="400" height="300"><span>%s</span></a>' % (q['sl'], q['imgs'][1], E(q['r']['name'])) for q in rel)
+    h += '<footer>%s</footer></main></body></html>\n' % DISC
+    open(os.path.join(R, 'reteta', sl + '.html'), 'w', encoding='utf-8').write(h)
+
+# pagina /retete
+desc = 'Rețete ieftine și sățioase, cu cost pe porție calculat la prețuri reale din supermarketuri, plus calorii și proteine. Alege una sau fă-ți tot meniul săptămânii pe buget.'
+lst = {'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [
+    {'@type': 'ListItem', 'position': k + 1, 'url': '%s/reteta/%s' % (SITE, p['sl'])} for k, p in enumerate(pages)]}
+h = head('Rețete ieftine cu cost pe porție | CosmoBite Budget', desc, SITE + '/retete', '%s/%s' % (SITE, pages[0]['imgs'][1]), ld(lst))
+h += '<div class="crumb"><a href="/">Acasă</a> › Rețete</div><h1>Rețete ieftine, cu costul pe porție</h1><p>%s</p>' % E(desc)
+h += '<div class="grid">%s</div>' % ''.join(
+    '<a href="/reteta/%s"><img src="/%s" alt="" loading="lazy" width="400" height="300"><span>%s</span><small class="muted">%d min · ≈ %s lei</small></a>'
+    % (p['sl'], p['imgs'][1], E(p['r']['name']), p['r']['min'], ('%.2f' % p['r']['cost']).replace('.', ',')) for p in pages)
+h += '<div class="card"><b>Toate rețetele, într-un meniu pe bugetul tău</b><p>Aplicația are peste 1.000 de rețete și le potrivește pe gustul, timpul și banii tăi.</p><a class="cta" href="/">Fă-ți meniul gratuit</a></div>'
+h += '<footer>%s</footer></main></body></html>\n' % DISC
+open(os.path.join(R, 'retete.html'), 'w', encoding='utf-8').write(h)
+
+# sitemap
+def u(loc, last, freq, pr): return '  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>\n' % (loc, last, freq, pr)
+last_pub = max(d for d, _ in pub)
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+sm += u(SITE + '/', '2026-12-24', 'weekly', '1.0') + u(SITE + '/retete', last_pub, 'weekly', '0.8')
+sm += ''.join(u('%s/reteta/%s' % (SITE, p['sl']), p['date'], 'monthly', '0.7') for p in pages)
+sm += u(SITE + '/termeni', '2026-12-24', 'yearly', '0.3') + u(SITE + '/confidentialitate', '2026-12-24', 'yearly', '0.3') + '</urlset>\n'
+open(os.path.join(R, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
+print('rețete publicate:', len(pages))

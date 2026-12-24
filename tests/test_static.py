@@ -64,3 +64,20 @@ def test_legal_pages():
     for p in ['termeni.html', 'confidentialitate.html']:
         s = rd(p); assert 'contact@cosmobitebudget.ro' in s and 'reclamatiisal.anpc.ro' in s
     assert 'reclamatiisal.anpc.ro' in rd('index.html')
+
+def test_recipe_pages():
+    plan = json.loads(rd('tools/seo/recipes_plan.json'))
+    n = sum(len(v) for v in plan['published'].values())
+    pages = glob.glob(os.path.join(ROOT, 'reteta', '*.html'))
+    assert len(pages) == n
+    sm = rd('sitemap.xml')
+    for f in pages:
+        s = open(f, encoding='utf-8').read()
+        slug = os.path.basename(f)[:-5]
+        assert 'https://cosmobitebudget.ro/reteta/%s<' % slug in sm
+        recs = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)]
+        r = [x for x in recs if x.get('@type') == 'Recipe'][0]
+        assert r['name'] and len(r['image']) == 3 and r['recipeIngredient'] and r['recipeInstructions']
+        for u in r['image']: assert os.path.exists(os.path.join(ROOT, u.replace('https://cosmobitebudget.ro/', ''))), u
+        assert '<script>' not in s  # fără scripturi: CSP-ul site-ului nu are nevoie de amprente noi
+    assert '/retete' in sm and os.path.exists(os.path.join(ROOT, 'retete.html'))

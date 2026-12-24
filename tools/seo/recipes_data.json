@@ -1,0 +1,1203 @@
+{
+ "prices_date": "2026-12-24",
+ "recipes": {
+  "brstrogonoff": {
+   "cost": 8.11,
+   "id": "brstrogonoff",
+   "ing": [
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 170,
+     "u": "g"
+    },
+    {
+     "id": "ciuperci",
+     "name": "Ciuperci",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "iaurtg",
+     "name": "Iaurt grecesc",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 20,
+     "u": "g"
+    },
+    {
+     "id": "orez",
+     "name": "Orez brun",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 8,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 30,
+   "n": {
+    "c": 51,
+    "f": 14,
+    "fi": 6,
+    "k": 559,
+    "p": 53
+   },
+   "name": "Strogonoff de pui light cu iaurt",
+   "steps": [
+    "Fierbe orezul 25-30 de minute în apă cu sare.",
+    "Taie puiul fâșii și rumenește-l 6 minute în ulei, în tigaie.",
+    "Adaugă ceapa și ciupercile tăiate și gătește 6 minute.",
+    "Amestecă pasta de roșii cu o lingură de apă și adaug-o în tigaie.",
+    "Ia tigaia de pe foc, adaugă iaurtul grecesc, sare și piper și servește cu orezul."
+   ],
+   "tags": []
+  },
+  "chiftele": {
+   "cost": 5.3,
+   "id": "chiftele",
+   "ing": [
+    {
+     "id": "tocata",
+     "name": "Carne tocată (porc/vită)",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 0.5,
+     "u": "buc"
+    },
+    {
+     "id": "paine",
+     "name": "Pâine",
+     "q": 20,
+     "u": "g"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "castraveti",
+     "name": "Castraveți",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    }
+   ],
+   "meals": "l",
+   "min": 40,
+   "n": {
+    "c": 18,
+    "f": 25,
+    "fi": 3,
+    "k": 430,
+    "p": 31
+   },
+   "name": "Chiftele la cuptor cu salată de roșii și castraveți",
+   "steps": [
+    "Amestecă carnea cu ceapa rasă, oul și pâinea înmuiată; formează chiftele.",
+    "Coace-le pe hârtie de copt 20 de minute la 200 de grade.",
+    "Servește cu salată de roșii și castraveți."
+   ],
+   "tags": [
+    "acasa",
+    "lot",
+    "familie"
+   ]
+  },
+  "ciorba": {
+   "cost": 1.48,
+   "id": "ciorba",
+   "ing": [
+    {
+     "id": "morcovi",
+     "name": "Morcovi",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "cartofi",
+     "name": "Cartofi",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "linte",
+     "name": "Linte",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 15,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 35,
+   "n": {
+    "c": 42,
+    "f": 6,
+    "fi": 10,
+    "k": 296,
+    "p": 13
+   },
+   "name": "Ciorbă de legume cu linte",
+   "steps": [
+    "Taie legumele cubulețe și înăbușă ceapa în ulei.",
+    "Adaugă legumele, lintea și apă; fierbe 25 de minute.",
+    "Pune pasta de roșii și mai fierbe 5 minute."
+   ],
+   "tags": []
+  },
+  "clatite": {
+   "cost": 4.99,
+   "id": "clatite",
+   "ing": [
+    {
+     "id": "ovaz",
+     "name": "Fulgi de ovăz",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 1,
+     "u": "buc"
+    },
+    {
+     "id": "branzavaci",
+     "name": "Brânză de vaci",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "banana",
+     "name": "Banane",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 3,
+     "u": "ml"
+    }
+   ],
+   "meals": "b",
+   "min": 15,
+   "n": {
+    "c": 39,
+    "f": 14,
+    "fi": 6,
+    "k": 375,
+    "p": 20
+   },
+   "name": "Clătite proteice cu ovăz și brânză de vaci",
+   "steps": [
+    "Mixează ovăzul, oul, brânza de vaci și jumătate din banană până obții un aluat omogen.",
+    "Încinge o tigaie unsă cu puțin ulei și toarnă mici porții de aluat.",
+    "Rumenește 2-3 minute pe fiecare parte și servește cu restul bananei feliate."
+   ],
+   "tags": [
+    "rapid"
+   ]
+  },
+  "emedsouvlakipui": {
+   "cost": 7.1,
+   "id": "emedsouvlakipui",
+   "ing": [
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "iaurtn",
+     "name": "Iaurt natur slab (0,1%)",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "castraveti",
+     "name": "Castraveți",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "tortilla",
+     "name": "Tortilla integrală",
+     "q": 1,
+     "u": "buc"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 6,
+     "u": "ml"
+    },
+    {
+     "id": "lamaie",
+     "name": "Lămâie",
+     "q": 15,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 30,
+   "n": {
+    "c": 39,
+    "f": 13,
+    "fi": 5,
+    "k": 474,
+    "p": 44
+   },
+   "name": "Souvlaki de pui în tortilla cu tzatziki",
+   "steps": [
+    "Taie pieptul de pui cuburi și marinează-l cu uleiul zeama de lămâie o linguriță de oregano sare și piper 10 minute.",
+    "Înfige cuburile în frigărui sau gătește-le direct într-o tigaie grill 10 minute întorcându-le.",
+    "Pentru tzatziki rade castravetele pe răzătoarea mică și amestecă-l cu iaurtul un cățel de usturoi dacă vrei sare și mărar.",
+    "Taie roșiile și ceapa felii subțiri.",
+    "Încălzește tortilla într-o tigaie uscată 30 de secunde pe fiecare parte.",
+    "Pune puiul legumele și tzatziki pe tortilla și rulează."
+   ],
+   "tags": []
+  },
+  "gl7tocanavacuta": {
+   "cost": 6.89,
+   "id": "gl7tocanavacuta",
+   "ing": [
+    {
+     "id": "burger",
+     "name": "Carne tocată pentru burgeri (vită)",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "morcovi",
+     "name": "Morcovi",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "malai",
+     "name": "Mălai",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 6,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 90,
+   "n": {
+    "c": 60,
+    "f": 29,
+    "fi": 6,
+    "k": 657,
+    "p": 36
+   },
+   "name": "Tocăniță de vită cu ceapă și mămăligă",
+   "steps": [
+    "Rumenește carnea cu ceapa 8 minute.",
+    "Adaugă morcovul, passata și 300 ml apă; fierbe 45 de minute.",
+    "Servește cu mămăligă."
+   ],
+   "tags": []
+  },
+  "hroficatmamaliga": {
+   "cost": 3.83,
+   "id": "hroficatmamaliga",
+   "ing": [
+    {
+     "id": "ficat",
+     "name": "Ficat de pui",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 70,
+     "u": "g"
+    },
+    {
+     "id": "malai",
+     "name": "Mălai",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 6,
+     "u": "ml"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 100,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 30,
+   "n": {
+    "c": 48,
+    "f": 14,
+    "fi": 4,
+    "k": 462,
+    "p": 33
+   },
+   "name": "Ficat de pui cu ceapă și mămăligă",
+   "steps": [
+    "Spală ficatul și taie-l bucăți.",
+    "Călește ceapa tăiată fâșii în ulei 6 minute până se rumenește.",
+    "Adaugă ficatul, sare, piper și o linguriță de cimbru și gătește 8 minute amestecând, fără să-l usuci.",
+    "Fierbe mălaiul în 250 ml de apă cu sare 10 minute amestecând.",
+    "Servește ficatul peste mămăligă, cu salată de roșii."
+   ],
+   "tags": []
+  },
+  "lintev": {
+   "cost": 1.65,
+   "id": "lintev",
+   "ing": [
+    {
+     "id": "linte",
+     "name": "Linte",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "morcovi",
+     "name": "Morcovi",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "spanac",
+     "name": "Spanac congelat",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "usturoi",
+     "name": "Usturoi",
+     "q": 5,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 10,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 35,
+   "n": {
+    "c": 35,
+    "f": 11,
+    "fi": 10,
+    "k": 330,
+    "p": 16
+   },
+   "name": "Linte cu spanac și legume",
+   "steps": [
+    "Fierbe lintea cu morcovul 20 de minute.",
+    "Călește ceapa în ulei, adaugă spanacul și usturoiul.",
+    "Amestecă totul și mai fierbe 5 minute."
+   ],
+   "tags": []
+  },
+  "mxquesadilla": {
+   "cost": 8.26,
+   "id": "mxquesadilla",
+   "ing": [
+    {
+     "id": "tortilla",
+     "name": "Tortilla integrală",
+     "q": 2,
+     "u": "buc"
+    },
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "mozzarella",
+     "name": "Mozzarella light",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 20,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 80,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 20,
+   "n": {
+    "c": 64,
+    "f": 27,
+    "fi": 7,
+    "k": 715,
+    "p": 49
+   },
+   "name": "Quesadilla cu pui și mozzarella",
+   "steps": [
+    "Fierbe sau rumenește puiul tăiat mărunt 8 minute în tigaie cu 3 ml de ulei, boia și chimen.",
+    "Adaugă ardeiul și ceapa tăiate mărunt și gătește 3 minute.",
+    "Pune pe o tortilla mozzarella, amestecul de pui și acoperă cu a doua tortilla.",
+    "Rumenește în tigaie cu restul de ulei, 3 minute pe fiecare parte.",
+    "Taie în felii și servește cu roșii proaspete."
+   ],
+   "tags": []
+  },
+  "nutspanac": {
+   "cost": 4.14,
+   "id": "nutspanac",
+   "ing": [
+    {
+     "id": "nut",
+     "name": "Năut la conservă",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "spanac",
+     "name": "Spanac congelat",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "usturoi",
+     "name": "Usturoi",
+     "q": 5,
+     "u": "g"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 10,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 25,
+   "n": {
+    "c": 33,
+    "f": 15,
+    "fi": 16,
+    "k": 386,
+    "p": 17
+   },
+   "name": "Năut cu spanac și roșii",
+   "steps": [
+    "Călește ceapa și usturoiul în ulei.",
+    "Adaugă spanacul dezghețat și pasta de roșii.",
+    "Pune năutul scurs și fierbe 10 minute."
+   ],
+   "tags": []
+  },
+  "ovazbv": {
+   "cost": 4.52,
+   "id": "ovazbv",
+   "ing": [
+    {
+     "id": "ovaz",
+     "name": "Fulgi de ovăz",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "lapte",
+     "name": "Lapte",
+     "q": 150,
+     "u": "ml"
+    },
+    {
+     "id": "branzavaci",
+     "name": "Brânză de vaci",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "mar",
+     "name": "Mere",
+     "q": 80,
+     "u": "g"
+    }
+   ],
+   "meals": "b",
+   "min": 8,
+   "n": {
+    "c": 44,
+    "f": 8,
+    "fi": 5,
+    "k": 338,
+    "p": 18
+   },
+   "name": "Ovăz cu brânză de vaci și mere",
+   "steps": [
+    "Încălzește laptele și fierbe ovăzul 4-5 minute.",
+    "Lasă să se răcorească puțin și amestecă brânza de vaci.",
+    "Adaugă mărul tăiat cubulețe."
+   ],
+   "tags": [
+    "acasa",
+    "rapid"
+   ]
+  },
+  "overnight": {
+   "cost": 3.24,
+   "id": "overnight",
+   "ing": [
+    {
+     "id": "ovaz",
+     "name": "Fulgi de ovăz",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "iaurtg",
+     "name": "Iaurt grecesc",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "lapte",
+     "name": "Lapte",
+     "q": 80,
+     "u": "ml"
+    },
+    {
+     "id": "clementine",
+     "name": "Clementine",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "nuci",
+     "name": "Nuci",
+     "q": 8,
+     "u": "g"
+    }
+   ],
+   "meals": "b",
+   "min": 5,
+   "n": {
+    "c": 42,
+    "f": 11,
+    "fi": 6,
+    "k": 371,
+    "p": 22
+   },
+   "name": "Ovăz peste noapte cu iaurt grecesc și clementine",
+   "steps": [
+    "Amestecă ovăzul cu iaurtul și laptele într-un borcan.",
+    "Lasă la frigider peste noapte.",
+    "Dimineața adaugă clementinele curățate și nucile sparte."
+   ],
+   "tags": [
+    "lot",
+    "rapid"
+   ]
+  },
+  "peste": {
+   "cost": 8.28,
+   "id": "peste",
+   "ing": [
+    {
+     "id": "peste",
+     "name": "Păstrăv eviscerat",
+     "q": 200,
+     "u": "g"
+    },
+    {
+     "id": "cartofi",
+     "name": "Cartofi",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "dovlecei",
+     "name": "Dovlecei",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 15,
+     "u": "ml"
+    },
+    {
+     "id": "usturoi",
+     "name": "Usturoi",
+     "q": 3,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 45,
+   "n": {
+    "c": 21,
+    "f": 28,
+    "fi": 3,
+    "k": 512,
+    "p": 42
+   },
+   "name": "Păstrăv la cuptor cu dovlecei și cartofi",
+   "steps": [
+    "Taie cartofii felii și coace-i 15 minute la 200 de grade, cu ulei.",
+    "Spală păstrăvul, condimentează-l cu sare și usturoi pisat; așază-l în tavă cu dovleceii tăiați.",
+    "Mai coace 25 de minute, până se rumenește."
+   ],
+   "tags": [
+    "mediteranean"
+   ]
+  },
+  "puilegume": {
+   "cost": 6.86,
+   "id": "puilegume",
+   "ing": [
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "orez",
+     "name": "Orez brun",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "dovlecei",
+     "name": "Dovlecei",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 10,
+     "u": "ml"
+    }
+   ],
+   "meals": "l",
+   "min": 35,
+   "n": {
+    "c": 44,
+    "f": 14,
+    "fi": 7,
+    "k": 487,
+    "p": 41
+   },
+   "name": "Piept de pui cu legume la tigaie și orez brun",
+   "steps": [
+    "Fierbe orezul brun 25 de minute.",
+    "Taie puiul fâșii și rumenește-l în ulei 6-8 minute.",
+    "Adaugă legumele tăiate și gătește 8 minute; servește cu orezul."
+   ],
+   "tags": [
+    "asiatic"
+   ]
+  },
+  "pulpe": {
+   "cost": 3.47,
+   "id": "pulpe",
+   "ing": [
+    {
+     "id": "pulpe",
+     "name": "Pulpe de pui",
+     "q": 250,
+     "u": "g"
+    },
+    {
+     "id": "cartofi",
+     "name": "Cartofi",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "morcovi",
+     "name": "Morcovi",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "usturoi",
+     "name": "Usturoi",
+     "q": 5,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 10,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 55,
+   "n": {
+    "c": 27,
+    "f": 44,
+    "fi": 5,
+    "k": 706,
+    "p": 47
+   },
+   "name": "Pulpe de pui la cuptor cu legume",
+   "steps": [
+    "Taie legumele bucăți mari.",
+    "Așază pulpele peste legume în tavă, cu ulei, sare și usturoi.",
+    "Coace la 200 de grade 40-45 de minute."
+   ],
+   "tags": [
+    "acasa",
+    "lot",
+    "familie"
+   ]
+  },
+  "rotocanitapui": {
+   "cost": 4.46,
+   "id": "rotocanitapui",
+   "ing": [
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "cartofi",
+     "name": "Cartofi",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "morcovi",
+     "name": "Morcovi",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 20,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 8,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 40,
+   "n": {
+    "c": 30,
+    "f": 11,
+    "fi": 6,
+    "k": 358,
+    "p": 32
+   },
+   "name": "Tocăniță de pui cu legume",
+   "steps": [
+    "Taie puiul cuburi de 3 cm și legumele cubulețe.",
+    "Încinge uleiul în oală și rumenește puiul 5 minute. Adaugă ceapa și călește 3 minute.",
+    "Adaugă morcovul, ardeiul, pasta de roșii, boia dulce și 200 ml de apă.",
+    "Fierbe la foc mic 10 minute, apoi adaugă cartofii.",
+    "Mai fierbe 15 minute până scade sosul. Gustă de sare și piper."
+   ],
+   "tags": []
+  },
+  "salatton": {
+   "cost": 9.58,
+   "id": "salatton",
+   "ing": [
+    {
+     "id": "ton",
+     "name": "Ton la conservă",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "fasole",
+     "name": "Fasole boabe la conservă",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "castraveti",
+     "name": "Castraveți",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 20,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 10,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 10,
+   "n": {
+    "c": 23,
+    "f": 13,
+    "fi": 8,
+    "k": 372,
+    "p": 36
+   },
+   "name": "Salată de ton cu fasole și legume",
+   "steps": [
+    "Scurge tonul și fasolea.",
+    "Taie roșiile, castraveții și ceapa.",
+    "Amestecă totul cu ulei și sare."
+   ],
+   "tags": [
+    "mediteranean",
+    "rapid"
+   ]
+  },
+  "shakshuka": {
+   "cost": 4.71,
+   "id": "shakshuka",
+   "ing": [
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 2,
+     "u": "buc"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "spanac",
+     "name": "Spanac congelat",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    },
+    {
+     "id": "paineint",
+     "name": "Pâine integrală",
+     "q": 30,
+     "u": "g"
+    }
+   ],
+   "meals": "b",
+   "min": 20,
+   "n": {
+    "c": 26,
+    "f": 16,
+    "fi": 8,
+    "k": 344,
+    "p": 19
+   },
+   "name": "Shakshuka cu ouă, ardei și spanac",
+   "steps": [
+    "Călește ceapa și ardeiul tăiat în ulei 5 minute.",
+    "Adaugă pasta de roșii, spanacul dezghețat și puțină apă; fierbe 8 minute.",
+    "Fă două adâncituri, sparge ouăle în ele și gătește sub capac 5 minute; servește cu pâine integrală."
+   ],
+   "tags": [
+    "mediteranean",
+    "picant"
+   ]
+  },
+  "supapui": {
+   "cost": 3.27,
+   "id": "supapui",
+   "ing": [
+    {
+     "id": "pulpe",
+     "name": "Pulpe de pui",
+     "q": 200,
+     "u": "g"
+    },
+    {
+     "id": "morcovi",
+     "name": "Morcovi",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "dovlecei",
+     "name": "Dovlecei",
+     "q": 60,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 45,
+   "n": {
+    "c": 8,
+    "f": 27,
+    "fi": 3,
+    "k": 429,
+    "p": 36
+   },
+   "name": "Supă de pui cu legume",
+   "steps": [
+    "Fierbe pulpele cu ceapa și morcovul 30 de minute.",
+    "Adaugă dovleceii tăiați cubulețe.",
+    "Fierbe încă 10 minute și scoate carnea de pe os."
+   ],
+   "tags": [
+    "acasa",
+    "lot",
+    "familie"
+   ]
+  },
+  "varzapui": {
+   "cost": 4.21,
+   "id": "varzapui",
+   "ing": [
+    {
+     "id": "varza",
+     "name": "Varză",
+     "q": 200,
+     "u": "g"
+    },
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 10,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 40,
+   "n": {
+    "c": 14,
+    "f": 13,
+    "fi": 9,
+    "k": 323,
+    "p": 32
+   },
+   "name": "Varză călită cu pui",
+   "steps": [
+    "Taie varza fideluță și puiul cuburi.",
+    "Rumenește puiul cu ceapa în ulei.",
+    "Adaugă varza și pasta de roșii și fierbe 25 de minute, amestecând."
+   ],
+   "tags": [
+    "acasa",
+    "lot"
+   ]
+  }
+ }
+}

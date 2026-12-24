@@ -15,7 +15,7 @@ function legalOpen(kind){
 function legalRefresh(){var m=el('priv');if(m&&!m.hidden&&LEGAL_OPEN)legalOpen(LEGAL_OPEN);}
 function legalLinks(){return '<button type="button" class="lnk" data-x="terms">Termeni și condiții</button> · <button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button>';}
 function salBadge(){return '<a class="sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener" aria-label="ANPC – Soluționarea alternativă a litigiilor"><img src="img/anpc-sal.png" width="201" height="50" alt="ANPC – Soluționarea alternativă a litigiilor"></a>';}
-function legalFoot(){var r=LEGAL.ro;return '<div class="lg-foot"><p>'+r.brand+'</p><p>'+r.price+'</p><p>'+r.med+'</p><p>'+legalLinks()+'</p></div>';}
+function legalFoot(){var r=LEGAL.ro;return '<div class="lg-foot"><p>'+r.brand+'</p><p>'+r.price+'</p><p>'+r.med+'</p><p>'+legalLinks()+' · <a class="lnk" href="/retete">Rețete ieftine</a></p><p>'+salBadge()+'</p></div>';}
 /* Informare la prima vizită: doar stocare strict necesară, fără cookie-uri de reclamă sau analiză */
 function ckShow(){
   try{if(localStorage.getItem('cb-ck'))return;}catch(e){return;}

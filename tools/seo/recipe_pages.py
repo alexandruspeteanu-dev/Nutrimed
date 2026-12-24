@@ -116,7 +116,7 @@ for idx, p in enumerate(pages):
     h += '<img class="hero" src="/%s" alt="%s" width="800" height="600">' % (p['imgs'][1], E(r['name']))
     h += '<div class="nut"><div><b>%d</b><small>kcal</small></div><div><b>%d g</b><small>proteine</small></div><div><b>%d g</b><small>carbohidrați</small></div><div><b>%d g</b><small>grăsimi</small></div></div>' % (n['k'], n['p'], n['c'], n['f'])
     h += '<h2>Ingrediente pentru o porție</h2><ul>%s</ul>' % ''.join('<li>%s %s</li>' % (E(qty(i)), E(i['name'].lower())) for i in r['ing'])
-    h += '<p class="muted">Sarea, piperul, uleiul și condimentele de bază nu sunt incluse în cost.</p>'
+    h += '<p class="muted">Sarea, piperul și condimentele de bază nu sunt incluse în cost.</p>'
     h += '<h2>Mod de preparare</h2><ol>%s</ol>' % ''.join('<li>%s</li>' % E(s) for s in r['steps'])
     h += ('<div class="card"><b>Vrei un meniu întreg pe bugetul tău?</b><p>Spui câți lei ai pentru o săptămână, iar CosmoBite Budget alege mesele, inclusiv rețete ca aceasta, și face lista de cumpărături cu prețuri reale din 8 magazine.</p>'
           '<a class="cta" href="/">Fă-ți meniul gratuit</a></div>')

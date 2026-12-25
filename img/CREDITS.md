@@ -82,3 +82,6 @@ Folosite doar ca să identificăm magazinul (utilizare nominativă), nemodificat
 - f-prato (poză de familie) – Rodrigo Rodrigues | WOLF ART, https://unsplash.com/photos/ZO-C_Q9Lahk
 - f-inghetata (poză de familie) – Natalia Gusakova, https://unsplash.com/photos/CM4d6Pzb0c4
 - f-cozonac (poză de familie) – imagine generată de proprietarul site-ului
+- f-platou (poză de familie) – Markus Winkler, https://unsplash.com/photos/3Db3ELwlPAc
+- f-porumb (poză de familie) – Kelsey Todd, https://unsplash.com/photos/XmfWnccTajs
+- f-orezlegume (poză de familie) – Louis Hansel, https://unsplash.com/photos/CvLZ6hbIemI

@@ -78,3 +78,7 @@ Folosite doar ca să identificăm magazinul (utilizare nominativă), nemodificat
 - f-desert (poză de familie) – Sara Cervera, https://unsplash.com/photos/jGLwdW3uz-U
 - f-ciupercium (poză de familie) – Nick Nice, https://unsplash.com/photos/HImZBkWGX4w
 - f-fasole (poză de familie) – imagine generată de proprietarul site-ului
+- f-pizza (poză de familie) – David Foodphototasty, https://unsplash.com/photos/Ew_9G3UfsA0
+- f-prato (poză de familie) – Rodrigo Rodrigues | WOLF ART, https://unsplash.com/photos/ZO-C_Q9Lahk
+- f-inghetata (poză de familie) – Natalia Gusakova, https://unsplash.com/photos/CM4d6Pzb0c4
+- f-cozonac (poză de familie) – imagine generată de proprietarul site-ului

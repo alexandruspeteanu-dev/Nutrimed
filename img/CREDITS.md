@@ -37,3 +37,5 @@ Folosite doar ca să identificăm magazinul (utilizare nominativă), nemodificat
 - gasteriyakisomon – Camara Negra (@camaranegra), https://unsplash.com/photos/RZV1-tNbHy4
 - snsmoothiebanana – Gennady Zakharin (@gennady107), https://unsplash.com/photos/H_5WGRRZnkQ
 - snhumusmorcovi – Andrea Niebuhr (@andrea_niebuhr), https://unsplash.com/photos/gQezj6tMnGY
+- gasramen – Andrey Strizhkov (@andreystrizhkov), https://unsplash.com/photos/PY7yO3GrTaw
+- emedsomoncuptor – jeff ahmadi (@jeff28210), https://unsplash.com/photos/Iq0rbPBXJ8Y

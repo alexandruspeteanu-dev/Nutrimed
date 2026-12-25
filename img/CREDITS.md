@@ -17,3 +17,23 @@ Folosite doar ca să identificăm magazinul (utilizare nominativă), nemodificat
 
 ## Logourile Mega Image, Carrefour, Selgros
 `img/store-mega.png`, `img/store-carrefour.png`, `img/store-selgros.png`: furnizate de proprietarul aplicației (22.12.2026). Sunt mărci înregistrate ale deținătorilor lor, folosite doar ca să identificăm magazinul; CosmoBite nu este afiliat cu ei.
+
+## Rețete (img/<id>.webp) – Unsplash License (gratuit, și comercial, fără atribuire obligatorie)
+- ussalatacaesar – R. G (@bored_mongoose), https://unsplash.com/photos/5bAi3Cp9wBE
+- medsalatagreceasca – Teo Zac (@teo), https://unsplash.com/photos/oNhDyklA1Rk
+- fitpastebolognese – Zayed Ahmed Zadu (@zayed_ahmed_zadu), https://unsplash.com/photos/rQCBC9EgoDE
+- fitlasagna – Clare Andrews (@airfryeruk), https://unsplash.com/photos/rBhXooUziZc
+- itrisottociuperci – khloe arledge (@khloephoto), https://unsplash.com/photos/gg_PV3EvCaM
+- uschilicarne – Chad Montano (@briewilly), https://unsplash.com/photos/HNVi6m5KCr8
+- gascurrypui – Rimsha Noor (@rimshaj123), https://unsplash.com/photos/tsQhEvzU6MQ
+- gaspadthai – Kelvin Zyteng (@zyteng), https://unsplash.com/photos/8elpsqHaX94
+- fuspokesomon – Sergio Mena Ferreira (@sergiomenamx), https://unsplash.com/photos/Mwtmk37_0S4
+- mxtacospui – Alma Agencia D (@almaagenciad), https://unsplash.com/photos/n5jDzmKMT8w
+- omfalafel – Wera Durakova (@wera), https://unsplash.com/photos/zUMeZl7oxsA
+- jfburgervita – Ricardo Moura (@ricardomoura), https://unsplash.com/photos/UWP7xsVhxzg
+- frratatouille – Marjan Sadeghi (@marijeane), https://unsplash.com/photos/3vDJ--i7w88
+- frittata – Ria Huang (@riah215), https://unsplash.com/photos/5Gi9toZT9kw
+- cremabroc – Megan Bucknall (@meganmarkham), https://unsplash.com/photos/qav5LFLbSUk
+- gasteriyakisomon – Camara Negra (@camaranegra), https://unsplash.com/photos/RZV1-tNbHy4
+- snsmoothiebanana – Gennady Zakharin (@gennady107), https://unsplash.com/photos/H_5WGRRZnkQ
+- snhumusmorcovi – Andrea Niebuhr (@andrea_niebuhr), https://unsplash.com/photos/gQezj6tMnGY

@@ -17,7 +17,7 @@ RULES = [
  ('iaurt', r'iaurt|parfait|chefir'),
  ('sandvis', r'sandviș|toast|tartin|bagel|bruschet|pâine|panini|croque'),
  ('mamaliga', r'mămălig|polent'),
- ('fructe', r'banane la tigaie|mere coapte|măr copt|fructe|salată de fructe|pere coapte|\bmăr\b|clementin|\bpar[ăa]\b|nuci|migdale|ciocolat'),
+ ('fructe', r'banane la tigaie|mere coapte|măr copt|pere coapte|salată de fructe'),
  ('supacrema', r'supă[- ]cremă|cremă de (legume|broccoli|dovle|linte|ciuperc|cartof|mazăre|morcov|conopid)|velout'),
  ('supa', r'supă|ciorb|bor[șs]|zeam[ăa]|minestrone|gazpacho'),
  ('curry', r'curry|tikka|masala|korma|dal\b'),
@@ -58,7 +58,9 @@ def family(name):
     for i, (k, rx) in enumerate(_C):
         m = rx.search(name)
         if m and (best is None or m.start() < best[0]): best = (m.start(), k)
-    return best[1] if best else None
+    f = best[1] if best else None
+    if f == 'quinoa' and re.search(r'cu lapte|cu chefir', name, re.I): f = 'orezlapte'
+    return f
 
 # Poza folosită pentru fiecare familie: fie poza unei rețete (cu licență Unsplash),
 # fie o poză dedicată src/photos/f-<familie>.jpg. Familiile fără poză rămân pe desenul generat.

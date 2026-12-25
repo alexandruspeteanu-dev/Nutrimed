@@ -40,7 +40,7 @@ def test_structured_data_is_valid_json():
     for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', rd('index.html'), re.S): json.loads(b)
 
 def test_recipe_photos_exist():
-    photos = json.loads(re.search(r'var PHOTOS=(\{.*?\});', rd('index.html')).group(1))
+    photos = json.loads(re.search(r'var PHOTOS=(\{.*?\})[,;]', rd('index.html')).group(1))
     assert len(photos) > 15
     for k in photos:
         assert os.path.exists(os.path.join(ROOT, 'img', k + '.webp')), k

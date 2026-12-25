@@ -86,3 +86,4 @@ Folosite doar ca să identificăm magazinul (utilizare nominativă), nemodificat
 - f-porumb (poză de familie) – Kelsey Todd, https://unsplash.com/photos/XmfWnccTajs
 - f-orezlegume (poză de familie) – Louis Hansel, https://unsplash.com/photos/CvLZ6hbIemI
 - f-linte, lintev – imagine generată de proprietarul site-ului
+- sncastravetiton, gb3ciupercioua – imagini generate de proprietarul site-ului

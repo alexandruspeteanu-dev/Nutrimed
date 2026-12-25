@@ -58,3 +58,15 @@ Folosite doar ca să identificăm magazinul (utilizare nominativă), nemodificat
 - ovazbv – K8, https://unsplash.com/photos/4zG050fMarw
 - mxquesadilla – https://unsplash.com/photos/pvTgyioFSTY
 - emedsouvlakipui – https://unsplash.com/photos/TlJMk-f73lw
+- f-sandvis (poză de familie) – Susmitha Veganosaurus, https://unsplash.com/photos/Q94uHXiotgg
+- f-oua (poză de familie) – Nick Kimel, https://unsplash.com/photos/uTT5PK3mXc4
+- f-vita (poză de familie) – Sarto Lepage, https://unsplash.com/photos/kRjLTLxXYDM
+- f-legume (poză de familie) – Melissa Walker Horn, https://unsplash.com/photos/ufs4w3Jn73I
+- f-pui (poză de familie) – Farhad Ibrahimzade, https://unsplash.com/photos/KpOl9jV2aJM
+- f-porc (poză de familie) – Alex Munsell, https://unsplash.com/photos/Yr4n8O_3UPc
+- f-branzavaci (poză de familie) – Bakd&Raw by Karolin Baitinger, https://unsplash.com/photos/IVz7m-4g8DM
+- f-quinoa (poză de familie) – Sonny Mauricio, https://unsplash.com/photos/yhc4pSbl01A
+- f-cartofi (poză de familie) – Markus Winkler, https://unsplash.com/photos/9DEggBoY8CY
+- f-curcan (poză de familie) – Yi Liu, https://unsplash.com/photos/VgezwL1xw5M
+- f-orezlapte (poză de familie) – Wil Carranza, https://unsplash.com/photos/VeRTm8WMTNM
+- f-fructe (poză de familie) – Liia, https://unsplash.com/photos/pImp9uVuMrc

@@ -87,3 +87,23 @@ Folosite doar ca să identificăm magazinul (utilizare nominativă), nemodificat
 - f-orezlegume (poză de familie) – Louis Hansel, https://unsplash.com/photos/CvLZ6hbIemI
 - f-linte, lintev – imagine generată de proprietarul site-ului
 - sncastravetiton, gb3ciupercioua – imagini generate de proprietarul site-ului
+- gh1sarmalecraciun – Karolina Kołodziejczak, https://unsplash.com/photos/pgOIplh_jcg
+- gl7ardeigatit – Natalia Gusakova, https://unsplash.com/photos/myfDbaJr6vA
+- gd218 – Nick Nice, https://unsplash.com/photos/HImZBkWGX4w
+- gl8pizzacasa – David Foodphototasty, https://unsplash.com/photos/Ew_9G3UfsA0
+- gh2cozonacpaste – imagine generată de proprietarul site-ului
+- gb1chiacocos – Maryam Sicard, https://unsplash.com/photos/ie1q-Eq0_LY
+- gl8cabanos – imagine generată de proprietarul site-ului
+- emedgarides – joe boshra, https://unsplash.com/photos/uUrpTG9BHSs
+- erocafatigaiefasole – Alex Munsell, https://unsplash.com/photos/Yr4n8O_3UPc
+- ptmerecoapte – Liia, https://unsplash.com/photos/pImp9uVuMrc
+- ptinghetatabanana – Natalia Gusakova, https://unsplash.com/photos/CM4d6Pzb0c4
+- brfrango – Rodrigo Rodrigues | WOLF ART, https://unsplash.com/photos/ZO-C_Q9Lahk
+- gs15 – Markus Winkler, https://unsplash.com/photos/3Db3ELwlPAc
+- snporumbusturoi – Kelsey Todd, https://unsplash.com/photos/XmfWnccTajs
+- ptbriosebanana – Sara Cervera, https://unsplash.com/photos/jGLwdW3uz-U
+- ochiuri – Nick Kimel, https://unsplash.com/photos/uTT5PK3mXc4
+- gb3burduf – Susmitha Veganosaurus, https://unsplash.com/photos/Q94uHXiotgg
+- bvcapsuni – Bakd&Raw by Karolin Baitinger, https://unsplash.com/photos/IVz7m-4g8DM
+- emedcurcangratarorez – Yi Liu, https://unsplash.com/photos/VgezwL1xw5M
+- gaspuiananas – Farhad Ibrahimzade, https://unsplash.com/photos/KpOl9jV2aJM

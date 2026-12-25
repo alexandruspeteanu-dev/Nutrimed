@@ -1,6 +1,72 @@
 {
  "prices_date": "2026-12-25",
  "recipes": {
+  "brfrango": {
+   "cost": 7.79,
+   "id": "brfrango",
+   "ing": [
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 170,
+     "u": "g"
+    },
+    {
+     "id": "orez",
+     "name": "Orez brun",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "fasole",
+     "name": "Fasole boabe la conservă",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "usturoi",
+     "name": "Usturoi",
+     "q": 5,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 8,
+     "u": "ml"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 80,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 35,
+   "n": {
+    "c": 64,
+    "f": 13,
+    "fi": 10,
+    "k": 615,
+    "p": 53
+   },
+   "name": "Frango grelhado cu orez și fasole",
+   "steps": [
+    "Freacă pieptul de pui cu usturoi pisat, sare, piper și boia și las-l 10 minute.",
+    "Fierbe orezul 25-30 de minute în apă cu sare.",
+    "Călește ceapa în 3 ml de ulei, adaugă fasolea scursă și fierbe 8 minute la foc mic.",
+    "Coace puiul în tigaia grill cu restul de ulei, 6-7 minute pe fiecare parte.",
+    "Servește cu orez, fasole și roșii proaspete."
+   ],
+   "tags": []
+  },
   "brstrogonoff": {
    "cost": 8.11,
    "id": "brstrogonoff",
@@ -66,6 +132,55 @@
     "Ia tigaia de pe foc, adaugă iaurtul grecesc, sare și piper și servește cu orezul."
    ],
    "tags": []
+  },
+  "bvcapsuni": {
+   "cost": 8.18,
+   "id": "bvcapsuni",
+   "ing": [
+    {
+     "id": "branzavaci",
+     "name": "Brânză de vaci",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "capsuni",
+     "name": "Căpșuni congelate",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "chia",
+     "name": "Semințe de chia",
+     "q": 15,
+     "u": "g"
+    },
+    {
+     "id": "migdale",
+     "name": "Migdale",
+     "q": 10,
+     "u": "g"
+    }
+   ],
+   "meals": "b",
+   "min": 5,
+   "n": {
+    "c": 13,
+    "f": 15,
+    "fi": 10,
+    "k": 285,
+    "p": 17
+   },
+   "name": "Brânză de vaci cu căpșuni, chia și migdale",
+   "steps": [
+    "Lasă căpșunile 5 minute la temperatura camerei, să se dezghețe.",
+    "Amestecă brânza de vaci cu semințele de chia.",
+    "Adaugă căpșunile și migdalele tocate."
+   ],
+   "tags": [
+    "familie",
+    "rapid"
+   ]
   },
   "chiftele": {
    "cost": 5.3,
@@ -318,6 +433,140 @@
    ],
    "tags": []
   },
+  "emedcurcangratarorez": {
+   "cost": 13.93,
+   "id": "emedcurcangratarorez",
+   "ing": [
+    {
+     "id": "curcan",
+     "name": "Piept de curcan",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "vinete",
+     "name": "Vinete",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 8,
+     "u": "ml"
+    },
+    {
+     "id": "orez",
+     "name": "Orez brun",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "lamaie",
+     "name": "Lămâie",
+     "q": 10,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 40,
+   "n": {
+    "c": 48,
+    "f": 12,
+    "fi": 11,
+    "k": 507,
+    "p": 42
+   },
+   "name": "Piept de curcan la grătar cu vinete și orez",
+   "steps": [
+    "Fierbe orezul în apă cu sare 25 de minute și scurge-l.",
+    "Condimentează curcanul cu sare piper o linguriță de oregano și zeama de lămâie.",
+    "Taie vinetele ardeiul și roșiile felii groase și unge-le cu ulei.",
+    "Gătește curcanul într-o tigaie grill 5-6 minute pe fiecare parte și scoate-l.",
+    "Gătește legumele pe grill 4-5 minute pe fiecare parte până se înmoaie.",
+    "Servește curcanul feliat cu legumele și orezul."
+   ],
+   "tags": []
+  },
+  "emedgarides": {
+   "cost": 12.76,
+   "id": "emedgarides",
+   "ing": [
+    {
+     "id": "creveti",
+     "name": "Creveți",
+     "q": 180,
+     "u": "g"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 200,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "telemea",
+     "name": "Telemea",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 8,
+     "u": "ml"
+    },
+    {
+     "id": "paine",
+     "name": "Pâine",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "usturoi",
+     "name": "Usturoi",
+     "q": 5,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 25,
+   "n": {
+    "c": 32,
+    "f": 18,
+    "fi": 5,
+    "k": 480,
+    "p": 44
+   },
+   "name": "Creveți la tigaie cu roșii și telemea",
+   "steps": [
+    "Decongelează crevetii și usucă-i cu un prosop de hârtie.",
+    "Încinge jumătate din ulei într-o tigaie și călește ceapa tocată și usturoiul 3 minute.",
+    "Adaugă roșiile cubulețe o linguriță de oregano sare și piper și fierbe 10 minute până se îngroașă sosul.",
+    "Pune crevetii în sos și gătește 4 minute până devin roz.",
+    "Rupe telemeaua deasupra și lasă 1 minut acoperit.",
+    "Prăjește pâinea în restul de ulei și servește-o lângă creveți."
+   ],
+   "tags": []
+  },
   "emedsomoncuptor": {
    "cost": 16.73,
    "id": "emedsomoncuptor",
@@ -443,6 +692,61 @@
     "Taie roșiile și ceapa felii subțiri.",
     "Încălzește tortilla într-o tigaie uscată 30 de secunde pe fiecare parte.",
     "Pune puiul legumele și tzatziki pe tortilla și rulează."
+   ],
+   "tags": []
+  },
+  "erocafatigaiefasole": {
+   "cost": 4.54,
+   "id": "erocafatigaiefasole",
+   "ing": [
+    {
+     "id": "ceafa",
+     "name": "Ceafă de porc fără os",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "fasolev",
+     "name": "Fasole verde congelată",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "cartofi",
+     "name": "Cartofi",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "usturoi",
+     "name": "Usturoi",
+     "q": 5,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 35,
+   "n": {
+    "c": 26,
+    "f": 20,
+    "fi": 7,
+    "k": 442,
+    "p": 35
+   },
+   "name": "Ceafă de porc la tigaie cu fasole verde și cartofi",
+   "steps": [
+    "Fierbe cartofii tăiați cuburi în apă cu sare 12 minute și scurge-i.",
+    "Condimentează ceafa cu sare piper și o linguriță de boia.",
+    "Prăjește ceafa într-o tigaie încinsă cu jumătate din ulei 5-6 minute pe fiecare parte până se rumenește și scoate-o.",
+    "Pune în aceeași tigaie restul de ulei fasolea verde și usturoiul pisat și gătește 8 minute amestecând.",
+    "Adaugă cartofii fierți și mai gătește 3 minute.",
+    "Taie ceafa felii și servește-o peste legume."
    ],
    "tags": []
   },
@@ -959,6 +1263,79 @@
    ],
    "tags": []
   },
+  "gaspuiananas": {
+   "cost": 7.19,
+   "id": "gaspuiananas",
+   "ing": [
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "ananas",
+     "name": "Ananas",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "soia",
+     "name": "Sos de soia",
+     "q": 12,
+     "u": "ml"
+    },
+    {
+     "id": "orez",
+     "name": "Orez brun",
+     "q": 55,
+     "u": "g"
+    },
+    {
+     "id": "usturoi",
+     "name": "Usturoi",
+     "q": 3,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 6,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 25,
+   "n": {
+    "c": 60,
+    "f": 10,
+    "fi": 8,
+    "k": 523,
+    "p": 42
+   },
+   "name": "Pui cu ananas și ardei în stil thailandez",
+   "steps": [
+    "Fierbe orezul în apă cu sare 25-30 de minute și scurge-l.",
+    "Taie pieptul de pui fâșii și ardeiul ceapa și ananasul bucăți mici.",
+    "Încinge uleiul în wok și rumenește puiul cu sare și piper 6 minute.",
+    "Adaugă ceapa ardeiul și usturoiul tocat și gătește 4 minute.",
+    "Adaugă ananasul sosul de soia și o jumătate de linguriță de curry și amestecă 2 minute.",
+    "Servește peste orez."
+   ],
+   "tags": []
+  },
   "gasramen": {
    "cost": 7.9,
    "id": "gasramen",
@@ -1105,6 +1482,114 @@
    ],
    "tags": []
   },
+  "gb1chiacocos": {
+   "cost": 7.31,
+   "id": "gb1chiacocos",
+   "ing": [
+    {
+     "id": "chia",
+     "name": "Semințe de chia",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "cocos",
+     "name": "Lapte de cocos light",
+     "q": 150,
+     "u": "ml"
+    },
+    {
+     "id": "rodie",
+     "name": "Rodie",
+     "q": 0.5,
+     "u": "buc"
+    },
+    {
+     "id": "miere",
+     "name": "Miere",
+     "q": 5,
+     "u": "g"
+    },
+    {
+     "id": "migdale",
+     "name": "Migdale",
+     "q": 10,
+     "u": "g"
+    }
+   ],
+   "meals": "b",
+   "min": 10,
+   "n": {
+    "c": 28,
+    "f": 29,
+    "fi": 18,
+    "k": 465,
+    "p": 11
+   },
+   "name": "Budincă de chia cu lapte de cocos, rodie și migdale",
+   "steps": [
+    "Amestecă semințele de chia cu laptele de cocos și mierea.",
+    "Lasă la frigider cel puțin 4 ore sau peste noapte, amestecând o dată după 10 minute.",
+    "Servește cu sâmburii de rodie și migdalele tocate deasupra."
+   ],
+   "tags": [
+    "rapid"
+   ]
+  },
+  "gb3burduf": {
+   "cost": 5.31,
+   "id": "gb3burduf",
+   "ing": [
+    {
+     "id": "paineint",
+     "name": "Pâine integrală",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "burduf",
+     "name": "Brânză de burduf",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "verdeata",
+     "name": "Verdeață proaspătă (pătrunjel, mărar)",
+     "q": 3,
+     "u": "g"
+    },
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 1,
+     "u": "buc"
+    }
+   ],
+   "meals": "b",
+   "min": 6,
+   "n": {
+    "c": 40,
+    "f": 17,
+    "fi": 7,
+    "k": 418,
+    "p": 21
+   },
+   "name": "Pâine integrală cu brânză de burduf și roșii",
+   "steps": [
+    "Prăjește pâinea și fierbe oul 8 minute.",
+    "Întinde brânza de burduf pe pâine.",
+    "Adaugă roșiile felii, oul tăiat și verdeața."
+   ],
+   "tags": [
+    "rapid"
+   ]
+  },
   "gb3ciupercioua": {
    "cost": 5.99,
    "id": "gb3ciupercioua",
@@ -1165,6 +1650,245 @@
     "rapid"
    ]
   },
+  "gd218": {
+   "cost": 14.61,
+   "id": "gd218",
+   "ing": [
+    {
+     "id": "ciuperci",
+     "name": "Ciuperci",
+     "q": 300,
+     "u": "g"
+    },
+    {
+     "id": "branzavaci",
+     "name": "Brânză de vaci",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "sunca",
+     "name": "Șuncă de curcan",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 10,
+     "u": "ml"
+    },
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 1,
+     "u": "buc"
+    }
+   ],
+   "meals": "ld",
+   "min": 30,
+   "n": {
+    "c": 10,
+    "f": 20,
+    "fi": 5,
+    "k": 366,
+    "p": 34
+   },
+   "name": "Ciuperci umplute cu brânză de vaci și șuncă",
+   "steps": [
+    "Încinge cuptorul la 200°C.",
+    "Așază totul în tavă cu ulei, sare și piper.",
+    "Coace 25–30 de minute, amestecând o dată."
+   ],
+   "tags": []
+  },
+  "gh1sarmalecraciun": {
+   "cost": 5.9,
+   "id": "gh1sarmalecraciun",
+   "ing": [
+    {
+     "id": "varzam",
+     "name": "Varză murată",
+     "q": 250,
+     "u": "g"
+    },
+    {
+     "id": "tocata",
+     "name": "Carne tocată (porc/vită)",
+     "q": 140,
+     "u": "g"
+    },
+    {
+     "id": "orez",
+     "name": "Orez brun",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "malai",
+     "name": "Mălai",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "smantana",
+     "name": "Smântână",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 6,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 150,
+   "n": {
+    "c": 83,
+    "f": 35,
+    "fi": 12,
+    "k": 832,
+    "p": 39
+   },
+   "name": "Sarmale în foi de varză cu carne de porc și mămăligă",
+   "steps": [
+    "Amestecă carnea cu orezul, ceapa călită și condimente.",
+    "Rulează compoziția în foile de varză murată.",
+    "Așază în oală, acoperă cu apă și fierbe la foc mic 2 ore.",
+    "Servește cu mămăligă și smântână."
+   ],
+   "tags": []
+  },
+  "gh2cozonacpaste": {
+   "cost": 1.88,
+   "id": "gh2cozonacpaste",
+   "ing": [
+    {
+     "id": "fainaint",
+     "name": "Făină integrală",
+     "q": 45,
+     "u": "g"
+    },
+    {
+     "id": "lapte",
+     "name": "Lapte",
+     "q": 30,
+     "u": "ml"
+    },
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 0.5,
+     "u": "buc"
+    },
+    {
+     "id": "zahar",
+     "name": "Zahăr",
+     "q": 12,
+     "u": "g"
+    },
+    {
+     "id": "unt",
+     "name": "Unt",
+     "q": 8,
+     "u": "g"
+    },
+    {
+     "id": "stafide",
+     "name": "Stafide",
+     "q": 15,
+     "u": "g"
+    },
+    {
+     "id": "drojdie",
+     "name": "Drojdie proaspătă",
+     "q": 3,
+     "u": "g"
+    }
+   ],
+   "meals": "s",
+   "min": 200,
+   "n": {
+    "c": 54,
+    "f": 10,
+    "fi": 5,
+    "k": 361,
+    "p": 10
+   },
+   "name": "Cozonac cu stafide (felie, simplificat)",
+   "steps": [
+    "Frământă aluatul cu lapte, ou, zahăr, unt și drojdie; crește 1 oră.",
+    "Adaugă stafidele și împletește aluatul.",
+    "Coace 40 de minute la 170°C."
+   ],
+   "tags": []
+  },
+  "gl7ardeigatit": {
+   "cost": 6.94,
+   "id": "gl7ardeigatit",
+   "ing": [
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 250,
+     "u": "g"
+    },
+    {
+     "id": "tocpui",
+     "name": "Carne tocată de pui",
+     "q": 130,
+     "u": "g"
+    },
+    {
+     "id": "orez",
+     "name": "Orez brun",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 50,
+   "n": {
+    "c": 61,
+    "f": 15,
+    "fi": 13,
+    "k": 526,
+    "p": 30
+   },
+   "name": "Ardei umpluți cu pui și orez la cuptor",
+   "steps": [
+    "Amestecă puiul tocat cu orezul crud, ceapa și sare.",
+    "Umple ardeii și așază-i în tavă cu passata diluată.",
+    "Coace acoperit 40 de minute la 190°C."
+   ],
+   "tags": []
+  },
   "gl7tocanavacuta": {
    "cost": 6.89,
    "id": "gl7tocanavacuta",
@@ -1222,6 +1946,164 @@
     "Servește cu mămăligă."
    ],
    "tags": []
+  },
+  "gl8cabanos": {
+   "cost": 7.2,
+   "id": "gl8cabanos",
+   "ing": [
+    {
+     "id": "carnati",
+     "name": "Cârnați proaspeți de porc",
+     "q": 140,
+     "u": "g"
+    },
+    {
+     "id": "fasole",
+     "name": "Fasole boabe la conservă",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "cartofi",
+     "name": "Cartofi",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 40,
+   "n": {
+    "c": 56,
+    "f": 36,
+    "fi": 10,
+    "k": 712,
+    "p": 34
+   },
+   "name": "Tocană de cârnați cu fasole și cartofi",
+   "steps": [
+    "Rumenește cârnații felii cu ceapa.",
+    "Adaugă cartofii cuburi, passata și 250 ml apă; fierbe 15 minute.",
+    "Adaugă fasolea și fierbe 5 minute."
+   ],
+   "tags": []
+  },
+  "gl8pizzacasa": {
+   "cost": 10.06,
+   "id": "gl8pizzacasa",
+   "ing": [
+    {
+     "id": "fainaint",
+     "name": "Făină integrală",
+     "q": 110,
+     "u": "g"
+    },
+    {
+     "id": "mozzarella",
+     "name": "Mozzarella light",
+     "q": 70,
+     "u": "g"
+    },
+    {
+     "id": "sunca",
+     "name": "Șuncă de curcan",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "ciuperci",
+     "name": "Ciuperci",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 6,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 40,
+   "n": {
+    "c": 78,
+    "f": 21,
+    "fi": 14,
+    "k": 693,
+    "p": 39
+   },
+   "name": "Pizza de casă cu mozzarella, șuncă și ciuperci",
+   "steps": [
+    "Frământă făina cu apă, ulei și sare; lasă 20 de minute.",
+    "Întinde aluatul și acoperă cu passata.",
+    "Adaugă toppingurile și coace 15 minute la 220°C."
+   ],
+   "tags": []
+  },
+  "gs15": {
+   "cost": 3.54,
+   "id": "gs15",
+   "ing": [
+    {
+     "id": "telemea",
+     "name": "Telemea",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "castraveti",
+     "name": "Castraveți",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "masline",
+     "name": "Măsline",
+     "q": 20,
+     "u": "g"
+    }
+   ],
+   "meals": "s",
+   "min": 5,
+   "n": {
+    "c": 3,
+    "f": 16,
+    "fi": 1,
+    "k": 209,
+    "p": 11
+   },
+   "name": "Telemea cu castraveți și măsline",
+   "steps": [
+    "Pregătește ingredientele.",
+    "Taie sau amestecă după nevoie.",
+    "Servește imediat sau păstrează la rece."
+   ],
+   "tags": [
+    "rapid"
+   ]
   },
   "hroficatmamaliga": {
    "cost": 3.83,
@@ -1735,6 +2617,55 @@
    ],
    "tags": []
   },
+  "ochiuri": {
+   "cost": 4.14,
+   "id": "ochiuri",
+   "ing": [
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 2,
+     "u": "buc"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "castraveti",
+     "name": "Castraveți",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    }
+   ],
+   "meals": "b",
+   "min": 10,
+   "n": {
+    "c": 5,
+    "f": 15,
+    "fi": 2,
+    "k": 217,
+    "p": 14
+   },
+   "name": "Ochiuri cu salată de roșii și castraveți",
+   "steps": [
+    "Prăjește ouăle în ulei.",
+    "Taie roșiile și castraveții și condimentează cu sare.",
+    "Servește ochiurile lângă salată."
+   ],
+   "tags": [
+    "acasa",
+    "rapid"
+   ]
+  },
   "omfalafel": {
    "cost": 6.11,
    "id": "omfalafel",
@@ -1972,6 +2903,128 @@
     "mediteranean"
    ]
   },
+  "ptbriosebanana": {
+   "cost": 2,
+   "id": "ptbriosebanana",
+   "ing": [
+    {
+     "id": "ovaz",
+     "name": "Fulgi de ovăz",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "banana",
+     "name": "Banane",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 1,
+     "u": "buc"
+    }
+   ],
+   "meals": "s",
+   "min": 30,
+   "n": {
+    "c": 43,
+    "f": 8,
+    "fi": 7,
+    "k": 307,
+    "p": 13
+   },
+   "name": "Brioșe de ovăz cu banană la cuptor",
+   "steps": [
+    "Încinge cuptorul la 180 de grade.",
+    "Mixează ovăzul cu banana zdrobită oul și o linguriță de scorțișoară până se obține un aluat omogen.",
+    "Umple 3 forme de brioșe cu aluatul.",
+    "Coace 20 de minute până se rumenesc și lasă-le să se răcească 5 minute."
+   ],
+   "tags": []
+  },
+  "ptinghetatabanana": {
+   "cost": 3.38,
+   "id": "ptinghetatabanana",
+   "ing": [
+    {
+     "id": "banana",
+     "name": "Banane",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "capsuni",
+     "name": "Căpșuni congelate",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "iaurtg",
+     "name": "Iaurt grecesc",
+     "q": 50,
+     "u": "g"
+    }
+   ],
+   "meals": "s",
+   "min": 10,
+   "n": {
+    "c": 38,
+    "f": 1,
+    "fi": 8,
+    "k": 211,
+    "p": 7
+   },
+   "name": "Înghețată de banană și căpșuni",
+   "steps": [
+    "Taie banana felii și pune-o la congelator pentru minimum 2 ore.",
+    "Pune banana congelată și căpșunile în blender cu iaurtul grecesc.",
+    "Mixează 1-2 minute până devine cremos și servește imediat."
+   ],
+   "tags": []
+  },
+  "ptmerecoapte": {
+   "cost": 2.72,
+   "id": "ptmerecoapte",
+   "ing": [
+    {
+     "id": "mar",
+     "name": "Mere",
+     "q": 200,
+     "u": "g"
+    },
+    {
+     "id": "nuci",
+     "name": "Nuci",
+     "q": 20,
+     "u": "g"
+    },
+    {
+     "id": "curmale",
+     "name": "Curmale deshidratate",
+     "q": 10,
+     "u": "g"
+    }
+   ],
+   "meals": "s",
+   "min": 30,
+   "n": {
+    "c": 34,
+    "f": 13,
+    "fi": 5,
+    "k": 273,
+    "p": 4
+   },
+   "name": "Mere coapte cu nuci și scorțișoară",
+   "steps": [
+    "Încinge cuptorul la 190 de grade.",
+    "Scoate cotorul merelor și taie-le în jumătate.",
+    "Toacă nucile și curmalele și amestecă-le cu o linguriță de scorțișoară.",
+    "Umple merele cu amestecul și coace-le 25 de minute până se înmoaie."
+   ],
+   "tags": []
+  },
   "puilegume": {
    "cost": 6.86,
    "id": "puilegume",
@@ -2028,7 +3081,9 @@
     "Taie puiul fâșii și rumenește-l în ulei 6-8 minute.",
     "Adaugă legumele tăiate și gătește 8 minute; servește cu orezul."
    ],
-   "tags": []
+   "tags": [
+    "asiatic"
+   ]
   },
   "pulpe": {
    "cost": 3.47,
@@ -2371,6 +3426,54 @@
     "Spală morcovii și castraveții.",
     "Taie-i bețe lungi.",
     "Servește-i cu humusul, ca sos pentru înmuiat."
+   ],
+   "tags": [
+    "rapid"
+   ]
+  },
+  "snporumbusturoi": {
+   "cost": 2.57,
+   "id": "snporumbusturoi",
+   "ing": [
+    {
+     "id": "porumb",
+     "name": "Porumb fiert",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 3,
+     "u": "ml"
+    },
+    {
+     "id": "usturoi",
+     "name": "Usturoi",
+     "q": 5,
+     "u": "g"
+    },
+    {
+     "id": "lamaie",
+     "name": "Lămâie",
+     "q": 10,
+     "u": "g"
+    }
+   ],
+   "meals": "s",
+   "min": 8,
+   "n": {
+    "c": 23,
+    "f": 5,
+    "fi": 4,
+    "k": 163,
+    "p": 4
+   },
+   "name": "Porumb cu usturoi și lămâie",
+   "steps": [
+    "Încălzește porumbul 3 minute în oală sau în tigaie.",
+    "Călește usturoiul pisat 30 de secunde în ulei.",
+    "Amestecă porumbul cu usturoiul și zeama de lămâie, sare și piper."
    ],
    "tags": [
     "rapid"

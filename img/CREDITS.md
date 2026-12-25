@@ -39,3 +39,6 @@ Folosite doar ca să identificăm magazinul (utilizare nominativă), nemodificat
 - snhumusmorcovi – Andrea Niebuhr (@andrea_niebuhr), https://unsplash.com/photos/gQezj6tMnGY
 - gasramen – Andrey Strizhkov (@andreystrizhkov), https://unsplash.com/photos/PY7yO3GrTaw
 - emedsomoncuptor – jeff ahmadi (@jeff28210), https://unsplash.com/photos/Iq0rbPBXJ8Y
+- ciorba – https://unsplash.com/photos/3efTSUD2s1Y
+- shakshuka – Manny NB, https://unsplash.com/photos/KD93b4XevCQ
+- overnight – Ekin Deniz Çoban, https://unsplash.com/photos/WILhEK4Tg60

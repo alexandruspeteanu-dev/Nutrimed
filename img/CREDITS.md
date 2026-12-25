@@ -70,3 +70,10 @@ Folosite doar ca să identificăm magazinul (utilizare nominativă), nemodificat
 - f-curcan (poză de familie) – Yi Liu, https://unsplash.com/photos/VgezwL1xw5M
 - f-orezlapte (poză de familie) – Wil Carranza, https://unsplash.com/photos/VeRTm8WMTNM
 - f-fructe (poză de familie) – Liia, https://unsplash.com/photos/pImp9uVuMrc
+- f-umplute (poză de familie) – Natalia Gusakova, https://unsplash.com/photos/myfDbaJr6vA
+- f-creveti (poză de familie) – joe boshra, https://unsplash.com/photos/uUrpTG9BHSs
+- f-gustare (poză de familie) – Gaby Yerden, https://unsplash.com/photos/tXAclNdcIjc
+- f-chia (poză de familie) – Maryam Sicard, https://unsplash.com/photos/ie1q-Eq0_LY
+- f-sarmale (poză de familie) – Karolina Kołodziejczak, https://unsplash.com/photos/pgOIplh_jcg
+- f-desert (poză de familie) – Sara Cervera, https://unsplash.com/photos/jGLwdW3uz-U
+- f-ciupercium (poză de familie) – Nick Nice, https://unsplash.com/photos/HImZBkWGX4w

@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: grafana/setup-k6-action@v1
       - name: Rulează k6
         run: k6 run --summary-export=summary.json -e VUS=${{ inputs.vus }} -e HOLD=${{ inputs.hold }} -e RT=${{ inputs.rt }} tools/load/loadtest.js | tee out.txt

@@ -38,7 +38,7 @@ jobs:
           - {net: PROFI, loc: bucuresti, store: "LIVEZILOR", tag: profi}
           - {net: "4055329000008", loc: otopeni, store: "", tag: "4055329000008"}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Certificat intermediar pentru monitorulpreturilor.info
         run: |
           curl -sSL http://crt.sectigo.com/SectigoPublicServerAuthenticationCADVR36.crt -o r36.crt
@@ -57,7 +57,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Unelte
         run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - name: Descarcă lista zilnică Lidl și paginile de oferte (Lidl, Kaufland)

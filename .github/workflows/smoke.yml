@@ -9,6 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - run: sleep 90 && python tools/smoke/smoke.py https://cosmobitebudget.ro/ https://cosmobitebudget.ro/termeni https://cosmobitebudget.alexandru-speteanu.workers.dev/

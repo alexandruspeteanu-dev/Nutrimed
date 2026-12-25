@@ -1,5 +1,5 @@
 {
- "prices_date": "2026-12-24",
+ "prices_date": "2026-12-25",
  "recipes": {
   "brstrogonoff": {
    "cost": 8.11,
@@ -253,6 +253,71 @@
     "rapid"
    ]
   },
+  "cremabroc": {
+   "cost": 6.3,
+   "id": "cremabroc",
+   "ing": [
+    {
+     "id": "brocoli",
+     "name": "Broccoli congelat",
+     "q": 200,
+     "u": "g"
+    },
+    {
+     "id": "cartofi",
+     "name": "Cartofi",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "iaurtn",
+     "name": "Iaurt natur slab (0,1%)",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "ricotta",
+     "name": "Ricotta",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "dovleacs",
+     "name": "Semințe de dovleac",
+     "q": 20,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 3,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 30,
+   "n": {
+    "c": 37,
+    "f": 18,
+    "fi": 10,
+    "k": 426,
+    "p": 26
+   },
+   "name": "Supă cremă de broccoli cu ricotta și semințe",
+   "steps": [
+    "Călește ceapa 3 minute în ulei, în oală.",
+    "Adaugă broccoli, cartofii cuburi și 500 ml de apă și fierbe 15 minute.",
+    "Mixează în blender cu iaurtul și ricotta până devine cremă.",
+    "Servește cu semințele de dovleac."
+   ],
+   "tags": []
+  },
   "emedsouvlakipui": {
    "cost": 7.1,
    "id": "emedsouvlakipui",
@@ -323,6 +388,527 @@
     "Taie roșiile și ceapa felii subțiri.",
     "Încălzește tortilla într-o tigaie uscată 30 de secunde pe fiecare parte.",
     "Pune puiul legumele și tzatziki pe tortilla și rulează."
+   ],
+   "tags": []
+  },
+  "fitlasagna": {
+   "cost": 9.72,
+   "id": "fitlasagna",
+   "ing": [
+    {
+     "id": "paste",
+     "name": "Paste făinoase",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "curcant",
+     "name": "Carne tocată de curcan",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "dovlecei",
+     "name": "Dovlecei",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ricotta",
+     "name": "Ricotta",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "mozzarella",
+     "name": "Mozzarella light",
+     "q": 20,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 50,
+   "n": {
+    "c": 45,
+    "f": 21,
+    "fi": 7,
+    "k": 527,
+    "p": 36
+   },
+   "name": "Lasagna light cu curcan și dovlecei",
+   "steps": [
+    "Încinge cuptorul la 200 de grade.",
+    "Călește ceapa tocată în ulei 3 minute apoi adaugă carnea de curcan sare piper și oregano și gătește 6 minute.",
+    "Adaugă roșiile și pasta de roșii și fierbe 8 minute apoi adaugă dovleceii rași.",
+    "Fierbe foile de lasagna sau pastele late 5 minute și scurge-le.",
+    "Alternează într-un vas straturi de paste sos și ricotta terminând cu sos.",
+    "Presară mozzarella și coace 20 de minute până se rumenește."
+   ],
+   "tags": []
+  },
+  "fitpastebolognese": {
+   "cost": 4.7,
+   "id": "fitpastebolognese",
+   "ing": [
+    {
+     "id": "paste",
+     "name": "Paste făinoase",
+     "q": 55,
+     "u": "g"
+    },
+    {
+     "id": "tocata",
+     "name": "Carne tocată (porc/vită)",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "morcovi",
+     "name": "Morcovi",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "telina",
+     "name": "Țelină (rădăcină)",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    },
+    {
+     "id": "cascaval",
+     "name": "Cașcaval",
+     "q": 15,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 35,
+   "n": {
+    "c": 50,
+    "f": 22,
+    "fi": 8,
+    "k": 534,
+    "p": 29
+   },
+   "name": "Paste bolognese cu legume",
+   "steps": [
+    "Fierbe pastele în apă cu sare după timpul de pe pachet și scurge-le.",
+    "Rade morcovul și țelina și taie ceapa mărunt apoi călește-le în ulei 5 minute.",
+    "Adaugă carnea tocată sare piper și o linguriță de oregano și gătește 7 minute până se rumenește.",
+    "Adaugă roșiile cubulețe pasta de roșii și 80 ml de apă și fierbe la foc mic 15 minute.",
+    "Servește sosul peste paste cu cașcavalul ras deasupra."
+   ],
+   "tags": []
+  },
+  "frittata": {
+   "cost": 6.04,
+   "id": "frittata",
+   "ing": [
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 3,
+     "u": "buc"
+    },
+    {
+     "id": "ciuperci",
+     "name": "Ciuperci",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "telemea",
+     "name": "Telemea",
+     "q": 20,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    }
+   ],
+   "meals": "d",
+   "min": 20,
+   "n": {
+    "c": 7,
+    "f": 24,
+    "fi": 4,
+    "k": 357,
+    "p": 25
+   },
+   "name": "Frittata cu legume și ciuperci",
+   "steps": [
+    "Călește ceapa, ardeiul și ciupercile în ulei 6 minute.",
+    "Toarnă ouăle bătute cu telemeaua mărunțită.",
+    "Gătește sub capac, la foc mic, 8 minute, până se prinde."
+   ],
+   "tags": [
+    "mediteranean"
+   ]
+  },
+  "gascurrypui": {
+   "cost": 6.79,
+   "id": "gascurrypui",
+   "ing": [
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "cocos",
+     "name": "Lapte de cocos light",
+     "q": 80,
+     "u": "ml"
+    },
+    {
+     "id": "basmati",
+     "name": "Orez basmati",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "usturoi",
+     "name": "Usturoi",
+     "q": 3,
+     "u": "g"
+    },
+    {
+     "id": "ghimbir",
+     "name": "Ghimbir proaspăt",
+     "q": 5,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 6,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 30,
+   "n": {
+    "c": 57,
+    "f": 14,
+    "fi": 5,
+    "k": 540,
+    "p": 42
+   },
+   "name": "Curry de pui cu lapte de cocos și ardei cu orez basmati",
+   "steps": [
+    "Fierbe orezul basmati 12 minute în apă cu sare și scurge-l.",
+    "Taie pieptul de pui cuburi și ceapa și ardeiul bucăți mici.",
+    "Călește ceapa usturoiul și ghimbirul ras în ulei 3 minute.",
+    "Adaugă puiul 1 lingură de curry o jumătate de linguriță de turmeric sare și piper și rumenește 5 minute.",
+    "Adaugă ardeiul și laptele de cocos și fierbe 10 minute la foc mic.",
+    "Servește curryul peste orez."
+   ],
+   "tags": []
+  },
+  "gaspadthai": {
+   "cost": 10.25,
+   "id": "gaspadthai",
+   "ing": [
+    {
+     "id": "taitei",
+     "name": "Tăiței chow mein (uscați)",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "creveti",
+     "name": "Creveți",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 1,
+     "u": "buc"
+    },
+    {
+     "id": "varza",
+     "name": "Varză",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "morcovi",
+     "name": "Morcovi",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "soia",
+     "name": "Sos de soia",
+     "q": 12,
+     "u": "ml"
+    },
+    {
+     "id": "lamaie",
+     "name": "Lămâie",
+     "q": 15,
+     "u": "g"
+    },
+    {
+     "id": "chilid",
+     "name": "Sos chili dulce",
+     "q": 10,
+     "u": "ml"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 7,
+     "u": "ml"
+    },
+    {
+     "id": "migdale",
+     "name": "Migdale",
+     "q": 10,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 25,
+   "n": {
+    "c": 56,
+    "f": 22,
+    "fi": 8,
+    "k": 605,
+    "p": 41
+   },
+   "name": "Pad thai light cu creveți și ou",
+   "steps": [
+    "Fierbe tăițeii conform instrucțiunilor de pe pachet și scurge-i.",
+    "Taie varza și morcovul fâșii subțiri.",
+    "Încinge uleiul în wok și gătește crevetii 3 minute apoi scoate-i.",
+    "Sparge oul în wok și amestecă-l 1 minut până se face omletă mărunțită.",
+    "Adaugă legumele și tăițeii sosul de soia sosul chili și zeama de lămâie și amestecă 3 minute.",
+    "Pune crevetii la loc presară migdalele tocate și servește."
+   ],
+   "tags": []
+  },
+  "gasramen": {
+   "cost": 7.9,
+   "id": "gasramen",
+   "ing": [
+    {
+     "id": "taitei",
+     "name": "Tăiței chow mein (uscați)",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 1,
+     "u": "buc"
+    },
+    {
+     "id": "spanac",
+     "name": "Spanac congelat",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "ciuperci",
+     "name": "Ciuperci",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "soia",
+     "name": "Sos de soia",
+     "q": 15,
+     "u": "ml"
+    },
+    {
+     "id": "ghimbir",
+     "name": "Ghimbir proaspăt",
+     "q": 5,
+     "u": "g"
+    },
+    {
+     "id": "usturoi",
+     "name": "Usturoi",
+     "q": 3,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 30,
+   "n": {
+    "c": 44,
+    "f": 10,
+    "fi": 5,
+    "k": 473,
+    "p": 48
+   },
+   "name": "Ramen simplu cu pui ou și spanac",
+   "steps": [
+    "Fierbe oul 7 minute în apă clocotită răcește-l și curăță-l.",
+    "Fierbe 500 ml de apă cu ghimbir ras usturoi ras și sosul de soia 5 minute.",
+    "Adaugă pieptul de pui tăiat fâșii și ciupercile și fierbe 8 minute.",
+    "Fierbe tăițeii separat conform pachetului și pune-i în castron.",
+    "Adaugă spanacul în supă fierbe 1 minut gustă de sare și piper și toarnă peste tăiței.",
+    "Taie oul în două și așază-l deasupra."
+   ],
+   "tags": []
+  },
+  "gasteriyakisomon": {
+   "cost": 16.98,
+   "id": "gasteriyakisomon",
+   "ing": [
+    {
+     "id": "somon",
+     "name": "Somon (file congelat)",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "soia",
+     "name": "Sos de soia",
+     "q": 15,
+     "u": "ml"
+    },
+    {
+     "id": "ghimbir",
+     "name": "Ghimbir proaspăt",
+     "q": 5,
+     "u": "g"
+    },
+    {
+     "id": "curmale",
+     "name": "Curmale deshidratate",
+     "q": 10,
+     "u": "g"
+    },
+    {
+     "id": "brocoli",
+     "name": "Broccoli congelat",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "orez",
+     "name": "Orez brun",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 4,
+     "u": "ml"
+    },
+    {
+     "id": "usturoi",
+     "name": "Usturoi",
+     "q": 3,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 30,
+   "n": {
+    "c": 54,
+    "f": 20,
+    "fi": 9,
+    "k": 574,
+    "p": 41
+   },
+   "name": "Somon teriyaki cu broccoli și orez",
+   "steps": [
+    "Fierbe orezul în apă cu sare 25-30 de minute și scurge-l.",
+    "Pisează curmalele cu sosul de soia ghimbirul ras usturoiul și 2 linguri de apă pentru sosul teriyaki.",
+    "Fierbe broccoli 5 minute în apă cu sare și scurge-l.",
+    "Rumenește somonul în ulei 3 minute pe fiecare parte cu puțin piper.",
+    "Toarnă sosul peste somon și fierbe 2 minute până se îngroașă.",
+    "Servește somonul cu broccoli și orez."
    ],
    "tags": []
   },
@@ -438,6 +1024,132 @@
    ],
    "tags": []
   },
+  "itrisottociuperci": {
+   "cost": 8.42,
+   "id": "itrisottociuperci",
+   "ing": [
+    {
+     "id": "orez",
+     "name": "Orez brun",
+     "q": 70,
+     "u": "g"
+    },
+    {
+     "id": "ciuperci",
+     "name": "Ciuperci",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "ricotta",
+     "name": "Ricotta",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 6,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 40,
+   "n": {
+    "c": 59,
+    "f": 16,
+    "fi": 7,
+    "k": 543,
+    "p": 37
+   },
+   "name": "Risotto light cu ciuperci și pui",
+   "steps": [
+    "Taie puiul cubulețe și ciupercile felii. Fierbe separat 500 ml de apă cu sare.",
+    "Rumenește puiul 4 minute în ulei. Adaugă ciupercile și gătește 5 minute. Scoate-le într-un bol.",
+    "În aceeași oală călește ceapa tocată 2 minute. Adaugă orezul și amestecă 1 minut.",
+    "Adaugă apa fierbinte câte un polonic amestecând. Gătește 30 de minute.",
+    "Adaugă puiul și ciupercile și ia de pe foc. Amestecă cu ricotta și piper."
+   ],
+   "tags": []
+  },
+  "jfburgervita": {
+   "cost": 9.26,
+   "id": "jfburgervita",
+   "ing": [
+    {
+     "id": "burger",
+     "name": "Carne tocată pentru burgeri (vită)",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "paineint",
+     "name": "Pâine integrală",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "iceberg",
+     "name": "Salată iceberg",
+     "q": 0.25,
+     "u": "buc"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 20,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 3,
+     "u": "ml"
+    },
+    {
+     "id": "iaurtn",
+     "name": "Iaurt natur slab (0,1%)",
+     "q": 30,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 25,
+   "n": {
+    "c": 35,
+    "f": 26,
+    "fi": 7,
+    "k": 544,
+    "p": 39
+   },
+   "name": "Burger de vită cu salată și pâine integrală",
+   "steps": [
+    "Formează din carnea pentru burgeri o chiflă plată și condimentează cu sare și piper.",
+    "Încinge uleiul în tigaie și gătește burgerul 5 minute pe fiecare parte.",
+    "Prăjește feliile de pâine integrală 2 minute în tigaie uscată.",
+    "Amestecă iaurtul cu puțină muștar și usturoi pentru sos.",
+    "Asamblează cu salată, roșii, ceapă și sos."
+   ],
+   "tags": []
+  },
   "lintev": {
    "cost": 1.65,
    "id": "lintev",
@@ -493,6 +1205,84 @@
     "Fierbe lintea cu morcovul 20 de minute.",
     "Călește ceapa în ulei, adaugă spanacul și usturoiul.",
     "Amestecă totul și mai fierbe 5 minute."
+   ],
+   "tags": []
+  },
+  "medsalatagreceasca": {
+   "cost": 8.37,
+   "id": "medsalatagreceasca",
+   "ing": [
+    {
+     "id": "castraveti",
+     "name": "Castraveți",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "telemea",
+     "name": "Telemea",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "masline",
+     "name": "Măsline",
+     "q": 20,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 20,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 10,
+     "u": "ml"
+    },
+    {
+     "id": "nut",
+     "name": "Năut la conservă",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 1,
+     "u": "buc"
+    }
+   ],
+   "meals": "ld",
+   "min": 15,
+   "n": {
+    "c": 28,
+    "f": 35,
+    "fi": 12,
+    "k": 566,
+    "p": 26
+   },
+   "name": "Salată grecească cu telemea năut și ou",
+   "steps": [
+    "Fierbe oul 9 minute, răcește-l și taie-l în sferturi.",
+    "Taie roșiile castraveții și ardeiul bucăți mari. Taie ceapa felii subțiri.",
+    "Scurge năutul și clătește-l.",
+    "Amestecă legumele cu năutul măslinele și uleiul. Adaugă oregano.",
+    "Pune deasupra telemeaua în bucăți și oul."
    ],
    "tags": []
   },
@@ -562,6 +1352,78 @@
    ],
    "tags": []
   },
+  "mxtacospui": {
+   "cost": 8.92,
+   "id": "mxtacospui",
+   "ing": [
+    {
+     "id": "tortilla",
+     "name": "Tortilla integrală",
+     "q": 2,
+     "u": "buc"
+    },
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "iaurtg",
+     "name": "Iaurt grecesc",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 8,
+     "u": "ml"
+    },
+    {
+     "id": "iceberg",
+     "name": "Salată iceberg",
+     "q": 0.25,
+     "u": "buc"
+    }
+   ],
+   "meals": "ld",
+   "min": 25,
+   "n": {
+    "c": 69,
+    "f": 21,
+    "fi": 9,
+    "k": 693,
+    "p": 51
+   },
+   "name": "Tacos cu pui în tortilla integrală",
+   "steps": [
+    "Taie puiul fâșii și condimenteaz-l cu chimen, boia, sare și piper.",
+    "Rumenește-l 7 minute în ulei, în tigaie, cu ceapa și ardeiul tăiat.",
+    "Încălzește tortilla 30 de secunde pe fiecare parte în tigaie uscată.",
+    "Taie roșiile cubulețe și salata fâșii.",
+    "Umple tortilla cu pui, legume și iaurt grecesc."
+   ],
+   "tags": []
+  },
   "nutspanac": {
    "cost": 4.14,
    "id": "nutspanac",
@@ -620,8 +1482,87 @@
    ],
    "tags": []
   },
+  "omfalafel": {
+   "cost": 6.11,
+   "id": "omfalafel",
+   "ing": [
+    {
+     "id": "nut",
+     "name": "Năut la conservă",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "usturoi",
+     "name": "Usturoi",
+     "q": 5,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 8,
+     "u": "ml"
+    },
+    {
+     "id": "humus",
+     "name": "Humus",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "castraveti",
+     "name": "Castraveți",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "paineint",
+     "name": "Pâine integrală",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "iaurtn",
+     "name": "Iaurt natur slab (0,1%)",
+     "q": 50,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 40,
+   "n": {
+    "c": 58,
+    "f": 22,
+    "fi": 18,
+    "k": 573,
+    "p": 23
+   },
+   "name": "Falafel de năut la cuptor cu humus și castraveți",
+   "steps": [
+    "Încinge cuptorul la 200 de grade.",
+    "Scurge năutul și pisează-l grosier cu furculița sau în blender.",
+    "Adaugă ceapa tocată usturoiul o linguriță de chimen o linguriță de coriandru sare și piper și amestecă bine.",
+    "Formează 6 bile aplatizate și așază-le pe o tavă unsă cu ulei.",
+    "Coace falafelul 25 de minute întorcându-l la jumătate.",
+    "Servește cu humus castraveți și roșii feliați iaurt și pâine integrală."
+   ],
+   "tags": []
+  },
   "ovazbv": {
-   "cost": 4.52,
+   "cost": 4.68,
    "id": "ovazbv",
    "ing": [
     {
@@ -1143,6 +2084,157 @@
     "lot",
     "familie"
    ]
+  },
+  "uschilicarne": {
+   "cost": 7.79,
+   "id": "uschilicarne",
+   "ing": [
+    {
+     "id": "tocata",
+     "name": "Carne tocată (porc/vită)",
+     "q": 90,
+     "u": "g"
+    },
+    {
+     "id": "fasole",
+     "name": "Fasole boabe la conservă",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "porumb",
+     "name": "Porumb fiert",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "orez",
+     "name": "Orez brun",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 45,
+   "n": {
+    "c": 70,
+    "f": 21,
+    "fi": 15,
+    "k": 646,
+    "p": 34
+   },
+   "name": "Chili con carne cu orez",
+   "steps": [
+    "Fierbe orezul în apă cu sare 25 de minute până se înmoaie și scurge-l.",
+    "Călește ceapa și ardeiul tăiate cubulețe în ulei 5 minute.",
+    "Adaugă carnea tocată și gătește 7 minute apoi condimentează cu 2 lingurițe de boia o linguriță de chimen sare și piper.",
+    "Adaugă roșiile pasta de roșii fasolea scursă și porumbul cu 100 ml de apă.",
+    "Fierbe la foc mic 20 de minute și servește peste orez."
+   ],
+   "tags": []
+  },
+  "ussalatacaesar": {
+   "cost": 12.05,
+   "id": "ussalatacaesar",
+   "ing": [
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "iceberg",
+     "name": "Salată iceberg",
+     "q": 1,
+     "u": "buc"
+    },
+    {
+     "id": "paineint",
+     "name": "Pâine integrală",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "cascaval",
+     "name": "Cașcaval",
+     "q": 15,
+     "u": "g"
+    },
+    {
+     "id": "iaurtn",
+     "name": "Iaurt natur slab (0,1%)",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "lamaie",
+     "name": "Lămâie",
+     "q": 15,
+     "u": "g"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 25,
+   "n": {
+    "c": 29,
+    "f": 13,
+    "fi": 9,
+    "k": 459,
+    "p": 50
+   },
+   "name": "Salată Caesar light cu pui",
+   "steps": [
+    "Încinge cuptorul la 200 de grade.",
+    "Taie pâinea cuburi amestec-le cu jumătate din ulei și sare și coace-le 8 minute pentru crutoane.",
+    "Condimentează pieptul de pui cu sare piper și o linguriță de boia și gătește-l în tigaie 5 minute pe fiecare parte.",
+    "Amestecă iaurtul cu zeama de lămâie un cățel de usturoi zdrobit și sare pentru sos.",
+    "Rupe salata și taie roșiile apoi pune puiul felii crutoanele și cașcavalul ras.",
+    "Toarnă sosul peste salată și amestecă."
+   ],
+   "tags": []
   },
   "varzapui": {
    "cost": 4.21,

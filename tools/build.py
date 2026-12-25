@@ -19,7 +19,10 @@ __import__('subprocess').run([__import__('sys').executable,__import__('os').path
 P=open(os.path.join(D,'..','prices.json'),encoding='utf-8').read()
 extra=rd('ingredients_more.js')+'\n'+rd('ingredients_cuis.js')+'\n'+rd('cuisines.js')+'\n'+rd('measures.js')+'\n'+rd('recipes_more.js')+'\n'+''.join(rd(n)+'\n' for n in ('recipes_cuis.js','recipes_cuis_a.js','recipes_cuis_b.js','recipes_cuis_c.js','recipes_cuis_d.js','recipes_cuis_e.js','recipes_cuis_f.js','recipes_cuis_g.js','recipes_cuis_h.js','recipes_cuis_i.js','recipes_prem.js')+tuple(sorted(os.path.basename(x) for x in __import__('glob').glob(D+'recipes_gen_*.js'))) if os.path.exists(os.path.join(D,n)) )+'\nRECIPES.forEach(function(x){RBY[x.id]=x;});\nvar PRICES_DEFAULT='+json.dumps(json.loads(P),ensure_ascii=False,separators=(',',':'))+';\n'+''.join(rd(n)+'\n' for n in ('nutri_data.js','stores.js','health.js','foods.js','account.js','legal_text.js','legal.js','scan.js','cosmo_ui.js') if os.path.exists(D+n))
 PHOTOS={os.path.basename(x)[:-5]:1 for x in __import__('glob').glob(os.path.join(D,'..','img','t','*.webp'))}
-app='var PHOTOS='+json.dumps(PHOTOS,sort_keys=True,separators=(',',':'))+';\n'+rd('head.js')+rd('new_block.js')+extra+tail
+import sys as _s,re as _re;_s.path.insert(0,D);from families import aliases as _al
+_REC=_re.findall(r"\br\('([a-z0-9]+)','([^']+)'",''.join(open(x,encoding='utf-8').read() for x in sorted(__import__('glob').glob(os.path.join(D,'..','src','*.js')))))
+PHALIAS=_al(_REC,set(PHOTOS))
+app='var PHOTOS='+json.dumps(PHOTOS,sort_keys=True,separators=(',',':'))+',PHALIAS='+json.dumps(PHALIAS,sort_keys=True,separators=(',',':'),ensure_ascii=False)+';\n'+rd('head.js')+rd('new_block.js')+extra+tail
 if os.path.exists(D+'recipes_more.js'): app=app.replace('/*RECIPES_MORE*/',rd('recipes_more.js'))
 shell=shell.replace('/*APP*/',app)
 if os.path.exists(D+'extra.css'):

@@ -85,3 +85,4 @@ Folosite doar ca să identificăm magazinul (utilizare nominativă), nemodificat
 - f-platou (poză de familie) – Markus Winkler, https://unsplash.com/photos/3Db3ELwlPAc
 - f-porumb (poză de familie) – Kelsey Todd, https://unsplash.com/photos/XmfWnccTajs
 - f-orezlegume (poză de familie) – Louis Hansel, https://unsplash.com/photos/CvLZ6hbIemI
+- f-linte, lintev – imagine generată de proprietarul site-ului

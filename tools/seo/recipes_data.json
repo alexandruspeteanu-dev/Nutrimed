@@ -318,6 +318,61 @@
    ],
    "tags": []
   },
+  "emedsomoncuptor": {
+   "cost": 16.73,
+   "id": "emedsomoncuptor",
+   "ing": [
+    {
+     "id": "somon",
+     "name": "Somon (file congelat)",
+     "q": 160,
+     "u": "g"
+    },
+    {
+     "id": "brocoli",
+     "name": "Broccoli congelat",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "cartofi",
+     "name": "Cartofi",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "lamaie",
+     "name": "Lămâie",
+     "q": 15,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 35,
+   "n": {
+    "c": 27,
+    "f": 21,
+    "fi": 6,
+    "k": 468,
+    "p": 41
+   },
+   "name": "Somon la cuptor cu broccoli și cartofi cu lămâie",
+   "steps": [
+    "Încinge cuptorul la 200 de grade.",
+    "Taie cartofii cuburi amestecă-i cu jumătate din ulei sare piper și oregano și coace-i 15 minute.",
+    "Condimentează somonul cu sare piper și zeama de lămâie.",
+    "Adaugă pe tavă somonul și broccoliul amestecat cu restul de ulei și sare.",
+    "Coace 15 minute până somonul se desface ușor cu furculița.",
+    "Servește cu felii de lămâie."
+   ],
+   "tags": []
+  },
   "emedsouvlakipui": {
    "cost": 7.1,
    "id": "emedsouvlakipui",
@@ -607,6 +662,144 @@
    "tags": [
     "mediteranean"
    ]
+  },
+  "frratatouille": {
+   "cost": 9.07,
+   "id": "frratatouille",
+   "ing": [
+    {
+     "id": "dovlecei",
+     "name": "Dovlecei",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "vinete",
+     "name": "Vinete",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 8,
+     "u": "ml"
+    },
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 2,
+     "u": "buc"
+    },
+    {
+     "id": "usturoi",
+     "name": "Usturoi",
+     "q": 4,
+     "u": "g"
+    },
+    {
+     "id": "mozzarella",
+     "name": "Mozzarella light",
+     "q": 40,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 45,
+   "n": {
+    "c": 17,
+    "f": 26,
+    "fi": 10,
+    "k": 425,
+    "p": 25
+   },
+   "name": "Ratatouille cu ou și mozzarella",
+   "steps": [
+    "Taie dovleceii vinetele și ardeiul cubulețe. Taie ceapa și roșiile.",
+    "Încinge uleiul în oală și călește ceapa cu usturoiul 3 minute.",
+    "Adaugă vinetele ardeiul și dovleceii. Gătește 10 minute. Adaugă roșiile cimbru sare și piper.",
+    "Fierbe acoperit la foc mic 15 minute.",
+    "Fă două adâncituri sparge ouăle și pune mozzarella. Acoperă 5 minute până se coc ouăle."
+   ],
+   "tags": []
+  },
+  "fuspokesomon": {
+   "cost": 15.03,
+   "id": "fuspokesomon",
+   "ing": [
+    {
+     "id": "somon",
+     "name": "Somon (file congelat)",
+     "q": 130,
+     "u": "g"
+    },
+    {
+     "id": "orez",
+     "name": "Orez brun",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "avocado",
+     "name": "Avocado",
+     "q": 0.5,
+     "u": "buc"
+    },
+    {
+     "id": "castraveti",
+     "name": "Castraveți",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "soia",
+     "name": "Sos de soia",
+     "q": 10,
+     "u": "ml"
+    },
+    {
+     "id": "morcovi",
+     "name": "Morcovi",
+     "q": 40,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 35,
+   "n": {
+    "c": 49,
+    "f": 28,
+    "fi": 7,
+    "k": 603,
+    "p": 34
+   },
+   "name": "Poke bowl cu somon și orez brun",
+   "steps": [
+    "Fierbe orezul brun 30 de minute în apă cu sare și lasă-l să se răcească puțin.",
+    "Dezgheață somonul și coace-l 12 minute la 200 de grade apoi taie-l cuburi.",
+    "Taie castraveții avocado și morcovul în bucăți mici.",
+    "Pune orezul într-un bol și aranjează deasupra somonul și legumele.",
+    "Stropește cu sosul de soia și cu zeamă de lămâie."
+   ],
+   "tags": []
   },
   "gascurrypui": {
    "cost": 6.79,
@@ -911,6 +1104,66 @@
     "Servește somonul cu broccoli și orez."
    ],
    "tags": []
+  },
+  "gb3ciupercioua": {
+   "cost": 5.99,
+   "id": "gb3ciupercioua",
+   "ing": [
+    {
+     "id": "ciuperci",
+     "name": "Ciuperci",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 2,
+     "u": "buc"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    },
+    {
+     "id": "paineint",
+     "name": "Pâine integrală",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "usturoi",
+     "name": "Usturoi",
+     "q": 3,
+     "u": "g"
+    },
+    {
+     "id": "verdeata",
+     "name": "Verdeață proaspătă (pătrunjel, mărar)",
+     "q": 3,
+     "u": "g"
+    }
+   ],
+   "meals": "b",
+   "min": 15,
+   "n": {
+    "c": 30,
+    "f": 16,
+    "fi": 7,
+    "k": 369,
+    "p": 22
+   },
+   "name": "Ciuperci la tigaie cu ou și pâine prăjită",
+   "steps": [
+    "Taie ciupercile și rumenește-le în ulei 6 minute.",
+    "Adaugă usturoiul, apoi ouăle și amestecă ușor.",
+    "Servește peste pâinea prăjită, cu verdeață."
+   ],
+   "tags": [
+    "rapid"
+   ]
   },
   "gl7tocanavacuta": {
    "cost": 6.89,
@@ -1775,9 +2028,7 @@
     "Taie puiul fâșii și rumenește-l în ulei 6-8 minute.",
     "Adaugă legumele tăiate și gătește 8 minute; servește cu orezul."
    ],
-   "tags": [
-    "asiatic"
-   ]
+   "tags": []
   },
   "pulpe": {
    "cost": 3.47,
@@ -2034,6 +2285,136 @@
     "mediteranean",
     "picant"
    ]
+  },
+  "sncastravetiton": {
+   "cost": 5.58,
+   "id": "sncastravetiton",
+   "ing": [
+    {
+     "id": "castraveti",
+     "name": "Castraveți",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "ton",
+     "name": "Ton la conservă",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "iaurtg",
+     "name": "Iaurt grecesc",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "lamaie",
+     "name": "Lămâie",
+     "q": 10,
+     "u": "g"
+    }
+   ],
+   "meals": "s",
+   "min": 7,
+   "n": {
+    "c": 5,
+    "f": 2,
+    "fi": 1,
+    "k": 125,
+    "p": 20
+   },
+   "name": "Rondele de castravete cu ton",
+   "steps": [
+    "Taie castraveții rondele groase.",
+    "Amestecă tonul scurs cu iaurtul grecesc, zeamă de lămâie și piper.",
+    "Pune câte o lingură de ton pe fiecare rondelă."
+   ],
+   "tags": [
+    "rapid"
+   ]
+  },
+  "snhumusmorcovi": {
+   "cost": 2.9,
+   "id": "snhumusmorcovi",
+   "ing": [
+    {
+     "id": "humus",
+     "name": "Humus",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "morcovi",
+     "name": "Morcovi",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "castraveti",
+     "name": "Castraveți",
+     "q": 100,
+     "u": "g"
+    }
+   ],
+   "meals": "s",
+   "min": 5,
+   "n": {
+    "c": 16,
+    "f": 11,
+    "fi": 7,
+    "k": 198,
+    "p": 6
+   },
+   "name": "Humus cu morcovi și castraveți",
+   "steps": [
+    "Spală morcovii și castraveții.",
+    "Taie-i bețe lungi.",
+    "Servește-i cu humusul, ca sos pentru înmuiat."
+   ],
+   "tags": [
+    "rapid"
+   ]
+  },
+  "snsmoothiebanana": {
+   "cost": 2.13,
+   "id": "snsmoothiebanana",
+   "ing": [
+    {
+     "id": "banana",
+     "name": "Banane",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "laptev",
+     "name": "Lapte vegetal",
+     "q": 200,
+     "u": "ml"
+    },
+    {
+     "id": "ovaz",
+     "name": "Fulgi de ovăz",
+     "q": 20,
+     "u": "g"
+    }
+   ],
+   "meals": "s",
+   "min": 5,
+   "n": {
+    "c": 37,
+    "f": 6,
+    "fi": 6,
+    "k": 255,
+    "p": 11
+   },
+   "name": "Smoothie de banană cu lapte vegetal",
+   "steps": [
+    "Curăță banana și taie-o bucăți.",
+    "Pune banana, laptele vegetal și ovăzul în blender.",
+    "Mixează 1 minut, până devine cremos."
+   ],
+   "tags": []
   },
   "supapui": {
    "cost": 3.27,

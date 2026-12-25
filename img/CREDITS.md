@@ -77,3 +77,4 @@ Folosite doar ca să identificăm magazinul (utilizare nominativă), nemodificat
 - f-sarmale (poză de familie) – Karolina Kołodziejczak, https://unsplash.com/photos/pgOIplh_jcg
 - f-desert (poză de familie) – Sara Cervera, https://unsplash.com/photos/jGLwdW3uz-U
 - f-ciupercium (poză de familie) – Nick Nice, https://unsplash.com/photos/HImZBkWGX4w
+- f-fasole (poză de familie) – imagine generată de proprietarul site-ului

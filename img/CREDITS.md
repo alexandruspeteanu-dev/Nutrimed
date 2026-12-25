@@ -42,3 +42,19 @@ Folosite doar ca să identificăm magazinul (utilizare nominativă), nemodificat
 - ciorba – https://unsplash.com/photos/3efTSUD2s1Y
 - shakshuka – Manny NB, https://unsplash.com/photos/KD93b4XevCQ
 - overnight – Ekin Deniz Çoban, https://unsplash.com/photos/WILhEK4Tg60
+- supapui – Karolina Kołodziejczak, https://unsplash.com/photos/-m0du_taY4g
+- rotocanitapui – https://unsplash.com/photos/VtNLbOAeO68
+- gl7tocanavacuta – https://unsplash.com/photos/y_7KLDoPlAc
+- pulpe – Tadahiro Higuchi, https://unsplash.com/photos/wDtErSkmevs
+- chiftele – https://unsplash.com/photos/5vELnqvup_0
+- peste – Jametlene Reskp, https://unsplash.com/photos/vvIrdGQI8xs
+- clatite – https://unsplash.com/photos/qp7WA8AV2x0
+- varzapui – https://unsplash.com/photos/lHOFfDELBI0
+- hroficatmamaliga – https://unsplash.com/photos/x_ObRUc51S0
+- brstrogonoff – https://unsplash.com/photos/OBxF5lHY3zo
+- puilegume – https://unsplash.com/photos/pvqcYluq7UI
+- nutspanac – https://unsplash.com/photos/EdzsUFqHbaY
+- salatton – https://unsplash.com/photos/LJ49dflDcH8
+- ovazbv – K8, https://unsplash.com/photos/4zG050fMarw
+- mxquesadilla – https://unsplash.com/photos/pvTgyioFSTY
+- emedsouvlakipui – https://unsplash.com/photos/TlJMk-f73lw

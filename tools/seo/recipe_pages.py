@@ -2,10 +2,12 @@
 Citește tools/seo/recipes_plan.json (ce e publicat) și tools/seo/recipes_data.json (datele exportate din aplicație).
 Rulează automat din tools/build.py. Pentru un lot nou: mută id-urile din 'queue' în 'published' (cu data),
 rulează tools/seo/export_recipes.py, apoi tools/build.py."""
-import html, json, os, re, unicodedata
+import html, json, os, re, sys, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, os.path.join(R, 'tools'))
+import social
 SITE = 'https://cosmobitebudget.ro'
 plan = json.load(open(os.path.join(HERE, 'recipes_plan.json'), encoding='utf-8'))
 data = json.load(open(os.path.join(HERE, 'recipes_data.json'), encoding='utf-8'))
@@ -61,11 +63,12 @@ CSS = (':root{color-scheme:light dark}body{margin:0;background:#f6f4f1;color:#1d
        'text-decoration:none;border-radius:999px;padding:12px 22px;margin-top:8px}.muted{color:#666;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}'
        '.grid a{text-decoration:none;color:inherit}.grid img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}.grid span{display:block;font-size:14px;font-weight:600;margin-top:6px;line-height:1.3}'
        '.ph{aspect-ratio:4/3;border-radius:12px;background:linear-gradient(135deg,#ffb27a,#ff6a13)}'
-       'footer{margin-top:40px;font-size:13px}footer p{margin:6px 0}.sal img{width:201px;height:50px}')
+       'footer{margin-top:40px;font-size:13px}footer p{margin:6px 0}.sal img{width:201px;height:50px}' + social.CSS)
 
 DISC = ('<p>CosmoBite Budget este o platformă independentă și nu este afiliată, asociată sau sponsorizată de Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan, Selgros sau Profi.</p>'
         '<p>Prețurile sunt orientative, preluate din surse publice, și pot diferi de prețul de la raft. Informațiile nutriționale sunt estimative și nu înlocuiesc sfatul unui medic sau nutriționist.</p>'
-        '<p><a href="/termeni">Termeni și condiții</a> · <a href="/confidentialitate">Confidențialitate</a> · <a href="mailto:contact@cosmobitebudget.ro">contact@cosmobitebudget.ro</a></p>'
+        '<p><a href="/termeni">Termeni și condiții</a> · <a href="/confidentialitate">Confidențialitate</a> · <a href="mailto:contact@cosmobitebudget.ro">contact@cosmobitebudget.ro</a></p>' +
+        social.html() +
         '<p><a class="sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener"><img src="/img/anpc-sal.png" width="201" height="50" alt="ANPC – Soluționarea alternativă a litigiilor"></a></p>')
 
 FONTS = ''.join(l for l in open(os.path.join(R, 'src', 'fonts.css'), encoding='utf-8').read().splitlines() if l.startswith('@font-face')).replace('url(fonts/', 'url(/fonts/')

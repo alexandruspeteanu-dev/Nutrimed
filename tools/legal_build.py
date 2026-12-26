@@ -4,6 +4,7 @@ termeni.html și confidentialitate.html. Rulat automat de tools/build.py."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from legal_content import T, OP, MAIL, DATE, STORES
+import social
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -25,7 +26,7 @@ CSS = ('body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 system-ui,-
        'nav a{border:1px solid #333;border-radius:999px;padding:6px 14px;text-decoration:none;color:#ddd}nav a.on{background:#ff6a13;border-color:#ff6a13;color:#fff}'
        'h1{font-size:26px;line-height:1.25;margin:18px 0 4px}h4{font-size:17px;margin:22px 0 6px;color:#fff}ul{padding-left:20px}li{margin:4px 0}'
        '.lg-d{color:#999;font-size:14px}.box{background:#161616;border:1px solid #2a2a2a;border-radius:14px;padding:12px 14px;margin:14px 0;font-size:14px;color:#bbb}'
-       'section[hidden]{display:none}footer{margin-top:40px;font-size:14px;color:#888}')
+       'section[hidden]{display:none}footer{margin-top:40px;font-size:14px;color:#888}' + social.CSS)
 
 def page(kind, slug, other_slug):
     d = data()
@@ -35,9 +36,9 @@ def page(kind, slug, other_slug):
     secs = ''
     for l in ('ro', 'pt', 'en'):
         secs += ('<section id="%s" lang="%s"%s><h1>%s</h1>%s<div class="box">%s %s %s</div>'
-                 '<footer><a href="/">%s</a> · <a href="/%s">%s</a><p><a href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener"><img src="img/anpc-sal.png" width="201" height="50" alt="ANPC – Soluționarea alternativă a litigiilor"></a></p></footer></section>') % (
+                 '<footer><a href="/">%s</a> · <a href="/%s">%s</a>%s<p><a href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener"><img src="img/anpc-sal.png" width="201" height="50" alt="ANPC – Soluționarea alternativă a litigiilor"></a></p></footer></section>') % (
             l, 'pt-BR' if l == 'pt' else l, '' if l == 'ro' else ' data-alt', titles[l], d[l][kind],
-            d[l]['brand'], d[l]['price'], d[l]['med'], back[l], other_slug, other[l])
+            d[l]['brand'], d[l]['price'], d[l]['med'], back[l], other_slug, other[l], social.html({'ro': 'Urmărește-ne', 'pt': 'Siga-nos', 'en': 'Follow us'}[l]))
     js = ("<script>(function(){var l='ro';try{var s=localStorage.getItem('spor-lang');var q=(location.hash||'').slice(1);"
           "l=/^(ro|pt|en)$/.test(q)?q:(/^(ro|pt|en)$/.test(s)?s:(/^ro/i.test(navigator.language)?'ro':/^pt/i.test(navigator.language)?'pt':'en'));}catch(e){}"
           "function sh(x){['ro','pt','en'].forEach(function(k){document.getElementById(k).hidden=k!==x;var a=document.querySelector('nav a[href=\"#'+k+'\"]');if(a)a.className=k===x?'on':'';});"

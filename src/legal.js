@@ -1,7 +1,7 @@
 /* Pagini legale în aplicație: Termeni și condiții, Confidențialitate. Textele vin din src/legal_text.js (generat). */
 function legalT(){return LEGAL[LANG]||LEGAL.ro;}
 /* Mențiunile scurte (neafiliere, prețuri, nutriție) se traduc prin dicționarul obișnuit */
-setTimeout(function(){['brand','price','med','title_priv','title_terms'].forEach(function(k){
+setTimeout(function(){if(typeof EN_UI!=='undefined')EN_UI['Urmărește-ne']='Follow us';if(typeof PT_UI!=='undefined')PT_UI['Urmărește-ne']='Siga-nos';['brand','price','med','title_priv','title_terms'].forEach(function(k){
   if(typeof EN_UI!=='undefined')EN_UI[LEGAL.ro[k]]=LEGAL.en[k];if(typeof PT_UI!=='undefined')PT_UI[LEGAL.ro[k]]=LEGAL.pt[k];});if(typeof trTree==='function'&&LANG!=='ro')trTree(document.body);},0);
 var LEGAL_OPEN=null;
 function legalOpen(kind){
@@ -15,7 +15,7 @@ function legalOpen(kind){
 function legalRefresh(){var m=el('priv');if(m&&!m.hidden&&LEGAL_OPEN)legalOpen(LEGAL_OPEN);}
 function legalLinks(){return '<button type="button" class="lnk" data-x="terms">Termeni și condiții</button> · <button type="button" class="lnk" data-x="priv">Politica de confidențialitate</button>';}
 function salBadge(){return '<a class="sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener" aria-label="ANPC – Soluționarea alternativă a litigiilor"><img src="img/anpc-sal.png" width="201" height="50" alt="ANPC – Soluționarea alternativă a litigiilor"></a>';}
-function legalFoot(){var r=LEGAL.ro;return '<div class="lg-foot"><p>'+r.brand+'</p><p>'+r.price+'</p><p>'+r.med+'</p><p>'+legalLinks()+' · <a class="lnk" href="/retete">Rețete ieftine</a></p><p>'+salBadge()+'</p></div>';}
+function legalFoot(){var r=LEGAL.ro;return '<div class="lg-foot"><p>'+r.brand+'</p><p>'+r.price+'</p><p>'+r.med+'</p><p>'+legalLinks()+' · <a class="lnk" href="/retete">Rețete ieftine</a></p>'+SOCIAL_HTML+'<p>'+salBadge()+'</p></div>';}
 /* Informare la prima vizită: doar stocare strict necesară, fără cookie-uri de reclamă sau analiză */
 function ckShow(){
   try{if(localStorage.getItem('cb-ck'))return;}catch(e){return;}

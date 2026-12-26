@@ -829,6 +829,73 @@
    ],
    "tags": []
   },
+  "eromicicuptor": {
+   "cost": 5.1,
+   "id": "eromicicuptor",
+   "ing": [
+    {
+     "id": "tocata",
+     "name": "Carne tocată (porc/vită)",
+     "q": 70,
+     "u": "g"
+    },
+    {
+     "id": "tocpui",
+     "name": "Carne tocată de pui",
+     "q": 70,
+     "u": "g"
+    },
+    {
+     "id": "usturoi",
+     "name": "Usturoi",
+     "q": 5,
+     "u": "g"
+    },
+    {
+     "id": "cartofi",
+     "name": "Cartofi",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "castraveti",
+     "name": "Castraveți",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 40,
+   "n": {
+    "c": 34,
+    "f": 20,
+    "fi": 5,
+    "k": 445,
+    "p": 31
+   },
+   "name": "Mici la cuptor cu cartofi și salată",
+   "steps": [
+    "Încinge cuptorul la 200 de grade.",
+    "Amestecă carnea tocată de porc și de pui cu usturoiul pisat o linguriță de boia o jumătate de linguriță de cimbru sare și piper.",
+    "Frământă compoziția 3 minute și formează 5 mici cilindri.",
+    "Taie cartofii felii groase amestecă-i cu ulei și sare și coace-i 15 minute pe o tavă.",
+    "Adaugă micii pe tavă și coace încă 20 de minute întorcându-i la jumătate.",
+    "Servește cu castraveții și ardeiul tăiate felii."
+   ],
+   "tags": []
+  },
   "eroostropelpui": {
    "cost": 6.24,
    "id": "eroostropelpui",
@@ -1167,7 +1234,9 @@
     "Toarnă ouăle bătute cu telemeaua mărunțită.",
     "Gătește sub capac, la foc mic, 8 minute, până se prinde."
    ],
-   "tags": []
+   "tags": [
+    "mediteranean"
+   ]
   },
   "frratatouille": {
    "cost": 9.07,
@@ -2097,6 +2166,64 @@
    ],
    "tags": []
   },
+  "gl10tocatacartofi": {
+   "cost": 3.9,
+   "id": "gl10tocatacartofi",
+   "ing": [
+    {
+     "id": "cartofi",
+     "name": "Cartofi",
+     "q": 250,
+     "u": "g"
+    },
+    {
+     "id": "tocata",
+     "name": "Carne tocată (porc/vită)",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "smantana",
+     "name": "Smântână",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 55,
+   "n": {
+    "c": 47,
+    "f": 29,
+    "fi": 6,
+    "k": 586,
+    "p": 31
+   },
+   "name": "Musaca de cartofi cu carne tocată și smântână",
+   "steps": [
+    "Fierbe cartofii și taie-i felii.",
+    "Gătește carnea cu ceapa și passata 10 minute.",
+    "Stratifică, adaugă smântâna și coace 25 de minute la 190°C."
+   ],
+   "tags": []
+  },
   "gl7ardeigatit": {
    "cost": 6.94,
    "id": "gl7ardeigatit",
@@ -2554,6 +2681,73 @@
     "Lasă totul să se răcească și taie-l cubulețe mici, la fel și castraveții.",
     "Amestecă iaurtul natur și cel grecesc cu o linguriță de muștar, sare și piper.",
     "Combină ingredientele cu sosul și ține 30 de minute la rece."
+   ],
+   "tags": []
+  },
+  "hrosnitelpui": {
+   "cost": 5.16,
+   "id": "hrosnitelpui",
+   "ing": [
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 140,
+     "u": "g"
+    },
+    {
+     "id": "paine",
+     "name": "Pâine",
+     "q": 25,
+     "u": "g"
+    },
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 0.5,
+     "u": "buc"
+    },
+    {
+     "id": "varza",
+     "name": "Varză",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "morcovi",
+     "name": "Morcovi",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "lamaie",
+     "name": "Lămâie",
+     "q": 15,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 8,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 35,
+   "n": {
+    "c": 22,
+    "f": 14,
+    "fi": 7,
+    "k": 398,
+    "p": 40
+   },
+   "name": "Șnițel de pui la cuptor cu salată de varză",
+   "steps": [
+    "Taie pieptul de pui felii subțiri și bate-le ușor cu un satâr de bucătărie.",
+    "Condimentează cu sare și piper, trece prin ou bătut și apoi prin pâinea făcută firimituri.",
+    "Așază șnițelele pe o tavă unsă cu jumătate din ulei.",
+    "Coace 20 de minute la 200 de grade, întorcând o dată.",
+    "Rade varza și morcovul și amestecă-le cu sucul de lămâie, restul de ulei și sare.",
+    "Servește șnițelele cu salata."
    ],
    "tags": []
   },
@@ -3242,7 +3436,10 @@
     "Lasă la frigider peste noapte.",
     "Dimineața adaugă clementinele curățate și nucile sparte."
    ],
-   "tags": []
+   "tags": [
+    "lot",
+    "rapid"
+   ]
   },
   "peste": {
    "cost": 8.28,

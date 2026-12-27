@@ -12,13 +12,6 @@ SITE = 'https://cosmobitebudget.ro'
 plan = json.load(open(os.path.join(HERE, 'recipes_plan.json'), encoding='utf-8'))
 data = json.load(open(os.path.join(HERE, 'recipes_data.json'), encoding='utf-8'))
 REC = data['recipes']
-_mp = os.path.join(HERE, 'micros.json')
-MIC = json.load(open(_mp, encoding='utf-8')) if os.path.exists(_mp) else {}
-# valori de referință zilnice pentru un adult (Regulamentul UE 1169/2011, anexa XIII)
-NRV = [('va', 'Vitamina A', 'µg', 800), ('d', 'Vitamina D', 'µg', 5), ('e', 'Vitamina E', 'mg', 12), ('k1', 'Vitamina K', 'µg', 75), ('c', 'Vitamina C', 'mg', 80),
-       ('b2', 'Vitamina B2', 'mg', 1.4), ('b6', 'Vitamina B6', 'mg', 1.4), ('b9', 'Acid folic (B9)', 'µg', 200), ('b12', 'Vitamina B12', 'µg', 2.5),
-       ('ca', 'Calciu', 'mg', 800), ('fe', 'Fier', 'mg', 14), ('mg', 'Magneziu', 'mg', 375), ('k', 'Potasiu', 'mg', 2000), ('zn', 'Zinc', 'mg', 10), ('se', 'Seleniu', 'µg', 55)]
-def rnum(v): return ('%d' % round(v)) if v >= 10 else ('%.1f' % v).replace('.', ',')
 PDATE = data['prices_date']
 MONTHS = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie']
 def ro_date(d): y, m, dd = d.split('-'); return '%d %s %s' % (int(dd), MONTHS[int(m) - 1], y)
@@ -64,7 +57,6 @@ CSS = (':root{color-scheme:light dark}body{margin:0;background:#f6f4f1;color:#1d
        '.crumb{font-size:13px;margin:12px 0 4px}.crumb a{color:inherit;opacity:.7}h1{font-size:27px;line-height:1.2;margin:6px 0 8px}'
        '.hero{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block;margin:10px 0}'
        '.meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.meta span{background:#ff6a131a;color:#c94f08;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}'
-       '.nut2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:-4px 0 10px}.mic{width:100%;border-collapse:collapse;font-size:14px}.mic th,.mic td{text-align:left;padding:6px 4px;border-bottom:1px solid rgba(128,128,128,.25)}.mic th{font-weight:600}.bar{display:inline-block;width:70px;height:6px;border-radius:3px;background:rgba(128,128,128,.25);margin-right:8px;vertical-align:middle;overflow:hidden}.bar i{display:block;height:100%;background:#ff6a13}'
        '.nut{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.nut div{background:#fff;border:1px solid #e7e2dc;border-radius:14px;padding:10px;text-align:center}'
        '.nut b{display:block;font-size:20px}.nut small{font-size:12px;opacity:.75}h2{font-size:20px;margin:26px 0 8px}ul,ol{padding-left:22px}li{margin:6px 0}'
        '.card{background:#fff;border:1px solid #e7e2dc;border-radius:16px;padding:16px;margin:24px 0}.cta{display:inline-block;background:#ff6a13;color:#fff;font-weight:700;'
@@ -135,10 +127,6 @@ for idx, p in enumerate(pages):
               'recipeInstructions': [{'@type': 'HowToStep', 'text': s} for s in r['steps']],
               'nutrition': {'@type': 'NutritionInformation', 'servingSize': '1 porție', 'calories': '%d kcal' % n['k'], 'proteinContent': '%d g' % n['p'],
                             'carbohydrateContent': '%d g' % n['c'], 'fatContent': '%d g' % n['f']}}
-    if r['id'] in MIC:
-        m_ = MIC[r['id']]
-        recipe['nutrition'].update({'fiberContent': '%d g' % round(m_['fi']), 'sugarContent': '%d g' % round(m_['su']),
-                                    'saturatedFatContent': '%d g' % round(m_['sf']), 'sodiumContent': '%d mg' % round(m_['na'])})
     if p['imgs']: recipe['image'] = ['%s/%s' % (SITE, x) for x in p['imgs']]
     crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'CosmoBite Budget', 'item': SITE + '/'},
@@ -151,13 +139,6 @@ for idx, p in enumerate(pages):
     h += '<div class="meta"><span>%d min</span><span>≈ %s lei / porție</span><span>%s</span></div>' % (r['min'], cost, E(cat))
     if p['imgs']: h += '<img class="hero" src="/%s" alt="%s" width="800" height="600">' % (p['imgs'][1], E(r['name']))
     h += '<div class="nut"><div><b>%d</b><small>kcal</small></div><div><b>%d g</b><small>proteine</small></div><div><b>%d g</b><small>carbohidrați</small></div><div><b>%d g</b><small>grăsimi</small></div></div>' % (n['k'], n['p'], n['c'], n['f'])
-    mi = MIC.get(r['id'])
-    if mi:
-        h += '<div class="nut2"><span>Fibre <b>%s g</b></span><span>Zaharuri <b>%s g</b></span><span>Grăsimi saturate <b>%s g</b></span><span>Sare <b>%s g</b></span></div>' % (
-            rnum(mi['fi']), rnum(mi['su']), rnum(mi['sf']), ('%.1f' % (mi['na'] * 2.5 / 1000)).replace('.', ','))
-        rows = ''.join('<tr><td>%s</td><td>%s %s</td><td><span class="bar"><i style="width:%d%%"></i></span>%d%%</td></tr>' % (nm, rnum(mi[k]), u, min(100, round(mi[k] / ref * 100)), round(mi[k] / ref * 100)) for k, nm, u, ref in NRV)
-        h += '<h2>Vitamine și minerale pe porție</h2><table class="mic"><thead><tr><th>Nutrient</th><th>Cantitate</th><th>%% din necesarul zilnic</th></tr></thead><tbody>%s</tbody></table>' % rows
-        h += '<p class="muted">Procentele sunt din valorile de referință zilnice pentru un adult (Regulamentul UE 1169/2011). Valori calculate din tabelul Ciqual 2020 (ANSES)%s.</p>' % (', fără ' + ', '.join(x.lower() for x in mi['partial']) if mi.get('partial') else '')
     h += '<h2>Ingrediente pentru o porție</h2><ul>%s</ul>' % ''.join('<li>%s %s</li>' % (E(qty(i)), E(i['name'].lower())) for i in r['ing'])
     h += '<p class="muted">Sarea, piperul și condimentele de bază nu sunt incluse în cost.</p>'
     h += '<h2>Mod de preparare</h2><ol>%s</ol>' % ''.join('<li>%s</li>' % E(s) for s in r['steps'])

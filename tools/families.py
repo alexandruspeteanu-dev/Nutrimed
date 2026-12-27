@@ -21,7 +21,7 @@ RULES = [
  ('orezlapte', r'orez cu lapte|griș cu lapte|budinc[ăa] de griș|griș'),
  ('branzavaci', r'brânză de vaci|cottage|ricotta|urd[ăa]|skyr|quark'),
  ('iaurt', r'iaurt|parfait|chefir'),
- ('sandvis', r'sandviș|toast|tartin|bagel|bruschet|pâine|panini|croque'),
+ ('sandvis', r'sandviș|sandwich|toast|tartin|bagel|bruschet|pâine|panini|croque'),
  ('mamaliga', r'mămălig|polent'),
  ('fructe', r'banane la tigaie|mere coapte|măr copt|pere coapte|salată de fructe'),
  ('supacrema', r'supă[- ]cremă|cremă de (legume|broccoli|dovle|linte|ciuperc|cartof|mazăre|morcov|conopid)|velout'),

@@ -80,11 +80,11 @@ def _ico(v):
 _rico = _re.search(r'<a class="tlink" href="/retete">(<svg.*?</svg>)', _shell, _re.S).group(1)
 NAV = ('<nav class="tabs" aria-label="Secțiuni"><div class="in">'
        '<a href="/#setari">%s<span>Setări</span></a><a href="/#plan">%s<span>Plan</span></a>'
-       '<a href="/retete" aria-current="page">%s<span>Rețete</span></a><a href="/#cump">%s<span>Cumpărături</span></a></div></nav>'
-       % (_ico('setari'), _ico('plan'), _rico, _ico('cump')))
+       '<a href="/retete" aria-current="page">%s<span>Rețete</span></a><a href="/#frigider">%s<span>Frigider</span></a><a href="/#cump">%s<span>Cumpărături</span></a></div></nav>'
+       % (_ico('setari'), _ico('plan'), _rico, _ico('frigider'), _ico('cump')))
 CSS += ('body{padding-bottom:84px}.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid #e7e2dc;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px))}'
-        '.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}'
-        '.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:12px;color:#6b6b6b;text-decoration:none;font-size:12px;font-weight:500}'
+        '.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}'
+        '.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:12px;color:#6b6b6b;text-decoration:none;font-size:11px;font-weight:500;white-space:nowrap}'
         '.tabs a[aria-current=page]{background:#ff6a1320;color:#e85d0c;font-weight:700}'
         '@media (prefers-color-scheme:dark){.tabs{background:#141414;border-color:#2a2a2a}.tabs a{color:#9a9a9a}}')
 

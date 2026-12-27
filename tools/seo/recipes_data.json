@@ -969,6 +969,67 @@
    ],
    "tags": []
   },
+  "eropastravcuptor": {
+   "cost": 7.59,
+   "id": "eropastravcuptor",
+   "ing": [
+    {
+     "id": "peste",
+     "name": "Păstrăv eviscerat",
+     "q": 180,
+     "u": "g"
+    },
+    {
+     "id": "cartofi",
+     "name": "Cartofi",
+     "q": 200,
+     "u": "g"
+    },
+    {
+     "id": "lamaie",
+     "name": "Lămâie",
+     "q": 20,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 8,
+     "u": "ml"
+    },
+    {
+     "id": "castraveti",
+     "name": "Castraveți",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 30,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 40,
+   "n": {
+    "c": 37,
+    "f": 20,
+    "fi": 4,
+    "k": 496,
+    "p": 40
+   },
+   "name": "Păstrăv la cuptor cu cartofi și mărar",
+   "steps": [
+    "Încinge cuptorul la 200 de grade.",
+    "Taie cartofii felii de un centimetru amestecă-i cu jumătate din ulei sare și piper și coace-i 15 minute pe o tavă.",
+    "Condimentează păstrăvul cu sare piper și zeama de lămâie și umple-l cu felii de ceapă și mărar tocat.",
+    "Pune peștele pe tavă lângă cartofi ungeți-l cu restul de ulei și coace 20 de minute.",
+    "Taie castraveții felii și condimentează-i cu sare și puțin mărar.",
+    "Servește peștele cu cartofii și salata de castraveți."
+   ],
+   "tags": []
+  },
   "fasole": {
    "cost": 3.15,
    "id": "fasole",
@@ -1234,9 +1295,7 @@
     "Toarnă ouăle bătute cu telemeaua mărunțită.",
     "Gătește sub capac, la foc mic, 8 minute, până se prinde."
    ],
-   "tags": [
-    "mediteranean"
-   ]
+   "tags": []
   },
   "frratatouille": {
    "cost": 8.75,
@@ -1313,6 +1372,60 @@
     "Adaugă vinetele ardeiul și dovleceii. Gătește 10 minute. Adaugă roșiile cimbru sare și piper.",
     "Fierbe acoperit la foc mic 15 minute.",
     "Fă două adâncituri sparge ouăle și pune mozzarella. Acoperă 5 minute până se coc ouăle."
+   ],
+   "tags": []
+  },
+  "frsupaceapa": {
+   "cost": 3.75,
+   "id": "frsupaceapa",
+   "ing": [
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "paineint",
+     "name": "Pâine integrală",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "mozzarella",
+     "name": "Mozzarella light",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    },
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 1,
+     "u": "buc"
+    }
+   ],
+   "meals": "ld",
+   "min": 45,
+   "n": {
+    "c": 32,
+    "f": 22,
+    "fi": 7,
+    "k": 430,
+    "p": 22
+   },
+   "name": "Supă de ceapă light cu crutoane gratinate",
+   "steps": [
+    "Taie ceapa felii subțiri. Încinge uleiul în oală și gătește ceapa 20 de minute la foc mic până devine aurie.",
+    "Adaugă 400 ml de apă cimbru foi de dafin sare și piper. Fierbe 10 minute.",
+    "Încinge cuptorul la 220 de grade. Taie pâinea cubulețe.",
+    "Toarnă supa în vase termorezistente. Adaugă pâinea și mozzarella.",
+    "Gratinează 6-8 minute în cuptor. Servește cu oul fiert alături."
    ],
    "tags": []
   },
@@ -1921,6 +2034,122 @@
     "rapid"
    ]
   },
+  "gd1pestepane": {
+   "cost": 11.4,
+   "id": "gd1pestepane",
+   "ing": [
+    {
+     "id": "cod",
+     "name": "Cod (file congelat)",
+     "q": 220,
+     "u": "g"
+    },
+    {
+     "id": "varza",
+     "name": "Varză",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "morcovi",
+     "name": "Morcovi",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 18,
+     "u": "ml"
+    },
+    {
+     "id": "nuci",
+     "name": "Nuci",
+     "q": 15,
+     "u": "g"
+    },
+    {
+     "id": "lamaie",
+     "name": "Lămâie",
+     "q": 0.3,
+     "u": "g"
+    },
+    {
+     "id": "verdeata",
+     "name": "Verdeață proaspătă (pătrunjel, mărar)",
+     "q": 8,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 30,
+   "n": {
+    "c": 11,
+    "f": 30,
+    "fi": 8,
+    "k": 505,
+    "p": 45
+   },
+   "name": "Cod la cuptor cu ierburi și salată de varză",
+   "steps": [
+    "Condimentează codul cu ulei, ierburi și sare.",
+    "Coace 18 minute la 200°C.",
+    "Amestecă varza și morcovul ras cu lămâie și servește."
+   ],
+   "tags": []
+  },
+  "gd1varzatocata": {
+   "cost": 6.87,
+   "id": "gd1varzatocata",
+   "ing": [
+    {
+     "id": "varza",
+     "name": "Varză",
+     "q": 300,
+     "u": "g"
+    },
+    {
+     "id": "curcant",
+     "name": "Carne tocată de curcan",
+     "q": 170,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 8,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 35,
+   "n": {
+    "c": 26,
+    "f": 20,
+    "fi": 14,
+    "k": 452,
+    "p": 35
+   },
+   "name": "Varză cu carne tocată de curcan (fără orez)",
+   "steps": [
+    "Căliște ceapa și carnea 8 minute.",
+    "Adaugă varza tăiată și passata.",
+    "Fierbe acoperit 20 de minute."
+   ],
+   "tags": []
+  },
   "gd218": {
    "cost": 13.41,
    "id": "gd218",
@@ -1970,6 +2199,71 @@
     "Încinge cuptorul la 200°C.",
     "Așază totul în tavă cu ulei, sare și piper.",
     "Coace 25–30 de minute, amestecând o dată."
+   ],
+   "tags": []
+  },
+  "gh1drobcraciun": {
+   "cost": 8.13,
+   "id": "gh1drobcraciun",
+   "ing": [
+    {
+     "id": "ficat",
+     "name": "Ficat de pui",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 3,
+     "u": "buc"
+    },
+    {
+     "id": "verdeata",
+     "name": "Verdeață proaspătă (pătrunjel, mărar)",
+     "q": 8,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "paineint",
+     "name": "Pâine integrală",
+     "q": 70,
+     "u": "g"
+    },
+    {
+     "id": "castraveti",
+     "name": "Castraveți",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 4,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 80,
+   "n": {
+    "c": 37,
+    "f": 27,
+    "fi": 6,
+    "k": 626,
+    "p": 54
+   },
+   "name": "Drob de pui cu ouă și verdeață, cu salată",
+   "steps": [
+    "Fierbe ficatul 15 minute și toacă-l fin împreună cu ceapa.",
+    "Amestecă cu ouă bătute, verdeață și sare.",
+    "Coace 30 de minute la 180°C, răcește și taie felii.",
+    "Servește cu pâine și salată de castraveți."
    ],
    "tags": []
   },
@@ -2034,6 +2328,76 @@
     "Rumenește carnea cuburi cu ceapa 15 minute.",
     "Adaugă cârnații felii și fierbe 20 de minute cu puțină apă.",
     "Servește cu mămăligă, ou ochi și murături."
+   ],
+   "tags": []
+  },
+  "gh1piftie": {
+   "cost": 6.24,
+   "id": "gh1piftie",
+   "ing": [
+    {
+     "id": "ficat",
+     "name": "Ficat de pui",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "morcovi",
+     "name": "Morcovi",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "telina",
+     "name": "Țelină (rădăcină)",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "orez",
+     "name": "Orez brun",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "smantana",
+     "name": "Smântână",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "paineint",
+     "name": "Pâine integrală",
+     "q": 50,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 60,
+   "n": {
+    "c": 55,
+    "f": 14,
+    "fi": 10,
+    "k": 578,
+    "p": 51
+   },
+   "name": "Ciorbă de potroace de pui cu smântână și ardei iute",
+   "steps": [
+    "Fierbe puiul și ficatul 25 de minute în 800 ml apă.",
+    "Adaugă legumele și orezul și fierbe 20 de minute.",
+    "Servește cu smântână și pâine."
    ],
    "tags": []
   },
@@ -2163,6 +2527,116 @@
     "Frământă aluatul cu lapte, ou, zahăr, unt și drojdie; crește 1 oră.",
     "Adaugă stafidele și împletește aluatul.",
     "Coace 40 de minute la 170°C."
+   ],
+   "tags": []
+  },
+  "gl10fasolemamaliga": {
+   "cost": 5.68,
+   "id": "gl10fasolemamaliga",
+   "ing": [
+    {
+     "id": "fasolev",
+     "name": "Fasole verde congelată",
+     "q": 200,
+     "u": "g"
+    },
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "malai",
+     "name": "Mălai",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 6,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 40,
+   "n": {
+    "c": 61,
+    "f": 10,
+    "fi": 11,
+    "k": 505,
+    "p": 37
+   },
+   "name": "Mâncare de fasole verde cu pui și mămăligă",
+   "steps": [
+    "Rumenește puiul cuburi cu ceapa.",
+    "Adaugă fasolea, passata și 200 ml apă; fierbe 20 de minute.",
+    "Servește cu mămăligă."
+   ],
+   "tags": []
+  },
+  "gl10ouapaste": {
+   "cost": 9.67,
+   "id": "gl10ouapaste",
+   "ing": [
+    {
+     "id": "paste",
+     "name": "Paste făinoase",
+     "q": 90,
+     "u": "g"
+    },
+    {
+     "id": "sunca",
+     "name": "Șuncă de curcan",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 2,
+     "u": "buc"
+    },
+    {
+     "id": "parmezan",
+     "name": "Parmezan",
+     "q": 20,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 4,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 20,
+   "n": {
+    "c": 60,
+    "f": 23,
+    "fi": 3,
+    "k": 622,
+    "p": 42
+   },
+   "name": "Paste carbonara cu curcan și ou",
+   "steps": [
+    "Fierbe pastele 9 minute.",
+    "Rumenește șunca de curcan tăiată.",
+    "Amestecă pastele fierbinți cu ouăle bătute cu parmezan și șunca."
    ],
    "tags": []
   },
@@ -2340,6 +2814,64 @@
    ],
    "tags": []
   },
+  "gl7tonspaghete": {
+   "cost": 7.13,
+   "id": "gl7tonspaghete",
+   "ing": [
+    {
+     "id": "paste",
+     "name": "Paste făinoase",
+     "q": 90,
+     "u": "g"
+    },
+    {
+     "id": "ton",
+     "name": "Ton la conservă",
+     "q": 110,
+     "u": "g"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "masline",
+     "name": "Măsline",
+     "q": 15,
+     "u": "g"
+    },
+    {
+     "id": "usturoi",
+     "name": "Usturoi",
+     "q": 3,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 8,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 20,
+   "n": {
+    "c": 66,
+    "f": 15,
+    "fi": 6,
+    "k": 579,
+    "p": 41
+   },
+   "name": "Spaghete cu ton, roșii și capere",
+   "steps": [
+    "Fierbe pastele 9 minute.",
+    "Fierbe passata cu usturoi 8 minute.",
+    "Adaugă tonul și măslinele și amestecă cu pastele."
+   ],
+   "tags": []
+  },
   "gl8cabanos": {
    "cost": 5.17,
    "id": "gl8cabanos",
@@ -2395,6 +2927,70 @@
     "Rumenește cârnații felii cu ceapa.",
     "Adaugă cartofii cuburi, passata și 250 ml apă; fierbe 15 minute.",
     "Adaugă fasolea și fierbe 5 minute."
+   ],
+   "tags": []
+  },
+  "gl8ciorbaperis": {
+   "cost": 5.4,
+   "id": "gl8ciorbaperis",
+   "ing": [
+    {
+     "id": "dovleac",
+     "name": "Dovleac",
+     "q": 250,
+     "u": "g"
+    },
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "cartofi",
+     "name": "Cartofi",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "semdovleac",
+     "name": "Semințe de dovleac",
+     "q": 10,
+     "u": "g"
+    },
+    {
+     "id": "paineint",
+     "name": "Pâine integrală",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 6,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 35,
+   "n": {
+    "c": 60,
+    "f": 14,
+    "fi": 8,
+    "k": 541,
+    "p": 41
+   },
+   "name": "Supă cremă de dovleac cu pui și semințe",
+   "steps": [
+    "Fierbe dovleacul, cartofii și ceapa 20 de minute în 500 ml apă.",
+    "Mixează supa și rumenește puiul cubulețe separat.",
+    "Servește cu pui, semințe și pâine."
    ],
    "tags": []
   },
@@ -2456,6 +3052,64 @@
    ],
    "tags": []
   },
+  "gl9doradacuptor": {
+   "cost": 14.32,
+   "id": "gl9doradacuptor",
+   "ing": [
+    {
+     "id": "dorada",
+     "name": "Doradă (file)",
+     "q": 200,
+     "u": "g"
+    },
+    {
+     "id": "cartofi",
+     "name": "Cartofi",
+     "q": 200,
+     "u": "g"
+    },
+    {
+     "id": "dovlecei",
+     "name": "Dovlecei",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "lamaie",
+     "name": "Lămâie",
+     "q": 10,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 10,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 35,
+   "n": {
+    "c": 36,
+    "f": 16,
+    "fi": 5,
+    "k": 462,
+    "p": 42
+   },
+   "name": "Doradă la cuptor cu legume și lămâie",
+   "steps": [
+    "Taie legumele și coace-le 15 minute la 200°C.",
+    "Așază dorada deasupra cu lămâie.",
+    "Coace încă 15 minute."
+   ],
+   "tags": []
+  },
   "gs15": {
    "cost": 3.54,
    "id": "gs15",
@@ -2497,6 +3151,192 @@
    "tags": [
     "rapid"
    ]
+  },
+  "gv124": {
+   "cost": 4.64,
+   "id": "gv124",
+   "ing": [
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 3,
+     "u": "buc"
+    },
+    {
+     "id": "cartofi",
+     "name": "Cartofi",
+     "q": 250,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 15,
+     "u": "ml"
+    },
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 60,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 35,
+   "n": {
+    "c": 47,
+    "f": 31,
+    "fi": 6,
+    "k": 576,
+    "p": 25
+   },
+   "name": "Omletă spaniolă cu cartofi și ceapă (vegetarian)",
+   "steps": [
+    "Taie legumele în bucăți mici.",
+    "Căliște-le în ulei 6–8 minute, apoi adaugă proteina vegetală.",
+    "Condimentează, gătește încă 5 minute și servește."
+   ],
+   "tags": []
+  },
+  "hlatfajitasporc": {
+   "cost": 8.67,
+   "id": "hlatfajitasporc",
+   "ing": [
+    {
+     "id": "musch",
+     "name": "Mușchiuleț de porc",
+     "q": 140,
+     "u": "g"
+    },
+    {
+     "id": "tortilla",
+     "name": "Tortilla integrală",
+     "q": 1.5,
+     "u": "buc"
+    },
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "lamaie",
+     "name": "Lămâie",
+     "q": 15,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 7,
+     "u": "ml"
+    },
+    {
+     "id": "iaurtn",
+     "name": "Iaurt natur slab (0,1%)",
+     "q": 40,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 25,
+   "n": {
+    "c": 59,
+    "f": 19,
+    "fi": 9,
+    "k": 598,
+    "p": 41
+   },
+   "name": "Fajitas cu mușchiuleț de porc și ardei",
+   "steps": [
+    "Taie mușchiulețul fâșii subțiri și amestecă-l cu sucul de lămâie, o linguriță de chimen, o linguriță de boia, sare și piper.",
+    "Taie ardeiul și ceapa fâșii.",
+    "Încinge jumătate din ulei într-o tigaie mare și rumenește carnea 5 minute la foc mare, apoi scoate-o.",
+    "În restul de ulei gătește ardeiul și ceapa 6 minute până se înmoaie.",
+    "Pune carnea la loc, amestecă 1 minut și încălzește tortilla într-o tigaie uscată.",
+    "Servește fajitas cu iaurt natur."
+   ],
+   "tags": []
+  },
+  "hrochifteleros": {
+   "cost": 6.32,
+   "id": "hrochifteleros",
+   "ing": [
+    {
+     "id": "burger",
+     "name": "Carne tocată pentru burgeri (vită)",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "cartofi",
+     "name": "Cartofi",
+     "q": 200,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "paine",
+     "name": "Pâine",
+     "q": 20,
+     "u": "g"
+    },
+    {
+     "id": "lapte",
+     "name": "Lapte",
+     "q": 60,
+     "u": "ml"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 4,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 35,
+   "n": {
+    "c": 51,
+    "f": 23,
+    "fi": 5,
+    "k": 555,
+    "p": 33
+   },
+   "name": "Chifteluțe de vită în sos de roșii cu piure",
+   "steps": [
+    "Înmoaie pâinea în lapte și stoars-o.",
+    "Amestecă carnea cu pâinea, ceapa rasă, sare, piper și o linguriță de cimbru și formează 6 bile.",
+    "Rumenește chifteluțele în ulei 6 minute.",
+    "Adaugă pasta de roșii și 150 ml de apă și fierbe 12 minute.",
+    "Fierbe cartofii 20 de minute și pisează-i cu sare.",
+    "Servește chifteluțele cu sosul peste piure."
+   ],
+   "tags": []
   },
   "hroficatmamaliga": {
    "cost": 3.83,
@@ -2615,6 +3455,127 @@
     "Călește ceapa tocată 4 minute, adaugă 2 lingurițe de boia dulce, pasta de roșii și usturoiul.",
     "Pune carnea la loc, 300 ml de apă, o linguriță de chimen, un dafin și fierbe 25 de minute.",
     "Adaugă cartofii cubulețe și ardeiul și fierbe 15 minute până se înmoaie."
+   ],
+   "tags": []
+  },
+  "hroperisoareorez": {
+   "cost": 3.59,
+   "id": "hroperisoareorez",
+   "ing": [
+    {
+     "id": "tocata",
+     "name": "Carne tocată (porc/vită)",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "orez",
+     "name": "Orez brun",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "morcovi",
+     "name": "Morcovi",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 3,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 40,
+   "n": {
+    "c": 39,
+    "f": 21,
+    "fi": 6,
+    "k": 477,
+    "p": 29
+   },
+   "name": "Perișoare de porc cu orez în sos de roșii și mărar",
+   "steps": [
+    "Amestecă carnea cu ceapa rasă, jumătate din orez, sare, piper și o lingură de pătrunjel și formează bile mici.",
+    "Fierbe 400 ml de apă cu sare, morcovul ras și pasta de roșii.",
+    "Pune perișoarele în sos și fierbe 15 minute.",
+    "Adaugă restul de orez și fierbe 15 minute la foc mic.",
+    "Presară 2 linguri de mărar tocat și servește."
+   ],
+   "tags": []
+  },
+  "hropilafpui": {
+   "cost": 4.83,
+   "id": "hropilafpui",
+   "ing": [
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 130,
+     "u": "g"
+    },
+    {
+     "id": "orez",
+     "name": "Orez brun",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "morcovi",
+     "name": "Morcovi",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "mazare",
+     "name": "Mazăre congelată",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 6,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 35,
+   "n": {
+    "c": 54,
+    "f": 10,
+    "fi": 8,
+    "k": 481,
+    "p": 38
+   },
+   "name": "Pilaf cu pui și legume",
+   "steps": [
+    "Taie pieptul de pui cubulețe și condimentează cu sare, piper și o linguriță de boia.",
+    "Rumenește puiul în ulei 5 minute într-o oală, apoi scoate-l.",
+    "Călește ceapa și morcovul rase 4 minute.",
+    "Adaugă orezul spălat și mai călește 1 minut.",
+    "Toarnă 150 ml de apă fierbinte, adaugă puiul, mazărea și un dafin, acoperă și fierbe 25 de minute la foc mic.",
+    "Lasă 5 minute acoperit și servește."
    ],
    "tags": []
   },
@@ -2748,6 +3709,229 @@
     "Coace 20 de minute la 200 de grade, întorcând o dată.",
     "Rade varza și morcovul și amestecă-le cu sucul de lămâie, restul de ulei și sare.",
     "Servește șnițelele cu salata."
+   ],
+   "tags": []
+  },
+  "hrosupagalusti": {
+   "cost": 4.91,
+   "id": "hrosupagalusti",
+   "ing": [
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 120,
+     "u": "g"
+    },
+    {
+     "id": "morcovi",
+     "name": "Morcovi",
+     "q": 70,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "telina",
+     "name": "Țelină (rădăcină)",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "malai",
+     "name": "Mălai",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 1,
+     "u": "buc"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 3,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 40,
+   "n": {
+    "c": 41,
+    "f": 11,
+    "fi": 6,
+    "k": 431,
+    "p": 38
+   },
+   "name": "Supă de pui cu găluște de mălai și morcovi",
+   "steps": [
+    "Fierbe pieptul de pui 15 minute în 600 ml de apă cu sare, morcovul, ceapa și țelina tăiate.",
+    "Amestecă mălaiul cu oul, o lingură de ulei, sare și 2 linguri de apă.",
+    "Lasă compoziția 10 minute să se îngroașe.",
+    "Formează găluști mici cu lingurița și pune-le în supă.",
+    "Fierbe 10 minute, scoate puiul, taie-l bucăți și pune-l la loc.",
+    "Servește cu pătrunjel tocat."
+   ],
+   "tags": []
+  },
+  "innautspanac": {
+   "cost": 5.3,
+   "id": "innautspanac",
+   "ing": [
+    {
+     "id": "nut",
+     "name": "Năut la conservă",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "spanac",
+     "name": "Spanac congelat",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "usturoi",
+     "name": "Usturoi",
+     "q": 5,
+     "u": "g"
+    },
+    {
+     "id": "ghimbir",
+     "name": "Ghimbir proaspăt",
+     "q": 5,
+     "u": "g"
+    },
+    {
+     "id": "iaurtg",
+     "name": "Iaurt grecesc",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 8,
+     "u": "ml"
+    },
+    {
+     "id": "orez",
+     "name": "Orez brun",
+     "q": 50,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 30,
+   "n": {
+    "c": 70,
+    "f": 15,
+    "fi": 18,
+    "k": 559,
+    "p": 23
+   },
+   "name": "Curry de năut cu spanac",
+   "steps": [
+    "Fierbe orezul 25-30 de minute în apă cu sare.",
+    "Călește ceapa, usturoiul și ghimbirul 4 minute în ulei, cu 1 lingură de curry și turmeric.",
+    "Adaugă roșiile tăiate și fierbe 6 minute.",
+    "Adaugă năutul scurs, spanacul și 100 ml de apă și fierbe 10 minute.",
+    "Ia de pe foc, amestecă iaurtul și servește cu orezul."
+   ],
+   "tags": []
+  },
+  "inpuitikka": {
+   "cost": 6.87,
+   "id": "inpuitikka",
+   "ing": [
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 170,
+     "u": "g"
+    },
+    {
+     "id": "iaurtn",
+     "name": "Iaurt natur slab (0,1%)",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "usturoi",
+     "name": "Usturoi",
+     "q": 5,
+     "u": "g"
+    },
+    {
+     "id": "ghimbir",
+     "name": "Ghimbir proaspăt",
+     "q": 5,
+     "u": "g"
+    },
+    {
+     "id": "lamaie",
+     "name": "Lămâie",
+     "q": 15,
+     "u": "g"
+    },
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "orez",
+     "name": "Orez brun",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 45,
+   "n": {
+    "c": 58,
+    "f": 10,
+    "fi": 7,
+    "k": 547,
+    "p": 50
+   },
+   "name": "Pui tikka la cuptor cu iaurt",
+   "steps": [
+    "Amestecă iaurtul cu usturoiul pisat, ghimbirul ras, zeama de lămâie, curry, boia și sare.",
+    "Taie puiul cuburi, amestecă-l cu marinada și lasă-l 20 de minute.",
+    "Încinge cuptorul la 220 de grade și fierbe orezul 25-30 de minute.",
+    "Pune puiul, ardeiul și ceapa tăiate pe o tavă unsă cu ulei și coace 18-20 de minute la 220 de grade.",
+    "Servește cu orezul."
    ],
    "tags": []
   },
@@ -3010,6 +4194,78 @@
     "Scurge năutul și clătește-l.",
     "Amestecă legumele cu năutul măslinele și uleiul. Adaugă oregano.",
     "Pune deasupra telemeaua în bucăți și oul."
+   ],
+   "tags": []
+  },
+  "mxburritobowl": {
+   "cost": 10,
+   "id": "mxburritobowl",
+   "ing": [
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "orez",
+     "name": "Orez brun",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "fasole",
+     "name": "Fasole boabe la conservă",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "porumb",
+     "name": "Porumb fiert",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "rosii",
+     "name": "Roșii",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "avocado",
+     "name": "Avocado",
+     "q": 0.5,
+     "u": "buc"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 8,
+     "u": "ml"
+    },
+    {
+     "id": "lamaie",
+     "name": "Lămâie",
+     "q": 15,
+     "u": "g"
+    }
+   ],
+   "meals": "ld",
+   "min": 35,
+   "n": {
+    "c": 71,
+    "f": 28,
+    "fi": 13,
+    "k": 777,
+    "p": 50
+   },
+   "name": "Burrito bowl cu pui, fasole și porumb",
+   "steps": [
+    "Fierbe orezul 25-30 de minute în apă cu sare.",
+    "Condimentează puiul cu chimen, boia, sare și piper și rumenește-l 12 minute în ulei, în tigaie.",
+    "Încălzește fasolea scursă și porumbul 4 minute în oală.",
+    "Taie roșiile și avocado cubulețe și stropește cu zeamă de lămâie.",
+    "Așază orezul în bol și pune deasupra puiul tăiat, fasolea, porumbul, roșiile și avocado."
    ],
    "tags": []
   },
@@ -3405,6 +4661,127 @@
     "Servește cu humus castraveți și roșii feliați iaurt și pâine integrală."
    ],
    "tags": []
+  },
+  "omkebab": {
+   "cost": 8.51,
+   "id": "omkebab",
+   "ing": [
+    {
+     "id": "pui",
+     "name": "Piept de pui",
+     "q": 170,
+     "u": "g"
+    },
+    {
+     "id": "iaurtn",
+     "name": "Iaurt natur slab (0,1%)",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "dovlecei",
+     "name": "Dovlecei",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "cartofid",
+     "name": "Cartofi dulci",
+     "q": 150,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 8,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 45,
+   "n": {
+    "c": 42,
+    "f": 11,
+    "fi": 9,
+    "k": 486,
+    "p": 48
+   },
+   "name": "Kebab de pui la cuptor cu legume",
+   "steps": [
+    "Amestecă iaurtul cu o linguriță de boia o linguriță de chimen sare și piper.",
+    "Taie puiul cuburi de 3 cm și marinează-l în iaurt 15 minute.",
+    "Încinge cuptorul la 200 de grade.",
+    "Taie ardeiul dovleceii ceapa și cartoful dulce bucăți mari și amestecă-le cu uleiul.",
+    "Așază legumele pe o tavă și coace-le 15 minute.",
+    "Adaugă cuburile de pui pe tavă și coace încă 20 de minute până se rumenesc."
+   ],
+   "tags": []
+  },
+  "omspan": {
+   "cost": 4.8,
+   "id": "omspan",
+   "ing": [
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 2,
+     "u": "buc"
+    },
+    {
+     "id": "spanac",
+     "name": "Spanac congelat",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "telemea",
+     "name": "Telemea",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    },
+    {
+     "id": "paineint",
+     "name": "Pâine integrală",
+     "q": 40,
+     "u": "g"
+    }
+   ],
+   "meals": "b",
+   "min": 12,
+   "n": {
+    "c": 20,
+    "f": 23,
+    "fi": 6,
+    "k": 393,
+    "p": 24
+   },
+   "name": "Omletă cu spanac și telemea",
+   "steps": [
+    "Călește spanacul dezghețat în ulei 3 minute.",
+    "Bate ouăle, toarnă-le peste spanac și adaugă telemeaua mărunțită.",
+    "Gătește 3-4 minute și servește cu pâine integrală."
+   ],
+   "tags": [
+    "rapid"
+   ]
   },
   "ovazbv": {
    "cost": 4.68,
@@ -3958,6 +5335,60 @@
    ],
    "tags": []
   },
+  "romamaligaou": {
+   "cost": 3.98,
+   "id": "romamaligaou",
+   "ing": [
+    {
+     "id": "malai",
+     "name": "Mălai",
+     "q": 70,
+     "u": "g"
+    },
+    {
+     "id": "telemea",
+     "name": "Telemea",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 2,
+     "u": "buc"
+    },
+    {
+     "id": "iaurtn",
+     "name": "Iaurt natur slab (0,1%)",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 3,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 30,
+   "n": {
+    "c": 59,
+    "f": 23,
+    "fi": 2,
+    "k": 556,
+    "p": 26
+   },
+   "name": "Mămăligă cu telemea și ou ochi",
+   "steps": [
+    "Fierbe 250 ml de apă cu puțină sare. Toarnă mălaiul în ploaie și amestecă continuu 10 minute la foc mic.",
+    "Ia mămăliga de pe foc și lasă-o 3 minute să se așeze.",
+    "Încinge uleiul într-o tigaie antiaderentă și fă ouăle ochiuri la foc mic 3-4 minute.",
+    "Servește mămăliga cu telemea mărunțită deasupra și ouăle alături.",
+    "Adaugă iaurtul natur pe lângă, în loc de smântână."
+   ],
+   "tags": []
+  },
   "roplachiepeste": {
    "cost": 8.85,
    "id": "roplachiepeste",
@@ -4462,6 +5893,64 @@
    ],
    "tags": []
   },
+  "supacrema": {
+   "cost": 4.39,
+   "id": "supacrema",
+   "ing": [
+    {
+     "id": "dovlecei",
+     "name": "Dovlecei",
+     "q": 200,
+     "u": "g"
+    },
+    {
+     "id": "cartofi",
+     "name": "Cartofi",
+     "q": 60,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "iaurtg",
+     "name": "Iaurt grecesc",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 1,
+     "u": "buc"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 5,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 30,
+   "n": {
+    "c": 17,
+    "f": 12,
+    "fi": 4,
+    "k": 233,
+    "p": 14
+   },
+   "name": "Supă cremă de dovlecei cu iaurt și ou fiert",
+   "steps": [
+    "Călește ceapa în ulei, adaugă dovleceii și cartoful cubulețe și apă cât să acopere.",
+    "Fierbe 15 minute și mixează cu un blender.",
+    "Servește cu iaurt grecesc și un ou fiert tăiat."
+   ],
+   "tags": []
+  },
   "supapui": {
    "cost": 3.27,
    "id": "supapui",
@@ -4717,6 +6206,71 @@
     "acasa",
     "lot"
    ]
+  },
+  "zacuscavinete": {
+   "cost": 8.49,
+   "id": "zacuscavinete",
+   "ing": [
+    {
+     "id": "vinete",
+     "name": "Vinete",
+     "q": 250,
+     "u": "g"
+    },
+    {
+     "id": "ardei",
+     "name": "Ardei gras",
+     "q": 100,
+     "u": "g"
+    },
+    {
+     "id": "ceapa",
+     "name": "Ceapă",
+     "q": 40,
+     "u": "g"
+    },
+    {
+     "id": "passata",
+     "name": "Pastă de roșii",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 3,
+     "u": "buc"
+    },
+    {
+     "id": "dovleacs",
+     "name": "Semințe de dovleac",
+     "q": 15,
+     "u": "g"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 8,
+     "u": "ml"
+    }
+   ],
+   "meals": "ld",
+   "min": 50,
+   "n": {
+    "c": 19,
+    "f": 31,
+    "fi": 13,
+    "k": 495,
+    "p": 28
+   },
+   "name": "Zacuscă de vinete la cuptor cu ouă",
+   "steps": [
+    "Încinge cuptorul la 220 de grade.",
+    "Coace vinetele și ardeii întregi 35 de minute la 220 de grade, apoi curăță-le de coajă și toacă-le.",
+    "Călește ceapa 3 minute în ulei, în tigaie, și adaugă legumele și pasta de roșii.",
+    "Fierbe 10 minute, apoi fă trei adâncituri, sparge ouăle și gătește sub capac 5 minute."
+   ],
+   "tags": []
   }
  }
 }

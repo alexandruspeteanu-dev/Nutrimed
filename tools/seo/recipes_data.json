@@ -68,7 +68,7 @@
    "tags": []
   },
   "brstrogonoff": {
-   "cost": 8.11,
+   "cost": 7.71,
    "id": "brstrogonoff",
    "ing": [
     {
@@ -1022,7 +1022,7 @@
    "tags": []
   },
   "fitlasagna": {
-   "cost": 9.72,
+   "cost": 9.56,
    "id": "fitlasagna",
    "ing": [
     {
@@ -1179,7 +1179,7 @@
    "tags": []
   },
   "frittata": {
-   "cost": 6.04,
+   "cost": 5.72,
    "id": "frittata",
    "ing": [
     {
@@ -1239,7 +1239,7 @@
    ]
   },
   "frratatouille": {
-   "cost": 9.07,
+   "cost": 8.75,
    "id": "frratatouille",
    "ing": [
     {
@@ -1535,7 +1535,7 @@
    "tags": []
   },
   "gaspuiananas": {
-   "cost": 7.19,
+   "cost": 6.94,
    "id": "gaspuiananas",
    "ing": [
     {
@@ -1608,7 +1608,7 @@
    "tags": []
   },
   "gasramen": {
-   "cost": 7.9,
+   "cost": 7.66,
    "id": "gasramen",
    "ing": [
     {
@@ -1862,7 +1862,7 @@
    ]
   },
   "gb3ciupercioua": {
-   "cost": 5.99,
+   "cost": 5.39,
    "id": "gb3ciupercioua",
    "ing": [
     {
@@ -1922,7 +1922,7 @@
    ]
   },
   "gd218": {
-   "cost": 14.61,
+   "cost": 13.41,
    "id": "gd218",
    "ing": [
     {
@@ -1974,7 +1974,7 @@
    "tags": []
   },
   "gh1jumari": {
-   "cost": 6.14,
+   "cost": 5.13,
    "id": "gh1jumari",
    "ing": [
     {
@@ -2341,7 +2341,7 @@
    "tags": []
   },
   "gl8cabanos": {
-   "cost": 7.2,
+   "cost": 5.17,
    "id": "gl8cabanos",
    "ing": [
     {
@@ -2399,7 +2399,7 @@
    "tags": []
   },
   "gl8pizzacasa": {
-   "cost": 10.06,
+   "cost": 9.18,
    "id": "gl8pizzacasa",
    "ing": [
     {
@@ -2752,7 +2752,7 @@
    "tags": []
   },
   "itrisottociuperci": {
-   "cost": 8.42,
+   "cost": 7.82,
    "id": "itrisottociuperci",
    "ing": [
     {
@@ -3014,7 +3014,7 @@
    "tags": []
   },
   "mxquesadilla": {
-   "cost": 8.26,
+   "cost": 7.78,
    "id": "mxquesadilla",
    "ing": [
     {
@@ -3255,6 +3255,75 @@
    ],
    "tags": [
     "acasa",
+    "rapid"
+   ]
+  },
+  "omavocaprese": {
+   "cost": 9.42,
+   "id": "omavocaprese",
+   "ing": [
+    {
+     "id": "oua",
+     "name": "Ouă",
+     "q": 2,
+     "u": "buc"
+    },
+    {
+     "id": "avocado",
+     "name": "Avocado",
+     "q": 0.5,
+     "u": "buc"
+    },
+    {
+     "id": "mozzmini",
+     "name": "Mini mozzarella",
+     "q": 50,
+     "u": "g"
+    },
+    {
+     "id": "rosiicherry",
+     "name": "Roșii cherry",
+     "q": 80,
+     "u": "g"
+    },
+    {
+     "id": "rucola",
+     "name": "Rucola",
+     "q": 30,
+     "u": "g"
+    },
+    {
+     "id": "balsamic",
+     "name": "Oțet balsamic",
+     "q": 10,
+     "u": "ml"
+    },
+    {
+     "id": "ulei",
+     "name": "Ulei",
+     "q": 3,
+     "u": "ml"
+    }
+   ],
+   "meals": "b",
+   "min": 10,
+   "n": {
+    "c": 9,
+    "f": 37,
+    "fi": 4,
+    "k": 471,
+    "p": 24
+   },
+   "name": "Omletă cu avocado și salată caprese cu rucola",
+   "steps": [
+    "Bate ouăle cu un praf de sare și piper.",
+    "Încinge uleiul într-o tigaie antiaderentă la foc mediu, toarnă ouăle și lasă-le 2-3 minute, până se rumenesc ușor dedesubt.",
+    "Îndoaie omleta în trei, ca un rulou, și mut-o pe farfurie.",
+    "Taie jumătatea de avocado felii subțiri, așază-le peste omletă și presară piper.",
+    "Pune alături rucola, roșiile cherry și bilele de mini mozzarella.",
+    "Stropește salata cu oțet balsamic sau, dacă îți place mai dulce-sărat, cu o linguriță de sos teriyaki."
+   ],
+   "tags": [
     "rapid"
    ]
   },
@@ -4088,7 +4157,7 @@
    "tags": []
   },
   "salatton": {
-   "cost": 9.58,
+   "cost": 8.15,
    "id": "salatton",
    "ing": [
     {
@@ -4216,7 +4285,7 @@
    ]
   },
   "sncastravetiton": {
-   "cost": 5.58,
+   "cost": 4.72,
    "id": "sncastravetiton",
    "ing": [
     {

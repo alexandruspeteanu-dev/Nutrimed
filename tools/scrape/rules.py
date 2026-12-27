@@ -273,3 +273,8 @@ for _k, _v in {'ficat': r"pasta", 'peste': r"ulei|legume", 'telina': r"otet|rasa
 R['curcan'] = (R['curcan'][0], R['curcan'][1] + r"|\bbio\b|\beco\b", R['curcan'][2])
 R['rucola'] = (R['rucola'][0], R['rucola'][1] + r"|\bpui\b|salata", R['rucola'][2])
 R['feta'] = (R['feta'][0], R['feta'][1] + r"|rulou|placinta|branzoaic|pateu", R['feta'][2])
+
+# Adăugate 27.12.2026 pentru rețeta omavocaprese
+R['rosiicherry'] = (r"rosii.*cherry|cherry.*rosii|tomate cherry", r"uscat|sos|pasta|conserv|in suc|bulion|deshidrat|marinat|pesto", 'g')
+R['mozzmini'] = (r"mozzarella.*(mini|perle|bocconcini|cherry|ciliegine)|(mini|perle|bocconcini|ciliegine).*mozzarella", r"pizza|rasa|light|fum|pane|crispy|sticks|bastonas", 'g')
+R['balsamic'] = (r"otet.*balsamic|aceto balsamico|balsamic.*vinegar", r"crema|glazura|reductie|sos|alb|bianco", 'ml')

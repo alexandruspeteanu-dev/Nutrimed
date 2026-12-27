@@ -2,6 +2,7 @@
 C=lambda *q:[('c',x) for x in q]
 U=lambda *q:[('u',x) for x in q]
 M = {
+'rosiicherry':C('Tomato, cherry, raw'),'mozzmini':C("Mozzarella cheese, from cow's milk"),'balsamic':C('Vinegar, balsamic'),
 'ovaz':C('Oatmeal flakes'),'lapte':C('Milk, semi-skimmed, pasteurised'),'laptev':C('Soy drink, plain, prepacked'),
 'banana':C('Banana, pulp, raw'),'mar':C('Apple, pulp and skin, raw','Apple, var. Golden'),'kiwi':C('Kiwi fruit, pulp and seeds, raw'),
 'portocale':C('Orange, pulp, raw'),'avocado':C('Avocado, pulp, raw'),'oua':C('Egg, raw'),'paine':C('Bread, French bread, ball'),

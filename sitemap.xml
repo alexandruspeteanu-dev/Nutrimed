@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://cosmobitebudget.ro/retete</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -459,6 +459,12 @@
   <url>
     <loc>https://cosmobitebudget.ro/reteta/snitel-de-pui-la-cuptor-cu-salata-de-varza</loc>
     <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cosmobitebudget.ro/reteta/omleta-cu-avocado-si-salata-caprese-cu-rucola</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

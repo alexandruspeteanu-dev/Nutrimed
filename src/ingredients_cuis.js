@@ -34,3 +34,12 @@ var PK_C2={curcan:[450,3],curcant:[500,2],cotlet:[500,3],ceafa:[500,3],musch:[50
 Object.keys(PK_C2).forEach(function(k){PK_MORE[k]=PK_C2[k];});
 var NUT_C2={curcan:[60,0.5,0,0],curcant:[75,4,0,0],cotlet:[60,2,0,0],ceafa:[65,7,0,0],musch:[55,1,0,0],ficat:[80,1.5,0,0],pulpede:[85,3,0,0],aripi:[80,5,0,0],basmati:[5,0.1,1,0],fenicul:[52,0,3,4],cascaval:[700,17,0,0.5]};
 Object.keys(NUT_C2).forEach(function(k){NUT[k]=NUT_C2[k];});
+
+/* Adăugate pentru rețeta omavocaprese (27.12.2026). Prețuri estimate până la următoarea citire din magazine. */
+I('rosiicherry','Roșii cherry','g',20,'',LF,'e',34,1.3,5.6);
+I('mozzmini','Mini mozzarella','g',48,'dairy',LO,'e',227,16.5,0.8);
+I('balsamic','Oțet balsamic','ml',25,'',CM,'e',125,0.7,25.8);
+var PK_C3={rosiicherry:[250,5],mozzmini:[125,5],balsamic:[500,365]};
+Object.keys(PK_C3).forEach(function(k){PK_MORE[k]=PK_C3[k];});
+var NUT_C3={rosiicherry:[2.5,0,1.2,4.8],mozzmini:[240,11.7,0,0.7],balsamic:[27,0,0.5,19.1]};
+Object.keys(NUT_C3).forEach(function(k){NUT[k]=NUT_C3[k];});

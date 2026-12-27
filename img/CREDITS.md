@@ -109,3 +109,4 @@ Folosite doar ca să identificăm magazinul (utilizare nominativă), nemodificat
 - gaspuiananas – Farhad Ibrahimzade, https://unsplash.com/photos/KpOl9jV2aJM
 - rociorbaperis, rociorbafasole, fasole, rosalatavinete, hrosalataboeuf, roplachiepeste, eroostropelpui, hrogulasporc, gh1jumari, emedmusacalight – imagini generate de proprietarul site-ului
 - gl10tocatacartofi, eromicicuptor, hrosnitelpui – imagini generate de proprietarul site-ului
+- omavocaprese – fotografie făcută de proprietarul site-ului (27.12.2026)

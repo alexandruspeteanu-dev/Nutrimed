@@ -73,7 +73,7 @@ function cbMenuRender(){
   var u=ACCT.user,h='';
   if(u)h+='<div class="cbuh"><span class="cbav on">'+cbEsc((cbNick().charAt(0)||'?').toUpperCase())+'</span><div><b>'+cbEsc(cbNick())+'</b><small class="pv">'+cbEsc(u.email||'')+'</small>'+(ACCT.fam?'':'')+'</div><button type="button" class="x" data-cbclose aria-label="Închide">×</button></div>';
   else h+='<div class="cbuh"><span class="cbav">'+cbIc('user')+'</span><div><b>Bine ai venit</b><small>Intră ca să salvezi planul pe orice telefon</small></div><button type="button" class="x" data-cbclose aria-label="Închide">×</button></div>';
-  var it=[['acc','acct',u?'Setări cont':'Intră în cont'],['plan','tab:plan','Planul meu'],['fam','fam',ACCT.fam?'Plan de familie · '+cbMem(ACCT.fam.members.length):'Plan de familie'],['shop','tab:cump','Lista de cumpărături'],['set','tab:setari','Setările planului'],['scan','scan','Scanează masa'],[cbIsDark()?'sun':'moon','theme',cbIsDark()?'Mod luminos':'Mod întunecat']];
+  var it=[['acc','acct',u?'Setări cont':'Intră în cont'],['plan','tab:plan','Planul meu'],['fam','fam',ACCT.fam?'Plan de familie · '+cbMem(ACCT.fam.members.length):'Plan de familie'],['shop','tab:cump','Lista de cumpărături'],['set','tab:setari','Setările planului'],[cbIsDark()?'sun':'moon','theme',cbIsDark()?'Mod luminos':'Mod întunecat']];
   h+=it.map(function(x){return '<button type="button" class="cbmi" data-cbgo="'+x[1]+'"><span class="cbic">'+cbIc(x[0])+'</span><span>'+x[2]+'</span></button>';}).join('');
   var L=CB_LANGS.filter(function(l){return l[0]===LANG;})[0]||CB_LANGS[0];
   h+='<button type="button" class="cbmi" data-cbgo="lang"><span class="cbic">'+CB_FLAGS[L[0]]+'</span><span class="pv">'+L[1]+'</span><span class="chev" aria-hidden="true">›</span></button>';

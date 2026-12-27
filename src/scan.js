@@ -1,3 +1,4 @@
+/* SCOS DIN APLICAȚIE (27.12.2026): fișierul nu mai e inclus în build. Ca să-l repui, adaugă scan.js înapoi în lista din tools/build.py și intrarea „Scanează masa” în meniul din cosmo_ui.js. */
 /* Scaner de mâncare (DEMO realist): poza e analizată doar în memorie și se aruncă la ieșire.
    Recunoașterea e simulată (alege 3 variante din bibliotecă); porția și felul se pot corecta. */
 var SCAN={step:'idle',img:'',cands:[],rec:null,mult:1,q:'',msg:'',busy:0,seed:0};

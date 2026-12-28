@@ -1,4 +1,4 @@
-name: Publicare funcții Supabase (Stripe)
+name: Publicare funcții Supabase (Stripe) – proiectul de test
 on:
   push:
     branches: [main]

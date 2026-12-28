@@ -12,6 +12,8 @@ with sync_playwright() as p:
         pg.on('pageerror', lambda e: msgs.append('pageerror: %s' % e))
         pg.on('response', lambda r: msgs.append('404: %s' % r.url) if r.status == 404 else None)
         pg.on('request', lambda r: msgs.append('info: statistici %s' % r.url[:70]) if 'cloudflareinsights' in r.url else None)
+        # nu trimitem vizita testului în statistici (altfel apar ca vizite reale din SUA/Linux)
+        pg.route('https://cloudflareinsights.com/**', lambda r: r.abort())
         pg.goto(u, wait_until='networkidle'); pg.wait_for_timeout(3000)
         ok = pg.evaluate("()=>!!(window.supabase&&window.supabase.createClient)")
         print('==', u, '| supabase-js încărcat:', ok)

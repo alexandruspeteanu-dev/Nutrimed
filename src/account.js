@@ -424,6 +424,8 @@ function acctSubHtml(){if(!acctSubOn()||!ACCT.user)return '';
 function acctSubCall(fn,body){return ACCT.sb.functions.invoke(fn,{body:body}).then(function(r){
   if(r.error){var m=r.error.context&&r.error.context.status;throw new Error(m===409?'already':'fail');}
   if(!r.data||!r.data.url)throw new Error('fail');location.href=r.data.url;});}
+/* întoarcere cu butonul Înapoi de pe pagina Stripe: scoate mesajul „Se deschide…” și reîncarcă starea */
+window.addEventListener('pageshow',function(ev){if(ev.persisted&&ACCT&&ACCT.subBusy){ACCT.subBusy=false;acctSubLoad();}});
 function acctSubFail(e){ACCT.subBusy=false;ACCT.subMsg=e&&e.message==='already'?'Ai deja un abonament activ.':'Nu am putut deschide pagina de plată. Încearcă din nou peste câteva minute.';if(typeof cbAcctRefresh==='function')cbAcctRefresh();else acctRender();}
 function acctSubBuy(price){if(!ACCT.sb||!ACCT.user)return;ACCT.subBusy=true;ACCT.subMsg='';if(typeof cbAcctRefresh==='function')cbAcctRefresh();else acctRender();
   acctSubCall('stripe-checkout',{price:price,origin:location.origin,lang:LANG}).catch(acctSubFail);}

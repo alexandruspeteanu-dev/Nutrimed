@@ -40,6 +40,7 @@ function acctInit(){
 function acctGate(){if(ACCT.leaving)return;ACCT.quiet=true;try{if(ACCT.syncing){refresh();}else{if(plan&&plan.length!==DN()){TT=targets();plan=generate(lockedMap());sig=curSig();save();}refresh();}}catch(e){}ACCT.quiet=false;}
 function acctBtn(){
   if(typeof cbUserUI==='function')cbUserUI();
+  try{var uid=ACCT.user&&ACCT.user.id;if(uid&&ACCT.subFor!==uid&&typeof acctSubLoad==='function'){ACCT.subFor=uid;setTimeout(acctSubLoad,0);}if(!uid){ACCT.subFor=null;ACCT.sub=null;}}catch(e){}
   var b=document.querySelector('.acctbtn[data-x="acct"]');if(!b)return;
   b.textContent=ACCT.user?(acctDirty()?'Cont •':'Cont ✓'):'Cont';b.setAttribute('aria-label',ACCT.user?'Contul tău, conectat':'Cont');
 }
@@ -230,6 +231,8 @@ document.addEventListener('click',function(e){
   }
   else if(a==='acctoutno'&&ACCT.sb){acctDoOut();}
   else if(a==='acctoutcancel'){ACCT.askOut=false;if(ACCT.askMenu){ACCT.askMenu=false;acctClose();}else acctRender();}
+  else if(a==='acctsubm'||a==='acctsuby'){acctSubBuy(a==='acctsubm'?SUB_PRICES.m:SUB_PRICES.y);}
+  else if(a==='acctportal'){acctSubPortal();}
   else if(a==='acctsave'){acctSave();}
   else if(a==='acctpull'&&ACCT.sb){ACCT.sb.from('profiles').select('data').eq('id',ACCT.user.id).maybeSingle().then(function(r){if(r.data&&r.data.data)acctApply(r.data.data);else{ACCT.msg='Nu există încă date în cont.';acctRender();}});}
   else if(a==='acctcloud'){acctApply(ACCT.cloud);acctMark();}
@@ -398,4 +401,39 @@ setTimeout(function(){try{if(localStorage.getItem(KEY+'-bye')){localStorage.remo
 (function(){var en={'Sau șterge contul de tot, cu adresa de email.':'Or delete your account completely, with your email address.','Atenție! Contul se șterge definitiv:':'Warning! Your account will be deleted permanently:','Adresa de email și parola':'Your email address and password','Planurile, setările și afecțiunile alese':'Your plans, settings and chosen conditions','Notele date rețetelor':'Your recipe ratings','Locul tău în planul de familie':'Your place in the family plan','Nu se mai poate recupera.':'It cannot be recovered.','Da, șterge contul definitiv':'Yes, delete my account permanently','Șterge contul':'Delete account','Se șterge contul…':'Deleting your account…','Nu am putut șterge contul. Scrie-ne la contact@cosmobitebudget.ro și îl ștergem noi.':'We could not delete your account. Write to us at contact@cosmobitebudget.ro and we will delete it.','Contul tău a fost șters.':'Your account has been deleted.'};
 var pt={'Sau șterge contul de tot, cu adresa de email.':'Ou apague a conta por completo, com o seu e-mail.','Atenție! Contul se șterge definitiv:':'Atenção! A conta será apagada definitivamente:','Adresa de email și parola':'O e-mail e a palavra-passe','Planurile, setările și afecțiunile alese':'Os planos, as definições e as condições escolhidas','Notele date rețetelor':'As notas dadas às receitas','Locul tău în planul de familie':'O seu lugar no plano familiar','Nu se mai poate recupera.':'Não pode ser recuperada.','Da, șterge contul definitiv':'Sim, apagar a conta definitivamente','Șterge contul':'Apagar conta','Se șterge contul…':'A apagar a conta…','Nu am putut șterge contul. Scrie-ne la contact@cosmobitebudget.ro și îl ștergem noi.':'Não conseguimos apagar a conta. Escreva-nos para contact@cosmobitebudget.ro e nós apagamo-la.','Contul tău a fost șters.':'A sua conta foi apagada.'};
 function add(){var ch=false;if(typeof EN_UI!=='undefined')Object.keys(en).forEach(function(k){if(!(k in EN_UI)){EN_UI[k]=en[k];ch=true;}});if(typeof PT_UI!=='undefined')Object.keys(pt).forEach(function(k){if(!(k in PT_UI)){PT_UI[k]=pt[k];ch=true;}});if(ch&&typeof _dc!=='undefined')_dc={};}
+add();setTimeout(add,0);setTimeout(add,1500);})();
+
+/* ===== Abonament Premium (Stripe). Deocamdată doar în mediul de test (sandbox Stripe). ===== */
+var SUB_PRICES={m:'price_1UrkQRRrFdh0MJw3pLiwvjnm',y:'price_1UrkQRRrFdh0MJw3pPmbGhML'};
+function acctSubOn(){var c=acctCfg();return !!(c&&c.env==='test');}
+function acctSubActive(){var r=ACCT.sub;return !!(r&&(r.status==='active'||r.status==='trialing')&&r.current_period_end&&new Date(r.current_period_end)>new Date());}
+function acctSubLoad(){if(!acctSubOn()||!ACCT.sb||!ACCT.user)return;
+  ACCT.sb.from('subscriptions').select('status,price_id,current_period_end,cancel_at_period_end').maybeSingle().then(function(r){ACCT.sub=r&&r.data||null;ACCT.subErr=!!(r&&r.error);if(typeof cbAcctRefresh==='function')cbAcctRefresh();else acctRender();});}
+function acctSubDate(d){try{return new Date(d).toLocaleDateString(LANG==='en'?'en-GB':LANG==='pt'?'pt-PT':'ro-RO',{day:'numeric',month:'long',year:'numeric'});}catch(e){return '';}}
+function acctSubHtml(){if(!acctSubOn()||!ACCT.user)return '';
+  var h='<section class="acp-box"><h3>Abonament Premium</h3>';
+  if(ACCT.subBusy)h+='<p class="acp-sub">Se deschide pagina de plată…</p>';
+  else if(acctSubActive()){var r=ACCT.sub,yr=r.price_id===SUB_PRICES.y;
+    h+='<p class="acp-sub">Premium activ ('+(yr?'anual':'lunar')+'). '+(r.cancel_at_period_end?'Se încheie pe ':'Se reînnoiește pe ')+acctSubDate(r.current_period_end)+'.</p>';
+    h+='<button type="button" class="acp-btn" data-x="acctportal">Gestionează abonamentul</button>';}
+  else{h+='<p class="acp-sub">Planuri pe 7 zile, plan de familie și toate funcțiile Premium.</p>';
+    h+='<button type="button" class="acp-btn" data-x="acctsubm">15,99 lei / lună</button> <button type="button" class="acp-btn" data-x="acctsuby">120 lei / an</button>';
+    h+='<p class="acp-sub">Plata se face pe pagina securizată Stripe. Poți anula oricând.</p>';}
+  if(ACCT.subMsg)h+='<p class="acp-sub">'+acctEsc(ACCT.subMsg)+'</p>';
+  return h+'</section>';}
+function acctSubCall(fn,body){return ACCT.sb.functions.invoke(fn,{body:body}).then(function(r){
+  if(r.error){var m=r.error.context&&r.error.context.status;throw new Error(m===409?'already':'fail');}
+  if(!r.data||!r.data.url)throw new Error('fail');location.href=r.data.url;});}
+function acctSubFail(e){ACCT.subBusy=false;ACCT.subMsg=e&&e.message==='already'?'Ai deja un abonament activ.':'Nu am putut deschide pagina de plată. Încearcă din nou peste câteva minute.';if(typeof cbAcctRefresh==='function')cbAcctRefresh();else acctRender();}
+function acctSubBuy(price){if(!ACCT.sb||!ACCT.user)return;ACCT.subBusy=true;ACCT.subMsg='';if(typeof cbAcctRefresh==='function')cbAcctRefresh();else acctRender();
+  acctSubCall('stripe-checkout',{price:price,origin:location.origin,lang:LANG}).catch(acctSubFail);}
+function acctSubPortal(){if(!ACCT.sb||!ACCT.user)return;ACCT.subBusy=true;ACCT.subMsg='';if(typeof cbAcctRefresh==='function')cbAcctRefresh();else acctRender();
+  acctSubCall('stripe-portal',{origin:location.origin}).catch(acctSubFail);}
+/* Întoarcerea de la Stripe: ?abonament=ok / anulat */
+(function(){try{var m=/[?&]abonament=(ok|anulat)/.exec(location.search);if(!m)return;history.replaceState(null,'',location.pathname);
+  setTimeout(function(){if(typeof toast==='function')toast(m[1]==='ok'?'Mulțumim! Abonamentul Premium se activează în câteva secunde.':'Plata a fost anulată. Nu s-a încasat nimic.');},1500);
+  if(m[1]==='ok'){var n=0,t=setInterval(function(){n++;acctSubLoad();if(acctSubActive()||n>6)clearInterval(t);},3000);}}catch(e){}})();
+(function(){var en={'Abonament Premium':'Premium subscription','Se deschide pagina de plată…':'Opening the payment page…','Gestionează abonamentul':'Manage subscription','Planuri pe 7 zile, plan de familie și toate funcțiile Premium.':'7-day plans, family plan and all Premium features.','15,99 lei / lună':'15.99 lei / month','120 lei / an':'120 lei / year','Plata se face pe pagina securizată Stripe. Poți anula oricând.':'Payment happens on the secure Stripe page. You can cancel anytime.','Ai deja un abonament activ.':'You already have an active subscription.','Nu am putut deschide pagina de plată. Încearcă din nou peste câteva minute.':'We could not open the payment page. Please try again in a few minutes.','Mulțumim! Abonamentul Premium se activează în câteva secunde.':'Thank you! Your Premium subscription will be active in a few seconds.','Plata a fost anulată. Nu s-a încasat nimic.':'Payment was cancelled. You were not charged.'};
+var pt={'Abonament Premium':'Assinatura Premium','Se deschide pagina de plată…':'A abrir a página de pagamento…','Gestionează abonamentul':'Gerir assinatura','Planuri pe 7 zile, plan de familie și toate funcțiile Premium.':'Planos de 7 dias, plano familiar e todas as funções Premium.','15,99 lei / lună':'15,99 lei / mês','120 lei / an':'120 lei / ano','Plata se face pe pagina securizată Stripe. Poți anula oricând.':'O pagamento é feito na página segura da Stripe. Pode cancelar a qualquer momento.','Ai deja un abonament activ.':'Já tem uma assinatura ativa.','Nu am putut deschide pagina de plată. Încearcă din nou peste câteva minute.':'Não foi possível abrir a página de pagamento. Tente novamente dentro de alguns minutos.','Mulțumim! Abonamentul Premium se activează în câteva secunde.':'Obrigado! A assinatura Premium fica ativa dentro de segundos.','Plata a fost anulată. Nu s-a încasat nimic.':'O pagamento foi cancelado. Nada foi cobrado.'};
+function add(){if(typeof EN_UI!=='undefined')Object.keys(en).forEach(function(k){if(!(k in EN_UI))EN_UI[k]=en[k];});if(typeof PT_UI!=='undefined')Object.keys(pt).forEach(function(k){if(!(k in PT_UI))PT_UI[k]=pt[k];});}
 add();setTimeout(add,0);setTimeout(add,1500);})();

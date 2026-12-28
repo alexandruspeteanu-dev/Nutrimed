@@ -1,0 +1,5 @@
+# Configurare minimă pentru publicarea funcțiilor (GitHub Actions → deploy-functions.yml)
+project_id = "cosmobite"
+
+[functions.stripe-webhook]
+verify_jwt = false

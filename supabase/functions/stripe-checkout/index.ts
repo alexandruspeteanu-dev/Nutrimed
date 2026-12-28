@@ -21,7 +21,8 @@ Deno.serve(async (req) => {
     if (!customer) {
       const c = await stripe.customers.create({ email: user.email ?? undefined, metadata: { user_id: user.id } });
       customer = c.id;
-      await admin.from("subscriptions").upsert({ user_id: user.id, customer_id: customer, updated_at: new Date().toISOString() });
+      const { error: upErr } = await admin.from("subscriptions").upsert({ user_id: user.id, customer_id: customer, updated_at: new Date().toISOString() });
+      if (upErr) console.error("checkout: nu pot salva clientul", upErr);
     }
     const locale = ["ro", "en", "pt"].includes(body.lang ?? "") ? body.lang : "auto";
     const session = await stripe.checkout.sessions.create({

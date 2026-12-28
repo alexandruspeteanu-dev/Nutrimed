@@ -58,6 +58,8 @@ Deno.serve(async (req) => {
     return new Response(JSON.stringify({ received: true }), { headers: { "Content-Type": "application/json" } });
   } catch (e) {
     console.error("webhook", event.type, e);
-    return new Response("error", { status: 500 });
+    // deno-lint-ignore no-explicit-any
+    const msg = (e as any)?.message ?? (e as any)?.code ?? String(e);
+    return new Response("error: " + String(msg).slice(0, 300), { status: 500 });
   }
 });

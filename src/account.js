@@ -234,6 +234,13 @@ document.addEventListener('click',function(e){
   else if(a==='acctpull'&&ACCT.sb){ACCT.sb.from('profiles').select('data').eq('id',ACCT.user.id).maybeSingle().then(function(r){if(r.data&&r.data.data)acctApply(r.data.data);else{ACCT.msg='Nu există încă date în cont.';acctRender();}});}
   else if(a==='acctcloud'){acctApply(ACCT.cloud);acctMark();}
   else if(a==='acctlocal'){ACCT.cloud=null;acctSave();acctClose();}
+  else if(a==='acctaccask'){ACCT.askAcc=true;ACCT.askDel=false;ACCT.msg='';acctRender();}
+  else if(a==='acctaccno'){ACCT.askAcc=false;acctRender();}
+  else if(a==='acctaccdel'&&ACCT.sb){ACCT.askAcc=false;ACCT.msg='Se șterge contul…';acctRender();
+    ACCT.sb.rpc('delete_my_account').then(function(r){
+      if(r&&r.error){ACCT.msg='Nu am putut șterge contul. Scrie-ne la contact@cosmobitebudget.ro și îl ștergem noi.';acctRender();return;}
+      ACCT.leaving=true;try{localStorage.setItem(KEY+'-bye','1');}catch(e){}acctDoOut();
+    });}
   else if(a==='acctdelask'){ACCT.askDel=true;ACCT.msg='';acctRender();}
   else if(a==='acctdelno'){ACCT.askDel=false;acctRender();}
   else if(a==='acctdel'&&ACCT.sb){ACCT.askDel=false;ACCT.sb.from('profiles').delete().eq('id',ACCT.user.id).then(function(r){ACCT.msg=r&&r.error?'Nu am putut șterge datele. Încearcă din nou.':'Datele din cont au fost șterse.';acctRender();});}
@@ -385,3 +392,10 @@ function acctVote(id,stars){
   var q=stars>0?ACCT.sb.from('ratings').upsert({user_id:ACCT.user.id,recipe_id:id,stars:stars}):ACCT.sb.from('ratings').delete().eq('user_id',ACCT.user.id).eq('recipe_id',id);
   try{q.then(function(){setTimeout(acctRatings,500);}).catch(function(){});}catch(e){}
 }
+
+/* mesaj după ștergerea contului */
+setTimeout(function(){try{if(localStorage.getItem(KEY+'-bye')){localStorage.removeItem(KEY+'-bye');if(typeof toast==='function')toast('Contul tău a fost șters.');}}catch(e){}},1200);
+(function(){var en={'Sau șterge contul de tot, cu adresa de email.':'Or delete your account completely, with your email address.','Atenție! Contul se șterge definitiv:':'Warning! Your account will be deleted permanently:','Adresa de email și parola':'Your email address and password','Planurile, setările și afecțiunile alese':'Your plans, settings and chosen conditions','Notele date rețetelor':'Your recipe ratings','Locul tău în planul de familie':'Your place in the family plan','Nu se mai poate recupera.':'It cannot be recovered.','Da, șterge contul definitiv':'Yes, delete my account permanently','Șterge contul':'Delete account','Se șterge contul…':'Deleting your account…','Nu am putut șterge contul. Scrie-ne la contact@cosmobitebudget.ro și îl ștergem noi.':'We could not delete your account. Write to us at contact@cosmobitebudget.ro and we will delete it.','Contul tău a fost șters.':'Your account has been deleted.'};
+var pt={'Sau șterge contul de tot, cu adresa de email.':'Ou apague a conta por completo, com o seu e-mail.','Atenție! Contul se șterge definitiv:':'Atenção! A conta será apagada definitivamente:','Adresa de email și parola':'O e-mail e a palavra-passe','Planurile, setările și afecțiunile alese':'Os planos, as definições e as condições escolhidas','Notele date rețetelor':'As notas dadas às receitas','Locul tău în planul de familie':'O seu lugar no plano familiar','Nu se mai poate recupera.':'Não pode ser recuperada.','Da, șterge contul definitiv':'Sim, apagar a conta definitivamente','Șterge contul':'Apagar conta','Se șterge contul…':'A apagar a conta…','Nu am putut șterge contul. Scrie-ne la contact@cosmobitebudget.ro și îl ștergem noi.':'Não conseguimos apagar a conta. Escreva-nos para contact@cosmobitebudget.ro e nós apagamo-la.','Contul tău a fost șters.':'A sua conta foi apagada.'};
+function add(){var ch=false;if(typeof EN_UI!=='undefined')Object.keys(en).forEach(function(k){if(!(k in EN_UI)){EN_UI[k]=en[k];ch=true;}});if(typeof PT_UI!=='undefined')Object.keys(pt).forEach(function(k){if(!(k in PT_UI)){PT_UI[k]=pt[k];ch=true;}});if(ch&&typeof _dc!=='undefined')_dc={};}
+add();setTimeout(add,0);setTimeout(add,1500);})();

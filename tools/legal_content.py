@@ -11,7 +11,7 @@ OP = {
     'id_en': 'individual, Romania (sole proprietorship being registered)',
 }
 MAIL = 'contact@cosmobitebudget.ro'
-DATE = {'ro': '24 decembrie 2026', 'pt': '24 de dezembro de 2026', 'en': '24 December 2026'}
+DATE = {'ro': '28 decembrie 2026', 'pt': '28 de dezembro de 2026', 'en': '28 December 2026'}
 STORES = 'Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan, Selgros și Profi'
 
 T = {}
@@ -43,20 +43,31 @@ T['ro'] = {
 <li>Ca să calculăm media notelor rețetelor, să prevenim abuzurile și să păstrăm aplicația sigură: interesul nostru legitim, art. 6 alin. (1) lit. f GDPR. În media notelor apare doar nota, nu și cine a dat-o.</li>
 <li>Ca să-ți trimitem emailuri despre cont (confirmare, resetare parolă): executarea contractului. Nu trimitem newslettere sau reclame.</li>
 </ul>
+<p>Planul de mese e generat automat, dar nu e o decizie cu efecte juridice sau la fel de importante asupra ta (art. 22 GDPR): poți schimba oricând orice rețetă sau tot planul.</p>
 <h4>4. Cu cine le împărțim</h4>
 <p>Nu vindem datele și nu le folosim pentru reclame. Lucrăm cu furnizori care prelucrează datele doar ca să-și presteze serviciul pentru noi:</p>
-<ul>
-<li><b>Supabase</b>: autentificare și baza de date a conturilor;</li>
-<li><b>Cloudflare</b>: găzduirea site-ului, protecție, administrarea domeniului și statistici de vizită (Cloudflare Web Analytics: numărul de vizite, paginile văzute, țara și tipul de dispozitiv, fără cookie-uri și fără să te identifice);</li>
-<li><b>Resend</b>: trimiterea emailurilor despre cont, din servere din Irlanda (UE);</li>
-<li><b>Google</b>: doar dacă alegi „Continuă cu Google”.</li>
-</ul>
+<table class="lg-t"><tr><th>Furnizor</th><th>Pentru ce</th><th>Ce date primește</th></tr>
+<tr><td><b>Supabase</b></td><td>autentificare, baza de date a conturilor, jurnalul de erori</td><td>emailul, parola criptată, profilul (preferințe, afecțiuni salvate cu acordul tău), planurile, notele date rețetelor, planul de familie; rapoartele de eroare, fără date din cont</td></tr>
+<tr><td><b>Cloudflare</b></td><td>găzduirea site-ului, protecție, domeniul, redirecționarea emailurilor trimise la adresele noastre, statistici de vizită</td><td>adresa IP și datele tehnice ale vizitei; statisticile (vizite, pagini, țară, tip de dispozitiv) sunt fără cookie-uri și nu te identifică; emailurile pe care ni le trimiți</td></tr>
+<tr><td><b>Resend</b></td><td>emailurile despre cont (confirmare, resetare parolă), din servere din Irlanda (UE)</td><td>adresa de email și conținutul acelor emailuri</td></tr>
+<tr><td><b>Google</b></td><td>„Continuă cu Google”, dacă îl alegi; căsuța de email în care citim mesajele trimise nouă</td><td>emailul și numele contului Google; mesajele pe care ni le trimiți</td></tr>
+<tr><td><b>GitHub</b></td><td>codul aplicației și copiile de siguranță zilnice ale bazei de date</td><td>o copie criptată a bazei de date; cheia de decriptare o avem doar noi</td></tr>
+</table>
 <p>Unii furnizori pot prelucra date și în afara Spațiului Economic European. În acest caz transferul se face cu garanțiile prevăzute de GDPR, de exemplu decizii de adecvare sau clauze contractuale standard. Putem divulga date autorităților doar dacă legea ne obligă.</p>
 <h4>5. Cookie-uri și stocare în browser</h4>
 <p>Aplicația <b>nu folosește cookie-uri de reclamă sau de analiză</b>. Folosim doar stocarea locală din browser (localStorage), strict necesară ca aplicația să funcționeze: limba, planul și setările tale, starea conectării la cont. Pentru acestea nu e nevoie de acord, dar te informăm la prima vizită. Le poți șterge oricând din setările browserului; vei pierde planul salvat local.</p>
 <p>Dacă alegi „Continuă cu Google”, Google poate folosi propriile cookie-uri pe paginile sale, conform politicii Google. Dacă vom introduce vreodată reclame sau statistici care folosesc cookie-uri, îți vom cere înainte acordul, printr-un banner în care poți accepta sau refuza.</p>
 <h4>6. Cât timp le păstrăm</h4>
-<p>Cât timp ai cont. Butonul „Șterge datele din cont” șterge imediat planul, preferințele și afecțiunile salvate în profilul tău. Din planul de familie ieși cu „Ieși din familie”. Pentru ștergerea completă a contului, inclusiv a adresei de email, scrie-ne la {MAIL} și o facem în cel mult 30 de zile. Copiile de siguranță ale furnizorilor se șterg automat în ciclul lor obișnuit.</p>
+<table class="lg-t"><tr><th>Ce</th><th>Cât timp</th></tr>
+<tr><td>Contul (email, parolă) și tot ce e salvat în el</td><td>cât timp ai cont; butonul „Șterge contul” din aplicație îl șterge imediat</td></tr>
+<tr><td>Planul, preferințele și afecțiunile din profil</td><td>până le ștergi cu „Șterge datele din cont” sau ștergi contul</td></tr>
+<tr><td>Notele date rețetelor și locul în planul de familie</td><td>până ștergi contul sau ieși din familie cu „Ieși din familie”</td></tr>
+<tr><td>Rapoartele de eroare</td><td>30 de zile</td></tr>
+<tr><td>Copiile de siguranță criptate ale bazei de date</td><td>30 de zile, apoi se șterg automat; după ștergerea contului, datele tale mai pot exista în ele cel mult 30 de zile</td></tr>
+<tr><td>Emailurile pe care ni le trimiți</td><td>cât e nevoie ca să-ți rezolvăm cererea</td></tr>
+<tr><td>Datele salvate în browserul tău</td><td>până te deconectezi sau le ștergi din setările browserului</td></tr>
+</table>
+<p>Jurnalele tehnice ale furnizorilor (de exemplu adresa IP) se păstrează după regulile fiecărui furnizor. Dacă nu poți folosi butonul din aplicație, ne scrii la {MAIL} și ștergem contul în cel mult 30 de zile.</p>
 <h4>7. Drepturile tale</h4>
 <p>Ai dreptul de acces, rectificare, ștergere, restricționare a prelucrării, portabilitate și opoziție, precum și dreptul de a-ți retrage oricând consimțământul. Ne scrii la {MAIL} și îți răspundem în cel mult o lună. Ai și dreptul să depui plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP), www.dataprotection.ro.</p>
 <h4>8. Securitate</h4>
@@ -125,20 +136,31 @@ T['pt'] = {
 <li>Para calcular a média das notas das receitas, prevenir abusos e manter a aplicação segura: o nosso interesse legítimo, art. 6.º, n.º 1, al. f) do RGPD. Na média aparece só a nota, não quem a deu.</li>
 <li>Para enviar e-mails sobre a conta (confirmação, redefinição da palavra-passe): execução do contrato. Não enviamos newsletters nem publicidade.</li>
 </ul>
+<p>O plano de refeições é gerado automaticamente, mas não é uma decisão com efeitos jurídicos ou igualmente importantes sobre si (art. 22.º do RGPD): pode trocar qualquer receita ou o plano inteiro a qualquer momento.</p>
 <h4>4. Com quem os partilhamos</h4>
 <p>Não vendemos os dados nem os usamos para publicidade. Trabalhamos com fornecedores que só tratam os dados para nos prestar o serviço:</p>
-<ul>
-<li><b>Supabase</b>: autenticação e base de dados das contas;</li>
-<li><b>Cloudflare</b>: alojamento do site, proteção, gestão do domínio e estatísticas de visitas (Cloudflare Web Analytics: número de visitas, páginas vistas, país e tipo de dispositivo, sem cookies e sem o identificar);</li>
-<li><b>Resend</b>: envio dos e-mails sobre a conta, a partir de servidores na Irlanda (UE);</li>
-<li><b>Google</b>: apenas se escolher “Continuar com Google”.</li>
-</ul>
+<table class="lg-t"><tr><th>Fornecedor</th><th>Para quê</th><th>Que dados recebe</th></tr>
+<tr><td><b>Supabase</b></td><td>autenticação, base de dados das contas, registo de erros</td><td>e-mail, palavra-passe cifrada, perfil (preferências, condições guardadas com o seu consentimento), planos, notas dadas às receitas, plano familiar; relatórios de erro, sem dados da conta</td></tr>
+<tr><td><b>Cloudflare</b></td><td>alojamento do site, proteção, domínio, reencaminhamento dos e-mails enviados para os nossos endereços, estatísticas de visitas</td><td>endereço IP e dados técnicos da visita; as estatísticas (visitas, páginas, país, tipo de dispositivo) não usam cookies e não o identificam; os e-mails que nos envia</td></tr>
+<tr><td><b>Resend</b></td><td>e-mails sobre a conta (confirmação, redefinição da palavra-passe), a partir de servidores na Irlanda (UE)</td><td>o endereço de e-mail e o conteúdo desses e-mails</td></tr>
+<tr><td><b>Google</b></td><td>“Continuar com Google”, se o escolher; a caixa de correio onde lemos as mensagens que nos envia</td><td>e-mail e nome da conta Google; as mensagens que nos envia</td></tr>
+<tr><td><b>GitHub</b></td><td>código da aplicação e cópias de segurança diárias da base de dados</td><td>uma cópia cifrada da base de dados; só nós temos a chave para a decifrar</td></tr>
+</table>
 <p>Alguns fornecedores podem tratar dados fora do Espaço Económico Europeu. Nesse caso, a transferência é feita com as garantias previstas no RGPD, por exemplo decisões de adequação ou cláusulas contratuais-tipo. Só divulgamos dados às autoridades quando a lei o exige.</p>
 <h4>5. Cookies e armazenamento no navegador</h4>
 <p>A aplicação <b>não usa cookies de publicidade nem de análise</b>. Usamos apenas o armazenamento local do navegador (localStorage), estritamente necessário para a aplicação funcionar: idioma, plano e ajustes, estado da sessão. Para isto não é preciso consentimento, mas informamos na primeira visita. Pode apagá-lo a qualquer momento nos ajustes do navegador; perderá o plano guardado localmente.</p>
 <p>Se escolher “Continuar com Google”, o Google pode usar os seus próprios cookies nas suas páginas, segundo a política do Google. Se um dia introduzirmos publicidade ou estatísticas que usem cookies, pediremos antes o seu consentimento, através de um banner onde pode aceitar ou recusar.</p>
 <h4>6. Durante quanto tempo os guardamos</h4>
-<p>Enquanto tiver conta. O botão “Apagar os dados da conta” apaga de imediato o plano, as preferências e as condições guardadas no seu perfil. Do plano familiar sai com “Sair da família”. Para apagar completamente a conta, incluindo o e-mail, escreva para {MAIL} e fazemo-lo em até 30 dias. As cópias de segurança dos fornecedores são apagadas automaticamente no seu ciclo habitual.</p>
+<table class="lg-t"><tr><th>O quê</th><th>Durante quanto tempo</th></tr>
+<tr><td>A conta (e-mail, palavra-passe) e tudo o que nela está guardado</td><td>enquanto tiver conta; o botão “Apagar conta” na aplicação apaga-a de imediato</td></tr>
+<tr><td>Plano, preferências e condições do perfil</td><td>até os apagar com “Apagar os dados da conta” ou apagar a conta</td></tr>
+<tr><td>Notas dadas às receitas e lugar no plano familiar</td><td>até apagar a conta ou sair da família com “Sair da família”</td></tr>
+<tr><td>Relatórios de erro</td><td>30 dias</td></tr>
+<tr><td>Cópias de segurança cifradas da base de dados</td><td>30 dias, depois são apagadas automaticamente; depois de apagar a conta, os seus dados podem ainda existir nelas no máximo 30 dias</td></tr>
+<tr><td>E-mails que nos envia</td><td>o tempo necessário para resolver o seu pedido</td></tr>
+<tr><td>Dados guardados no seu navegador</td><td>até terminar a sessão ou os apagar nos ajustes do navegador</td></tr>
+</table>
+<p>Os registos técnicos dos fornecedores (por exemplo o endereço IP) são guardados segundo as regras de cada fornecedor. Se não conseguir usar o botão da aplicação, escreva para {MAIL} e apagamos a conta em até 30 dias.</p>
 <h4>7. Os seus direitos</h4>
 <p>Tem direito de acesso, retificação, apagamento, limitação do tratamento, portabilidade e oposição, bem como de retirar o consentimento a qualquer momento. Escreva para {MAIL} e respondemos em até um mês. Pode também apresentar reclamação à autoridade de proteção de dados da Roménia (ANSPDCP), www.dataprotection.ro, ou à autoridade do seu país.</p>
 <h4>8. Segurança</h4>
@@ -207,20 +229,31 @@ T['en'] = {
 <li>To calculate average recipe ratings, prevent abuse and keep the app secure: our legitimate interest, Art. 6(1)(f) GDPR. Averages show only the rating, not who gave it.</li>
 <li>To send account emails (confirmation, password reset): performance of the contract. We do not send newsletters or advertising.</li>
 </ul>
+<p>The meal plan is generated automatically, but it is not a decision with legal or similarly significant effects on you (Article 22 GDPR): you can change any recipe or the whole plan at any time.</p>
 <h4>4. Who we share them with</h4>
 <p>We do not sell your data or use it for advertising. We work with providers that process data only to deliver their service to us:</p>
-<ul>
-<li><b>Supabase</b>: authentication and the account database;</li>
-<li><b>Cloudflare</b>: website hosting, protection, domain management and visit statistics (Cloudflare Web Analytics: number of visits, pages viewed, country and device type, without cookies and without identifying you);</li>
-<li><b>Resend</b>: sending account emails, from servers in Ireland (EU);</li>
-<li><b>Google</b>: only if you choose “Continue with Google”.</li>
-</ul>
+<table class="lg-t"><tr><th>Provider</th><th>What for</th><th>What data it receives</th></tr>
+<tr><td><b>Supabase</b></td><td>authentication, the account database, the error log</td><td>email, encrypted password, profile (preferences, conditions saved with your consent), plans, recipe ratings, family plan; error reports, without account data</td></tr>
+<tr><td><b>Cloudflare</b></td><td>website hosting, protection, the domain, forwarding emails sent to our addresses, visit statistics</td><td>IP address and technical visit data; the statistics (visits, pages, country, device type) use no cookies and do not identify you; the emails you send us</td></tr>
+<tr><td><b>Resend</b></td><td>account emails (confirmation, password reset), from servers in Ireland (EU)</td><td>your email address and the content of those emails</td></tr>
+<tr><td><b>Google</b></td><td>“Continue with Google”, if you choose it; the mailbox where we read the messages you send us</td><td>your Google account email and name; the messages you send us</td></tr>
+<tr><td><b>GitHub</b></td><td>the app's code and daily backups of the database</td><td>an encrypted copy of the database; only we hold the decryption key</td></tr>
+</table>
 <p>Some providers may process data outside the European Economic Area. In that case the transfer is made with the safeguards required by the GDPR, for example adequacy decisions or standard contractual clauses. We disclose data to authorities only when the law requires it.</p>
 <h4>5. Cookies and browser storage</h4>
 <p>The app <b>does not use advertising or analytics cookies</b>. We only use the browser's local storage (localStorage), strictly necessary for the app to work: language, your plan and settings, sign-in state. No consent is required for this, but we inform you on your first visit. You can clear it at any time in your browser settings; you will lose the plan saved locally.</p>
 <p>If you choose “Continue with Google”, Google may use its own cookies on its pages, under Google's policy. If we ever introduce advertising or statistics that use cookies, we will ask for your consent first, through a banner where you can accept or refuse.</p>
 <h4>6. How long we keep them</h4>
-<p>For as long as you have an account. The “Delete account data” button immediately deletes the plan, preferences and conditions saved in your profile. You leave the family plan with “Leave family”. To delete your account completely, including your email address, write to {MAIL} and we will do it within 30 days. Provider backups are deleted automatically in their normal cycle.</p>
+<table class="lg-t"><tr><th>What</th><th>How long</th></tr>
+<tr><td>Your account (email, password) and everything saved in it</td><td>for as long as you have an account; the “Delete account” button in the app deletes it immediately</td></tr>
+<tr><td>Plan, preferences and conditions in your profile</td><td>until you delete them with “Delete account data” or delete your account</td></tr>
+<tr><td>Recipe ratings and your place in the family plan</td><td>until you delete your account or leave the family with “Leave the family”</td></tr>
+<tr><td>Error reports</td><td>30 days</td></tr>
+<tr><td>Encrypted database backups</td><td>30 days, then deleted automatically; after you delete your account, your data may remain in them for at most 30 days</td></tr>
+<tr><td>Emails you send us</td><td>as long as needed to handle your request</td></tr>
+<tr><td>Data stored in your browser</td><td>until you sign out or clear it in your browser settings</td></tr>
+</table>
+<p>Providers' technical logs (for example IP addresses) are kept under each provider's own rules. If you cannot use the button in the app, write to {MAIL} and we will delete your account within 30 days.</p>
 <h4>7. Your rights</h4>
 <p>You have the right of access, rectification, erasure, restriction of processing, portability and objection, and the right to withdraw consent at any time. Write to {MAIL} and we will reply within one month. You may also lodge a complaint with the Romanian data protection authority (ANSPDCP), www.dataprotection.ro, or with the authority in your country.</p>
 <h4>8. Security</h4>

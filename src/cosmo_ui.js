@@ -104,6 +104,9 @@ function cbAcctPage(){
   h+='<section class="acp-box acp-danger"><h3>Ștergerea datelor</h3><p class="acp-sub">Șterge din cont tot ce ai salvat în aplicație.</p>';
   if(ACCT.askDel)h+='<div class="acp-warn"><b>Atenție! Se șterg definitiv:</b><ul><li>Planul curent și planurile anterioare</li><li>Setările și preferințele alimentare</li><li>Afecțiunile alese</li><li>Lista de cumpărături bifată</li></ul></div><button type="button" class="acp-del" data-x="acctdel">Da, șterge datele</button><button type="button" class="acp-btn" data-x="acctdelno">Renunță</button>';
   else h+='<button type="button" class="acp-del" data-x="acctdelask">Șterge datele din cont</button>';
+  h+='<p class="acp-sub">Sau șterge contul de tot, cu adresa de email.</p>';
+  if(ACCT.askAcc)h+='<div class="acp-warn"><b>Atenție! Contul se șterge definitiv:</b><ul><li>Adresa de email și parola</li><li>Planurile, setările și afecțiunile alese</li><li>Notele date rețetelor</li><li>Locul tău în planul de familie</li></ul><p>Nu se mai poate recupera.</p></div><button type="button" class="acp-del" data-x="acctaccdel">Da, șterge contul definitiv</button><button type="button" class="acp-btn" data-x="acctaccno">Renunță</button>';
+  else h+='<button type="button" class="acp-del" data-x="acctaccask">Șterge contul</button>';
   h+='</section><div class="acp-foot">'+legalLinks()+SOCIAL_HTML+'<p>'+salBadge()+'</p></div></div>';
   return h;
 }

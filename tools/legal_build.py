@@ -25,7 +25,7 @@ CSS = ('body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 system-ui,-
        'header img{width:36px;height:36px;border-radius:9px}header b{color:#ff6a13;font-size:19px}nav{margin:14px 0 6px;display:flex;gap:8px;flex-wrap:wrap}'
        'nav a{border:1px solid #333;border-radius:999px;padding:6px 14px;text-decoration:none;color:#ddd}nav a.on{background:#ff6a13;border-color:#ff6a13;color:#fff}'
        'h1{font-size:26px;line-height:1.25;margin:18px 0 4px}h4{font-size:17px;margin:22px 0 6px;color:#fff}ul{padding-left:20px}li{margin:4px 0}'
-       '.lg-d{color:#999;font-size:14px}.box{background:#161616;border:1px solid #2a2a2a;border-radius:14px;padding:12px 14px;margin:14px 0;font-size:14px;color:#bbb}'
+       '.lg-d{color:#999;font-size:14px}.lg-t{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0;display:block;overflow-x:auto}.lg-t th,.lg-t td{border:1px solid #333;padding:6px 8px;text-align:left;vertical-align:top;line-height:1.45}.lg-t th{background:#1d1d1d}.box{background:#161616;border:1px solid #2a2a2a;border-radius:14px;padding:12px 14px;margin:14px 0;font-size:14px;color:#bbb}'
        'section[hidden]{display:none}footer{margin-top:40px;font-size:14px;color:#888}' + social.CSS)
 
 def page(kind, slug, other_slug):

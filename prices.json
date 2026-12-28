@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-28",
  "source": "Lista zilnică de prețuri Lidl România",
  "items": {
   "ovaz": {
@@ -21,7 +21,7 @@
    "pack": 1000
   },
   "banana": {
-   "p": 6.99,
+   "p": 4.99,
    "src": "l",
    "lbl": "Banane"
   },
@@ -42,8 +42,8 @@
    "lbl": "Portocale"
   },
   "avocado": {
-   "p": 3.49,
-   "src": "l",
+   "p": 3.99,
+   "src": "c",
    "lbl": "Avocado buc 1buc",
    "pack": 1
   },
@@ -101,7 +101,7 @@
    "pack": 400
   },
   "ardei": {
-   "p": 10.49,
+   "p": 9.49,
    "src": "l",
    "lbl": "Ardei gras verde"
   },
@@ -148,7 +148,7 @@
    "pack": 450
   },
   "ciuperci": {
-   "p": 17.98,
+   "p": 13.98,
    "src": "l",
    "lbl": "Ciuperci Champignon albe 500g",
    "pack": 500
@@ -492,8 +492,8 @@
   },
   "ficat": {
    "p": 16.38,
-   "src": "l",
-   "lbl": "Ficat de pui 500g",
+   "src": "c",
+   "lbl": "Ficat de pui (hranit porumb) 500g",
    "pack": 500
   },
   "pulpede": {
@@ -5411,7 +5411,7 @@
     "until": "2027-01-03"
    },
    "ananas": {
-    "p": 7.49,
+    "p": 6.99,
     "lbl": "Ananas",
     "from": "2026-12-27",
     "until": "2026-12-31"
@@ -5522,25 +5522,11 @@
     "from": "2026-12-23",
     "until": "2026-12-31"
    },
-   "rosii": {
-    "p": 18.99,
-    "lbl": "Roșii San Marzano kg",
-    "from": "2026-12-21",
-    "until": "2026-12-27",
-    "plus": 1
-   },
    "nut": {
     "p": 54.9,
     "lbl": "Nucina Năut glazurat 100 g",
     "from": "2026-12-23",
     "until": "2026-12-31"
-   },
-   "branzatopita": {
-    "p": 35.92,
-    "lbl": "Gordon Brânză topită 125 g",
-    "from": "2026-12-21",
-    "until": "2026-12-27",
-    "plus": 1
    },
    "arahide": {
     "p": 19.98,

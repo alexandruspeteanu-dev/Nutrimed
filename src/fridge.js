@@ -35,7 +35,7 @@ function frMatch(){
 }
 function frCard(r){
   var rec=r.rec,k=(rec.meals||'l').charAt(0);
-  var h='<details class="meal frm"><summary>'+art(rec,'sm')+'<span class="mt"><span class="mn">'+rec.name+'</span>';
+  var h='<details class="meal frm" data-id="'+rec.id+'"><summary>'+art(rec,'sm')+'<span class="mt"><span class="mn">'+rec.name+'</span>';
   h+=r.miss.length?'<span class="frmiss"><span>Lipsește:</span> '+r.miss.map(function(x){return '<span class="frx">'+ING[x.id].n+'</span>';}).join(' ')+'</span>':'<span class="frok">Nu cumperi nimic în plus</span>';
   h+='</span><span class="mc"><span class="tmin">'+clockSvg()+rec.min+' min</span>'+(r.miss.length?'+ '+money(r.mc)+' lei':'0 lei')+'</span></summary><div class="mb">'+art(rec,'lg');
   h+=macros(rec,k)+'<h4>Ingrediente pentru o porție</h4><ul class="ing">';

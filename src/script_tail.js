@@ -679,6 +679,7 @@ function renderShop(){
   var box=el('v-cump');
   if(shopLocked()){box.innerHTML='<div class="lockbox"><h3>Lista de cumpărături e pentru conturi</h3><p>Creează un cont gratuit și primești lista completă de cumpărături, cu prețuri pe ambalaje întregi, plus planuri de până la 7 zile.</p><button type="button" class="btn" data-x="acct">Creează cont gratuit</button></div>';return;}
   if(!plan){box.innerHTML=mascSay('lost','Lista apare după ce generezi un plan.');return;}
+  if(typeof adShopLocked==='function'&&adShopLocked()){box.innerHTML=adShopHtml();return;}
   var items=shopping(plan),total=items.reduce(function(a,i){return a+i.cost;},0);
   var sh=function(t){return total>0?Math.round(items.reduce(function(a,i){return a+(i.src===t?i.cost:0);},0)/total*100):0;};var pc1=sh('c')+sh('l'),pc2=sh('o')+sh('a'),pc3=Math.max(0,100-pc1-pc2);
   var nChk=items.filter(function(i){return checked[i.id];}).length,allChk=items.length>0&&nChk===items.length;
@@ -858,10 +859,10 @@ document.addEventListener('click',function(e){
   else if(a==='hol'){S.hol=t.dataset.v;save();regenAll();syncSettings();toast(S.hol?'Plan refăcut cu rețete de sărbători':'Rețetele de sărbători au fost scoase');}
   else if(a==='mu'){S.mu=t.dataset.v==='pct'?'pct':'g';save();syncSettings();}
   else if(a==='dis'){S.dislike[t.dataset.i]=!S.dislike[t.dataset.i];if(!S.dislike[t.dataset.i])delete S.dislike[t.dataset.i];save();syncSettings();refresh();}
-  else if(a==='applybudget'){var b2=el('budget2');var v2=b2?parseFloat(b2.value):NaN;if(!isFinite(v2)||v2<=0){toast('Scrie o sumă mai mare ca 0.');return;}S.budget=v2;save();if(typeof mascFlash==='function')mascFlash('calc','Recalculez bugetul…');regenAll();toast('Plan refăcut pentru '+money(S.budget)+' lei');}
+  else if(a==='applybudget'){var b2=el('budget2');var v2=b2?parseFloat(b2.value):NaN;if(!isFinite(v2)||v2<=0){toast('Scrie o sumă mai mare ca 0.');return;}adRegen(function(){S.budget=v2;save();if(typeof mascFlash==='function')mascFlash('calc','Recalculez bugetul…');regenAll();toast('Plan refăcut pentru '+money(S.budget)+' lei');});}
   else if(a==='preset'){S.budget=parseFloat(t.dataset.v);save();regenAll();toast('Plan refăcut pentru '+money(S.budget)+' lei');}
   else if(a==='editbudget'){show('setari');var bb=el('budget');if(bb){bb.focus();try{bb.select();}catch(x){}}}
-  else if(a==='swap')swap(parseInt(t.dataset.d,10),t.dataset.k);
+  else if(a==='swap'){var swd=parseInt(t.dataset.d,10),swk=t.dataset.k;adSwap(function(){swap(swd,swk);});}
   else if(a==='pick')openPick(parseInt(t.dataset.d,10),t.dataset.k);
   else if(a==='pfix'){e.preventDefault();pfEdit=t.dataset.id;renderShop();var pv=el('pfv');if(pv)pv.focus();}
   else if(a==='pfcancel'){pfEdit=null;renderShop();}
@@ -890,7 +891,7 @@ document.addEventListener('click',function(e){
   }
   else if(a==='rfav'){var fid=t.dataset.id;if(S.fav[fid])delete S.fav[fid];else{S.fav[fid]=1;delete S.dis[fid];}keepOpen=t.dataset.d+'-'+t.dataset.k;save();refresh();renderDis();toast(S.fav[fid]?'Adăugată la favorite.':'Scoasă din favorite.');}
   else if(a==='undis'){delete S.dis[t.dataset.id];delete S.rate[t.dataset.id];save();renderDis();toast('Rețeta poate apărea din nou.');}
-  else if(a==='choose')choose(t.dataset.id);
+  else if(a==='choose'){var chid=t.dataset.id;adSwap(function(){choose(chid);});}
 });
 document.addEventListener('input',function(e){
   var t=e.target;

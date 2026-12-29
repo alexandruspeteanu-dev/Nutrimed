@@ -9,7 +9,7 @@ Rezultat: {date, chains:{<magazin>:{national, stores:[{id,n,a,lat,lon,c,f:{ingre
 factor = prețul magazinului / prețul magazinului de referință, pentru același produs.
 Lanțurile cu prețuri naționale (Lidl, Kaufland, Penny, Supeco) primesc doar lista de magazine, fără factori.
 """
-import json, os, subprocess, sys, time, urllib.parse
+import json, math, os, subprocess, sys, time, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import unicodedata  # noqa: E402
 from mp_scrape import BASE, NS, get, t  # noqa: E402
@@ -99,6 +99,81 @@ def matched(ref):
     return json.load(open(out))['items']
 
 
+CAP = 50          # Monitorul Prețurilor întoarce cel mult 50 de magazine pe o cerere
+UNIT = None       # unitatea parametrului „buffer” (km sau m), aflată la prima rulare
+
+
+def km(a, b, c, d):
+    r = math.pi / 180
+    x = math.sin((c - a) * r / 2); y = math.sin((d - b) * r / 2)
+    return 2 * 6371 * math.asin(math.sqrt(x * x + math.cos(a * r) * math.cos(c * r) * y * y))
+
+
+def parse(root, stores, city, national, refp, pid2ing):
+    """Adaugă magazinele din răspuns; întoarce câte magazine a avut răspunsul."""
+    n = 0
+    for s in root.iter(NS + 'RetailStore'):
+        n += 1
+        sid = t(s, 'Id'); addr = s.find(NS + 'Addr')
+        loc = addr.find(NS + 'Location') if addr is not None else None
+        st = stores.setdefault(sid, {'id': sid, 'n': t(s, 'Name'), 'a': t(addr, 'Addrstring') if addr is not None else '',
+                                     'lat': t(loc, 'Lat') if loc is not None else '', 'lon': t(loc, 'Lon') if loc is not None else '',
+                                     'c': city, 'f': {}})
+        if national: continue
+        for p in s.iter(NS + 'Product'):
+            cp = p.find(NS + 'Catprod'); pid = t(cp, 'Id') if cp is not None else ''
+            try: pr = float(t(p, 'Price') or 0)
+            except ValueError: pr = 0
+            if pid in refp and pr > 0 and refp[pid] > 0:
+                f = round(pr / refp[pid], 3)
+                if 0.5 < f < 2 and abs(f - 1) > 0.005:
+                    for ing in pid2ing[pid]: st['f'][ing] = f
+    return n
+
+
+def q_ll(net, part, lat, lon, rkm):
+    buf = rkm if UNIT == 'km' else int(rkm * 1000)
+    return get(f"{BASE}/GetStoresForProductsByLatLon?lat={lat:.5f}&lon={lon:.5f}&buffer={buf}&OrderBy=price"
+               f"&csvnetworkids={urllib.parse.quote(net)}&csvprodids={','.join(part)}")
+
+
+def find_unit(net, part):
+    """Află dacă „buffer” e în km sau în metri: o cerere în centrul Bucureștiului cu valoarea 3."""
+    global UNIT
+    lat, lon = 44.4268, 26.1025
+    for u, val in (('km', 3), ('m', 3000)):
+        try:
+            root = get(f"{BASE}/GetStoresForProductsByLatLon?lat={lat}&lon={lon}&buffer={val}&OrderBy=price"
+                       f"&csvnetworkids={urllib.parse.quote(net)}&csvprodids={','.join(part)}")
+        except BaseException as e:
+            print('  test buffer', u, e, flush=True); continue
+        ds = []
+        for s in root.iter(NS + 'RetailStore'):
+            addr = s.find(NS + 'Addr'); loc = addr.find(NS + 'Location') if addr is not None else None
+            try: ds.append(km(lat, lon, float(t(loc, 'Lat')), float(t(loc, 'Lon'))))
+            except (TypeError, ValueError): pass
+        print(f'  test buffer={val}: {len(ds)} magazine, cel mai departe la {max(ds) if ds else 0:.1f} km', flush=True)
+        if ds and max(ds) <= 6:
+            UNIT = u; print('  unitatea buffer:', u, flush=True); return
+    UNIT = 'm'; print('  unitatea buffer: nu e clară, folosesc metri', flush=True)
+
+
+def cover(net, part, lat, lon, half, stores, city, national, refp, pid2ing, depth=0):
+    """Acoperă un pătrat (latura 2*half km) cu cereri; dacă o cerere atinge plafonul, împarte în 4."""
+    try:
+        root = q_ll(net, part, lat, lon, half * 1.42)
+    except BaseException as e:
+        print('  eroare zonă', city, e, flush=True); return 0
+    time.sleep(PAUSE)
+    n = parse(root, stores, city, national, refp, pid2ing); q = 1
+    if n >= CAP and half > 0.3 and depth < 7:
+        dl, dg = half / 2 / 111.0, half / 2 / (111.0 * math.cos(math.radians(lat)))
+        for sy in (-1, 1):
+            for sx in (-1, 1):
+                q += cover(net, part, lat + sy * dl, lon + sx * dg, half / 2, stores, city, national, refp, pid2ing, depth + 1)
+    return q
+
+
 def main(d, outf):
     res = {'date': time.strftime('%Y-%m-%d'), 'source': 'Monitorul Prețurilor (Consiliul Concurenței)', 'chains': {}}
     uats = {}
@@ -124,7 +199,9 @@ def main(d, outf):
         for ing, v in items.items():
             if v.get('pid'): pid2ing.setdefault(v['pid'], []).append(ing)
         refp = {pid: R['products'][pid]['p'] for pid in pid2ing if pid in R['products']}
-        pids = sorted(refp) if not national else sorted(refp)[:20]
+        # la lanțurile naționale ne trebuie doar magazinele: produse obișnuite, ca să apară toate magazinele
+        pids = sorted(refp) if not national else sorted(refp)[:80]
+        if UNIT is None: find_unit(net, pids[:80])
         stores = {}
         for city, (uat, uname) in uats.items():
             for k in range(0, len(pids), 150):
@@ -135,23 +212,19 @@ def main(d, outf):
                     root = get(q)
                 except BaseException as e:
                     print('  eroare', key, city, e, flush=True); break
-                for s in root.iter(NS + 'RetailStore'):
-                    sid = t(s, 'Id'); addr = s.find(NS + 'Addr')
-                    loc = addr.find(NS + 'Location') if addr is not None else None
-                    st = stores.setdefault(sid, {'id': sid, 'n': t(s, 'Name'), 'a': t(addr, 'Addrstring') if addr is not None else '',
-                                                 'lat': t(loc, 'Lat') if loc is not None else '', 'lon': t(loc, 'Lon') if loc is not None else '',
-                                                 'c': city, 'f': {}})
-                    if national: continue
-                    for p in s.iter(NS + 'Product'):
-                        cp = p.find(NS + 'Catprod'); pid = t(cp, 'Id') if cp is not None else ''
-                        try: pr = float(t(p, 'Price') or 0)
-                        except ValueError: pr = 0
-                        if pid in refp and pr > 0 and refp[pid] > 0:
-                            f = round(pr / refp[pid], 3)
-                            if 0.5 < f < 2 and abs(f - 1) > 0.005:
-                                for ing in pid2ing[pid]: st['f'][ing] = f
+                got = parse(root, stores, city, national, refp, pid2ing)
                 time.sleep(PAUSE)
-            print(f'  {key} {city}: {len(stores)} magazine', flush=True)
+                if got >= CAP:
+                    # plafonul de 50: acoperim orașul pe zone, după întinderea magazinelor găsite (+5 km)
+                    pts = [(float(s['lat']), float(s['lon'])) for s in stores.values() if s['c'] == city and s['lat'] and s['lon']]
+                    if pts:
+                        la0, la1 = min(p[0] for p in pts), max(p[0] for p in pts)
+                        lo0, lo1 = min(p[1] for p in pts), max(p[1] for p in pts)
+                        cl, cg = (la0 + la1) / 2, (lo0 + lo1) / 2
+                        half = max((la1 - la0) * 111.0, (lo1 - lo0) * 111.0 * math.cos(math.radians(cl))) / 2 + 5
+                        nq = cover(net, part, cl, cg, half, stores, city, national, refp, pid2ing)
+                        print(f'  {key} {city}: plafon atins, {nq} cereri pe zone', flush=True)
+            print(f"  {key} {city}: {sum(1 for s in stores.values() if s['c'] == city)} magazine", flush=True)
         L = [s for s in stores.values() if s['lat'] and s['lon']]
         if L:
             res['chains'][key] = {'national': national, 'stores': L}

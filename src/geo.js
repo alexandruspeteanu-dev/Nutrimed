@@ -1,5 +1,5 @@
 /* ===== Prețuri după locație: magazinul cel mai apropiat din lanțul ales =====
-   Locația se cere doar când utilizatorul apasă „Folosește locația mea”, se rotunjește (~1 km)
+   Locația se cere doar când utilizatorul apasă „Folosește locația mea”, se rotunjește (~100 m)
    și rămâne DOAR pe telefon (localStorage „cb-geo”); nu se trimite nicăieri și nu intră în contul sincronizat.
    prices_local.json (colectat săptămânal din Monitorul Prețurilor) are magazinele din toate orașele și municipiile României,
    cu un factor de preț pe ingredient față de magazinul de referință al lanțului. */
@@ -25,7 +25,7 @@ function geoAsk(btn){
   if(!navigator.geolocation){toast('Telefonul nu permite aflarea locației.');return;}
   if(btn){btn.disabled=true;btn.textContent='Caut magazinele din apropiere…';}
   navigator.geolocation.getCurrentPosition(function(p){
-    var g={lat:Math.round(p.coords.latitude*100)/100,lon:Math.round(p.coords.longitude*100)/100};
+    var g={lat:Math.round(p.coords.latitude*1000)/1000,lon:Math.round(p.coords.longitude*1000)/1000};
     try{localStorage.setItem(GEO_KEY,JSON.stringify(g));}catch(e){}
     geoLoad(function(){geoAfter();var n=geoNear();toast(n&&n.km<=GEO_MAX_KM?'Prețuri de la '+geoName(n.s.n)+', la '+geoFmt(n.km):'Nu avem încă magazine '+storeName()+' lângă tine. Folosim prețurile obișnuite.');});
   },function(){if(btn){btn.disabled=false;btn.textContent='Folosește locația mea';}toast('Nu am primit acces la locație. Poți încerca din nou oricând.');},{enableHighAccuracy:false,timeout:15000,maximumAge:600000});

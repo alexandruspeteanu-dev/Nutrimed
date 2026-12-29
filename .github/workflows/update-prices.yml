@@ -57,7 +57,7 @@ jobs:
   local:
     # prețuri după locație: magazinele fiecărui lanț din București, Ilfov și 6 orașe mari
     needs: monitorul
-    if: needs.monitorul.result == 'success' || needs.monitorul.result == 'failure'
+    if: always() && (needs.monitorul.result == 'success' || needs.monitorul.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
@@ -115,7 +115,13 @@ jobs:
       - name: Urcă pe main dacă s-a schimbat ceva
         run: |
           git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          # păstrează doar datele noi și reconstruiește pagina peste ultima versiune de pe main
+          # (între timp pot apărea alte modificări pe main, iar index.html e generat, deci nu se poate uni)
+          mkdir -p /tmp/keep && cp prices.json prices_local.json /tmp/keep/
+          git fetch -q origin main && git reset -q --hard origin/main
+          cp /tmp/keep/prices.json /tmp/keep/prices_local.json .
+          python3 tools/build.py
           git add -A prices.json prices_local.json index.html _headers termeni.html confidentialitate.html ':(glob)i18n-*.js'
           if git diff --cached --quiet; then echo "Nimic nou"; exit 0; fi
           git commit -qm "Prețuri actualizate automat $(date -u +%F)"
-          git pull -q --rebase origin main && git push -q origin HEAD:main
+          git push -q origin HEAD:main

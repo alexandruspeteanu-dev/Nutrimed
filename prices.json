@@ -722,6 +722,11 @@
      "lbl": "VDR SMANTANA 12% 200G",
      "pack": 200
     },
+    "cartofi": {
+     "p": 6.0,
+     "lbl": "CARTOFI ALBI 5KG",
+     "pack": 5000
+    },
     "spanac": {
      "p": 8.49,
      "lbl": "GRADENA SPANAC TOCAT 1KG",
@@ -2064,6 +2069,11 @@
      "p": 16.99,
      "lbl": "USTUROI GUST RO CAL1"
     },
+    "cartofi": {
+     "p": 2.0,
+     "lbl": "CARTOFI ALBI 5KG",
+     "pack": 5000
+    },
     "dovlecei": {
      "p": 15.99,
      "lbl": "DOVLECEI  CAL1 IMP"
@@ -2499,12 +2509,6 @@
     "biban": {
      "p": 85.99,
      "lbl": "FM LAVRAC (BIBAN) EVISC KG"
-    },
-    "cartofi": {
-     "p": 5.2,
-     "lbl": "CARTOFI AMB 5KG CAL1 IMP",
-     "pack": 5000,
-     "d": "2026-12-22"
     },
     "morcovi": {
      "p": 4.49,
@@ -3569,7 +3573,7 @@
      "pack": 3000
     },
     "ceapa": {
-     "p": 3.49,
+     "p": 3.99,
      "lbl": "CEAPA GALBENA 1KG CRF",
      "pack": 1000
     },
@@ -5303,9 +5307,9 @@
      "pack": 600
     },
     "fulgiporumb": {
-     "p": 17.17,
-     "lbl": "TRANSGOURMET ECONOMY FULGI DE PORUMB 300G",
-     "pack": 300
+     "p": 15.3,
+     "lbl": "AGAPY CORNFLAKES 500 G",
+     "pack": 500
     },
     "burduf": {
      "p": 36.23,
@@ -5372,8 +5376,8 @@
      "pack": 500
     },
     "zahar": {
-     "p": 4.6,
-     "lbl": "TRANSGOURMET QUALITY ZAHAR ALB 1KG",
+     "p": 4.58,
+     "lbl": "MARGARITAR ZAHAR CRISTAL ALB ROM. 1KG",
      "pack": 1000
     },
     "maioneza": {

@@ -72,7 +72,9 @@
     return (S.plan.tasks || []).filter(function (t) {
       if (isDone(t) && doneAt(t) < +r.a) return false;
       if (t.status === 'doing') return true;
-      if (t.due && parseDay(t.due) < r.b) return true;
+      // începutul planificat: câmpul start sau, implicit, cu 7 zile înainte de termen
+      var st = t.start ? parseDay(t.start) : t.due ? addDays(parseDay(t.due), -7) : null;
+      if (st && st < r.b) return true;
       return steps(t).some(function (s) { return s[1] && Date.parse(s[1]) >= +r.a && Date.parse(s[1]) < +r.b; });
     });
   }

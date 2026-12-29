@@ -103,9 +103,11 @@ def main():
             sid = t(s, "Id")
             name = t(s, "Name")
             if store is None:
-                if want_store and want_store.lower() not in name.lower():
-                    continue
                 addr = s.find(NS + "Addr")
+                # magazinul dorit se caută în nume și în adresă (ex. „Andronache” e în adresă la unele lanțuri)
+                hay = (name + " " + (t(addr, "Addrstring") if addr is not None else "")).lower()
+                if want_store and want_store.lower() not in hay:
+                    continue
                 loc_el = addr.find(NS + "Location") if addr is not None else None
                 store = {"id": sid, "name": name, "network": net,
                          "uat": uatname, "addr": t(addr, "Addrstring") if addr is not None else "",

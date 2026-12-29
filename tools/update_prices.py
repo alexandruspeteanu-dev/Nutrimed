@@ -16,7 +16,7 @@ def save(P): json.dump(P, open(PJ, 'w', encoding='utf-8'), ensure_ascii=False, i
 
 # magazin din aplicație -> [fișier principal, fișiere de rezervă (eticheta magazinului)]
 WEEKLY = {
-    'kaufland': ['kaufland', ('kaufland-otopeni', 'Kaufland Otopeni')],
+    'kaufland': ['kaufland', ('kaufland-otopeni', 'Kaufland Otopeni'), ('kaufland-andronache', 'Kaufland Andronache')],
     'penny': ['penny', ('penny-otopeni', 'Penny Otopeni')],
     'mega': ['mega'],
     'auchan': ['auchan'],

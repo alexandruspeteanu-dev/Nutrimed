@@ -25,6 +25,7 @@ jobs:
         include:
           - {net: KAUFLAND, loc: balotesti, store: "", tag: kaufland}
           - {net: KAUFLAND, loc: otopeni, store: "", tag: kaufland-otopeni}
+          - {net: KAUFLAND, loc: bucuresti, store: "Andronache", tag: kaufland-andronache}
           - {net: PENNY, loc: voluntari, store: "Pipera", tag: penny}
           - {net: PENNY, loc: otopeni, store: "", tag: penny-otopeni}
           - {net: "5940475870003", loc: voluntari, store: "MI VOLUNTARI", tag: mega}

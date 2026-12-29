@@ -57,6 +57,14 @@ out = """# Generat de tools/headers_build.py la fiecare build. Nu edita de mÃ¢nÄ
 
 /i18n-*
   Cache-Control: public, max-age=31536000, immutable
+
+/plan.html
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex, nofollow
+
+/plan/*
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex, nofollow
 """ % csp
 open(os.path.join(R, '_headers'), 'w', encoding='utf-8').write(out)
 print('_headers: %d scripturi, %d handlere' % (len(hashes), len(handlers)))

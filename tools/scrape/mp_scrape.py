@@ -75,6 +75,8 @@ def find_net(word, uat, ids):
     for path in ("/GetRetailNetworks", "/GetNetworks"):
         try:
             root = get(BASE + path, tries=1)
+            names = sorted({(c.text or "").strip() for el in root.iter() for c in el if c.tag == NS + "Name"})
+            print("rețele în Monitorul Prețurilor:", ", ".join(n for n in names if n), flush=True)
             for el in root.iter():
                 kids = {c.tag.replace(NS, ""): (c.text or "").strip() for c in el}
                 if kids.get("Id") and word in kids.get("Name", "").lower():

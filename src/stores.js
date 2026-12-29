@@ -5,7 +5,7 @@ var PRICES=null;
 var STORE_LOGO={lidl:'img/store-lidl.svg',kaufland:'img/store-kaufland.svg',penny:'img/store-penny.svg',auchan:'img/store-auchan.svg',profi:'img/store-profi.png',mega:'img/store-mega.png',carrefour:'img/store-carrefour.png',selgros:'img/store-selgros.png'};
 function storeLogo(id,name){var u=STORE_LOGO[id];return '<span class="slogo" aria-hidden="true">'+(u?'<img src="'+u+'" alt="" loading="lazy">':'<b>'+(id==='altul'?'…':name.charAt(0))+'</b>')+'</span>';}
 /* Magazine cu intrare pe bază de card de client */
-function storeNote(id){if(id==='metro')return '<p class="hint wn">Metro e magazin cash & carry: intri doar cu card de client.</p>';return id==='selgros'?'<p class="hint wn">Selgros e magazin cash & carry: intri doar cu card de client (îl poți avea și în aplicația Selgros).</p>':'';}
+function storeNote(id){if(id==='metro')return '<p class="hint wn">Metro e magazin cash & carry: intri doar cu card de client. Metro nu își publică prețurile în Monitorul Prețurilor, așa că aici prețurile sunt estimate.</p>';return id==='selgros'?'<p class="hint wn">Selgros e magazin cash & carry: intri doar cu card de client (îl poți avea și în aplicația Selgros).</p>':'';}
 function storeName(){return STORES.filter(function(x){return x[0]===S.store;})[0][1];}
 function storeF(){return STORES.filter(function(x){return x[0]===S.store;})[0][2];}
 function priceDate(){var m=((PRICES&&PRICES.date)||'').split('-');return m.length===3?m[2]+'.'+m[1]+'.'+m[0]:'';}

@@ -39,7 +39,6 @@ jobs:
           - {net: PROFI, loc: bucuresti, store: "LIVEZILOR", tag: profi}
           - {net: "4055329000008", loc: otopeni, store: "", tag: "4055329000008"}
           - {net: "?SUPECO", loc: bucuresti, store: "", tag: supeco}
-          - {net: "?METRO", loc: bucuresti, store: "", tag: metro}
     steps:
       - uses: actions/checkout@v5
       - name: Certificat intermediar pentru monitorulpreturilor.info

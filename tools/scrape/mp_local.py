@@ -11,7 +11,8 @@ Lanțurile cu prețuri naționale (Lidl, Kaufland, Penny, Supeco) primesc doar l
 """
 import json, os, subprocess, sys, time, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mp_scrape import BASE, NS, get, t, uat_id  # noqa: E402
+import unicodedata  # noqa: E402
+from mp_scrape import BASE, NS, get, t  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ING = os.path.join(HERE, 'ref', 'ing.json')
@@ -28,9 +29,34 @@ CHAINS = {
     'penny': ('PENNY', 'penny', True),
     'supeco': (None, 'supeco', True),
 }
+# București, Ilfov și toate reședințele de județ (plus câteva municipii mari)
 CITIES = ['bucuresti', 'voluntari', 'otopeni', 'popesti-leordeni', 'chiajna', 'pantelimon', 'bragadiru', 'buftea',
-          'cluj-napoca', 'iasi', 'timisoara', 'constanta', 'brasov', 'craiova']
+          'cluj-napoca', 'iasi', 'timisoara', 'constanta', 'brasov', 'craiova', 'galati', 'ploiesti', 'oradea',
+          'braila', 'arad', 'pitesti', 'sibiu', 'bacau', 'targu mures', 'baia mare', 'buzau', 'botosani',
+          'satu mare', 'ramnicu valcea', 'suceava', 'piatra neamt', 'drobeta-turnu severin', 'targu jiu',
+          'focsani', 'bistrita', 'tulcea', 'resita', 'slatina', 'calarasi', 'alba iulia', 'giurgiu', 'deva',
+          'zalau', 'sfantu gheorghe', 'vaslui', 'slobozia', 'alexandria', 'targoviste', 'miercurea ciuc',
+          'hunedoara', 'barlad', 'roman', 'turda', 'medias', 'onesti', 'mangalia']
 PAUSE = float(os.environ.get('MP_PAUSE', '0.8'))
+
+
+def _n(x):
+    return unicodedata.normalize('NFKD', x).encode('ascii', 'ignore').decode().lower().replace('-', ' ')
+
+
+def uat_id(name):
+    """UAT-ul orașului: preferă municipiul/orașul cu exact acest nume, nu o comună cu nume asemănător."""
+    root = get(BASE + "/GetUATByName?uatname=" + urllib.parse.quote(name))
+    found = [(t(u, "Id"), t(u, "Name")) for u in root.iter(NS + "UAT")]
+    if not found:
+        raise SystemExit("UAT negăsit: " + name)
+    want = _n(name)
+    for pref in ('municipiul ', 'oras ', ''):
+        for i, nm in found:
+            first = _n(nm).split(',')[0].strip()
+            if first == pref + want or (pref == '' and first.endswith(want)):
+                return i, nm
+    return found[0]
 
 
 def matched(ref):

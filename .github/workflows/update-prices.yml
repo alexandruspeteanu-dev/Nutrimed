@@ -1,6 +1,6 @@
 # Actualizare automată a prețurilor din aplicație.
 #  - în fiecare zi lucrătoare: lista zilnică Lidl (PDF) + ofertele Lidl și Kaufland (pagini publice de oferte)
-#  - joia dimineața: în plus, prețurile din Monitorul Prețurilor pentru toate cele 8 lanțuri
+#  - joia dimineața: în plus, prețurile din Monitorul Prețurilor pentru toate lanțurile și magazinele din București, Ilfov și toate reședințele de județ
 # Rezultatul (prices.json + index.html) se urcă pe main doar dacă s-a schimbat ceva.
 name: update-prices
 on:
@@ -59,7 +59,7 @@ jobs:
     needs: monitorul
     if: needs.monitorul.result == 'success' || needs.monitorul.result == 'failure'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v5
       - name: Certificat intermediar pentru monitorulpreturilor.info

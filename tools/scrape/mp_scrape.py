@@ -69,6 +69,38 @@ def stores_in(uat, net, ids):
     return get(q)
 
 
+def find_net(word, uat, ids):
+    """Găsește id-ul rețelei după nume (ex. „?SUPECO”): întâi lista rețelelor, apoi magazinele din oraș."""
+    word = word.lower()
+    for path in ("/GetRetailNetworks", "/GetNetworks"):
+        try:
+            root = get(BASE + path, tries=1)
+            for el in root.iter():
+                kids = {c.tag.replace(NS, ""): (c.text or "").strip() for c in el}
+                if kids.get("Id") and word in kids.get("Name", "").lower():
+                    print("rețea găsită:", kids.get("Id"), kids.get("Name"), flush=True)
+                    return kids["Id"]
+        except BaseException as e:
+            print("  ", path, "indisponibil:", e, flush=True)
+    for k in range(0, min(len(ids), 1800), 180):
+        root = get(f"{BASE}/GetStoresForProductsByUat?uatId={uat}&OrderBy=price&csvnetworkids=&csvprodids={','.join(ids[k:k + 180])}")
+        for el in root.iter():
+            kids = {c.tag.replace(NS, ""): (c.text or "").strip() for c in el}
+            if kids.get("Id") and word in kids.get("Name", "").lower() and el.tag != NS + "RetailStore":
+                print("rețea găsită:", kids.get("Id"), kids.get("Name"), flush=True)
+                return kids["Id"]
+        for s in root.iter(NS + "RetailStore"):
+            if word in t(s, "Name").lower():
+                for c in s:
+                    tg = c.tag.replace(NS, "").lower()
+                    if "network" in tg:
+                        v = (c.text or "").strip() or t(c, "Id")
+                        if v:
+                            print("rețea găsită în magazin:", v, t(s, "Name"), flush=True)
+                            return v
+    raise SystemExit("rețea negăsită: " + word)
+
+
 def main():
     net, loc = sys.argv[1], sys.argv[2]
     want_store = sys.argv[3] if len(sys.argv) > 3 else ""
@@ -87,6 +119,8 @@ def main():
 
     uat, uatname = uat_id(loc)
     print("UAT", uat, uatname, flush=True)
+    if net.startswith("?"):
+        net = find_net(net[1:], uat, ids)
 
     store = None
     prods = {}

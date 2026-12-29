@@ -40,13 +40,16 @@ out = """# Generat de tools/headers_build.py la fiecare build. Nu edita de mÃ¢nÄ
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=(), usb=()
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(self), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin-allow-popups
 
 /index.html
   Cache-Control: no-cache
 
 /prices.json
+  Cache-Control: no-cache
+
+/prices_local.json
   Cache-Control: no-cache
 
 /img/*

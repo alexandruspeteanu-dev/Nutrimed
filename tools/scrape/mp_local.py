@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Prețuri după locație: magazinele fiecărui lanț din București, Ilfov și 6 orașe mari (Monitorul Prețurilor).
+
+Uz: mp_local.py <dir-cu-fișierele-de-referință> <ieșire prices_local.json>
+
+Pentru fiecare lanț, ia produsele potrivite ingredientelor în magazinul de referință (match.py) și cere,
+pe localitate, prețurile tuturor magazinelor lanțului pentru aceleași produse (o cerere acoperă tot orașul).
+Rezultat: {date, chains:{<magazin>:{national, stores:[{id,n,a,lat,lon,c,f:{ingredient:factor}}]}}}
+factor = prețul magazinului / prețul magazinului de referință, pentru același produs.
+Lanțurile cu prețuri naționale (Lidl, Kaufland, Penny, Supeco) primesc doar lista de magazine, fără factori.
+"""
+import json, os, subprocess, sys, time, urllib.parse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mp_scrape import BASE, NS, get, t, uat_id  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ING = os.path.join(HERE, 'ref', 'ing.json')
+# magazin din aplicație -> (rețea în Monitorul Prețurilor, fișierul de referință, prețuri naționale)
+CHAINS = {
+    'carrefour': ('5940475006709', '5940475006709', False),
+    'mega': ('5940475870003', 'mega', False),
+    'profi': ('PROFI', 'profi', False),
+    'auchan': ('AUCHAN', 'auchan', False),
+    'selgros': ('SELGROS', 'selgros', False),
+    'metro': (None, 'metro', False),
+    'lidl': ('4055329000008', '4055329000008', True),
+    'kaufland': ('KAUFLAND', 'kaufland', True),
+    'penny': ('PENNY', 'penny', True),
+    'supeco': (None, 'supeco', True),
+}
+CITIES = ['bucuresti', 'voluntari', 'otopeni', 'popesti-leordeni', 'chiajna', 'pantelimon', 'bragadiru', 'buftea',
+          'cluj-napoca', 'iasi', 'timisoara', 'constanta', 'brasov', 'craiova']
+PAUSE = float(os.environ.get('MP_PAUSE', '0.8'))
+
+
+def matched(ref):
+    out = '/tmp/mloc_' + os.path.basename(ref)
+    subprocess.run([sys.executable, os.path.join(HERE, 'match.py'), ref, ING, out], check=True, stdout=subprocess.DEVNULL)
+    return json.load(open(out))['items']
+
+
+def main(d, outf):
+    res = {'date': time.strftime('%Y-%m-%d'), 'source': 'Monitorul Prețurilor (Consiliul Concurenței)', 'chains': {}}
+    uats = {}
+    for c in CITIES:
+        try:
+            uats[c] = uat_id(c)
+            print('UAT', c, uats[c], flush=True)
+        except BaseException as e:
+            print('UAT negăsit', c, e, flush=True)
+        time.sleep(PAUSE)
+    for key, (net, tag, national) in CHAINS.items():
+        ref = os.path.join(d, tag + '.json')
+        if not os.path.exists(ref):
+            print(key, ': lipsește', ref, flush=True); continue
+        R = json.load(open(ref))
+        net = net or (R.get('store') or {}).get('network')
+        if not net:
+            print(key, ': rețea necunoscută', flush=True); continue
+        items = matched(ref)
+        pid2ing = {}
+        for ing, v in items.items():
+            if v.get('pid'): pid2ing.setdefault(v['pid'], []).append(ing)
+        refp = {pid: R['products'][pid]['p'] for pid in pid2ing if pid in R['products']}
+        pids = sorted(refp) if not national else sorted(refp)[:20]
+        stores = {}
+        for city, (uat, uname) in uats.items():
+            for k in range(0, len(pids), 150):
+                part = pids[k:k + 150]
+                q = (f"{BASE}/GetStoresForProductsByUat?uatId={uat}&OrderBy=price"
+                     f"&csvnetworkids={urllib.parse.quote(net)}&csvprodids={','.join(part)}")
+                try:
+                    root = get(q)
+                except BaseException as e:
+                    print('  eroare', key, city, e, flush=True); break
+                for s in root.iter(NS + 'RetailStore'):
+                    sid = t(s, 'Id'); addr = s.find(NS + 'Addr')
+                    loc = addr.find(NS + 'Location') if addr is not None else None
+                    st = stores.setdefault(sid, {'id': sid, 'n': t(s, 'Name'), 'a': t(addr, 'Addrstring') if addr is not None else '',
+                                                 'lat': t(loc, 'Lat') if loc is not None else '', 'lon': t(loc, 'Lon') if loc is not None else '',
+                                                 'c': city, 'f': {}})
+                    if national: continue
+                    for p in s.iter(NS + 'Product'):
+                        cp = p.find(NS + 'Catprod'); pid = t(cp, 'Id') if cp is not None else ''
+                        try: pr = float(t(p, 'Price') or 0)
+                        except ValueError: pr = 0
+                        if pid in refp and pr > 0 and refp[pid] > 0:
+                            f = round(pr / refp[pid], 3)
+                            if 0.5 < f < 2 and abs(f - 1) > 0.005:
+                                for ing in pid2ing[pid]: st['f'][ing] = f
+                time.sleep(PAUSE)
+            print(f'  {key} {city}: {len(stores)} magazine', flush=True)
+        L = [s for s in stores.values() if s['lat'] and s['lon']]
+        if L:
+            res['chains'][key] = {'national': national, 'stores': L}
+        print(key, ':', len(L), 'magazine cu coordonate', flush=True)
+    json.dump(res, open(outf, 'w'), ensure_ascii=False, separators=(',', ':'))
+    print('scris', outf, os.path.getsize(outf), 'octeți')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2])

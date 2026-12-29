@@ -1,17 +1,20 @@
 # Generat de tools/headers_build.py la fiecare build. Nu edita de mână.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-ELmcUfu44L0M4P+4OIK/zikUx+fOfda0R736LEcyWCo=' 'sha256-cRW0eH9YHAPaivsU5Ip76ewKhnQB/RmWnp41vO6RHIU=' 'sha256-J7E8rqp6X/AV7KoQnQLGaJz3QKb8wyEHgDbwTCjYDMs=' 'sha256-VNiNTK3H8BqLK7FTdbXnHF0eI8l3blBG+VMyyiQB+hk=' https://cdn.jsdelivr.net/npm/@supabase/ https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' https://cosmobitebudget.ro data: blob:; connect-src 'self' https://ogxcuxvbpkxcmuavckri.supabase.co https://dgbbucuborzpwxjugdkm.supabase.co wss://ogxcuxvbpkxcmuavckri.supabase.co wss://dgbbucuborzpwxjugdkm.supabase.co https://cloudflareinsights.com; manifest-src 'self'; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-ELmcUfu44L0M4P+4OIK/zikUx+fOfda0R736LEcyWCo=' 'sha256-Svy/rDKsM5mGZMZAK6rayV15gKEm4A1A7zrmgS47YbM=' 'sha256-CI3jSMJlXAaV9zJEQzRGpu1UKkEtlHgCJOZ3n8RioRc=' 'sha256-VNiNTK3H8BqLK7FTdbXnHF0eI8l3blBG+VMyyiQB+hk=' https://cdn.jsdelivr.net/npm/@supabase/ https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' https://cosmobitebudget.ro data: blob:; connect-src 'self' https://ogxcuxvbpkxcmuavckri.supabase.co https://dgbbucuborzpwxjugdkm.supabase.co wss://ogxcuxvbpkxcmuavckri.supabase.co wss://dgbbucuborzpwxjugdkm.supabase.co https://cloudflareinsights.com; manifest-src 'self'; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=(), usb=()
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(self), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin-allow-popups
 
 /index.html
   Cache-Control: no-cache
 
 /prices.json
+  Cache-Control: no-cache
+
+/prices_local.json
   Cache-Control: no-cache
 
 /img/*

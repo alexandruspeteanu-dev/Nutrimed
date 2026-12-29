@@ -24,6 +24,8 @@ WEEKLY = {
     'carrefour': ['5940475006709', ('carrefour-orhideea', 'Carrefour Orhideea'), ('carrefour-colosseum', 'Carrefour Colosseum'), ('carrefour-megamall', 'Carrefour Mega Mall')],
     'profi': ['profi'],
     'lidl': ['4055329000008'],
+    'supeco': ['supeco'],
+    'metro': ['metro'],
 }
 
 def daily(d):

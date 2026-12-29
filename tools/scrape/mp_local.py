@@ -29,14 +29,22 @@ CHAINS = {
     'penny': ('PENNY', 'penny', True),
     'supeco': (None, 'supeco', True),
 }
-# București, Ilfov și toate reședințele de județ (plus câteva municipii mari)
+# București, Ilfov și toate municipiile României (plus orașe și comune mari lângă orașe)
 CITIES = ['bucuresti', 'voluntari', 'otopeni', 'popesti-leordeni', 'chiajna', 'pantelimon', 'bragadiru', 'buftea',
-          'cluj-napoca', 'iasi', 'timisoara', 'constanta', 'brasov', 'craiova', 'galati', 'ploiesti', 'oradea',
-          'braila', 'arad', 'pitesti', 'sibiu', 'bacau', 'targu mures', 'baia mare', 'buzau', 'botosani',
-          'satu mare', 'ramnicu valcea', 'suceava', 'piatra neamt', 'drobeta-turnu severin', 'targu jiu',
-          'focsani', 'bistrita', 'tulcea', 'resita', 'slatina', 'calarasi', 'alba iulia', 'giurgiu', 'deva',
-          'zalau', 'sfantu gheorghe', 'vaslui', 'slobozia', 'alexandria', 'targoviste', 'miercurea ciuc',
-          'hunedoara', 'barlad', 'roman', 'turda', 'medias', 'onesti', 'mangalia']
+          'chitila', 'magurele', 'mogosoaia', 'corbeanca', 'berceni', 'domnesti', 'jilava', 'dobroesti',
+          'alba iulia', 'aiud', 'blaj', 'sebes', 'arad', 'pitesti', 'campulung', 'curtea de arges', 'mioveni',
+          'bacau', 'moinesti', 'onesti', 'oradea', 'beius', 'marghita', 'salonta', 'bistrita', 'botosani', 'dorohoi',
+          'braila', 'brasov', 'codlea', 'fagaras', 'sacele', 'ghimbav', 'buzau', 'ramnicu sarat', 'resita',
+          'caransebes', 'calarasi', 'oltenita', 'cluj-napoca', 'campia turzii', 'dej', 'gherla', 'turda', 'floresti',
+          'constanta', 'mangalia', 'medgidia', 'navodari', 'sfantu gheorghe', 'targu secuiesc', 'targoviste', 'moreni',
+          'craiova', 'bailesti', 'calafat', 'galati', 'tecuci', 'giurgiu', 'targu jiu', 'motru', 'miercurea ciuc',
+          'gheorgheni', 'odorheiu secuiesc', 'toplita', 'deva', 'brad', 'hunedoara', 'lupeni', 'orastie', 'petrosani',
+          'vulcan', 'slobozia', 'fetesti', 'urziceni', 'iasi', 'pascani', 'baia mare', 'sighetu marmatiei',
+          'drobeta-turnu severin', 'orsova', 'targu mures', 'reghin', 'sighisoara', 'tarnaveni', 'piatra neamt', 'roman',
+          'slatina', 'caracal', 'ploiesti', 'campina', 'satu mare', 'carei', 'zalau', 'sibiu', 'medias', 'suceava',
+          'campulung moldovenesc', 'falticeni', 'radauti', 'vatra dornei', 'alexandria', 'rosiorii de vede',
+          'turnu magurele', 'timisoara', 'lugoj', 'dumbravita', 'giroc', 'tulcea', 'vaslui', 'barlad', 'husi',
+          'ramnicu valcea', 'dragasani', 'focsani', 'adjud']
 PAUSE = float(os.environ.get('MP_PAUSE', '0.8'))
 
 
@@ -68,7 +76,9 @@ def matched(ref):
 def main(d, outf):
     res = {'date': time.strftime('%Y-%m-%d'), 'source': 'Monitorul Prețurilor (Consiliul Concurenței)', 'chains': {}}
     uats = {}
-    for c in CITIES:
+    sh = os.environ.get('SHARD', '0/1').split('/')
+    i, n = int(sh[0]), int(sh[1])
+    for c in CITIES[i::n]:
         try:
             uats[c] = uat_id(c)
             print('UAT', c, uats[c], flush=True)
@@ -124,5 +134,22 @@ def main(d, outf):
     print('scris', outf, os.path.getsize(outf), 'octeți')
 
 
+def merge(outf, parts):
+    """Unește rezultatele rulărilor pe bucăți (SHARD) într-un singur prices_local.json."""
+    res = None
+    for f in parts:
+        try: P = json.load(open(f))
+        except Exception as e: print('sar peste', f, e); continue
+        if res is None: res = {k: v for k, v in P.items() if k != 'chains'}; res['chains'] = {}
+        for key, C in P.get('chains', {}).items():
+            R = res['chains'].setdefault(key, {'national': C.get('national'), 'stores': []})
+            seen = {s['id'] for s in R['stores']}
+            R['stores'] += [s for s in C['stores'] if s['id'] not in seen]
+    if res:
+        json.dump(res, open(outf, 'w'), ensure_ascii=False, separators=(',', ':'))
+        print('unit:', {k: len(v['stores']) for k, v in res['chains'].items()})
+
+
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    if sys.argv[1] == 'merge': merge(sys.argv[2], sys.argv[3:])
+    else: main(sys.argv[1], sys.argv[2])

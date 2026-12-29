@@ -1,7 +1,7 @@
 /* ===== Prețuri după locație: magazinul cel mai apropiat din lanțul ales =====
    Locația se cere doar când utilizatorul apasă „Folosește locația mea”, se rotunjește (~1 km)
    și rămâne DOAR pe telefon (localStorage „cb-geo”); nu se trimite nicăieri și nu intră în contul sincronizat.
-   prices_local.json (colectat săptămânal din Monitorul Prețurilor) are magazinele din București, Ilfov și toate reședințele de județ,
+   prices_local.json (colectat săptămânal din Monitorul Prețurilor) are magazinele din București, Ilfov și toate municipiile,
    cu un factor de preț pe ingredient față de magazinul de referință al lanțului. */
 var GEO_KEY='cb-geo',GEO_MAX_KM=25,LOCAL=null,GEO_LOADING=false;
 function geoGet(){try{var g=JSON.parse(localStorage.getItem(GEO_KEY)||'null');return g&&isFinite(g.lat)&&isFinite(g.lon)?g:null;}catch(e){return null;}}

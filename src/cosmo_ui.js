@@ -19,6 +19,7 @@ var CB_IC={
   fam:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6M14.5 14.6c.8-.3 1.6-.4 2.5-.4 2 0 3.6 1.2 4.2 3.6"/>',
   user:'<circle cx="12" cy="9" r="3.5"/><path d="M5.5 19c1.2-3 3.6-4.5 6.5-4.5s5.3 1.5 6.5 4.5"/>',
   back:'<path d="M15 5l-7 7 7 7"/>',
+  work:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>'
 };
 function cbIc(k,cls){return '<svg class="'+(cls||'')+'" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CB_IC[k]+'</svg>';}
@@ -74,6 +75,7 @@ function cbMenuRender(){
   if(u)h+='<div class="cbuh"><span class="cbav on">'+cbEsc((cbNick().charAt(0)||'?').toUpperCase())+'</span><div><b>'+cbEsc(cbNick())+'</b><small class="pv">'+cbEsc(u.email||'')+'</small>'+(ACCT.fam?'':'')+'</div><button type="button" class="x" data-cbclose aria-label="Închide">×</button></div>';
   else h+='<div class="cbuh"><span class="cbav">'+cbIc('user')+'</span><div><b>Bine ai venit</b><small>Intră ca să salvezi planul pe orice telefon</small></div><button type="button" class="x" data-cbclose aria-label="Închide">×</button></div>';
   var it=[['acc','acct',u?'Setări cont':'Intră în cont'],['plan','tab:plan','Planul meu'],['fam','fam',ACCT.fam?'Plan de familie · '+cbMem(ACCT.fam.members.length):'Plan de familie'],['shop','tab:cump','Lista de cumpărături'],['set','tab:setari','Setările planului'],[cbIsDark()?'sun':'moon','theme',cbIsDark()?'Mod luminos':'Mod întunecat']];
+  if(u&&ACCT.planOwner)it.splice(1,0,['work','planlucru','Plan de lucru']);
   h+=it.map(function(x){return '<button type="button" class="cbmi" data-cbgo="'+x[1]+'"><span class="cbic">'+cbIc(x[0])+'</span><span>'+x[2]+'</span></button>';}).join('');
   var L=CB_LANGS.filter(function(l){return l[0]===LANG;})[0]||CB_LANGS[0];
   h+='<button type="button" class="cbmi" data-cbgo="lang"><span class="cbic">'+CB_FLAGS[L[0]]+'</span><span class="pv">'+L[1]+'</span><span class="chev" aria-hidden="true">›</span></button>';
@@ -274,6 +276,7 @@ document.addEventListener('click',function(e){
   if(t.hasAttribute('data-cbtheme')){cbSetTheme(t.dataset.cbtheme);return;}
   var g=t.dataset.cbgo;
   if(g==='theme'){cbSetTheme(cbIsDark()?'light':'dark');return;}
+  if(g==='planlucru'){location.href='/plan.html';return;}
   if(g==='lang'){cbLangUI();cbOpen('cbLangPop');return;}
   if(g==='fam'){cbClose();if(ACCT.user)cbFamOpen();else{ACCT.msg='';acctOpen();}return;}
   if(g&&g.indexOf('fam')===0){cbFamGo(g,t);return;}

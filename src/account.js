@@ -41,6 +41,8 @@ function acctGate(){if(ACCT.leaving)return;ACCT.quiet=true;try{if(ACCT.syncing){
 function acctBtn(){
   if(typeof cbUserUI==='function')cbUserUI();
   try{var uid=ACCT.user&&ACCT.user.id;if(uid&&ACCT.subFor!==uid&&typeof acctSubLoad==='function'){ACCT.subFor=uid;setTimeout(acctSubLoad,0);}if(!uid){ACCT.subFor=null;ACCT.sub=null;}}catch(e){}
+  /* scurtătura „Plan de lucru” din meniu: doar pentru proprietar (verificat în Supabase de plan_owner) */
+  try{var pu=ACCT.user&&ACCT.user.id;if(pu&&ACCT.ownFor!==pu&&ACCT.sb){ACCT.ownFor=pu;ACCT.sb.rpc('plan_owner').then(function(r){ACCT.planOwner=!r.error&&r.data===true;},function(){});}if(!pu){ACCT.ownFor=null;ACCT.planOwner=false;}}catch(e){}
   var b=document.querySelector('.acctbtn[data-x="acct"]');if(!b)return;
   b.textContent=ACCT.user?(acctDirty()?'Cont •':'Cont ✓'):'Cont';b.setAttribute('aria-label',ACCT.user?'Contul tău, conectat':'Cont');
 }

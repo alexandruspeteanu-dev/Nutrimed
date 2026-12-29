@@ -62,7 +62,7 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      matrix: {shard: [0, 1, 2, 3]}
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7]}
     steps:
       - uses: actions/checkout@v5
       - name: Certificat intermediar pentru monitorulpreturilor.info
@@ -73,7 +73,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {path: /tmp/art}
       - name: Magazinele din apropiere
-        env: {MP_CA: ca.pem, SHARD: "${{ matrix.shard }}/4"}
+        env: {MP_CA: ca.pem, SHARD: "${{ matrix.shard }}/8"}
         run: |
           mkdir -p /tmp/mp && find /tmp/art -name '*.json' -exec cp {} /tmp/mp/ \;
           python3 tools/scrape/mp_local.py /tmp/mp out_local_${{ matrix.shard }}.json

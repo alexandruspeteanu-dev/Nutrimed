@@ -54,14 +54,14 @@ jobs:
         with: {name: "mp-${{ matrix.tag }}", path: out/*.json, if-no-files-found: ignore}
 
   local:
-    # prețuri după locație: magazinele fiecărui lanț din București, Ilfov și 6 orașe mari
+    # prețuri după locație: magazinele fiecărui lanț din toate orașele și din comunele din jurul lor (12 joburi în paralel)
     needs: monitorul
     if: always() && (needs.monitorul.result == 'success' || needs.monitorul.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7]}
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
     steps:
       - uses: actions/checkout@v5
       - name: Certificat intermediar pentru monitorulpreturilor.info
@@ -72,7 +72,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {path: /tmp/art}
       - name: Magazinele din apropiere
-        env: {MP_CA: ca.pem, SHARD: "${{ matrix.shard }}/8"}
+        env: {MP_CA: ca.pem, SHARD: "${{ matrix.shard }}/12", MP_MINUTES: "160"}
         run: |
           mkdir -p /tmp/mp && find /tmp/art -name '*.json' -exec cp {} /tmp/mp/ \;
           python3 tools/scrape/mp_local.py /tmp/mp out_local_${{ matrix.shard }}.json

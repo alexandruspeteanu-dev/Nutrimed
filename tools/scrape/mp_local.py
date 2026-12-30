@@ -31,12 +31,12 @@ CHAINS = {
 }
 # București, Ilfov, toate cele 319 orașe și municipii ale României și comune mari lângă orașe
 CITIES = ['bucuresti', 'voluntari', 'otopeni', 'popesti-leordeni', 'chiajna', 'pantelimon', 'bragadiru', 'buftea',
-          'chitila', 'magurele', 'mogosoaia', 'corbeanca', 'berceni', 'domnesti', 'jilava', 'dobroesti',
+          'chitila', 'magurele', 'mogosoaia|ilfov', 'corbeanca|ilfov', 'berceni|ilfov', 'domnesti|ilfov', 'jilava|ilfov', 'dobroesti|ilfov',
           'alba iulia', 'aiud', 'blaj', 'sebes', 'arad', 'pitesti', 'campulung', 'curtea de arges', 'mioveni',
           'bacau', 'moinesti', 'onesti', 'oradea', 'beius', 'marghita', 'salonta', 'bistrita', 'botosani',
           'dorohoi', 'braila', 'brasov', 'codlea', 'fagaras', 'sacele', 'ghimbav', 'buzau', 'ramnicu sarat',
           'resita', 'caransebes', 'calarasi', 'oltenita', 'cluj-napoca', 'campia turzii', 'dej', 'gherla', 'turda',
-          'floresti', 'constanta', 'mangalia', 'medgidia', 'navodari', 'sfantu gheorghe', 'targu secuiesc',
+          'floresti|cluj', 'constanta', 'mangalia', 'medgidia', 'navodari', 'sfantu gheorghe', 'targu secuiesc',
           'targoviste', 'moreni', 'craiova', 'bailesti', 'calafat', 'galati', 'tecuci', 'giurgiu', 'targu jiu',
           'motru', 'miercurea ciuc', 'gheorgheni', 'odorheiu secuiesc', 'toplita', 'deva', 'brad', 'hunedoara',
           'lupeni', 'orastie', 'petrosani', 'vulcan', 'slobozia', 'fetesti', 'urziceni', 'iasi', 'pascani',
@@ -71,6 +71,57 @@ CITIES = ['bucuresti', 'voluntari', 'otopeni', 'popesti-leordeni', 'chiajna', 'p
           'baile olanesti', 'miercurea sibiului', 'ocna sibiului', 'aninoasa', 'dragomiresti', 'ocnele mari',
           'sulina', 'baia de aries', 'faurei', 'cazanesti', 'beresti', 'solca', 'borsec', 'baile govora', 'vascau',
           'nucet', 'baile tusnad']
+# comune din jurul orașelor, unde sunt multe supermarketuri (nume|județ, ca să nu le confundăm cu altele la fel)
+COMMUNES = {
+    'ilfov': ['afumati', 'balotesti', 'branesti', 'cernica', 'ciolpani', 'ciorogarla', 'clinceni', 'cornetu',
+              'dascalu', 'darasti-ilfov', 'dragomiresti-vale', 'ganeasa', 'glina', 'gradistea', 'gruiu',
+              'moara vlasiei', 'nuci', 'peris', 'petrachioaia', '1 decembrie', 'snagov', 'stefanestii de jos',
+              'tunari', 'vidra'],
+    'cluj': ['baciu', 'apahida', 'feleacu', 'gilau', 'chinteni', 'jucu', 'aiton'],
+    'timis': ['dumbravita', 'giroc', 'mosnita noua', 'ghiroda', 'sanmihaiu roman', 'sacalaz', 'remetea mare',
+              'sanandrei', 'dudestii noi', 'utvin'],
+    'iasi': ['miroslava', 'valea lupului', 'tomesti', 'ciurea', 'barnova', 'holboca', 'rediu', 'aroneanu', 'letcani'],
+    'brasov': ['sanpetru', 'harman', 'tarlungeni', 'cristian', 'bod', 'halchiu', 'feldioara', 'prejmer'],
+    'constanta': ['valu lui traian', 'cumpana', 'agigea', 'mihail kogalniceanu', 'lumina', 'tuzla', 'corbu',
+                  '23 august', 'limanu', 'costinesti'],
+    'sibiu': ['selimbar', 'sura mica', 'sura mare', 'cristian', 'poplaca', 'rasinari'],
+    'bihor': ['sanmartin', 'osorhei', 'paleu', 'nojorid', 'biharia', 'santandrei', 'bors'],
+    'arad': ['vladimirescu', 'zimandu nou', 'fantanele', 'livada', 'sagu'],
+    'dolj': ['isalnita', 'pielesti', 'malu mare', 'carcea', 'podari', 'simnicu de sus', 'bucovat', 'ghercesti'],
+    'arges': ['bradu', 'maracineni', 'bascov', 'albota', 'babana', 'merisani'],
+    'prahova': ['blejoi', 'barcanesti', 'paulesti', 'targsoru vechi', 'brazi', 'bucov', 'aricestii rahtivani',
+                'berceni', 'valea calugareasca', 'filipestii de padure'],
+    'bacau': ['margineni', 'hemeius', 'magura', 'nicolae balcescu', 'letea veche'],
+    'suceava': ['ipotesti', 'scheia', 'patrauti', 'moara', 'bosanci'],
+    'galati': ['sendreni', 'vanatori', 'smardan', 'schela'],
+    'braila': ['chiscani', 'vadeni', 'cazasu', 'baraganul'],
+    'mures': ['sancraiu de mures', 'sangeorgiu de mures', 'corunca', 'livezeni', 'cristesti', 'ernei'],
+    'maramures': ['recea', 'grosi', 'satulung', 'mocira'],
+    'satu mare': ['vetis', 'botiz', 'odoreu'],
+    'buzau': ['vernesti', 'maracineni', 'tintesti', 'merei'],
+    'alba': ['ciugud', 'santimbru', 'galda de jos'],
+    'hunedoara': ['harau', 'santamaria-orlea'],
+    'valcea': ['budesti', 'vladesti', 'bujoreni', 'mihaesti'],
+    'dambovita': ['razvad', 'ulmi', 'dragomiresti', 'sotanga', 'branesti'],
+    'vrancea': ['campineanca', 'golesti', 'carligele'],
+    'neamt': ['dumbrava rosie', 'savinesti', 'alexandru cel bun', 'girov'],
+    'botosani': ['curtesti', 'rachiti', 'mihai eminescu'],
+    'salaj': ['mirsid', 'crasna'],
+    'bistrita-nasaud': ['livezile', 'unirea', 'sieu-magherus'],
+    'olt': ['slatioara', 'valea mare'],
+    'gorj': ['dragutesti', 'balesti'],
+    'mehedinti': ['simian', 'breznita-ocol'],
+    'teleorman': ['nanov'],
+    'giurgiu': ['ghimpati', 'bolintin-deal', 'ogrezeni'],
+    'calarasi': ['cuza voda', 'modelu'],
+    'ialomita': ['amara', 'grivita'],
+    'tulcea': ['mahmudia', 'nufaru'],
+    'vaslui': ['lipovat', 'muntenii de jos'],
+    'covasna': ['ilieni', 'chichis'],
+    'harghita': ['ciumani', 'suseni'],
+    'caras-severin': ['valiug', 'goruia'],
+}
+CITIES += [c + '|' + j for j, L in COMMUNES.items() for c in L]
 PAUSE = float(os.environ.get('MP_PAUSE', '0.8'))
 
 
@@ -79,12 +130,22 @@ def _n(x):
 
 
 def uat_id(name):
-    """UAT-ul orașului: preferă municipiul/orașul cu exact acest nume, nu o comună cu nume asemănător."""
+    """UAT-ul localității: preferă municipiul/orașul cu exact acest nume, nu o comună cu nume asemănător.
+    „nume|județ” alege comuna (sau orașul) din județul dat, pentru nume care apar în mai multe județe."""
+    name, _, county = name.partition('|')
     root = get(BASE + "/GetUATByName?uatname=" + urllib.parse.quote(name))
     found = [(t(u, "Id"), t(u, "Name")) for u in root.iter(NS + "UAT")]
     if not found:
         raise SystemExit("UAT negăsit: " + name)
     want = _n(name)
+    if county:
+        cw = _n(county)
+        for pref in ('municipiul ', 'oras ', 'comuna ', ''):
+            for i, nm in found:
+                parts = [x.strip() for x in _n(nm).split(',')]
+                if parts[0] == pref + want and len(parts) > 1 and cw in parts[-1]:
+                    return i, nm
+        raise SystemExit("UAT negăsit în județ: " + name + ', ' + county)
     for pref in ('municipiul ', 'oras ', ''):
         for i, nm in found:
             first = _n(nm).split(',')[0].strip()
@@ -163,10 +224,12 @@ def find_unit(net, part):
 LEAF = 2.5  # km: cererile pe coordonate par limitate la câțiva km, așa că mergem pe pătrate mici
 
 
-def cover(net, part, lat, lon, half, stores, city, national, refp, pid2ing, depth=0):
+def cover(net, part, lat, lon, half, stores, city, national, refp, pid2ing, depth=0, tiles=None):
     """Acoperă un pătrat (latura 2*half km) cu cereri. Pătratele mai mari de LEAF se împart direct în 4
-    (o cerere pe o rază mare întoarce doar magazinele din centru); un pătrat mic care atinge plafonul se împarte și el."""
+    (o cerere pe o rază mare întoarce doar magazinele din centru); un pătrat mic care atinge plafonul se împarte și el.
+    tiles (listă): primește pătratele mici în care au apărut magazine, ca restul produselor să se ceară doar acolo."""
     q = 0
+    if late(): return 0
     if half <= LEAF:
         try:
             root = q_ll(net, part, lat, lon, half * 1.42)
@@ -175,20 +238,32 @@ def cover(net, part, lat, lon, half, stores, city, national, refp, pid2ing, dept
         time.sleep(PAUSE)
         n = parse(root, stores, city, national, refp, pid2ing); q = 1
         if n < CAP or half <= 0.3 or depth >= 8:
+            if n and tiles is not None: tiles.append((lat, lon, half))
             return q
     dl, dg = half / 2 / 111.0, half / 2 / (111.0 * math.cos(math.radians(lat)))
     for sy in (-1, 1):
         for sx in (-1, 1):
-            q += cover(net, part, lat + sy * dl, lon + sx * dg, half / 2, stores, city, national, refp, pid2ing, depth + 1)
+            q += cover(net, part, lat + sy * dl, lon + sx * dg, half / 2, stores, city, national, refp, pid2ing, depth + 1, tiles)
     return q
+
+
+T0 = time.time()
+MINUTES = float(os.environ.get('MP_MINUTES', '160'))  # după atâtea minute se oprește și scrie ce a găsit
+
+
+def late():
+    return time.time() - T0 > MINUTES * 60
 
 
 def main(d, outf):
     res = {'date': time.strftime('%Y-%m-%d'), 'source': 'Monitorul Prețurilor (Consiliul Concurenței)', 'chains': {}}
-    uats = {}
     sh = os.environ.get('SHARD', '0/1').split('/')
     i, n = int(sh[0]), int(sh[1])
-    for c in CITIES[i::n]:
+    # munca se împarte pe perechi (localitate, lanț): Bucureștiul (cel mai greu) ajunge pe joburi diferite pentru fiecare lanț
+    work = [(c, k) for c in CITIES for k in CHAINS]
+    mine = work[i::n]
+    uats = {}
+    for c in dict.fromkeys(c for c, _ in mine):
         try:
             uats[c] = uat_id(c)
             print('UAT', c, uats[c], flush=True)
@@ -196,6 +271,9 @@ def main(d, outf):
             print('UAT negăsit', c, e, flush=True)
         time.sleep(PAUSE)
     for key, (net, tag, national) in CHAINS.items():
+        cities = [c for c, k in mine if k == key and c in uats]
+        if not cities: continue
+        if late(): print('timp expirat, mă opresc la', key, flush=True); break
         ref = os.path.join(d, tag + '.json')
         if not os.path.exists(ref):
             print(key, ': lipsește', ref, flush=True); continue
@@ -212,9 +290,20 @@ def main(d, outf):
         pids = sorted(refp) if not national else sorted(refp)[:80]
         if UNIT is None: find_unit(net, pids[:80])
         stores = {}
-        for city, (uat, uname) in uats.items():
+        for city in cities:
+            uat, uname = uats[city]
+            tiles = None
             for k in range(0, len(pids), 150):
+                if late(): break
                 part = pids[k:k + 150]
+                if tiles is not None:
+                    # orașul a fost acoperit pe zone: restul produselor doar în pătratele cu magazine
+                    for (la, lo, hf) in tiles:
+                        if late(): break
+                        try: parse(q_ll(net, part, la, lo, hf * 1.42), stores, city, national, refp, pid2ing)
+                        except BaseException as e: print('  eroare zonă', city, e, flush=True)
+                        time.sleep(PAUSE)
+                    continue
                 q = (f"{BASE}/GetStoresForProductsByUat?uatId={uat}&OrderBy=price"
                      f"&csvnetworkids={urllib.parse.quote(net)}&csvprodids={','.join(part)}")
                 try:
@@ -231,13 +320,16 @@ def main(d, outf):
                         lo0, lo1 = min(p[1] for p in pts), max(p[1] for p in pts)
                         cl, cg = (la0 + la1) / 2, (lo0 + lo1) / 2
                         half = max((la1 - la0) * 111.0, (lo1 - lo0) * 111.0 * math.cos(math.radians(cl))) / 2 + 5
-                        nq = cover(net, part, cl, cg, half, stores, city, national, refp, pid2ing)
-                        print(f'  {key} {city}: plafon atins, {nq} cereri pe zone', flush=True)
+                        tiles = []
+                        nq = cover(net, part, cl, cg, half, stores, city, national, refp, pid2ing, tiles=tiles)
+                        print(f'  {key} {city}: plafon atins, {nq} cereri pe zone, {len(tiles)} zone cu magazine', flush=True)
             print(f"  {key} {city}: {sum(1 for s in stores.values() if s['c'] == city)} magazine", flush=True)
         L = [s for s in stores.values() if s['lat'] and s['lon']]
         if L:
             res['chains'][key] = {'national': national, 'stores': L}
         print(key, ':', len(L), 'magazine cu coordonate', flush=True)
+        # scrie după fiecare lanț, ca un job oprit la jumătate să nu piardă tot
+        json.dump(res, open(outf, 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump(res, open(outf, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('scris', outf, os.path.getsize(outf), 'octeți')
 

@@ -1,5 +1,6 @@
 /* Căutare în orice aliment (pentru „Ce nu vrei să vezi niciodată”) */
 var FOODVOC=('Agrișe,Alune de pădure,Alune de pământ,Ananas,Anghinare,Ansoa,Ardei iute,Ardei kapia,Avocado,Banane,Bacon,Bame,Bere,Busuioc,Brânză cu mucegai,Brânză de burduf,Brânză feta,Brânză topită,Broccoli,Bulgur,Cacao,Caise,Caju,Cartofi dulci,Cașcaval,Castraveți murați,Cătină,Cârnați,Chimen,Ciuperci,Ciocolată,Cocos,Conopidă,Coriandru,Creveți,Crap,Curcan,Curmale,Dovleac,Fasole boabe,Fasole verde,Ficat,Ficat de pui,Fistic,Gutui,Hamsii,Hering,Hrișcă,Iahnie,Icre,Inimi de pui,Iaurt,Kefir,Kiwi,Lămâie,Lapte,Lapte de capră,Lapte de cocos,Leuștean,Lime,Linte,Mac,Macrou,Mandarine,Mango,Maioneză,Mazăre,Mălai,Măsline,Mămăligă,Mei,Miere,Migdale,Mere,Mușchi de porc,Murături,Mustar,Năut,Nectarine,Nuci,Oțet,Orez,Ouă,Ovăz,Paprika,Paste,Pătrunjel,Pepene galben,Pepene verde,Pere,Pește,Pește afumat,Piersici,Pipote,Porumb,Praz,Prune,Pui,Quinoa,Ridichi,Roșii,Rucola,Salam,Salată verde,Sardine,Sfeclă roșie,Slănină,Smântână,Somon,Spanac,Stridii,Struguri,Suncă,Susan,Șampinioane,Șobolani,Telemea,Țelină,Tofu,Tonul,Ton,Trandafir,Turmeric,Unt,Usturoi,Vinete,Vită,Varză,Varză murată,Varză de Bruxelles,Zacuscă,Zahăr,Zmeură,Afine,Căpșuni,Ghimbir,Dovlecei,Ceapă,Ceapă verde,Morcovi,Cartofi,Pâine,Pâine integrală,Porc,Carne de porc,Carne de vită,Carne de pui,Carne tocată,Cârnăciori,Mici,Pastramă,Ciolan,Ciorbă,Supă,Aluat,Brânză de vaci,Urdă,Ricotta,Mozzarella,Parmezan,Smochine,Stafide,Semințe de dovleac,Semințe de floarea soarelui,Semințe de chia,Semințe de in,Fructe de mare,Calamar,Midii,Păstrăv,Biban,Somn,Șalău,Ciuperci pleurotus,Anason,Scorțișoară,Cimbru,Oregano,Rozmarin,Ardei gras,Ardei capia,Sparanghel,Spanac,Gogoșari,Gulie,Păstârnac,Dovleac copt,Napi,Cicoare,Andive,Fenicul').split(',');
+function fesc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function fnz(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
 function dislikeHit(rec){
   var ks=Object.keys(S.dislike).filter(function(k){return k.indexOf('f:')===0;});
@@ -28,7 +29,7 @@ function renderFoodChips(){
   ['wz','set'].forEach(function(p){
     var c=el(p+'-fc');if(!c)return;
     var ks=Object.keys(S.dislike).filter(function(k){return k.indexOf('f:')===0;});
-    c.innerHTML=ks.map(function(k){return '<button type="button" class="chip on" data-x="fdel" data-k="'+k+'" aria-label="Scoate '+S.dislike[k]+'">'+S.dislike[k]+' ✕</button>';}).join('');
+    c.innerHTML=ks.map(function(k){return '<button type="button" class="chip on" data-x="fdel" data-k="'+fesc(k)+'" aria-label="Scoate '+fesc(S.dislike[k])+'">'+fesc(S.dislike[k])+' ✕</button>';}).join('');
   });
   var n=Object.keys(S.dislike).length,dn=el('wz-dn');if(dn)dn.textContent=n?n+' excluse':'Nimic exclus încă';
 }
@@ -37,7 +38,7 @@ function foodShow(p,q){
   var res=q.trim().length>=2?foodResults(q):[];
   if(!res.length){box.hidden=true;box.innerHTML='';return;}
   box.hidden=false;
-  box.innerHTML=res.map(function(r){var on=!!S.dislike[r.key];return '<button type="button" class="fr" data-x="fadd" data-p="'+p+'" data-k="'+r.key+'" data-l="'+r.label.replace(/"/g,'')+'">'+r.label+(on?'<i>exclus ✓</i>':ING[r.key]?'':'<i>adaugă</i>')+'</button>';}).join('');
+  box.innerHTML=res.map(function(r){var on=!!S.dislike[r.key];return '<button type="button" class="fr" data-x="fadd" data-p="'+p+'" data-k="'+fesc(r.key)+'" data-l="'+fesc(r.label)+'">'+fesc(r.label)+(on?'<i>exclus ✓</i>':ING[r.key]?'':'<i>adaugă</i>')+'</button>';}).join('');
 }
 function foodToggle(key,label){
   if(S.dislike[key])delete S.dislike[key];else S.dislike[key]=ING[key]?true:label;

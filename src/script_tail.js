@@ -46,7 +46,7 @@ function load(){
     S.days=clampInt(s.days,1,14,DEF.days);
     var kc=parseFloat(s.kcal);S.kcal=(kc>=800&&kc<=4500)?Math.round(kc):0;
     S.dislike={};
-    if(s.dislike&&typeof s.dislike==='object'){Object.keys(s.dislike).forEach(function(id){if(ING[id]&&s.dislike[id])S.dislike[id]=true;else if(id.indexOf('f:')===0&&typeof s.dislike[id]==='string'&&s.dislike[id].length<40)S.dislike[id]=s.dislike[id];});}
+    if(s.dislike&&typeof s.dislike==='object'){Object.keys(s.dislike).forEach(function(id){if(ING[id]&&s.dislike[id])S.dislike[id]=true;else if(id.indexOf('f:')===0&&id.length<44&&typeof s.dislike[id]==='string'&&s.dislike[id].length<40)S.dislike[id]=s.dislike[id];});}
     else S.dislike={linte:true};
     MEALS.forEach(function(m){
       S.meals[m.k]=!!(s.meals&&s.meals[m.k]);

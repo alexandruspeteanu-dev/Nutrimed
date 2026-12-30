@@ -27,7 +27,7 @@ function acctUrlErr(){
 function acctInit(){
   acctUrlErr();
   var c=acctCfg();if(!c){ACCT.ready=true;acctBtn();return;}
-  var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+  var s=document.createElement('script');s.src='/vendor/supabase-2.45.4/supabase.js';
   s.onload=function(){
     try{ACCT.sb=window.supabase.createClient(c.supabaseUrl,c.supabaseKey);}catch(e){ACCT.ready=true;acctGate();return;}
     ACCT.sb.auth.getSession().then(function(r){ACCT.user=r.data&&r.data.session?r.data.session.user:null;ACCT.ready=true;if(ACCT.user)ACCT.syncing=true;acctBtn();acctGate();if(ACCT.openErr&&!ACCT.user){ACCT.openErr=false;acctOpen();}if(ACCT.recovery&&ACCT.user){ACCT.msg='';acctOpen();}if(ACCT.user){acctSync();acctLang();}acctRatings();});
@@ -244,6 +244,7 @@ document.addEventListener('click',function(e){
   else if(a==='acctaccno'){ACCT.askAcc=false;acctRender();}
   else if(a==='acctaccdel'&&ACCT.sb){ACCT.askAcc=false;ACCT.msg='Se șterge contul…';acctRender();
     ACCT.sb.rpc('delete_my_account').then(function(r){
+      if(r&&r.error&&/activesub/.test(r.error.message||'')){ACCT.msg='Ai un abonament Premium care se reînnoiește. Anulează-l întâi din „Gestionează abonamentul”, apoi poți șterge contul.';acctRender();return;}
       if(r&&r.error){ACCT.msg='Nu am putut șterge contul. Scrie-ne la contact@cosmobitebudget.ro și îl ștergem noi.';acctRender();return;}
       ACCT.leaving=true;try{localStorage.setItem(KEY+'-bye','1');}catch(e){}acctDoOut();
     });}

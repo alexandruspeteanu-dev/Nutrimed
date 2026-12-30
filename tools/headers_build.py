@@ -24,7 +24,7 @@ SB = ['https://ogxcuxvbpkxcmuavckri.supabase.co', 'https://dgbbucuborzpwxjugdkm.
 csp = '; '.join([
     "default-src 'self'",
     "script-src 'self' " + ' '.join(hashes) + (" 'unsafe-hashes' " + ' '.join(h(x) for x in sorted(handlers)) if handlers else '') +
-    " https://cdn.jsdelivr.net/npm/@supabase/ https://static.cloudflareinsights.com",
+    " https://static.cloudflareinsights.com",
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self' data:",
     "img-src 'self' https://cosmobitebudget.ro data: blob:",
@@ -56,6 +56,9 @@ out = """# Generat de tools/headers_build.py la fiecare build. Nu edita de mÃ¢nÄ
   Cache-Control: public, max-age=604800
 
 /fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/vendor/*
   Cache-Control: public, max-age=31536000, immutable
 
 /i18n-*

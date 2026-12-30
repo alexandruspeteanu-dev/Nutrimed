@@ -11,3 +11,4 @@ CNAME
 wrangler.jsonc
 .assetsignore
 **/__pycache__
+tests

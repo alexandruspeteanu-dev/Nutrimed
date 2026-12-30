@@ -25,6 +25,8 @@ async function save(sub: Stripe.Subscription) {
     cancel_at_period_end: !!sub.cancel_at_period_end,
     updated_at: new Date().toISOString(),
   });
+  // contul a fost șters între timp (abonamentul anulat se încheie mai târziu): nu e o eroare, altfel Stripe reîncearcă zile întregi
+  if (error && error.code === "23503") { console.warn("webhook: cont șters", customer); return; }
   if (error) throw error;
 }
 

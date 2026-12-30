@@ -288,7 +288,7 @@
     return new Promise(function (ok, bad) {
       if (window.supabase) return ok();
       var s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+      s.src = '/vendor/supabase-2.45.4/supabase.js';
       s.onload = ok; s.onerror = function () { bad(new Error('Nu s-a încărcat biblioteca de conturi.')); };
       document.head.appendChild(s);
     });

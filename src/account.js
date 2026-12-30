@@ -331,6 +331,8 @@ function famCreate(name){
 }
 function famJoin(code,name){
   return ACCT.sb.rpc('join_family',{p_code:code,p_name:name||null}).then(function(r){
+    /* „ești deja în familie”: dacă e chiar familia cu codul ăsta (de ex. a doua apăsare), nu e o eroare */
+    if(r.error&&/already/.test((r.error.message||'')+'')){return famLoad().then(function(){if(ACCT.fam&&ACCT.fam.code===code){ACCT.msg='';famUI();return;}ACCT.msg=famErr(r.error);famUI();});}
     if(r.error){ACCT.msg=famErr(r.error);famUI();return;}
     ACCT.msg='';return famAfter();
   });

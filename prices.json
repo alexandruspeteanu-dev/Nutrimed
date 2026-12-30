@@ -21,7 +21,7 @@
    "pack": 1000
   },
   "banana": {
-   "p": 4.99,
+   "p": 6.99,
    "src": "l",
    "lbl": "Banane"
   },
@@ -37,8 +37,8 @@
    "pack": 1000
   },
   "portocale": {
-   "p": 4.29,
-   "src": "c",
+   "p": 3.49,
+   "src": "l",
    "lbl": "Portocale"
   },
   "avocado": {
@@ -251,8 +251,8 @@
    "lbl": "Pulpa porc fara os"
   },
   "clementine": {
-   "p": 4.99,
-   "src": "l",
+   "p": 6.51,
+   "src": "c",
    "lbl": "Clementine cu frunze"
   },
   "kaki": {

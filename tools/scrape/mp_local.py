@@ -141,7 +141,7 @@ def find_unit(net, part):
     """Află dacă „buffer” e în km sau în metri: o cerere în centrul Bucureștiului cu valoarea 3."""
     global UNIT
     lat, lon = 44.4268, 26.1025
-    for u, val in (('km', 3), ('m', 3000)):
+    for u, val in (('km', 3), ('m', 3000), ('m?', 20000)):
         try:
             root = get(f"{BASE}/GetStoresForProductsByLatLon?lat={lat}&lon={lon}&buffer={val}&OrderBy=price"
                        f"&csvnetworkids={urllib.parse.quote(net)}&csvprodids={','.join(part)}")
@@ -153,24 +153,33 @@ def find_unit(net, part):
             try: ds.append(km(lat, lon, float(t(loc, 'Lat')), float(t(loc, 'Lon'))))
             except (TypeError, ValueError): pass
         print(f'  test buffer={val}: {len(ds)} magazine, cel mai departe la {max(ds) if ds else 0:.1f} km', flush=True)
-        if ds and max(ds) <= 6:
-            UNIT = u; print('  unitatea buffer:', u, flush=True); return
-    UNIT = 'm'; print('  unitatea buffer: nu e clară, folosesc metri', flush=True)
+        if u == 'm?': continue
+        if ds and max(ds) <= 6 and UNIT is None:
+            UNIT = u; print('  unitatea buffer:', u, flush=True)
+    if UNIT is None:
+        UNIT = 'm'; print('  unitatea buffer: nu e clară, folosesc metri', flush=True)
+
+
+LEAF = 2.5  # km: cererile pe coordonate par limitate la câțiva km, așa că mergem pe pătrate mici
 
 
 def cover(net, part, lat, lon, half, stores, city, national, refp, pid2ing, depth=0):
-    """Acoperă un pătrat (latura 2*half km) cu cereri; dacă o cerere atinge plafonul, împarte în 4."""
-    try:
-        root = q_ll(net, part, lat, lon, half * 1.42)
-    except BaseException as e:
-        print('  eroare zonă', city, e, flush=True); return 0
-    time.sleep(PAUSE)
-    n = parse(root, stores, city, national, refp, pid2ing); q = 1
-    if n >= CAP and half > 0.3 and depth < 7:
-        dl, dg = half / 2 / 111.0, half / 2 / (111.0 * math.cos(math.radians(lat)))
-        for sy in (-1, 1):
-            for sx in (-1, 1):
-                q += cover(net, part, lat + sy * dl, lon + sx * dg, half / 2, stores, city, national, refp, pid2ing, depth + 1)
+    """Acoperă un pătrat (latura 2*half km) cu cereri. Pătratele mai mari de LEAF se împart direct în 4
+    (o cerere pe o rază mare întoarce doar magazinele din centru); un pătrat mic care atinge plafonul se împarte și el."""
+    q = 0
+    if half <= LEAF:
+        try:
+            root = q_ll(net, part, lat, lon, half * 1.42)
+        except BaseException as e:
+            print('  eroare zonă', city, e, flush=True); return 0
+        time.sleep(PAUSE)
+        n = parse(root, stores, city, national, refp, pid2ing); q = 1
+        if n < CAP or half <= 0.3 or depth >= 8:
+            return q
+    dl, dg = half / 2 / 111.0, half / 2 / (111.0 * math.cos(math.radians(lat)))
+    for sy in (-1, 1):
+        for sx in (-1, 1):
+            q += cover(net, part, lat + sy * dl, lon + sx * dg, half / 2, stores, city, national, refp, pid2ing, depth + 1)
     return q
 
 

@@ -235,6 +235,7 @@ document.addEventListener('click',function(e){
   else if(a==='acctoutcancel'){ACCT.askOut=false;if(ACCT.askMenu){ACCT.askMenu=false;acctClose();}else acctRender();}
   else if(a==='acctsubm'||a==='acctsuby'){acctSubBuy(a==='acctsubm'?SUB_PRICES.m:SUB_PRICES.y);}
   else if(a==='acctportal'){acctSubPortal();}
+  else if(a==='acctpay'){if(typeof payOpen==='function')payOpen();}
   else if(a==='acctsave'){acctSave();}
   else if(a==='acctpull'&&ACCT.sb){ACCT.sb.from('profiles').select('data').eq('id',ACCT.user.id).maybeSingle().then(function(r){if(r.data&&r.data.data)acctApply(r.data.data);else{ACCT.msg='Nu există încă date în cont.';acctRender();}});}
   else if(a==='acctcloud'){acctApply(ACCT.cloud);acctMark();}
@@ -301,6 +302,8 @@ function famSave(){
     if(c.error||!c.data){ACCT.ok=false;ACCT.msg='Nu am putut salva planul familiei. Verifică internetul.';famUI();return;}
     if(lts&&famT(c.data.updated_at)>famT(lts)&&c.data.updated_by!==uid){ACCT.ok=true;return famPull('conflict');}
     return ACCT.sb.from('families').update({data:acctPayload()}).eq('id',ACCT.fam.id).select('updated_at').then(function(r){
+      /* fără eroare, dar niciun rând salvat: baza de date a refuzat (familia nu are Premium activ) */
+      if(!r.error&&(!r.data||!r.data.length)){ACCT.ok=false;ACCT.saving=0;ACCT.msg='Planul de familie e inclus în Premium. Doar membrii unei familii cu Premium activ pot salva planul.';famUI();return;}
       ACCT.ok=!r.error;
       if(!r.error){var ts=r.data&&r.data[0]?r.data[0].updated_at:'';acctMark(ts);acctClean();acctBtn();var d=new Date();ACCT.ts=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
       else{try{console.warn('famsave',r.error);}catch(e){}ACCT.msg='Nu am putut salva planul familiei. Încearcă din nou.';}
@@ -314,6 +317,8 @@ function famErr(e){
   if(/already/.test(m))return 'Ești deja într-o familie.';
   if(/full/.test(m))return 'Familia are deja 8 membri.';
   if(/notowner/.test(m))return 'Doar administratorul familiei poate face asta.';
+  if(/noprem/.test(m))return 'Familia aceasta nu are Premium activ. Cel care plătește abonamentul trebuie să-l reînnoiască.';
+  if(/premium/.test(m))return 'Planul de familie e inclus în Premium.';
   if(famMissing(e))return 'Planul de familie nu e pornit încă în baza de date.';
   return 'Nu a mers. Încearcă din nou.';
 }
@@ -418,9 +423,8 @@ function acctSubHtml(){if(!acctSubOn()||!ACCT.user)return '';
   else if(acctSubActive()){var r=ACCT.sub,yr=r.price_id===SUB_PRICES.y;
     h+='<p class="acp-sub"><span>'+(yr?'Premium activ (anual).':'Premium activ (lunar).')+'</span> <span>'+(r.cancel_at_period_end?'Se încheie pe:':'Se reînnoiește pe:')+'</span> <b>'+acctSubDate(r.current_period_end)+'</b></p>';
     h+='<button type="button" class="acp-btn" data-x="acctportal">Gestionează abonamentul</button>';}
-  else{h+='<p class="acp-sub">Planuri pe 7 zile, plan de familie și toate funcțiile Premium.</p>';
-    h+='<button type="button" class="acp-btn" data-x="acctsubm">15,99 lei / lună</button> <button type="button" class="acp-btn" data-x="acctsuby">120 lei / an</button>';
-    h+='<p class="acp-sub">Plata se face pe pagina securizată Stripe. Poți anula oricând.</p>';}
+  else{h+='<p class="acp-sub">Fără reclame și plan de familie.</p>';
+    h+='<button type="button" class="acp-btn acp-pri" data-x="acctpay">Vezi Premium</button>';}
   if(ACCT.subMsg)h+='<p class="acp-sub">'+acctEsc(ACCT.subMsg)+'</p>';
   return h+'</section>';}
 function acctSubCall(fn,body){return ACCT.sb.functions.invoke(fn,{body:body}).then(function(r){

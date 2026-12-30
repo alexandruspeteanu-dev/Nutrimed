@@ -153,3 +153,25 @@ html,body{overflow-x:hidden}
 .geon small{color:var(--muted)}
 .geoact{margin:4px 0 0;font-size:13px;color:var(--muted)}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
+/* ecranul de abonament Premium */
+.payov{overflow-y:auto;align-items:flex-start}
+.paybox{position:relative;width:100%;max-width:400px;margin:auto;background:var(--surface,#141414);color:var(--ink,#f5f5f5);border:1px solid var(--line,#262626);border-radius:22px;padding:20px 18px 14px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.payx{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--muted,#9a9a9a);font-size:28px;line-height:1;padding:6px 10px;cursor:pointer}
+.paymasc img,.paymasc svg{width:84px;height:84px;object-fit:contain}
+.payh{margin:4px 0 6px;font-size:22px}
+.paywhy{margin:0 0 8px;color:var(--accent,#ff6b0a);font-weight:700}
+.payben{list-style:none;padding:0;margin:8px 0 14px;text-align:left}
+.payben li{position:relative;padding:5px 0 5px 26px;font-size:15px}
+.payben li:before{content:'✓';position:absolute;left:4px;top:5px;color:var(--accent,#ff6b0a);font-weight:800}
+.paycard{position:relative;display:block;width:100%;text-align:left;margin:0 0 10px;padding:14px 14px 12px;background:var(--bg,#0b0b0b);color:inherit;border:2px solid var(--line,#262626);border-radius:16px;font:inherit;cursor:pointer}
+.paycard.on{border-color:var(--accent,#ff6b0a);background:color-mix(in srgb,var(--accent,#ff6b0a) 10%,var(--bg,#0b0b0b))}
+.paybadge{position:absolute;top:-11px;right:14px;background:var(--accent,#ff6b0a);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+.payrow{display:flex;align-items:center;gap:10px}
+.payrow b{font-size:17px}
+.payprice{margin-left:auto;font-weight:800;font-size:17px}
+.payradio{width:18px;height:18px;border-radius:50%;border:2px solid var(--muted,#9a9a9a);flex:none}
+.paycard.on .payradio{border-color:var(--accent,#ff6b0a);box-shadow:inset 0 0 0 4px var(--bg,#0b0b0b);background:var(--accent,#ff6b0a)}
+.payper{display:block;margin:6px 0 0 28px;font-size:14px;font-weight:600}
+.payfun{display:block;margin:3px 0 0 28px;font-size:13px;color:var(--muted,#9a9a9a);font-style:italic}
+.paygo{width:100%;margin-top:6px}
+.payfine{font-size:12px;color:var(--muted,#9a9a9a);margin:10px 0 0;line-height:1.45}

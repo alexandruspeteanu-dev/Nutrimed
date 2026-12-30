@@ -233,7 +233,7 @@ function cbFamRender(){
     h+='<section class="acp-box"><h3>Ai primit un cod?</h3>';
     h+='<label class="acp-lbl" for="cbFamCode">Codul primit de la familie</label><input id="cbFamCode" class="acp-code-in" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD2345">';
     h+='<p class="acp-note">Planul tău de acum va fi înlocuit cu planul familiei.</p><button type="button" class="acp-btn acp-pri" data-cbgo="famjoin">Intră în familie</button></section>';
-    h+='<section class="acp-box"><h3>Începi tu?</h3><p class="acp-sub">Planul tău de acum devine planul familiei, iar tu primești un cod de trimis celorlalți.</p><button type="button" class="acp-btn acp-pri" data-cbgo="famcreate">Creează un plan de familie</button></section>';
+    h+='<section class="acp-box"><h3>Începi tu?</h3><p class="acp-sub">Planul tău de acum devine planul familiei, iar tu primești un cod de trimis celorlalți.</p>'+(typeof payOn==='function'&&payOn()&&!acctSubActive()?'<p class="acp-note">Inclus în Premium.</p>':'')+'<button type="button" class="acp-btn acp-pri" data-cbgo="famcreate">Creează un plan de familie</button></section>';
   }else{
     var own=f.role==='owner';
     h+='<section class="acp-box"><div class="acp-code"><div><small>Codul familiei</small><b class="pv">'+cbEsc(f.code)+'</b></div><button type="button" class="acp-ed" data-cbgo="famcopy">Copiază</button></div>';
@@ -254,7 +254,7 @@ function cbFamGo(g,t){
   var run=function(p){CB_FAM.busy=true;ACCT.msg='';Promise.resolve(p).then(done,function(){done();ACCT.msg='Nu a mers. Încearcă din nou.';cbFamRender();});};
   if(g==='famclose'){cbFamClose();}
   else if(g==='famjoin'){var c=(el('cbFamCode')&&el('cbFamCode').value||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();if(c.length<6){ACCT.msg='Scrie codul de familie primit.';cbFamRender();return;}CB_FAM.join=false;run(famJoin(c,cbNick()));}
-  else if(g==='famcreate'){run(famCreate(cbNick()));}
+  else if(g==='famcreate'){if(typeof payOn==='function'&&payOn()&&!acctSubActive()){payOpen('fam');return;}run(famCreate(cbNick()));}
   else if(g==='famshare'){cbFamShare();}
   else if(g==='famcopytext'){var tx=cbFamText(ACCT.fam.code);try{navigator.clipboard.writeText(tx).then(function(){toast('Mesajul a fost copiat');},function(){toast(tx);});}catch(e){toast(tx);}}
   else if(g==='famcopy'){var code=ACCT.fam&&ACCT.fam.code;try{navigator.clipboard.writeText(code).then(function(){toast('Codul a fost copiat');},function(){toast('Codul: '+code);});}catch(e){toast('Codul: '+code);}}

@@ -32,7 +32,7 @@ function adShow(label,cb){
     var t=e.target.closest('#adGo,[data-ad]');if(!t)return;
     if(t.id==='adGo'){if(t.disabled)return;clearInterval(tm);o.remove();cb();return;}
     if(t.dataset.ad==='no'){clearInterval(tm);o.remove();return;}
-    if(t.dataset.ad==='prem'){clearInterval(tm);o.remove();if(typeof acctOpen==='function'){ACCT.msg='';acctOpen();}}
+    if(t.dataset.ad==='prem'){clearInterval(tm);o.remove();if(typeof payOpen==='function')payOpen('ads');}
   });
 }
 

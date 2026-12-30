@@ -1,5 +1,5 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "source": "Lista zilnică de prețuri Lidl România",
  "items": {
   "ovaz": {
@@ -1063,10 +1063,6 @@
      "p": 30.44,
      "lbl": "COASTE DE PORC ST. LOUIS"
     },
-    "cotletmiel": {
-     "p": 119.9,
-     "lbl": "ANTRICOT DE MIEL IRLANDEZ CU OS"
-    },
     "dorada": {
      "p": 57.9,
      "lbl": "OCEAN FISH DORADA PROAS. EV. 300/450 AMB"
@@ -1109,10 +1105,6 @@
     "ciolan": {
      "p": 38.9,
      "lbl": "GEPETO CIOLAN DEZOSAT"
-    },
-    "miel": {
-     "p": 49.9,
-     "lbl": "K-FAVOURITES PULPA DE MIEL NOUA ZEELANDA"
     },
     "antricot": {
      "p": 127.19,
@@ -1162,6 +1154,16 @@
      "p": 16.99,
      "lbl": "K-BIO MEI DECORTICAT 1 KG",
      "st": "Kaufland Andronache",
+     "d": "2026-12-30"
+    },
+    "cotletmiel": {
+     "p": 119.9,
+     "lbl": "ANTRICOT DE MIEL IRLANDEZ CU OS",
+     "d": "2026-12-30"
+    },
+    "miel": {
+     "p": 49.9,
+     "lbl": "K-FAVOURITES PULPA DE MIEL NOUA ZEELANDA",
      "d": "2026-12-30"
     },
     "portocale": {
@@ -2065,7 +2067,7 @@
      "lbl": "USTUROI GUST RO CAL1"
     },
     "cartofi": {
-     "p": 2.0,
+     "p": 4.6,
      "lbl": "CARTOFI ALBI 5KG",
      "pack": 5000
     },
@@ -5474,9 +5476,9 @@
      "pack": 1500
     },
     "portocale": {
-     "p": 7.99,
-     "lbl": "PORTOCALE NETRATATE 1KG",
-     "pack": 1000
+     "p": 4.66,
+     "lbl": "PORTOCALE SAC IUTA 1.5KG IMP",
+     "pack": 1500
     },
     "avocado": {
      "p": 4.28,

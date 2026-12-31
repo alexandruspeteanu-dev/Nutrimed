@@ -210,7 +210,9 @@ html,body{overflow-x:hidden}
 .cosflt{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
 .chip.mini{min-height:28px;padding:3px 10px;font-size:12px}
 .cosaddq{width:100%;margin:8px 0 2px}
-.cosprev{list-style:none;padding:0;margin:4px 0 0}
+.cosprev{margin:4px 0 6px}
+.cosprev .cosvar{align-items:center}
+.cosprev .cosvar>span:not(.slogo){flex:1}
 .cosprev li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line,#262626)}
 .cosprev li>span:not(.slogo){flex:1;min-width:0;display:flex;flex-direction:column;font-size:14px}
 .cosprev li small,.cosvar small{color:var(--muted,#9a9a9a);font-size:12px}

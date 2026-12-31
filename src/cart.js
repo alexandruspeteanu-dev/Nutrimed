@@ -88,9 +88,12 @@ function cosRenderSug(){
   var W0=cosDd(q).split(' ')[0],early=function(x){return cosDd(x[0]).split(' ').filter(Boolean).slice(0,2).some(function(y){return y.indexOf(W0)===0;})?0:1;};
   all.sort(function(a,b){return early(a.x)-early(b.x)||a.x[1]-b.x[1];});
   var h='<button type="button" class="btn cosaddq" data-cos="term"'+(has?' disabled':'')+'>'+(has?'„'+frEsc(q)+'” e deja în listă':'Adaugă „'+frEsc(q)+'” în listă')+'</button>';
-  h+='<p class="hint">'+all.length+' produse în '+chains.filter(function(c){return all.some(function(a){return a.c===c;});}).length+' lanțuri. Cele mai ieftine:</p><ul class="cosprev">';
-  all.slice(0,6).forEach(function(a){h+='<li>'+(typeof storeLogo==='function'?storeLogo(a.c,cosChainName(a.c)):'')+'<span>'+frEsc(a.x[0])+'<small>'+frEsc(cosChainName(a.c))+' · '+frEsc(cosQtyLbl(a.x,1))+cosTags(a.x)+'</small></span><b>'+money(a.x[1])+' lei</b></li>';});
-  box.innerHTML=h+'</ul>';
+  var nc=chains.filter(function(c){return all.some(function(a){return a.c===c;});}).length,lim=COS.all?60:8;
+  h+='<p class="hint">'+all.length+' produse în '+nc+' lanțuri. Atinge un produs ca să-l pui pe listă exact pe acela.</p><div class="cosprev" role="list">';
+  all.slice(0,lim).forEach(function(a){h+='<button type="button" role="listitem" class="cosvar" data-cos="addp" data-c="'+frEsc(a.c)+'" data-n="'+frEsc(a.x[0])+'" data-fl="'+(a.x[4]||0)+'">'+(typeof storeLogo==='function'?storeLogo(a.c,cosChainName(a.c)):'')+'<span>'+frEsc(a.x[0])+'<small>'+frEsc(cosChainName(a.c))+' · '+frEsc(cosQtyLbl(a.x,1))+cosTags(a.x)+'</small></span><b>'+money(a.x[1])+' lei</b></button>';});
+  h+='</div>';
+  if(all.length>lim)h+='<button type="button" class="linkbtn" data-cos="more">Arată toate cele '+Math.min(all.length,60)+' de produse</button>';
+  box.innerHTML=h;
 }
 function cosRenderRes(){
   var box=el('cosRes'),ids=cosIds();
@@ -130,12 +133,16 @@ function cosRender(){
     v.innerHTML='<div class="frbox"><h2>Lista mea</h2><p class="hint">Scrie alimentele cu care vrei să gătești. Căutăm în toate produsele magazinelor din jur și îți arătăm unde lista iese cea mai ieftină, cu prețul fiecărui produs.</p>'
       +'<input id="cosQ" type="search" placeholder="Caută în magazine, de exemplu broccoli" aria-label="Caută în magazine" autocomplete="off">'
       +'<div class="chips" id="cosSug"></div><h4>În listă</h4><div id="cosSel"></div></div><div id="cosRes" aria-live="polite"></div>';
-    var cosT=0;el('cosQ').addEventListener('input',function(){COS.q=this.value;clearTimeout(cosT);cosT=setTimeout(cosRenderSug,180);});
+    var cosT=0;el('cosQ').addEventListener('input',function(){COS.q=this.value;COS.all=false;clearTimeout(cosT);cosT=setTimeout(cosRenderSug,180);});
     el('cosQ').addEventListener('focus',cosCatLoad);
     el('cosQ').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();cosAddTerm(COS.q);}});
     v.addEventListener('click',function(e){var t=e.target.closest('[data-cos]');if(!t)return;var a=t.dataset.cos,id=t.dataset.i;
       if(a==='add')cosAdd(id);
       else if(a==='term')cosAddTerm(COS.q);
+      else if(a==='more'){COS.all=true;cosRenderSug();}
+      else if(a==='addp'){var q=String(COS.q||'').trim().replace(/\s+/g,' ').slice(0,40);if(q.length<2)return;var k='q:'+q.toLowerCase(),fl=+t.dataset.fl||0;
+        /* produsul atins e cel folosit la lanțul lui; la celelalte magazine căutăm același fel (proaspăt sau congelat) */
+        COS.ch[k+'|'+t.dataset.c]=t.dataset.n;COS.f[k]=fl&2?'frozen':fl&4?'all':'fresh';cosAddTerm(q);toast('Am pus pe listă: '+t.dataset.n);}
       else if(a==='flt'){COS.f[id]=t.dataset.f;Object.keys(COS.ch).forEach(function(k){if(k.indexOf(id+'|')===0)delete COS.ch[k];});cosSave();cosRenderItems();cosRenderRes();}
       else if(a==='vars'){COS.open[id]=!COS.open[id];cosRenderRes();}
       else if(a==='choose'){COS.ch[id+'|'+t.dataset.c]=t.dataset.n;COS.open[id]=false;cosSave();cosRenderRes();}
@@ -148,7 +155,7 @@ function cosRender(){
   }
   cosRenderAll();
 }
-function cosAddTerm(q){q=String(q||'').trim().replace(/\s+/g,' ').slice(0,40);if(q.length<2)return;COS.items['q:'+q.toLowerCase()]=1;COS.q='';var e=el('cosQ');if(e)e.value='';cosSave();cosRenderAll();}
+function cosAddTerm(q){q=String(q||'').trim().replace(/\s+/g,' ').slice(0,40);if(q.length<2)return;COS.items['q:'+q.toLowerCase()]=COS.items['q:'+q.toLowerCase()]||1;COS.q='';COS.all=false;var e=el('cosQ');if(e)e.value='';cosSave();cosRenderAll();}
 function cosAdd(id){if(!ING[id]||!PK[id])return;COS.items[id]=1;COS.q='';var q=el('cosQ');if(q)q.value='';cosSave();cosRenderAll();}
 /* după o locație nouă sau prețuri noi, refă comparația dacă pagina e deschisă */
 document.addEventListener('cb-geo',function(){if(COS.built&&!el('v-cos').hidden)cosRenderRes();});

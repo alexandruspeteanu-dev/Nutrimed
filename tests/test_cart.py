@@ -81,3 +81,15 @@ def test_without_location_compares_chains(page_factory, base_url):
     assert 'Toate lanțurile' in pg.inner_text('#cosRes')
     assert pg.locator('#cosRes [data-geo=ask]').count() == 1
     w.clean()
+
+
+def test_tap_a_product_in_search_results(page_factory, base_url):
+    if not has_local():
+        import pytest; pytest.skip('fără prices_local.json')
+    pg, w = open_list(page_factory, base_url)
+    pg.fill('#cosQ', 'broccoli'); pg.wait_for_timeout(800)
+    pg.evaluate("[...document.querySelectorAll('#cosSug [data-cos=addp]')].find(b=>b.dataset.n==='BROCCOLI BUC').click()"); pg.wait_for_timeout(600)
+    assert pg.locator('.cosit').count() == 1
+    assert pg.locator('[data-cos=flt][data-f=fresh][aria-pressed=true]').count() == 1, 'produs proaspăt: filtrul devine „Proaspăt”'
+    assert 'BROCCOLI BUC' in pg.inner_text('.cosrows')
+    w.clean()

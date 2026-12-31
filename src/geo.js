@@ -10,15 +10,55 @@ function geoLoad(cb){
   if(LOCAL){cb&&cb();return;}if(GEO_LOADING)return;GEO_LOADING=true;
   fetch('prices_local.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(d){GEO_LOADING=false;LOCAL=d||{chains:{}};cb&&cb();},function(){GEO_LOADING=false;LOCAL={chains:{}};cb&&cb();});
 }
-/* cel mai apropiat magazin din lanțul ales (sau null) */
+/* magazinul folosit: cel ales din listă (pin), altfel cel mai apropiat din lanțul ales (sau null) */
+var GEO_FORCE=null,GEO_OPEN=false,GEO_BUSY=false;
 function geoNear(chain){
   var g=geoGet();if(!g||!LOCAL||!LOCAL.chains)return null;
-  var C=LOCAL.chains[chain||S.store];if(!C||!C.stores||!C.stores.length)return null;
-  var best=null;C.stores.forEach(function(s){var k=geoKm(g.lat,g.lon,+s.lat,+s.lon);if(!best||k<best.km)best={s:s,km:k};});
+  chain=chain||S.store;
+  var C=LOCAL.chains[chain];if(!C||!C.stores||!C.stores.length)return null;
+  var best=null,pin=g.pin&&g.pin.c===chain?g.pin.id:null;
+  C.stores.forEach(function(s){var k=geoKm(g.lat,g.lon,+s.lat,+s.lon);
+    if(pin&&s.id===pin){best={s:s,km:k,pin:1};pin='done';}
+    else if(pin!=='done'&&(!best||k<best.km))best={s:s,km:k};});
   return best;
 }
-/* magazinul folosit pentru prețuri: doar dacă e destul de aproape */
-function geoStore(){var n=geoNear();return n&&n.km<=GEO_MAX_KM?n.s:null;}
+/* magazinul folosit pentru prețuri: doar dacă e destul de aproape (GEO_FORCE: calculul costului la alt magazin) */
+function geoStore(){if(GEO_FORCE)return GEO_FORCE;var n=geoNear();return n&&n.km<=GEO_MAX_KM?n.s:null;}
+/* magazinele din jur: toate până la 5 km (cel mult 3 de lanț) + cel mai apropiat din fiecare lanț până la 25 km */
+function geoAround(){
+  var g=geoGet();if(!g||!LOCAL||!LOCAL.chains)return [];
+  var out=[],known={};STORES.forEach(function(x){known[x[0]]=1;});
+  Object.keys(LOCAL.chains).forEach(function(c){
+    if(!known[c])return;
+    var L=(LOCAL.chains[c].stores||[]).map(function(s){return {c:c,s:s,km:geoKm(g.lat,g.lon,+s.lat,+s.lon)};}).filter(function(x){return x.km<=GEO_MAX_KM;});
+    L.sort(function(a,b){return a.km-b.km;});
+    L.forEach(function(x,i){if(i===0||(x.km<=5&&i<3))out.push(x);});
+  });
+  out.sort(function(a,b){return a.km-b.km;});
+  return out.slice(0,12);
+}
+/* cât costă lista de cumpărături a planului de acum la un anume magazin */
+function geoCost(c,st){
+  if(typeof plan==='undefined'||!plan||typeof shopping!=='function')return null;
+  var keep=S.store,t=null;GEO_BUSY=true;
+  try{S.store=c;GEO_FORCE=st;applyStore();t=shopping(plan).reduce(function(a,i){return a+i.cost;},0);}
+  catch(e){t=null;}
+  finally{S.store=keep;GEO_FORCE=null;applyStore();GEO_BUSY=false;}
+  return t;
+}
+function geoListHtml(){
+  var L=geoAround();if(!L.length)return '<p class="hint">Nu avem încă magazine în zona ta.</p>';
+  var cur=geoNear(),costs=L.map(function(x){return geoCost(x.c,x.s);}),min=null;
+  costs.forEach(function(v){if(v!=null&&(min==null||v<min))min=v;});
+  var h='<div class="geolist" role="list">',mark=-1;costs.forEach(function(v,i){if(mark<0&&v!=null&&min!=null&&Math.round(v)===Math.round(min))mark=i;});
+  L.forEach(function(x,i){
+    var on=x.c===S.store&&cur&&cur.s.id===x.s.id,nm=STORES.filter(function(y){return y[0]===x.c;})[0][1],v=costs[i];
+    h+='<button type="button" role="listitem" class="geoit'+(on?' on':'')+'" data-geo="pick" data-c="'+cbEsc(x.c)+'" data-id="'+cbEsc(x.s.id)+'"'+(on?' aria-current="true"':'')+'>'+
+      (typeof storeLogo==='function'?storeLogo(x.c,nm):'')+'<span class="geoin"><b>'+cbEsc(nm)+'</b><small>'+cbEsc(geoName(x.s.n))+' · '+geoFmt(x.km)+'</small></span>'+
+      '<span class="geopr">'+(v!=null?'≈ '+Math.round(v)+' lei':'')+(i===mark&&L.length>1?'<em>cel mai ieftin</em>':'')+'</span></button>';
+  });
+  return h+'</div><p class="hint">Costul e pentru lista de cumpărături a planului tău de acum, la fiecare magazin. Atinge un magazin ca să-l folosești.</p>';
+}
 function geoAfter(){if(typeof applyStore==='function')applyStore();if(typeof afterChange==='function')afterChange();geoRender();}
 function geoRender(){Array.prototype.forEach.call(document.querySelectorAll('.geo'),function(x){x.outerHTML=geoHtml();});}
 function geoAsk(btn){
@@ -40,17 +80,24 @@ function geoHtml(){
     var n=geoNear();
     if(n&&n.km<=GEO_MAX_KM)h+='<p class="geon">Prețuri de la <b>'+cbEsc(geoName(n.s.n))+'</b> · la '+geoFmt(n.km)+'<br><small>'+cbEsc(n.s.a||'')+'</small></p>';
     else h+='<p class="hint">Nu avem încă magazine '+storeName()+' în zona ta. Folosim prețurile obișnuite ale lanțului.</p>';
-    h+='<p class="geoact"><button type="button" class="linkbtn" data-geo="ask">Actualizează locația</button> · <button type="button" class="linkbtn" data-geo="off">Nu mai folosi locația</button></p>';
+    h+='<p class="geoact"><button type="button" class="linkbtn" data-geo="list" aria-expanded="'+GEO_OPEN+'">'+(GEO_OPEN?'Ascunde magazinele din jur':'Alege alt magazin')+'</button> · <button type="button" class="linkbtn" data-geo="ask">Actualizează locația</button> · <button type="button" class="linkbtn" data-geo="off">Nu mai folosi locația</button></p>';
+    if(GEO_OPEN)h+=geoListHtml();
   }
   return h+'</div>';
 }
 document.addEventListener('click',function(e){
   var t=e.target.closest&&e.target.closest('[data-geo]');if(!t)return;
   if(t.dataset.geo==='ask')geoAsk(t);
+  else if(t.dataset.geo==='list'){GEO_OPEN=!GEO_OPEN;geoRender();}
+  else if(t.dataset.geo==='pick'){
+    var g=geoGet();if(!g)return;g.pin={c:t.dataset.c,id:t.dataset.id};try{localStorage.setItem(GEO_KEY,JSON.stringify(g));}catch(x){}
+    S.store=t.dataset.c;if(typeof save==='function')save();GEO_OPEN=false;geoAfter();
+    var n=geoNear();if(n)toast('Prețuri de la '+storeName()+' '+geoName(n.s.n)+', la '+geoFmt(n.km));
+  }
   else if(t.dataset.geo==='off'){try{localStorage.removeItem(GEO_KEY);}catch(x){}geoAfter();toast('Locația a fost ștearsă de pe telefon.');}
 });
 if(geoGet())geoLoad(geoAfter);
-(function(){var en={'Folosește locația mea':'Use my location','Caut magazinele din apropiere…':'Looking for stores nearby…','Actualizează locația':'Update location','Nu mai folosi locația':'Stop using my location','Locația a fost ștearsă de pe telefon.':'Your location was deleted from this phone.','Nu am primit acces la locație. Poți încerca din nou oricând.':'No access to your location. You can try again anytime.','Telefonul nu permite aflarea locației.':'This phone does not allow location access.'};
-var pt={'Folosește locația mea':'Usar a minha localização','Caut magazinele din apropiere…':'A procurar lojas próximas…','Actualizează locația':'Atualizar localização','Nu mai folosi locația':'Deixar de usar a localização','Locația a fost ștearsă de pe telefon.':'A localização foi apagada deste telemóvel.','Nu am primit acces la locație. Poți încerca din nou oricând.':'Sem acesso à localização. Pode tentar de novo quando quiser.','Telefonul nu permite aflarea locației.':'Este telemóvel não permite a localização.'};
+(function(){var en={"Alege alt magazin":"Choose another store","Ascunde magazinele din jur":"Hide nearby stores","cel mai ieftin":"cheapest","Nu avem încă magazine în zona ta.":"We have no stores in your area yet.","Costul e pentru lista de cumpărături a planului tău de acum, la fiecare magazin. Atinge un magazin ca să-l folosești.":"The cost is for your current plan’s shopping list at each store. Tap a store to use it.",'Folosește locația mea':'Use my location','Caut magazinele din apropiere…':'Looking for stores nearby…','Actualizează locația':'Update location','Nu mai folosi locația':'Stop using my location','Locația a fost ștearsă de pe telefon.':'Your location was deleted from this phone.','Nu am primit acces la locație. Poți încerca din nou oricând.':'No access to your location. You can try again anytime.','Telefonul nu permite aflarea locației.':'This phone does not allow location access.'};
+var pt={"Alege alt magazin":"Escolher outra loja","Ascunde magazinele din jur":"Esconder lojas próximas","cel mai ieftin":"mais barato","Nu avem încă magazine în zona ta.":"Ainda não temos lojas na sua zona.","Costul e pentru lista de cumpărături a planului tău de acum, la fiecare magazin. Atinge un magazin ca să-l folosești.":"O custo é o da lista de compras do seu plano atual em cada loja. Toque numa loja para a usar.",'Folosește locația mea':'Usar a minha localização','Caut magazinele din apropiere…':'A procurar lojas próximas…','Actualizează locația':'Atualizar localização','Nu mai folosi locația':'Deixar de usar a localização','Locația a fost ștearsă de pe telefon.':'A localização foi apagada deste telemóvel.','Nu am primit acces la locație. Poți încerca din nou oricând.':'Sem acesso à localização. Pode tentar de novo quando quiser.','Telefonul nu permite aflarea locației.':'Este telemóvel não permite a localização.'};
 function add(){if(typeof EN_UI!=='undefined')Object.keys(en).forEach(function(k){if(!(k in EN_UI))EN_UI[k]=en[k];});if(typeof PT_UI!=='undefined')Object.keys(pt).forEach(function(k){if(!(k in PT_UI))PT_UI[k]=pt[k];});}
 add();setTimeout(add,0);setTimeout(add,1500);})();

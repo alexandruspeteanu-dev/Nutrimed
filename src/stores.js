@@ -46,7 +46,7 @@ function applyStore(){
     if(of&&of.p>0&&(!of.from||of.from<=td)&&of.until>=td&&of.p<g.p){g.p=of.p;g.src='f';g.ol=of.lbl||'';g.of=of.from||'';g.ou=of.until;g.oplus=!!of.plus;}
     if(S.up&&S.up[id]&&PK[id]&&PK[id][0]>0){g.p=Math.round(S.up[id]/PK[id][0]*(g.u==='buc'?1:1000)*10000)/10000;g.src='u';}
   });
-  if(typeof geoRender==='function')setTimeout(geoRender,0);
+  if(typeof geoRender==='function'&&!(typeof GEO_BUSY!=='undefined'&&GEO_BUSY))setTimeout(geoRender,0);
 }
 function loadRemotePrices(){
   try{

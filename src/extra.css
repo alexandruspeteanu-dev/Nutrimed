@@ -175,3 +175,13 @@ html,body{overflow-x:hidden}
 .payfun{display:block;margin:3px 0 0 28px;font-size:13px;color:var(--muted,#9a9a9a);font-style:italic}
 .paygo{width:100%;margin-top:6px}
 .payfine{font-size:12px;color:var(--muted,#9a9a9a);margin:10px 0 0;line-height:1.45}
+/* lista magazinelor din jur, cu costul planului */
+.geolist{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px}
+.geoit{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--line,#262626);background:var(--surface,#141414);color:inherit;font:inherit;cursor:pointer}
+.geoit.on{border-color:var(--accent,#ff6b0a);background:color-mix(in srgb,var(--accent,#ff6b0a) 10%,var(--surface,#141414))}
+.geoit .slogo{flex:none}
+.geoin{display:flex;flex-direction:column;min-width:0;flex:1}
+.geoin b{font-size:14px}
+.geoin small{color:var(--muted,#9a9a9a);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.geopr{display:flex;flex-direction:column;align-items:flex-end;font-weight:800;font-size:14px;white-space:nowrap}
+.geopr em{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--accent,#ff6b0a);border-radius:999px;padding:2px 8px;margin-top:3px}

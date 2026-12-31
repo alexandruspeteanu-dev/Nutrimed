@@ -195,7 +195,7 @@ def parse(root, stores, city, national, refp, pid2ing):
 def q_ll(net, part, lat, lon, rkm):
     buf = rkm if UNIT == 'km' else int(rkm * 1000)
     return get(f"{BASE}/GetStoresForProductsByLatLon?lat={lat:.5f}&lon={lon:.5f}&buffer={buf}&OrderBy=price"
-               f"&csvnetworkids={urllib.parse.quote(net)}&csvprodids={','.join(part)}")
+               f"&csvnetworkids={urllib.parse.quote(net)}&csvprodids={','.join(part)}", tries=2)
 
 
 def find_unit(net, part):
@@ -234,7 +234,9 @@ def cover(net, part, lat, lon, half, stores, city, national, refp, pid2ing, dept
         try:
             root = q_ll(net, part, lat, lon, half * 1.42)
         except BaseException as e:
-            print('  eroare zonă', city, e, flush=True); return 0
+            ERR[0] += 1
+            if ERR[0] <= 5: print('  eroare zonă', city, e, flush=True)
+            return 1
         time.sleep(PAUSE)
         n = parse(root, stores, city, national, refp, pid2ing); q = 1
         if n < CAP or half <= 0.3 or depth >= 8:
@@ -248,6 +250,7 @@ def cover(net, part, lat, lon, half, stores, city, national, refp, pid2ing, dept
 
 
 T0 = time.time()
+ERR = [0]
 MINUTES = float(os.environ.get('MP_MINUTES', '160'))  # după atâtea minute se oprește și scrie ce a găsit
 
 
@@ -297,11 +300,13 @@ def main(d, outf):
                 if late(): break
                 part = pids[k:k + 150]
                 if tiles is not None:
-                    # orașul a fost acoperit pe zone: restul produselor doar în pătratele cu magazine
+                    # orașul a fost acoperit pe zone: prețurile se cer doar în pătratele cu magazine
                     for (la, lo, hf) in tiles:
                         if late(): break
                         try: parse(q_ll(net, part, la, lo, hf * 1.42), stores, city, national, refp, pid2ing)
-                        except BaseException as e: print('  eroare zonă', city, e, flush=True)
+                        except BaseException as e:
+                            ERR[0] += 1
+                            if ERR[0] <= 5: print('  eroare zonă', city, e, flush=True)
                         time.sleep(PAUSE)
                     continue
                 q = (f"{BASE}/GetStoresForProductsByUat?uatId={uat}&OrderBy=price"
@@ -313,16 +318,23 @@ def main(d, outf):
                 got = parse(root, stores, city, national, refp, pid2ing)
                 time.sleep(PAUSE)
                 if got >= CAP:
-                    # plafonul de 50: acoperim orașul pe zone, după întinderea magazinelor găsite (+5 km)
+                    # plafonul de 50: întâi găsim magazinele pe zone, cu puține produse (cereri ușoare, mai rapide),
+                    # apoi cerem prețurile tuturor produselor doar în zonele cu magazine
                     pts = [(float(s['lat']), float(s['lon'])) for s in stores.values() if s['c'] == city and s['lat'] and s['lon']]
                     if pts:
                         la0, la1 = min(p[0] for p in pts), max(p[0] for p in pts)
                         lo0, lo1 = min(p[1] for p in pts), max(p[1] for p in pts)
                         cl, cg = (la0 + la1) / 2, (lo0 + lo1) / 2
                         half = max((la1 - la0) * 111.0, (lo1 - lo0) * 111.0 * math.cos(math.radians(cl))) / 2 + 5
-                        tiles = []
-                        nq = cover(net, part, cl, cg, half, stores, city, national, refp, pid2ing, tiles=tiles)
-                        print(f'  {key} {city}: plafon atins, {nq} cereri pe zone, {len(tiles)} zone cu magazine', flush=True)
+                        tiles, e0 = [], ERR[0]
+                        nq = cover(net, pids[:20], cl, cg, half, stores, city, True, refp, pid2ing, tiles=tiles)
+                        print(f'  {key} {city}: plafon atins, {nq} cereri pe zone, {len(tiles)} zone cu magazine, {ERR[0] - e0} erori', flush=True)
+                        if not national:
+                            for (la, lo, hf) in tiles:
+                                if late(): break
+                                try: parse(q_ll(net, part, la, lo, hf * 1.42), stores, city, national, refp, pid2ing)
+                                except BaseException as e: ERR[0] += 1
+                                time.sleep(PAUSE)
             print(f"  {key} {city}: {sum(1 for s in stores.values() if s['c'] == city)} magazine", flush=True)
         L = [s for s in stores.values() if s['lat'] and s['lon']]
         if L:

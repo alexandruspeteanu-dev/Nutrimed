@@ -185,3 +185,23 @@ html,body{overflow-x:hidden}
 .geoin small{color:var(--muted,#9a9a9a);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .geopr{display:flex;flex-direction:column;align-items:flex-end;font-weight:800;font-size:14px;white-space:nowrap}
 .geopr em{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--accent,#ff6b0a);border-radius:999px;padding:2px 8px;margin-top:3px}
+/* Coșul meu */
+.cosit{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line,#262626)}
+.cosn{flex:1;min-width:0;display:flex;flex-direction:column;font-weight:600}
+.cosn small{color:var(--muted,#9a9a9a);font-weight:400;font-size:12px}
+.cosq{display:flex;align-items:center;gap:6px}
+.cosq b{min-width:22px;text-align:center}
+.cosq .stepb{width:34px;height:34px;border-radius:50%;border:1px solid var(--line,#262626);background:var(--surface,#141414);color:inherit;font-size:18px;line-height:1;cursor:pointer}
+.cosx{background:none;border:0;color:var(--muted,#9a9a9a);font-size:22px;padding:4px 8px;cursor:pointer}
+#cosSel .chip.ghost{margin-top:10px}
+.cosbest{display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;border:1px solid var(--line,#262626);background:var(--surface,#141414)}
+.cosbest.top{border-color:var(--accent,#ff6b0a);background:color-mix(in srgb,var(--accent,#ff6b0a) 10%,var(--surface,#141414))}
+.costot{font-weight:800;font-size:18px;white-space:nowrap}
+.cosrows{list-style:none;padding:0;margin:8px 0 4px}
+.cosrows li{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px dashed var(--line,#262626)}
+.cosrows li span{display:flex;flex-direction:column}
+.cosrows li small{color:var(--muted,#9a9a9a);font-size:12px}
+.cosrows li b{white-space:nowrap}
+.cosrows .costr{border-bottom:0;font-weight:800;font-size:16px}
+.cosof{font-style:normal;color:var(--accent,#ff6b0a);font-weight:700}
+.cosdif{font-size:11px;color:var(--muted,#9a9a9a);font-weight:600}

@@ -8,7 +8,7 @@ function geoGet(){try{var g=JSON.parse(localStorage.getItem(GEO_KEY)||'null');re
 function geoKm(a,b,c,d){var R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2),h=x*x+Math.cos(a*r)*Math.cos(c*r)*y*y;return 2*R*Math.asin(Math.sqrt(h));}
 function geoLoad(cb){
   if(LOCAL){cb&&cb();return;}if(GEO_LOADING)return;GEO_LOADING=true;
-  fetch('prices_local.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(d){GEO_LOADING=false;LOCAL=d||{chains:{}};cb&&cb();},function(){GEO_LOADING=false;LOCAL={chains:{}};cb&&cb();});
+  fetch('prices_local.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(d){GEO_LOADING=false;LOCAL=d||{chains:{}};cb&&cb();try{document.dispatchEvent(new Event('cb-geo'));}catch(e){}},function(){GEO_LOADING=false;LOCAL={chains:{}};cb&&cb();});
 }
 /* magazinul folosit: cel ales din listă (pin), altfel cel mai apropiat din lanțul ales (sau null) */
 var GEO_FORCE=null,GEO_OPEN=false,GEO_BUSY=false;
@@ -37,14 +37,18 @@ function geoAround(){
   out.sort(function(a,b){return a.km-b.km;});
   return out.slice(0,12);
 }
-/* cât costă lista de cumpărături a planului de acum la un anume magazin */
-function geoCost(c,st){
-  if(typeof plan==='undefined'||!plan||typeof shopping!=='function')return null;
+/* calculează fn() cu prețurile unui anume magazin (lanțul c, magazinul st sau null), apoi pune înapoi prețurile tale */
+function geoAt(c,st,fn){
   var keep=S.store,t=null;GEO_BUSY=true;
-  try{S.store=c;GEO_FORCE=st;applyStore();t=shopping(plan).reduce(function(a,i){return a+i.cost;},0);}
+  try{S.store=c;GEO_FORCE=st||null;applyStore();t=fn();}
   catch(e){t=null;}
   finally{S.store=keep;GEO_FORCE=null;applyStore();GEO_BUSY=false;}
   return t;
+}
+/* cât costă lista de cumpărături a planului de acum la un anume magazin */
+function geoCost(c,st){
+  if(typeof plan==='undefined'||!plan||typeof shopping!=='function')return null;
+  return geoAt(c,st,function(){return shopping(plan).reduce(function(a,i){return a+i.cost;},0);});
 }
 function geoListHtml(){
   var L=geoAround();if(!L.length)return '<p class="hint">Nu avem încă magazine în zona ta.</p>';
@@ -59,7 +63,7 @@ function geoListHtml(){
   });
   return h+'</div><p class="hint">Costul e pentru lista de cumpărături a planului tău de acum, la fiecare magazin. Atinge un magazin ca să-l folosești.</p>';
 }
-function geoAfter(){if(typeof applyStore==='function')applyStore();if(typeof afterChange==='function')afterChange();geoRender();}
+function geoAfter(){if(typeof applyStore==='function')applyStore();if(typeof afterChange==='function')afterChange();geoRender();try{document.dispatchEvent(new Event('cb-geo'));}catch(e){}}
 function geoRender(){Array.prototype.forEach.call(document.querySelectorAll('.geo'),function(x){x.outerHTML=geoHtml();});}
 function geoAsk(btn){
   if(!navigator.geolocation){toast('Telefonul nu permite aflarea locației.');return;}

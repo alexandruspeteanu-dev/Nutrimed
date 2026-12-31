@@ -52,6 +52,9 @@ out = """# Generat de tools/headers_build.py la fiecare build. Nu edita de mÃ¢nÄ
 /prices_local.json
   Cache-Control: no-cache
 
+/catalog.json
+  Cache-Control: no-cache
+
 /img/*
   Cache-Control: public, max-age=604800
 

@@ -205,3 +205,5 @@ html,body{overflow-x:hidden}
 .cosrows .costr{border-bottom:0;font-weight:800;font-size:16px}
 .cosof{font-style:normal;color:var(--accent,#ff6b0a);font-weight:700}
 .cosdif{font-size:11px;color:var(--muted,#9a9a9a);font-weight:600}
+.cosrows .cosmiss{color:var(--muted,#9a9a9a)}
+.costerm{border-style:dashed}

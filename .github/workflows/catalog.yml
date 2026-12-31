@@ -1,0 +1,33 @@
+name: Catalog produse
+# Pornit de mână: face catalog.json (tab-ul „Listă”) din fișierele ultimei colectări din Monitorul Prețurilor,
+# fără să mai aștepte colectarea următoare.
+on:
+  workflow_dispatch:
+permissions: {contents: write, actions: read}
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Ultima colectare cu fișiere din Monitorul Prețurilor
+        id: run
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          for id in $(gh run list -w update-prices.yml -L 15 --json databaseId,status -q '.[] | select(.status=="completed") | .databaseId'); do
+            n=$(gh api "repos/${{ github.repository }}/actions/runs/$id/artifacts" -q '[.artifacts[] | select(.name|startswith("mp-")) | select(.expired==false)] | length')
+            if [ "$n" -gt 3 ]; then echo "id=$id" >> $GITHUB_OUTPUT; echo "rularea $id: $n fișiere"; break; fi
+          done
+      - uses: actions/download-artifact@v4
+        with: {run-id: "${{ steps.run.outputs.id }}", github-token: "${{ github.token }}", pattern: "mp-*", path: /tmp/art}
+      - name: Construiește catalogul
+        run: |
+          mkdir -p /tmp/mp && find /tmp/art -name '*.json' -exec cp {} /tmp/mp/ \;
+          python3 tools/catalog.py /tmp/mp catalog.json
+      - name: Urcă pe main
+        run: |
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          cp catalog.json /tmp/catalog.json; git fetch -q origin main && git reset -q --hard origin/main; cp /tmp/catalog.json .
+          git add catalog.json
+          if git diff --cached --quiet; then echo "Nimic nou"; exit 0; fi
+          git commit -qm "Catalog de produse actualizat $(date -u +%F)" && git push -q origin HEAD:main

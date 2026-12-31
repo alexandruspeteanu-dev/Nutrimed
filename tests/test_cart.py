@@ -30,7 +30,7 @@ def test_basket_cheapest_store_with_breakdown(page_factory, base_url):
     vals = [float(re.search(r'([\d]+,\d\d) lei', t).group(1).replace(',', '.')) for t in rows.all_inner_texts()]
     tot = float(re.search(r'([\d]+,\d\d) lei', pg.inner_text('.cosrows .costr')).group(1).replace(',', '.'))
     assert abs(sum(vals) - tot) < 0.02
-    assert 'Cel mai ieftin coș' in pg.inner_text('#cosRes')
+    assert 'Cea mai ieftină listă' in pg.inner_text('#cosRes')
     assert pg.locator('#cosRes .geoit').count() >= 2
     # mai mult dintr-un produs: totalul crește
     pg.evaluate("document.querySelector('[data-cos=plus]').click()"); pg.wait_for_timeout(500)
@@ -38,7 +38,7 @@ def test_basket_cheapest_store_with_breakdown(page_factory, base_url):
     assert tot2 > tot
     # alt magazin din listă: arată coșul acolo și diferența
     pg.evaluate("[...document.querySelectorAll('#cosRes .geoit')][1].click()"); pg.wait_for_timeout(500)
-    assert 'Coșul la magazinul ales' in pg.inner_text('#cosRes')
+    assert 'Lista la magazinul ales' in pg.inner_text('#cosRes')
     # coșul rămâne după reîncărcare
     pg.reload(); pg.wait_for_timeout(2500)
     pg.evaluate("document.querySelector('nav button[data-v=cos]').click()"); pg.wait_for_timeout(500)

@@ -1,5 +1,5 @@
-/* ===== Coșul meu =====
-   Scrii alimentele cu care vrei să gătești, iar aplicația caută magazinul din apropiere unde coșul iese cel mai ieftin.
+/* ===== Lista mea (tab-ul „Listă”) =====
+   Scrii alimentele cu care vrei să gătești, iar aplicația caută magazinul din apropiere unde lista iese cea mai ieftină.
    Prețurile vin din aceleași surse ca planul (lista Lidl, Monitorul Prețurilor, ofertele săptămânii), pe ambalaje întregi.
    Fără locație, compară lanțurile între ele. Coșul se păstrează doar pe telefon. */
 var COS={items:{},q:'',pick:null,built:false};
@@ -20,7 +20,7 @@ function cosPrice(cand){
   return geoAt(cand.c,cand.s,function(){
     /* aceeași cantitate la toate magazinele (ambalajul obișnuit din aplicație × bucăți), după prețul pe kg / bucată al magazinului */
     var rows=ids.map(function(id){var g=ING[id],n=COS.items[id],base=g.pk0||PK[id][0],q=base*n;
-      return {id:id,n:n,pack:base,u:g.u,cost:upr(id)*q,real:g.src==='r'||g.src==='f',offer:g.src==='f'};});
+      return {id:id,n:n,pack:base,u:g.u,cost:upr(id)*q,real:/^[rflc]$/.test(g.src||''),offer:g.src==='f'};});
     return {rows:rows,total:rows.reduce(function(a,r){return a+r.cost;},0)};
   });
 }
@@ -32,7 +32,7 @@ function cosRenderItems(){
       '<span class="cosq"><button type="button" class="stepb" data-cos="minus" data-i="'+id+'" aria-label="Mai puțin">−</button><b aria-live="polite">'+COS.items[id]+'</b>'+
       '<button type="button" class="stepb" data-cos="plus" data-i="'+id+'" aria-label="Mai mult">+</button>'+
       '<button type="button" class="cosx" data-cos="del" data-i="'+id+'" aria-label="Scoate '+frEsc(g.n)+'">×</button></span></div>';}).join('')+
-    '<button type="button" class="chip ghost" data-cos="clear">Golește coșul</button>':'<p class="hint">Coșul e gol. Caută și adaugă alimentele cu care vrei să gătești.</p>';
+    '<button type="button" class="chip ghost" data-cos="clear">Golește lista</button>':'<p class="hint">Lista e goală. Caută și adaugă alimentele cu care vrei să gătești.</p>';
 }
 function cosRenderSug(){
   var l=frSearch(COS.q).filter(function(id){return !COS.items[id]&&PK[id];});
@@ -47,7 +47,7 @@ function cosRenderRes(){
   var key=function(r){return r.x.c+'|'+(r.x.s?r.x.s.id:'');};
   var cur=COS.pick&&res.filter(function(r){return key(r)===COS.pick;})[0]||best;
   var geo=typeof geoGet==='function'&&geoGet();
-  var h='<h3 class="frh3">'+(cur===best?'Cel mai ieftin coș':'Coșul la magazinul ales')+'</h3>';
+  var h='<h3 class="frh3">'+(cur===best?'Cea mai ieftină listă':'Lista la magazinul ales')+'</h3>';
   h+='<div class="cosbest'+(cur===best?' top':'')+'">'+(typeof storeLogo==='function'?storeLogo(cur.x.c,cosChainName(cur.x.c)):'')+
     '<span class="geoin"><b>'+frEsc(cosChainName(cur.x.c))+'</b><small>'+(cur.x.s?frEsc(geoName(cur.x.s.n))+' · '+geoFmt(cur.x.km):'prețuri pentru tot lanțul')+'</small></span>'+
     '<span class="costot">'+money(cur.p.total)+' lei</span></div>';
@@ -61,7 +61,7 @@ function cosRenderRes(){
       '<span class="geopr">'+money(r.p.total)+' lei'+(i===0&&sorted.length>1?'<em>cel mai ieftin</em>':'<small class="cosdif">+'+money(r.p.total-best.p.total)+'</small>')+'</span></button>';});
   h+='</div>';
   if(!geo)h+='<p class="hint">Vrei magazinele de lângă tine? <button type="button" class="linkbtn" data-geo="ask">Folosește locația mea</button></p>';
-  h+='<p class="hint">Prețurile sunt pentru cantitatea din coș, după prețul pe kilogram sau pe bucată al fiecărui magazin, din lista Lidl, din Monitorul Prețurilor (Consiliul Concurenței) și din ofertele săptămânii. Unde scrie „estimat”, magazinul nu are încă un preț publicat pentru acel produs.</p>';
+  h+='<p class="hint">Prețurile sunt pentru cantitatea din listă, după prețul pe kilogram sau pe bucată al fiecărui magazin, din lista Lidl, din Monitorul Prețurilor (Consiliul Concurenței) și din ofertele săptămânii. Unde scrie „estimat”, magazinul nu are încă un preț publicat pentru acel produs.</p>';
   box.innerHTML=h;
 }
 function cosRenderAll(){cosRenderItems();cosRenderSug();cosRenderRes();}
@@ -69,9 +69,9 @@ function cosRender(){
   var v=el('v-cos');if(!v)return;
   if(!COS.built){
     cosLoad();
-    v.innerHTML='<div class="frbox"><h2>Coșul meu</h2><p class="hint">Scrie alimentele cu care vrei să gătești. Îți arătăm magazinul din apropiere unde coșul iese cel mai ieftin, cu prețul fiecărui produs.</p>'
+    v.innerHTML='<div class="frbox"><h2>Lista mea</h2><p class="hint">Scrie alimentele cu care vrei să gătești. Îți arătăm magazinul din apropiere unde lista iese cea mai ieftină, cu prețul fiecărui produs.</p>'
       +'<input id="cosQ" type="search" placeholder="Caută un aliment" aria-label="Caută un aliment" autocomplete="off">'
-      +'<div class="chips" id="cosSug"></div><h4>În coș</h4><div id="cosSel"></div></div><div id="cosRes" aria-live="polite"></div>';
+      +'<div class="chips" id="cosSug"></div><h4>În listă</h4><div id="cosSel"></div></div><div id="cosRes" aria-live="polite"></div>';
     el('cosQ').addEventListener('input',function(){COS.q=this.value;cosRenderSug();});
     el('cosQ').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var l=frSearch(COS.q).filter(function(id){return !COS.items[id]&&PK[id];});if(l.length)cosAdd(l[0]);}});
     v.addEventListener('click',function(e){var t=e.target.closest('[data-cos]');if(!t)return;var a=t.dataset.cos,id=t.dataset.i;
@@ -90,20 +90,20 @@ function cosAdd(id){if(!ING[id]||!PK[id])return;COS.items[id]=1;COS.q='';var q=e
 document.addEventListener('cb-geo',function(){if(COS.built&&!el('v-cos').hidden)cosRenderRes();});
 
 (function(){
-  var en={'Coș':'Basket','Coșul meu':'My basket','Scrie alimentele cu care vrei să gătești. Îți arătăm magazinul din apropiere unde coșul iese cel mai ieftin, cu prețul fiecărui produs.':'Type the foods you want to cook with. We show you the nearby store where the basket is cheapest, with the price of each product.',
-    'Caută un aliment':'Search for a food','În coș':'In the basket','Golește coșul':'Empty the basket','Coșul e gol. Caută și adaugă alimentele cu care vrei să gătești.':'The basket is empty. Search and add the foods you want to cook with.',
+  var en={'Listă':'List','Lista mea':'My list','Scrie alimentele cu care vrei să gătești. Îți arătăm magazinul din apropiere unde lista iese cea mai ieftină, cu prețul fiecărui produs.':'Type the foods you want to cook with. We show you the nearby store where the list is cheapest, with the price of each product.',
+    'Caută un aliment':'Search for a food','În listă':'In the list','Golește lista':'Clear the list','Lista e goală. Caută și adaugă alimentele cu care vrei să gătești.':'The list is empty. Search and add the foods you want to cook with.',
     'Nu găsesc alimentul. Încearcă alt cuvânt.':'I cannot find that food. Try another word.','Mai puțin':'Less','Mai mult':'More',
-    'Cel mai ieftin coș':'Cheapest basket','Coșul la magazinul ales':'Basket at the chosen store','prețuri pentru tot lanțul':'prices for the whole chain','tot lanțul':'whole chain','Total':'Total',
+    'Cea mai ieftină listă':'Cheapest list','Lista la magazinul ales':'List at the chosen store','prețuri pentru tot lanțul':'prices for the whole chain','tot lanțul':'whole chain','Total':'Total',
     'Magazinele din jur':'Nearby stores','Toate lanțurile':'All chains','ofertă':'offer','estimat':'estimate','Nu am putut calcula prețurile acum.':'We could not calculate the prices right now.',
     'Vrei magazinele de lângă tine?':'Want the stores near you?','Folosește locația mea':'Use my location',
-    'Prețurile sunt pentru cantitatea din coș, după prețul pe kilogram sau pe bucată al fiecărui magazin, din lista Lidl, din Monitorul Prețurilor (Consiliul Concurenței) și din ofertele săptămânii. Unde scrie „estimat”, magazinul nu are încă un preț publicat pentru acel produs.':'Prices are for the amount in your basket, using each store’s price per kilogram or per piece, from the Lidl list, the Price Monitor (Romanian Competition Council) and this week’s offers. Where it says “estimate”, the store has no published price for that product yet.'};
-  var pt={'Coș':'Cesto','Coșul meu':'O meu cesto','Scrie alimentele cu care vrei să gătești. Îți arătăm magazinul din apropiere unde coșul iese cel mai ieftin, cu prețul fiecărui produs.':'Escreva os alimentos com que quer cozinhar. Mostramos a loja próxima onde o cesto fica mais barato, com o preço de cada produto.',
-    'Caută un aliment':'Procure um alimento','În coș':'No cesto','Golește coșul':'Esvaziar o cesto','Coșul e gol. Caută și adaugă alimentele cu care vrei să gătești.':'O cesto está vazio. Procure e adicione os alimentos com que quer cozinhar.',
+    'Prețurile sunt pentru cantitatea din listă, după prețul pe kilogram sau pe bucată al fiecărui magazin, din lista Lidl, din Monitorul Prețurilor (Consiliul Concurenței) și din ofertele săptămânii. Unde scrie „estimat”, magazinul nu are încă un preț publicat pentru acel produs.':'Prices are for the amount in your list, using each store’s price per kilogram or per piece, from the Lidl list, the Price Monitor (Romanian Competition Council) and this week’s offers. Where it says “estimate”, the store has no published price for that product yet.'};
+  var pt={'Listă':'Lista','Lista mea':'A minha lista','Scrie alimentele cu care vrei să gătești. Îți arătăm magazinul din apropiere unde lista iese cea mai ieftină, cu prețul fiecărui produs.':'Escreva os alimentos com que quer cozinhar. Mostramos a loja próxima onde a lista fica mais barata, com o preço de cada produto.',
+    'Caută un aliment':'Procure um alimento','În listă':'Na lista','Golește lista':'Limpar a lista','Lista e goală. Caută și adaugă alimentele cu care vrei să gătești.':'A lista está vazia. Procure e adicione os alimentos com que quer cozinhar.',
     'Nu găsesc alimentul. Încearcă alt cuvânt.':'Não encontro esse alimento. Tente outra palavra.','Mai puțin':'Menos','Mai mult':'Mais',
-    'Cel mai ieftin coș':'Cesto mais barato','Coșul la magazinul ales':'Cesto na loja escolhida','prețuri pentru tot lanțul':'preços para toda a cadeia','tot lanțul':'toda a cadeia','Total':'Total',
+    'Cea mai ieftină listă':'Lista mais barata','Lista la magazinul ales':'Lista na loja escolhida','prețuri pentru tot lanțul':'preços para toda a cadeia','tot lanțul':'toda a cadeia','Total':'Total',
     'Magazinele din jur':'Lojas próximas','Toate lanțurile':'Todas as cadeias','ofertă':'promoção','estimat':'estimado','Nu am putut calcula prețurile acum.':'Não foi possível calcular os preços agora.',
     'Vrei magazinele de lângă tine?':'Quer as lojas perto de si?','Folosește locația mea':'Usar a minha localização',
-    'Prețurile sunt pentru cantitatea din coș, după prețul pe kilogram sau pe bucată al fiecărui magazin, din lista Lidl, din Monitorul Prețurilor (Consiliul Concurenței) și din ofertele săptămânii. Unde scrie „estimat”, magazinul nu are încă un preț publicat pentru acel produs.':'Os preços são para a quantidade do cesto, pelo preço por quilo ou por unidade de cada loja, da lista do Lidl, do Monitor de Preços (Conselho da Concorrência da Roménia) e das promoções da semana. Onde diz “estimado”, a loja ainda não tem um preço publicado para esse produto.'};
+    'Prețurile sunt pentru cantitatea din listă, după prețul pe kilogram sau pe bucată al fiecărui magazin, din lista Lidl, din Monitorul Prețurilor (Consiliul Concurenței) și din ofertele săptămânii. Unde scrie „estimat”, magazinul nu are încă un preț publicat pentru acel produs.':'Os preços são para a quantidade da lista, pelo preço por quilo ou por unidade de cada loja, da lista do Lidl, do Monitor de Preços (Conselho da Concorrência da Roménia) e das promoções da semana. Onde diz “estimado”, a loja ainda não tem um preço publicado para esse produto.'};
   function add(){var ch=false;if(typeof EN_UI!=='undefined')Object.keys(en).forEach(function(k){if(!(k in EN_UI)){EN_UI[k]=en[k];ch=true;}});if(typeof PT_UI!=='undefined')Object.keys(pt).forEach(function(k){if(!(k in PT_UI)){PT_UI[k]=pt[k];ch=true;}});if(ch&&typeof _dc!=='undefined')_dc={};}
   add();setTimeout(add,0);setTimeout(add,1500);
 })();

@@ -26,7 +26,8 @@ NOT_FOOD = re.compile(r"detergent|sampon|gel de dus|sapun|hartie igienica|servet
                       r"hrana (pentru )?(caini|pisici)|pentru caini|pentru pisici|nisip|crema de fata|lotiune", re.I)
 
 
-FROZEN = re.compile(r"congel|frozen|surgel|inghetat", re.I)
+# congelat: după categorie sau după mărcile de legume congelate (multe produse n-au categoria în Monitorul Prețurilor)
+FROZEN = re.compile(r"congel|frozen|surgel|inghetat|\b(hortex|edenia|ardo|gradena|frescoverde|gustona|freshona|iglo|findus|frosta|mirdatod)\b", re.I)
 CANNED = re.compile(r"conserv|borcan|\bcutie\b|la doza|in saramura|marinat", re.I)
 
 

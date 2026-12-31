@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Catalogul de produse pentru tab-ul „Listă”: toate produsele cu preț din Monitorul Prețurilor, pe lanțuri.
 Uz: catalog.py <dir cu mp_*.json> catalog.json
-Fiecare produs: [nume, preț, cantitate, tip] — tip „g”/„ml”/„buc” cu cantitatea ambalajului, sau „kg”/„l” pentru vrac
+Fiecare produs: [nume, preț, cantitate, tip, semne?] — semne: 1 ofertă, 2 congelat, 4 conservă; tip „g”/„ml”/„buc” cu cantitatea ambalajului, sau „kg”/„l” pentru vrac
 (prețul e atunci pe kg / l). Aplicația caută după cuvinte în nume și compară prețul pe kg / l / bucată."""
 import json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scrape'))
@@ -26,6 +26,10 @@ NOT_FOOD = re.compile(r"detergent|sampon|gel de dus|sapun|hartie igienica|servet
                       r"hrana (pentru )?(caini|pisici)|pentru caini|pentru pisici|nisip|crema de fata|lotiune", re.I)
 
 
+FROZEN = re.compile(r"congel|frozen|surgel|inghetat", re.I)
+CANNED = re.compile(r"conserv|borcan|\bcutie\b|la doza|in saramura|marinat", re.I)
+
+
 def items(path, carrefour):
     d = json.load(open(path))
     match.K_IS_KG = carrefour
@@ -41,7 +45,9 @@ def items(path, carrefour):
             uk = unit_kind(p.get('u'), n, (p.get('c') or '') + ' ' + (p.get('rc') or ''))
             if uk in ('kg', 'l'): q, t = 1000, uk
             else: q, t = 1, 'buc'
-        out[pid] = [n, round(price, 2), q, t] + ([1] if p.get('pr') else [])
+        cat = match.norm(n + ' | ' + (p.get('c') or '') + ' ' + (p.get('rc') or ''))
+        fl = (1 if p.get('pr') else 0) | (2 if FROZEN.search(cat) else 0) | (4 if CANNED.search(cat) else 0)
+        out[pid] = [n, round(price, 2), q, t] + ([fl] if fl else [])
     return out, (d.get('store') or {}).get('name', ''), (d.get('fetched') or '')[:10]
 
 

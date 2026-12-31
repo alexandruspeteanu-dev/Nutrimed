@@ -1,84 +1,83 @@
-"""Coșul meu: alimentele alese de tine, comparate la magazinele din jur, cu prețul pe produse și totalul."""
+"""Tab-ul „Listă”: cauți în produsele magazinelor din jur, alegi varianta, vezi magazinul cel mai ieftin și prețul pe produse."""
 import json, re
 from test_geo import COSMO, has_local
 
-
-def open_cart(page_factory, base_url, geo=True):
-    extra = "localStorage.setItem('cb-geo','%s');" % json.dumps(COSMO) if geo else ''
-    pg, w = page_factory('ro', extra=extra)
-    pg.goto(base_url + '/'); pg.wait_for_selector('[data-w=skip]')
-    pg.click('[data-w=skip]'); pg.wait_for_timeout(3500)
-    pg.evaluate("document.querySelector('nav button[data-v=cos]').click()"); pg.wait_for_timeout(500)
-    return pg, w
-
-
-def add(pg, word):
-    pg.fill('#cosQ', word); pg.wait_for_timeout(200)
-    pg.evaluate("document.querySelector('#cosSug [data-cos=add]').click()"); pg.wait_for_timeout(300)
-
-
-def test_basket_cheapest_store_with_breakdown(page_factory, base_url):
-    if not has_local():
-        import pytest; pytest.skip('fără prices_local.json')
-    pg, w = open_cart(page_factory, base_url)
-    for word in ['cartofi', 'carne tocata', 'ceapa', 'morcovi', 'ardei']:
-        add(pg, word)
-    pg.wait_for_timeout(800)
-    assert pg.locator('.cosit').count() == 5
-    rows = pg.locator('.cosrows li:not(.costr)')
-    assert rows.count() == 5
-    vals = [float(re.search(r'([\d]+,\d\d) lei', t).group(1).replace(',', '.')) for t in rows.all_inner_texts()]
-    tot = float(re.search(r'([\d]+,\d\d) lei', pg.inner_text('.cosrows .costr')).group(1).replace(',', '.'))
-    assert abs(sum(vals) - tot) < 0.02
-    assert 'Cea mai ieftină listă' in pg.inner_text('#cosRes')
-    assert pg.locator('#cosRes .geoit').count() >= 2
-    # mai mult dintr-un produs: totalul crește
-    pg.evaluate("document.querySelector('[data-cos=plus]').click()"); pg.wait_for_timeout(500)
-    tot2 = float(re.search(r'([\d]+,\d\d) lei', pg.inner_text('.cosrows .costr')).group(1).replace(',', '.'))
-    assert tot2 > tot
-    # alt magazin din listă: arată coșul acolo și diferența
-    pg.evaluate("[...document.querySelectorAll('#cosRes .geoit')][1].click()"); pg.wait_for_timeout(500)
-    assert 'Lista la magazinul ales' in pg.inner_text('#cosRes')
-    # coșul rămâne după reîncărcare
-    pg.reload(); pg.wait_for_timeout(2500)
-    pg.evaluate("document.querySelector('nav button[data-v=cos]').click()"); pg.wait_for_timeout(500)
-    assert pg.locator('.cosit').count() == 5
-    w.clean()
-
-
-def test_basket_without_location_compares_chains(page_factory, base_url):
-    pg, w = open_cart(page_factory, base_url, geo=False)
-    add(pg, 'cartofi'); add(pg, 'ceapa')
-    assert 'Toate lanțurile' in pg.inner_text('#cosRes')
-    assert pg.locator('#cosRes [data-geo=ask]').count() == 1
-    w.clean()
-
-
 CATALOG = {'date': '2026-12-31', 'chains': {
     'lidl': {'store': 'Lidl', 'date': '2026-12-31', 'items': [
-        ['BROCCOLI', 6.99, 1000, 'kg'], ['BROCCOLI CONGELAT 450G', 5.49, 450, 'g'],
-        ['AMESTEC LEGUME MEXICANE CONGELATE 750G', 8.99, 750, 'g'], ['LAPTE 1,5% 1L', 6.5, 1000, 'ml']]},
+        ['BROCCOLI BUC', 5.99, 1, 'buc'], ['Brocoli Freshona', 4.49, 1, 'buc', 3],
+        ['AMESTEC LEGUME MEXICANE 750G', 8.99, 750, 'g', 2], ['Cartofi albi 2kg', 6.99, 2000, 'g']]},
     'kaufland': {'store': 'Kaufland', 'date': '2026-12-31', 'items': [
-        ['BROCOLI VRAC', 9.99, 1000, 'kg'], ['LEGUME MEXICANE 1KG', 12.49, 1000, 'g', 1]]},
+        ['BROCOLI VRAC', 9.99, 1000, 'kg'], ['BROCCOLI CONGELAT 450G', 5.29, 450, 'g', 2],
+        ['LEGUME MEXICANE 1KG', 12.49, 1000, 'g', 2], ['CARTOFI 5KG', 9.99, 5000, 'g']]},
 }}
 
 
-def test_free_text_search_in_store_catalogs(page_factory, base_url):
-    if not has_local():
-        import pytest; pytest.skip('fără prices_local.json')
-    pg, w = page_factory('ro', extra="localStorage.setItem('cb-geo','%s');" % json.dumps(COSMO))
+def money(t):
+    return float(re.search(r'([\d.]+,\d\d) lei', t).group(1).replace('.', '').replace(',', '.'))
+
+
+def open_list(page_factory, base_url, geo=True):
+    extra = "localStorage.setItem('cb-geo','%s');" % json.dumps(COSMO) if geo else ''
+    pg, w = page_factory('ro', extra=extra)
     pg.route('**/catalog.json', lambda r: r.fulfill(status=200, content_type='application/json', body=json.dumps(CATALOG)))
     pg.goto(base_url + '/'); pg.wait_for_selector('[data-w=skip]')
-    pg.click('[data-w=skip]'); pg.wait_for_timeout(3500)
+    pg.click('[data-w=skip]'); pg.wait_for_timeout(3000)
     pg.evaluate("document.querySelector('nav button[data-v=cos]').click()"); pg.wait_for_timeout(400)
-    for q in ['legume mexicane', 'brocoli']:
-        pg.fill('#cosQ', q); pg.wait_for_timeout(200)
-        assert pg.locator('#cosSug [data-cos=term]').count() == 1
-        pg.evaluate("document.querySelector('#cosSug [data-cos=term]').click()"); pg.wait_for_timeout(600)
-    pg.wait_for_timeout(800)
-    txt = pg.inner_text('#cosRes')
-    assert 'AMESTEC LEGUME MEXICANE' in txt and 'BROCCOLI' in txt, txt
-    assert 'Lidl' in pg.inner_text('.cosbest')  # Lidl are ambele, cel mai ieftin
-    # magazinele fără catalog apar cu „lipsesc”
-    assert 'lipsesc 2' in txt
+    return pg, w
+
+
+def add(pg, q):
+    pg.fill('#cosQ', q); pg.wait_for_timeout(700)
+    pg.evaluate("document.querySelector('#cosSug [data-cos=term]').click()"); pg.wait_for_timeout(500)
+
+
+def test_search_shows_store_products_and_cheapest_list(page_factory, base_url):
+    if not has_local():
+        import pytest; pytest.skip('fără prices_local.json')
+    pg, w = open_list(page_factory, base_url)
+    pg.fill('#cosQ', 'brocoli'); pg.wait_for_timeout(800)
+    prev = pg.inner_text('#cosSug')
+    assert 'BROCCOLI BUC' in prev and 'BROCOLI VRAC' in prev, prev  # fără rețetele aplicației, direct din magazine
+    pg.evaluate("document.querySelector('#cosSug [data-cos=term]').click()"); pg.wait_for_timeout(500)
+    add(pg, 'legume mexicane'); add(pg, 'cartofi')
+    assert pg.locator('.cosit').count() == 3
+    rows = pg.locator('.cosrows li:not(.costr):not(.cosvars)')
+    vals = [money(t) for t in rows.all_inner_texts()]
+    tot = money(pg.inner_text('.cosrows .costr'))
+    assert abs(sum(vals) - tot) < 0.02
+    assert 'Lidl' in pg.inner_text('.cosbest')
+    # mai mult dintr-un produs: totalul crește
+    pg.evaluate("document.querySelector('[data-cos=plus]').click()"); pg.wait_for_timeout(400)
+    assert money(pg.inner_text('.cosrows .costr')) > tot
+    w.clean()
+
+
+def test_fresh_frozen_filter_and_choosing_a_variant(page_factory, base_url):
+    if not has_local():
+        import pytest; pytest.skip('fără prices_local.json')
+    pg, w = open_list(page_factory, base_url)
+    add(pg, 'broccoli')
+    pg.evaluate("document.querySelector('[data-cos=flt][data-f=fresh]').click()"); pg.wait_for_timeout(500)
+    txt = pg.inner_text('.cosrows')
+    assert 'BROCCOLI BUC' in txt and 'Freshona' not in txt, txt
+    pg.evaluate("document.querySelector('[data-cos=flt][data-f=frozen]').click()"); pg.wait_for_timeout(500)
+    assert 'Freshona' in pg.inner_text('.cosrows')
+    pg.evaluate("document.querySelector('[data-cos=flt][data-f=all]').click()"); pg.wait_for_timeout(500)
+    # alege altă variantă din listă
+    pg.evaluate("document.querySelector('[data-cos=vars]').click()"); pg.wait_for_timeout(300)
+    assert pg.locator('.cosvar').count() >= 2
+    pg.evaluate("[...document.querySelectorAll('.cosvar')].find(b=>b.dataset.n==='BROCCOLI BUC').click()"); pg.wait_for_timeout(400)
+    assert 'BROCCOLI BUC' in pg.inner_text('.cosrows')
+    # alegerea rămâne după reîncărcare
+    pg.reload(); pg.wait_for_timeout(2500)
+    pg.evaluate("document.querySelector('nav button[data-v=cos]').click()"); pg.wait_for_timeout(1500)
+    assert 'BROCCOLI BUC' in pg.inner_text('#cosRes')
+    w.clean()
+
+
+def test_without_location_compares_chains(page_factory, base_url):
+    pg, w = open_list(page_factory, base_url, geo=False)
+    add(pg, 'cartofi')
+    assert 'Toate lanțurile' in pg.inner_text('#cosRes')
+    assert pg.locator('#cosRes [data-geo=ask]').count() == 1
     w.clean()

@@ -207,3 +207,17 @@ html,body{overflow-x:hidden}
 .cosdif{font-size:11px;color:var(--muted,#9a9a9a);font-weight:600}
 .cosrows .cosmiss{color:var(--muted,#9a9a9a)}
 .costerm{border-style:dashed}
+.cosflt{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.chip.mini{min-height:28px;padding:3px 10px;font-size:12px}
+.cosaddq{width:100%;margin:8px 0 2px}
+.cosprev{list-style:none;padding:0;margin:4px 0 0}
+.cosprev li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line,#262626)}
+.cosprev li>span:not(.slogo){flex:1;min-width:0;display:flex;flex-direction:column;font-size:14px}
+.cosprev li small,.cosvar small{color:var(--muted,#9a9a9a);font-size:12px}
+.cosprev .slogo{width:36px;height:36px;border-radius:10px}
+.costerm-row .cosq0{text-transform:capitalize;color:var(--muted,#9a9a9a)}
+.costerm-row .linkbtn{align-self:flex-start;margin-top:3px;font-size:13px}
+.cosvars{display:block!important;border-bottom:0!important;padding:0 0 8px!important}
+.cosvar{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:8px 10px;margin:4px 0;border-radius:12px;border:1px solid var(--line,#262626);background:var(--surface,#141414);color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.cosvar span{display:flex;flex-direction:column;min-width:0}
+.cosvar.on{border-color:var(--accent,#ff6b0a)}

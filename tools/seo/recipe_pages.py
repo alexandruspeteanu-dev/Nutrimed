@@ -47,6 +47,19 @@ def images(rid, sl):
         out.append(f)
     return out
 
+ICONS = {k: v for k, v in json.load(open(os.path.join(HERE, 'ing_icons.json'), encoding='utf-8')).items() if k != '_'}
+def icon_file(n): return 'img/ing/%s.webp' % re.sub(r'[^a-z0-9]+', '-', n.lower()).strip('-')
+def strip(r):
+    """Banda cu ilustrațiile ingredientelor (Fluent Emoji 3D, licență MIT), cu numele dedesubt."""
+    out, seen = [], set()
+    for i in r['ing']:
+        ic = ICONS.get(i['id'])
+        if not ic or i['id'] in seen or not os.path.exists(os.path.join(R, icon_file(ic))): continue
+        seen.add(i['id'])
+        nm = re.sub(r'\s*\(.*?\)', '', i['name'])
+        out.append('<div class="ing" role="listitem"><img src="/%s" alt="" width="56" height="56" loading="lazy"><small>%s</small></div>' % (icon_file(ic), E(nm)))
+    return '<aside class="ings" role="list" aria-label="Ingredientele">%s</aside>' % ''.join(out) if out else ''
+
 def og(p): return '%s/%s' % (SITE, p['imgs'][1]) if p['imgs'] else SITE + '/img/og-cover.jpg'
 def thumb(p): return '<img src="/%s" alt="" loading="lazy" width="400" height="300">' % p['imgs'][1] if p['imgs'] else '<div class="ph"></div>'
 
@@ -63,6 +76,13 @@ CSS = (':root{color-scheme:light dark}body{margin:0;background:#f6f4f1;color:#1d
        'text-decoration:none;border-radius:999px;padding:12px 22px;margin-top:8px}.muted{color:#666;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}'
        '.grid a{text-decoration:none;color:inherit}.grid img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}.grid span{display:block;font-size:14px;font-weight:600;margin-top:6px;line-height:1.3}'
        '.ph{aspect-ratio:4/3;border-radius:12px;background:linear-gradient(135deg,#ffb27a,#ff6a13)}'
+       '.rx{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:start}.rxm{min-width:0}'
+       '.ings{display:flex;flex-direction:column;gap:8px;position:sticky;top:12px;margin-top:10px}'
+       '.ing{background:#fff;border:1px solid #e7e2dc;border-radius:14px;padding:8px 4px 6px;text-align:center}'
+       '.ing img{width:56px;height:56px;display:block;margin:0 auto}.ing small{display:block;font-size:11px;line-height:1.2;margin-top:4px}'
+       '@media (prefers-color-scheme:dark){.ing{background:#181818;border-color:#2a2a2a}}'
+       '@media (max-width:620px){.rx{display:block}.ings{position:static;flex-direction:row;overflow-x:auto;margin:10px -18px 2px;padding:2px 18px 8px;scroll-snap-type:x mandatory;scroll-padding-left:18px}'
+       '.ing{flex:0 0 82px;scroll-snap-align:start}}'
        'footer{margin-top:40px;font-size:13px}footer p{margin:6px 0}.sal img{width:201px;height:50px}' + social.CSS)
 
 DISC = ('<p>CosmoBite Budget este o platformă independentă și nu este afiliată, asociată sau sponsorizată de Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan, Selgros sau Profi.</p>'
@@ -80,11 +100,11 @@ def _ico(v):
 _rico = _re.search(r'<a class="tlink" href="/retete">(<svg.*?</svg>)', _shell, _re.S).group(1)
 NAV = ('<nav class="tabs" aria-label="Secțiuni"><div class="in">'
        '<a href="/#setari">%s<span>Setări</span></a><a href="/#plan">%s<span>Plan</span></a>'
-       '<a href="/retete" aria-current="page">%s<span>Rețete</span></a><a href="/#frigider">%s<span>Frigider</span></a><a href="/#cump">%s<span>Cumpărături</span></a></div></nav>'
-       % (_ico('setari'), _ico('plan'), _rico, _ico('frigider'), _ico('cump')))
-CSS += ('body{padding-bottom:84px}.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid #e7e2dc;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px))}'
-        '.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}'
-        '.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:12px;color:#6b6b6b;text-decoration:none;font-size:11px;font-weight:500;white-space:nowrap}'
+       '<a href="/retete" aria-current="page">%s<span>Rețete</span></a><a href="/#frigider">%s<span>Frigider</span></a><a href="/#cos">%s<span>Listă</span></a><a href="/#cump">%s<span>Cumpărături</span></a></div></nav>'
+       % (_ico('setari'), _ico('plan'), _rico, _ico('frigider'), _ico('cos'), _ico('cump')))
+CSS += ('body{padding-bottom:84px}.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid #e7e2dc;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}'
+        '.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:1px}'
+        '.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:12px;color:#6b6b6b;text-decoration:none;font-size:10.5px;font-weight:500;white-space:nowrap;letter-spacing:-.25px}'
         '.tabs a[aria-current=page]{background:#ff6a1320;color:#e85d0c;font-weight:700}'
         '@media (prefers-color-scheme:dark){.tabs{background:#141414;border-color:#2a2a2a}.tabs a{color:#9a9a9a}}')
 
@@ -136,12 +156,15 @@ for idx, p in enumerate(pages):
     rel = [others[(idx + k) % len(others)] for k in range(4)] if others else []
     h = head(title, desc, url, og(p), ld(recipe) + ld(crumbs))
     h += '<div class="crumb"><a href="/">Acasă</a> › <a href="/retete">Rețete</a></div><h1>%s</h1>' % E(r['name'])
+    st = strip(r)
+    h += '<div class="rx">' + st + '<div class="rxm">' if st else ''
     h += '<div class="meta"><span>%d min</span><span>≈ %s lei / porție</span><span>%s</span></div>' % (r['min'], cost, E(cat))
     if p['imgs']: h += '<img class="hero" src="/%s" alt="%s" width="800" height="600">' % (p['imgs'][1], E(r['name']))
     h += '<div class="nut"><div><b>%d</b><small>kcal</small></div><div><b>%d g</b><small>proteine</small></div><div><b>%d g</b><small>carbohidrați</small></div><div><b>%d g</b><small>grăsimi</small></div></div>' % (n['k'], n['p'], n['c'], n['f'])
     h += '<h2>Ingrediente pentru o porție</h2><ul>%s</ul>' % ''.join('<li>%s %s</li>' % (E(qty(i)), E(i['name'].lower())) for i in r['ing'])
     h += '<p class="muted">Sarea, piperul și condimentele de bază nu sunt incluse în cost.</p>'
     h += '<h2>Mod de preparare</h2><ol>%s</ol>' % ''.join('<li>%s</li>' % E(s) for s in r['steps'])
+    if st: h += '</div></div>'
     h += ('<div class="card"><b>Vrei un meniu întreg pe bugetul tău?</b><p>Spui câți lei ai pentru o săptămână, iar CosmoBite Budget alege mesele, inclusiv rețete ca aceasta, și face lista de cumpărături cu prețuri reale din 8 magazine.</p>'
           '<a class="cta" href="/">Fă-ți meniul gratuit</a></div>')
     h += '<p class="muted">Costul e estimat la prețurile din %s, pentru cantitățile din rețetă, nu pe pachete întregi. Valorile nutriționale sunt calculate din baze de date publice și sunt orientative.</p>' % ro_date(PDATE)

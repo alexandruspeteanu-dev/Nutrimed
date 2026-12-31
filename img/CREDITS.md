@@ -111,3 +111,6 @@ Folosite doar ca să identificăm magazinul (utilizare nominativă), nemodificat
 - gl10tocatacartofi, eromicicuptor, hrosnitelpui – imagini generate de proprietarul site-ului
 - omavocaprese – fotografie făcută de proprietarul site-ului (27.12.2026)
 - hropilafpui, hrosupagalusti, gh1drobcraciun, gh1piftie, hroperisoareorez, gd1varzatocata, eropastravcuptor, gl9doradacuptor, gd1pestepane, inpuitikka, innautspanac, mxburritobowl, hlatfajitasporc, omkebab, gl10ouapaste, gl7tonspaghete, gv124, omspan, romamaligaou, frsupaceapa, supacrema, gl8ciorbaperis, zacuscavinete, gl10fasolemamaliga, hrochifteleros – imagini generate de proprietarul site-ului (27.12.2026)
+
+## Ilustrațiile ingredientelor (img/ing/)
+Fluent Emoji 3D, © Microsoft Corporation, licență MIT — https://github.com/microsoft/fluentui-emoji (textul licenței: img/ing/LICENSE-fluentui-emoji.txt). Redimensionate la 128 px, format WebP.

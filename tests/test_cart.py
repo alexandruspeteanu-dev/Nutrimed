@@ -93,3 +93,16 @@ def test_tap_a_product_in_search_results(page_factory, base_url):
     assert pg.locator('[data-cos=flt][data-f=fresh][aria-pressed=true]').count() == 1, 'produs proaspăt: filtrul devine „Proaspăt”'
     assert 'BROCCOLI BUC' in pg.inner_text('.cosrows')
     w.clean()
+
+
+def test_portuguese_words_and_nothing_found(page_factory, base_url):
+    if not has_local():
+        import pytest; pytest.skip('fără prices_local.json')
+    pg, w = open_list(page_factory, base_url)
+    pg.fill('#cosQ', 'batatas'); pg.wait_for_timeout(800)
+    assert 'Cartofi' in pg.inner_text('#cosSug') or 'CARTOFI' in pg.inner_text('#cosSug')
+    pg.fill('#cosQ', 'xyzabc'); pg.wait_for_timeout(500)
+    pg.press('#cosQ', 'Enter'); pg.wait_for_timeout(600)
+    assert 'în niciun magazin' in pg.inner_text('#cosRes')
+    assert pg.locator('.cosbest').count() == 0
+    w.clean()

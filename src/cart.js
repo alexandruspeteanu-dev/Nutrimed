@@ -19,13 +19,28 @@ var CAT_IDX={};
 function cosMatches(chain,term,f){
   var C=CAT&&CAT.chains&&CAT.chains[chain];if(!C)return [];
   var idx=CAT_IDX[chain];if(!idx){idx=CAT_IDX[chain]=C.items.map(function(x){return ' '+cosDd(x[0])+' ';});}
-  var W=cosDd(term).split(' ').filter(function(w){return w.length>1;});if(!W.length)return [];
+  var W=cosTr(term).split(' ').filter(function(w){return w.length>1;});if(!W.length)return [];
   var M=[];idx.forEach(function(n,i){if(W.every(function(w){return n.indexOf(' '+w)>-1;}))M.push(C.items[i]);});
   if(f==='fresh')M=M.filter(function(x){return !((x[4]||0)&6);});else if(f==='frozen')M=M.filter(function(x){return (x[4]||0)&2;});
   /* produsul „curat” înaintea amestecurilor: primul cuvânt căutat apare printre primele două din nume (după marcă) */
   var w0=W[0],early=function(x){var t=cosDd(x[0]).split(' ').filter(Boolean).slice(0,2);return t.some(function(y){return y.indexOf(w0)===0;})?0:1;};
   return M.sort(function(a,b){return early(a)-early(b)||cosPer(a)-cosPer(b);});
 }
+/* cuvinte în portugheză / engleză -> cum apar în numele produselor din magazinele românești */
+var COS_TR={feijao:'fasole',feijoes:'fasole',beans:'fasole',bean:'fasole',frango:'pui',chicken:'pui',peito:'piept',breast:'piept',coxa:'pulpe',coxas:'pulpe',thigh:'pulpe',thighs:'pulpe',
+ batata:'cartofi',batatas:'cartofi',potato:'cartofi',potatoes:'cartofi',doce:'dulci',sweet:'dulci',cebola:'ceapa',cebolas:'ceapa',onion:'ceapa',onions:'ceapa',arroz:'orez',rice:'orez',
+ ovo:'oua',ovos:'oua',egg:'oua',eggs:'oua',leite:'lapte',milk:'lapte',carne:'carne',meat:'carne',picada:'tocata',moida:'tocata',minced:'tocata',ground:'tocata',mince:'tocata',
+ cenoura:'morcovi',cenouras:'morcovi',carrot:'morcovi',carrots:'morcovi',pimento:'ardei',pimentos:'ardei',pepper:'ardei',peppers:'ardei',brocolos:'broccoli',brocolis:'broccoli',
+ tomate:'rosii',tomates:'rosii',tomato:'rosii',tomatoes:'rosii',queijo:'cascaval',cheese:'cascaval',pao:'paine',bread:'paine',manteiga:'unt',butter:'unt',iogurte:'iaurt',yogurt:'iaurt',yoghurt:'iaurt',
+ peixe:'peste',fish:'peste',atum:'ton',tuna:'ton',massa:'paste',macarrao:'paste',pasta:'paste',maca:'mere',macas:'mere',apple:'mere',apples:'mere',alho:'usturoi',garlic:'usturoi',
+ cogumelos:'ciuperci',cogumelo:'ciuperci',mushroom:'ciuperci',mushrooms:'ciuperci',espinafre:'spanac',spinach:'spanac',ervilha:'mazare',ervilhas:'mazare',peas:'mazare',pea:'mazare',
+ milho:'porumb',corn:'porumb',porco:'porc',pork:'porc',vaca:'vita',beef:'vita',acucar:'zahar',sugar:'zahar',farinha:'faina',flour:'faina',azeite:'ulei masline',oleo:'ulei',oil:'ulei',
+ salmao:'somon',salmon:'somon',camarao:'creveti',camaroes:'creveti',shrimp:'creveti',prawns:'creveti',congelado:'congelat',congelados:'congelat',frozen:'congelat',limao:'lamai',lemon:'lamai',
+ laranja:'portocale',orange:'portocale',oranges:'portocale',uva:'struguri',grapes:'struguri',morango:'capsuni',morangos:'capsuni',strawberry:'capsuni',strawberries:'capsuni',
+ alface:'salata',lettuce:'salata',pepino:'castraveti',cucumber:'castraveti',courgette:'dovlecei',abobrinha:'dovlecei',zucchini:'dovlecei',beringela:'vinete',eggplant:'vinete',aubergine:'vinete',
+ couve:'varza',cabbage:'varza',grao:'naut',chickpeas:'naut',lentilhas:'linte',lentils:'linte',aveia:'ovaz',oats:'ovaz',mel:'miere',honey:'miere',nozes:'nuci',walnuts:'nuci',amendoas:'migdale',almonds:'migdale',
+ presunto:'sunca',fiambre:'sunca',ham:'sunca',salsichas:'carnati',linguica:'carnati',sausages:'carnati',sausage:'carnati',peru:'curcan',turkey:'curcan',natas:'smantana',cream:'smantana'};
+function cosTr(term){return cosDd(term).split(' ').map(function(w){var t=COS_TR[w]||COS_TR[w.replace(/s$/,'')];return t?cosDd(t):w;}).join(' ');}
 function cosPer(x){return x[3]==='kg'||x[3]==='l'?x[1]:x[3]==='buc'?x[1]/x[2]:x[1]/x[2]*1000;}
 function cosKind(x){return x[3]==='g'||x[3]==='kg'?'w':x[3]==='ml'||x[3]==='l'?'v':'b';}
 /* produsul folosit la un lanț: cel ales de tine, altfel cel mai ieftin pe kg / l / bucată (din tipul de ambalaj cel mai des) */
@@ -85,7 +100,7 @@ function cosRenderSug(){
   var all=[];chains.forEach(function(c){cosMatches(c,q,'all').forEach(function(x){all.push({c:c,x:x});});});
   var has=!!COS.items['q:'+q.toLowerCase()];
   if(!all.length){box.innerHTML='<p class="hint">Nu găsesc „'+frEsc(q)+'” în magazinele din jur. Încearcă alt cuvânt.</p>';return;}
-  var W0=cosDd(q).split(' ')[0],early=function(x){return cosDd(x[0]).split(' ').filter(Boolean).slice(0,2).some(function(y){return y.indexOf(W0)===0;})?0:1;};
+  var W0=cosTr(q).split(' ')[0],early=function(x){return cosDd(x[0]).split(' ').filter(Boolean).slice(0,2).some(function(y){return y.indexOf(W0)===0;})?0:1;};
   all.sort(function(a,b){return early(a.x)-early(b.x)||a.x[1]-b.x[1];});
   var h='<button type="button" class="btn cosaddq" data-cos="term"'+(has?' disabled':'')+'>'+(has?'„'+frEsc(q)+'” e deja în listă':'Adaugă „'+frEsc(q)+'” în listă')+'</button>';
   var nc=chains.filter(function(c){return all.some(function(a){return a.c===c;});}).length,lim=COS.all?60:8;
@@ -101,6 +116,9 @@ function cosRenderRes(){
   if(ids.some(cosIsTerm)&&!CAT){cosCatLoad();box.innerHTML='<p class="hint">Caut produsele în magazine…</p>';return;}
   var C=cosCandidates(),res=C.map(function(x){var p=cosPrice(x);return p?{x:x,p:p}:null;}).filter(Boolean);
   if(!res.length){box.innerHTML='<p class="hint">Nu am putut calcula prețurile acum.</p>';return;}
+  var nowhere=ids.filter(function(id){return res.every(function(r){return r.p.rows.some(function(x){return x.id===id&&x.miss;});});});
+  if(nowhere.length===ids.length){box.innerHTML='<p class="hint">Nu am găsit '+nowhere.map(function(id){return '„'+frEsc(cosTermText(id))+'”';}).join(', ')+' în niciun magazin din jur. Încearcă alt cuvânt, de exemplu numele de pe raft.</p>';return;}
+  res.forEach(function(r){r.p.miss-=nowhere.length;});
   var sorted=res.slice().sort(function(a,b){return a.p.miss-b.p.miss||a.p.total-b.p.total||(a.x.km||0)-(b.x.km||0);}),best=sorted[0];
   var key=function(r){return r.x.c+'|'+(r.x.s?r.x.s.id:'');};
   var cur=COS.pick&&res.filter(function(r){return key(r)===COS.pick;})[0]||best;
@@ -114,6 +132,7 @@ function cosRenderRes(){
         cosTermRow(r,cur.x.c);
       return '<li><span>'+frEsc(ING[r.id].n)+'<small>'+cosPackLbl(r)+(r.offer?' · <em class="cosof">ofertă</em>':r.real?'':' · estimat')+'</small></span><b>'+money(r.cost)+' lei</b></li>';}).join('')+
     '<li class="costr"><span>Total</span><b>'+money(cur.p.total)+' lei</b></li></ul>';
+  if(nowhere.length)h+='<p class="hint">Nu am găsit în niciun magazin: '+nowhere.map(function(id){return '„'+frEsc(cosTermText(id))+'”';}).join(', ')+'. Le poți scoate din listă sau încerca alt cuvânt.</p>';
   if(cur!==best)h+='<p class="hint">La '+frEsc(cosChainName(best.x.c))+' ar fi '+money(best.p.total)+' lei, cu '+money(cur.p.total-best.p.total)+' lei mai puțin.</p>';
   h+='<h3 class="frh3">'+(geo?'Magazinele din jur':'Toate lanțurile')+'</h3><div class="geolist" role="list">';
   sorted.forEach(function(r,i){var on=r===cur;

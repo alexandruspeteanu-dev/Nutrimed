@@ -1,0 +1,22 @@
+name: Test de încărcare
+# Pornit doar de mână. Lovește DOAR site-ul de test și proiectul Supabase de test.
+on:
+  workflow_dispatch:
+    inputs:
+      vus: {description: 'Utilizatori simultani', default: '300'}
+      hold: {description: 'Cât ține vârful (ex. 2m)', default: '2m'}
+permissions: {contents: read}
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: grafana/setup-k6-action@v1
+      - name: Cheia publică a proiectului de test (din config.js)
+        run: |
+          echo "SB_URL=$(grep -o "testUrl:'[^']*'" config.js | cut -d"'" -f2)" >> $GITHUB_ENV
+          echo "SB_KEY=$(grep -o "testKey:'[^']*'" config.js | cut -d"'" -f2)" >> $GITHUB_ENV
+      - name: Rulare
+        env: {VUS: "${{ inputs.vus }}", HOLD: "${{ inputs.hold }}"}
+        run: k6 run --summary-trend-stats "avg,p(95),max" tools/load/k6.js

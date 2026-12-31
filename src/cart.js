@@ -26,7 +26,9 @@ function cosFind(chain,term){
   var per=function(x){return x[3]==='kg'||x[3]==='l'?x[1]:x[3]==='buc'?x[1]/x[2]:x[1]/x[2]*1000;};
   var cnt={};M.forEach(function(x){var k=kind(x);cnt[k]=(cnt[k]||0)+1;});
   var best=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0];
-  M=M.filter(function(x){return kind(x)===best;}).sort(function(a,b){return per(a)-per(b);});
+  /* produsul „curat” înaintea amestecurilor: primul cuvânt căutat apare printre primele două din nume (după marcă) */
+  var w0=W[0],early=function(x){var t=cosDd(x[0]).split(' ').filter(Boolean).slice(0,2);return t.some(function(y){return y.indexOf(w0)===0;})?0:1;};
+  M=M.filter(function(x){return kind(x)===best;}).sort(function(a,b){return early(a)-early(b)||per(a)-per(b);});
   return M[0];
 }
 function cosQtyLbl(x,n){if(x[3]==='kg'||x[3]==='l')return (n>1?n+' × ':'')+'1\u00a0'+x[3];if(x[3]==='buc')return x[2]>1?(n>1?n+' × ':'')+x[2]+'\u00a0buc':n+'\u00a0buc';return (n>1?n+' × ':'')+fmtAmt(x[2],x[3]==='g'?'g':'ml');}

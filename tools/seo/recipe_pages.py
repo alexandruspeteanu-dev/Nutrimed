@@ -179,7 +179,7 @@ desc = 'Rețete ieftine și sățioase, cu cost pe porție calculat la prețuri 
 lst = {'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [
     {'@type': 'ListItem', 'position': k + 1, 'url': '%s/reteta/%s' % (SITE, p['sl'])} for k, p in enumerate(pages)]}
 h = head('Rețete ieftine cu cost pe porție | CosmoBite Budget', desc, SITE + '/retete', og(pages[0]), ld(lst))
-h += '<div class="crumb"><a href="/">Acasă</a> › Rețete</div><h1>Rețete ieftine, cu costul pe porție</h1><p>%s</p>' % E(desc)
+h += '<div class="crumb"><a href="/">Acasă</a> › Rețete</div><h1>Rețete ieftine, cu costul pe porție</h1><p>%s</p><p><a href="/oferte">Vezi și ofertele săptămânii din supermarketuri</a></p>' % E(desc)
 h += '<div class="grid">%s</div>' % ''.join(
     '<a href="/reteta/%s">%s<span>%s</span><small class="muted">%d min · ≈ %s lei</small></a>'
     % (p['sl'], thumb(p), E(p['r']['name']), p['r']['min'], ('%.2f' % p['r']['cost']).replace('.', ',')) for p in pages)
@@ -187,12 +187,76 @@ h += '<div class="card"><b>Toate rețetele, într-un meniu pe bugetul tău</b><p
 h += '<footer>%s</footer></main>%s</body></html>\n' % (DISC, NAV)
 open(os.path.join(R, 'retete.html'), 'w', encoding='utf-8').write(h)
 
+
+# pagina /oferte: produsele de bază aflate în ofertă în catalogul magazinelor (catalog.json, actualizat săptămânal)
+OF_NAMES = {'lidl': 'Lidl', 'kaufland': 'Kaufland', 'penny': 'Penny', 'mega': 'Mega Image', 'carrefour': 'Carrefour',
+            'auchan': 'Auchan', 'selgros': 'Selgros', 'profi': 'Profi', 'supeco': 'Supeco'}
+OF_CAT = [('Carne și pește', r'\b(pui|piept|pulp|aripi|porc|vita|vitel|tocat|curcan|peste|somon|macrou|ton|crevet|cod|pastrav|hering|sardin|file|ceafa|cotlet|muschi|costit|carnati)'),
+          ('Legume și fructe', r'\b(ardei|rosii|castrav|cartof|ceap|morcov|varz|brocc|broc|conopid|dovlec|vinete|salat|spanac|ciuperc|mere\b|mar\b|banan|portocal|mandarin|clementin|lamai|afine|capsun|strugur|pere\b|kiwi|avocado|ananas|grapefruit|usturoi|praz|telin|sfecl|rodi)'),
+          ('Lactate și ouă', r'\b(lapte|iaurt|branz|telemea|cascaval|mozzarella|smantan|unt\b|oua\b|ou\b|chefir|kefir|urda|ricotta|cottage|feta)'),
+          ('Cămară', r'\b(orez|paste|spaghet|penne|faina|ovaz|fasole|naut|linte|ulei|malai|zahar|conserv|mazare|porumb|bulion|pasta de rosii|passata)')]
+OF_NO = (r'\b(vin|bere|whisk|vodka|lichior|prosecco|spumant|sgr|ciocolat|acadea|bomboan|chips|suc|biscuit|napolitan|deterg|sampon|hartie|'
+         r'gel\b|crema de|tort|prajitur|croissant|snack|baton|jeleu|caramel|inghetat|energizant|cola|sirop|pizza|salam|parizer|crenv|pate|cafea|ceai|'
+         r'sos\b|ketchup|maionez|sunca|wrap|scoic|trigon|cacao|vanilin|gelifiant|strudel|placint|rulad|cordon|nugget|snitel|pane\b|crochet|shaorma|kebab|sandwich|burger|hot dog|chipsuri|pufuleti|ulei de motor|hrana|pisic|caini|copii|bebe|scutec|servet|pahar|spuma|deodor|pasta de dinti)')
+def _nf(x): return unicodedata.normalize('NFKD', x).encode('ascii', 'ignore').decode().lower()
+def _per(x):
+    if x[3] in ('kg', 'l'): return x[1], x[3]
+    if x[3] == 'buc': return (x[1] / x[2], 'buc') if x[2] else (x[1], 'buc')
+    if x[2]: return x[1] / x[2] * 1000, 'kg' if x[3] == 'g' else 'l'
+    return None, None
+try:
+    CAT = json.load(open(os.path.join(R, 'catalog.json'), encoding='utf-8'))
+except Exception:
+    CAT = None
+if CAT:
+    secs, n_all = [], 0
+    for ch, v in CAT.get('chains', {}).items():
+        rows = {}
+        for x in v.get('items', []):
+            if len(x) < 5 or not (x[4] & 1) or not x[1]: continue
+            n = _nf(x[0])
+            if re.search(OF_NO, n): continue
+            for cat, rx in OF_CAT:
+                if re.search(rx, n):
+                    per, u = _per(x)
+                    rows.setdefault(cat, []).append((per if per else 9e9, x, u)); break
+        if not rows: continue
+        cols = []
+        for cat, _ in OF_CAT:
+            L = sorted(rows.get(cat, []), key=lambda t: t[0])[:8]
+            if not L: continue
+            n_all += len(L)
+            cols.append('<h3>%s</h3><ul class="of">%s</ul>' % (E(cat), ''.join(
+                '<li><span>%s%s</span><b>%s lei</b></li>' % (E(x[0].strip()), ('<small>%s lei/%s</small>' % (('%.2f' % per).replace('.', ','), u)) if per < 9e9 and u != 'buc' else '',
+                                                           ('%.2f' % x[1]).replace('.', ',')) for per, x, u in L)))
+        secs.append('<details class="ofch"%s><summary>%s</summary>%s</details>' % (' open' if not secs else '', E(OF_NAMES.get(ch, ch.title())), ''.join(cols)))
+    od = CAT.get('date', '')
+    try: od_ro = '%d %s %s' % (int(od[8:10]), ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'][int(od[5:7]) - 1], od[:4])
+    except Exception: od_ro = od
+    desc = 'Ofertele săptămânii la carne, lactate, legume și alimente de bază din Lidl, Kaufland, Penny, Carrefour, Auchan, Profi și alte supermarketuri, cu prețul pe kilogram.'
+    h = head('Ofertele săptămânii în supermarketuri | CosmoBite Budget', desc, SITE + '/oferte', SITE + '/img/og-cover.jpg')
+    h += ('<div class="crumb"><a href="/">Acasă</a> › Ofertele săptămânii</div><h1>Ofertele săptămânii la alimentele de bază</h1>'
+          '<p>Carne, lactate, legume, fructe și cămară aflate acum în ofertă, pe magazine, cu prețul pe kilogram ca să compari ușor. Lista se actualizează în fiecare săptămână.</p>'
+          '<p class="muted">Actualizat pe %s.</p>' % E(od_ro))
+    h += ''.join(secs)
+    h += ('<div class="card"><b>Vrei ca ofertele să intre direct în meniul tău?</b><p>CosmoBite Budget îți face meniul săptămânii pe buget și folosește prețurile și ofertele magazinelor din jur.</p>'
+          '<a class="cta" href="/">Fă-ți meniul gratuit</a></div>')
+    h += '<p class="muted">Sursa: cataloagele publice ale magazinelor și Monitorul Prețurilor (Consiliul Concurenței). Verifică prețul și perioada ofertei la raft.</p>'
+    h += '<footer>%s</footer></main>%s</body></html>\n' % (DISC, NAV.replace(' aria-current="page"', ''))
+    h = h.replace('</style>', 'details.ofch{background:#fff;border:1px solid #e7e2dc;border-radius:16px;padding:6px 16px;margin:12px 0}details.ofch summary{font-weight:700;font-size:18px;padding:8px 0;cursor:pointer}'
+                  'h3{font-size:15px;margin:14px 0 4px;color:#c94f08}ul.of{list-style:none;padding:0;margin:0}ul.of li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #e7e2dc;margin:0}'
+                  'ul.of span{display:flex;flex-direction:column;font-size:14px}ul.of small{font-size:12px;opacity:.7}ul.of b{white-space:nowrap;font-size:14px}'
+                  '@media (prefers-color-scheme:dark){details.ofch{background:#181818;border-color:#2a2a2a}ul.of li{border-color:#2a2a2a}}</style>', 1)
+    open(os.path.join(R, 'oferte.html'), 'w', encoding='utf-8').write(h)
+    print('oferte:', n_all)
+
 # sitemap
 def u(loc, last, freq, pr): return '  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>\n' % (loc, last, freq, pr)
 last_pub = max(d for d, _ in pub)
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 sm += u(SITE + '/', '2026-12-24', 'weekly', '1.0') + u(SITE + '/retete', last_pub, 'weekly', '0.8')
 sm += ''.join(u('%s/reteta/%s' % (SITE, p['sl']), p['date'], 'monthly', '0.7') for p in pages)
+sm += (u(SITE + '/oferte', (CAT or {}).get('date', last_pub) or last_pub, 'weekly', '0.6') if CAT else '')
 sm += u(SITE + '/termeni', '2026-12-24', 'yearly', '0.3') + u(SITE + '/confidentialitate', '2026-12-24', 'yearly', '0.3') + '</urlset>\n'
 open(os.path.join(R, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
 print('rețete publicate:', len(pages))

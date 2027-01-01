@@ -134,7 +134,7 @@ DISC = ('<p>CosmoBite Budget este o platformă independentă și nu este afiliat
         '<p>Prețurile sunt orientative, preluate din surse publice, și pot diferi de prețul de la raft. Informațiile nutriționale sunt estimative și nu înlocuiesc sfatul unui medic sau nutriționist.</p>'
         '<p><a href="/intrebari">Întrebări frecvente</a> · <a href="/termeni">Termeni și condiții</a> · <a href="/confidentialitate">Confidențialitate</a> · <a href="mailto:contact@cosmobitebudget.ro">contact@cosmobitebudget.ro</a></p>' +
         social.html() +
-        '<p><a class="sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener"><img src="/img/anpc-sal-v2.png" width="250" height="50" alt="ANPC – Soluționarea alternativă a litigiilor"></a></p>')
+        '<p class="salp" style="text-align:center;margin:20px 0 8px"><a class="sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener"><img src="/img/anpc-sal-v2.png" width="250" height="50" alt="ANPC – Soluționarea alternativă a litigiilor"></a></p>')
 
 FONTS = ''.join(l for l in open(os.path.join(R, 'src', 'fonts.css'), encoding='utf-8').read().splitlines() if l.startswith('@font-face')).replace('url(fonts/', 'url(/fonts/')
 

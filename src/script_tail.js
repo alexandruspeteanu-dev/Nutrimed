@@ -633,7 +633,7 @@ function renderPlan(){
     }
     h+='</div><div class="lockbox"><h3>Încă '+(7-DN())+' zile te așteaptă</h3><p>Cu un cont gratuit planifici toată săptămâna și primești lista de cumpărături.</p><button type="button" class="btn" data-x="acct">Creează cont gratuit</button></div>';
   }
-  h+='<div style="margin-top:28px"><button type="button" class="btn ghost" data-a="gen">Generează alt plan</button><p class="hint">Rețetele alese de tine rămân în plan, restul se refac.</p><button type="button" class="btn ghost" data-w="redo" style="margin-top:10px">Refă chestionarul</button><p class="hint">Obiectiv, gusturi, bucătărie, zile și buget, de la capăt. Planul de acum rămâne salvat în „Planuri anterioare”.</p></div>'+histHtml();
+  h+='<div style="margin-top:28px"><button type="button" class="btn ghost" data-a="gen">Generează alt plan</button><p class="hint">Rețetele alese de tine rămân în plan, restul se refac.</p><button type="button" class="btn ghost" data-w="redo" style="margin-top:10px">Refă chestionarul</button><p class="hint">Obiectiv, gusturi, bucătărie, zile și buget, de la capăt.</p></div>';
   h+=legalFoot();
   box.innerHTML=h;
   keepOpen=null;

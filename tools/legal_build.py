@@ -36,7 +36,7 @@ def page(kind, slug, other_slug):
     secs = ''
     for l in ('ro', 'pt', 'en'):
         secs += ('<section id="%s" lang="%s"%s><h1>%s</h1>%s<div class="box">%s %s %s</div>'
-                 '<footer><a href="/">%s</a> · <a href="/%s">%s</a>%s<p><a href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener"><img src="img/anpc-sal-v2.png" width="250" height="50" alt="ANPC – Soluționarea alternativă a litigiilor"></a></p></footer></section>') % (
+                 '<footer><a href="/">%s</a> · <a href="/%s">%s</a>%s<p class="salp" style="text-align:center;margin:20px 0 8px"><a class="sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener"><img src="img/anpc-sal-v2.png" width="250" height="50" alt="ANPC – Soluționarea alternativă a litigiilor"></a></p></footer></section>') % (
             l, 'pt-BR' if l == 'pt' else l, '' if l == 'ro' else ' data-alt', titles[l], d[l][kind],
             d[l]['brand'], d[l]['price'], d[l]['med'], back[l], other_slug, other[l], social.html({'ro': 'Urmărește-ne', 'pt': 'Siga-nos', 'en': 'Follow us'}[l]))
     js = ("<script>(function(){var l='ro';try{var s=localStorage.getItem('spor-lang');var q=(location.hash||'').slice(1);"

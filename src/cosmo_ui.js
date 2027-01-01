@@ -110,7 +110,7 @@ function cbAcctPage(){
   h+='<p class="acp-sub">Sau șterge contul de tot, cu adresa de email.</p>';
   if(ACCT.askAcc)h+='<div class="acp-warn"><b>Atenție! Contul se șterge definitiv:</b><ul><li>Adresa de email și parola</li><li>Planurile, setările și afecțiunile alese</li><li>Notele date rețetelor</li><li>Locul tău în planul de familie</li></ul><p>Nu se mai poate recupera.</p></div><button type="button" class="acp-del" data-x="acctaccdel">Da, șterge contul definitiv</button><button type="button" class="acp-btn" data-x="acctaccno">Renunță</button>';
   else h+='<button type="button" class="acp-del" data-x="acctaccask">Șterge contul</button>';
-  h+='</section><div class="acp-foot">'+legalLinks()+SOCIAL_HTML+'<p>'+salBadge()+'</p></div></div>';
+  h+='</section><div class="acp-foot">'+legalLinks()+SOCIAL_HTML+'<p class="salp" style="text-align:center;margin:20px 0 8px">'+salBadge()+'</p></div></div>';
   return h;
 }
 

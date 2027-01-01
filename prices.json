@@ -527,7 +527,7 @@
  },
  "stores": {
   "kaufland": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "store": "Kaufland Balotesti",
    "addr": "Calea Bucuresti nr.1M",
    "source": "Monitorul Prețurilor (Consiliul Concurenței)",
@@ -1118,20 +1118,20 @@
      "lbl": "EDENIA AFINE CONGELATE 450G",
      "pack": 450,
      "st": "Kaufland Otopeni",
-     "d": "2026-12-31"
+     "d": "2027-01-01"
     },
     "verdeata": {
      "p": 71.65,
      "lbl": "MARAR TOCAT FIN 85G",
      "pack": 85,
      "st": "Kaufland Andronache",
-     "d": "2026-12-31"
+     "d": "2027-01-01"
     },
     "mei": {
      "p": 16.99,
      "lbl": "K-BIO MEI DECORTICAT 1 KG",
      "st": "Kaufland Andronache",
-     "d": "2026-12-31"
+     "d": "2027-01-01"
     },
     "cotletmiel": {
      "p": 119.9,
@@ -1216,7 +1216,7 @@
    }
   },
   "penny": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "store": "B-dul Pipera, 2H",
    "addr": "Bdul Pipera, Nr. 2H, Oras Voluntari",
    "source": "Monitorul Prețurilor (Consiliul Concurenței)",
@@ -1357,9 +1357,8 @@
      "lbl": "KIWI VRAC"
     },
     "portocale": {
-     "p": 8.66,
-     "lbl": "PORTOCALE SAC IUTA 1.5KG IMP",
-     "pack": 1500
+     "p": 4.49,
+     "lbl": "PORTOCALE VRAC"
     },
     "avocado": {
      "p": 4.99,
@@ -1376,7 +1375,7 @@
      "pack": 400
     },
     "paineint": {
-     "p": 5.58,
+     "p": 8.18,
      "lbl": "HB PAINE INTEGRALA FELIATA 500G",
      "pack": 500
     },
@@ -1539,8 +1538,8 @@
      "pack": 500
     },
     "painesecara": {
-     "p": 13.58,
-     "lbl": "VEL PITAR PAINE CU SECARA FEL 500G",
+     "p": 8.98,
+     "lbl": "HB PAINE CU SECARA FELIATA 500G",
      "pack": 500
     },
     "unt": {
@@ -1626,9 +1625,9 @@
      "lbl": "GRAPEFRUIT ROSU VRAC"
     },
     "bacon": {
-     "p": 54.45,
-     "lbl": "GIERLINGER BACON AFUMAT FEL 200G",
-     "pack": 200
+     "p": 35.96,
+     "lbl": "SELECTION MARGARETE BACON&BRANZA250G",
+     "pack": 250
     },
     "sardine": {
      "p": 44.72,
@@ -1774,7 +1773,7 @@
      "lbl": "MEI TAI UDON/SOBA TAITEI 300G",
      "pack": 300,
      "st": "Penny Otopeni",
-     "d": "2026-12-31"
+     "d": "2027-01-01"
     },
     "ridichi": {
      "p": 31.92,
@@ -1791,7 +1790,7 @@
    }
   },
   "mega": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "store": "MI VOLUNTARI",
    "addr": "SOS. AFUMATI, NR. 72",
    "source": "Monitorul Prețurilor (Consiliul Concurenței)",
@@ -1806,7 +1805,7 @@
      "lbl": "GHIMBIR CAL1 IMP"
     },
     "taitei": {
-     "p": 16.45,
+     "p": 17.45,
      "lbl": "TAITEI LUNGI CU OUA 200G BNS",
      "pack": 200
     },
@@ -1965,7 +1964,7 @@
      "lbl": "PORTOCALE CAL1 IMP"
     },
     "avocado": {
-     "p": 7.5,
+     "p": 3.5,
      "lbl": "AVOCADO 2BUC RTE",
      "pack": 2
     },
@@ -2024,7 +2023,7 @@
      "lbl": "USTUROI GUST RO CAL1"
     },
     "cartofi": {
-     "p": 3.4,
+     "p": 1.2,
      "lbl": "CARTOFI ALBI 5KG",
      "pack": 5000
     },
@@ -2141,9 +2140,9 @@
      "pack": 1000
     },
     "quinoa": {
-     "p": 21.69,
-     "lbl": "BAUT.BIO DIN QUINOA 1L BRIDGE",
-     "pack": 1000
+     "p": 61.16,
+     "lbl": "Sano Vita Quinoa alba 250g",
+     "pack": 250
     },
     "hrisca": {
      "p": 43.16,
@@ -2210,9 +2209,9 @@
      "lbl": "SMOCHINE DESHID. CAL1 IMP"
     },
     "arahide": {
-     "p": 39.95,
-     "lbl": "EMMA ARAHIDE CU AROMA BOIA PRAJ200G",
-     "pack": 200
+     "p": 23.16,
+     "lbl": "EMMA ARAHIDE COAJA ROSIE C&SAR 250G",
+     "pack": 250
     },
     "branzacrema": {
      "p": 43.95,
@@ -2425,11 +2424,6 @@
      "p": 91.69,
      "lbl": "LB PIEPT RATA DEZOSAT CU PIELE KG"
     },
-    "somonaf": {
-     "p": 159.9,
-     "lbl": "EXCELLENT SOMON AFUMAT LA RECE 100G",
-     "pack": 100
-    },
     "prosciutto": {
      "p": 142.71,
      "lbl": "EXCELLENT JAMON SERRANO 70G",
@@ -2438,6 +2432,12 @@
     "biban": {
      "p": 85.99,
      "lbl": "FM LAVRAC (BIBAN) EVISC KG"
+    },
+    "somonaf": {
+     "p": 159.9,
+     "lbl": "EXCELLENT SOMON AFUMAT LA RECE 100G",
+     "pack": 100,
+     "d": "2026-12-31"
     },
     "bulgur": {
      "p": 27.18,
@@ -2477,7 +2477,7 @@
    }
   },
   "auchan": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "store": "AUCHAN OTOPENI 2",
    "addr": "",
    "source": "Monitorul Prețurilor (Consiliul Concurenței)",
@@ -3122,6 +3122,11 @@
      "lbl": "FILE COD ALASKA POLLOK 500G",
      "pack": 500
     },
+    "calamar": {
+     "p": 71.89,
+     "lbl": "Calamar bucati cerneala Auchan, 111 g",
+     "pack": 111
+    },
     "carnati": {
      "p": 13.18,
      "lbl": "PERIS & LAMINUT CARNATI DE PORC 500G",
@@ -3209,7 +3214,7 @@
    }
   },
   "carrefour": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "store": "CARREFOUR BANEASA",
    "addr": "Sos Buc-Ploiesti, nr 44A, Sector 1, Bucuresti",
    "source": "Monitorul Prețurilor (Consiliul Concurenței)",
@@ -3462,7 +3467,7 @@
     },
     "ceapa": {
      "p": 3.99,
-     "lbl": "CEAPA GALBENA 1KG CRF",
+     "lbl": "CEAPA GALBENA 1KG FCC RO",
      "pack": 1000
     },
     "usturoi": {
@@ -3739,6 +3744,11 @@
      "lbl": "SARDINE SOS TOMAT 215GR GIANA",
      "pack": 215
     },
+    "scortisoara": {
+     "p": 74.88,
+     "lbl": "COSMIN SCORTISOARA MACINATA 80G",
+     "pack": 80
+    },
     "cocosfulgi": {
      "p": 49.95,
      "lbl": "MOGYI NUCA COCOS RAZUITA 200G",
@@ -3933,12 +3943,12 @@
      "p": 147.9,
      "lbl": "RACK COTLET MIEL MARIA",
      "st": "Carrefour Orhideea",
-     "d": "2026-12-31"
+     "d": "2027-01-01"
     }
    }
   },
   "profi": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "store": "PROFI BUCURESTI LIVEZILOR",
    "addr": "Aleea Livezilor nr 27A,SECTOR 6",
    "source": "Monitorul Prețurilor (Consiliul Concurenței)",
@@ -4039,7 +4049,7 @@
      "pack": 170
     },
     "cartofid": {
-     "p": 9.49,
+     "p": 7.99,
      "lbl": "CARTOFI DULCI VRAC"
     },
     "iaurtn": {
@@ -4065,10 +4075,6 @@
     "lamaie": {
      "p": 7.99,
      "lbl": "LAMAI VRAC"
-    },
-    "praz": {
-     "p": 9.99,
-     "lbl": "PRAZ VRAC"
     },
     "pere": {
      "p": 7.99,
@@ -4139,9 +4145,9 @@
      "lbl": "FRISS BRANZA PROASPATA DE VACI VRAC"
     },
     "iaurtg": {
-     "p": 23.83,
-     "lbl": "ZUZU DIVIN IAURT NATURAL IN STIL GRECESC 2% 300G",
-     "pack": 300
+     "p": 11.99,
+     "lbl": "WM IAURT IN STIL GRECESC 10% 1KG",
+     "pack": 1000
     },
     "smantana": {
      "p": 14.95,
@@ -4489,9 +4495,9 @@
      "lbl": "CIOLANE AFUMATE ELIT VRAC"
     },
     "somonaf": {
-     "p": 157.9,
-     "lbl": "BLUE SHARK FILE SOMON AFUMAT 100G",
-     "pack": 100
+     "p": 239.8,
+     "lbl": "FILE SOMON AFUMAT 50G KIDS OCEAN FISH",
+     "pack": 50
     },
     "prosciutto": {
      "p": 173.62,
@@ -4502,6 +4508,11 @@
      "p": 66.65,
      "lbl": "FILE MERLUCIU CU PIELE 600 GR",
      "pack": 600
+    },
+    "praz": {
+     "p": 9.99,
+     "lbl": "PRAZ VRAC",
+     "d": "2026-12-31"
     },
     "mascarpone": {
      "p": 64.76,
@@ -4522,7 +4533,7 @@
    }
   },
   "lidl": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "store": "Otopeni/Bucurestilor",
    "addr": "Calea Bucurestilor, nr. 50B - 52",
    "source": "Monitorul Prețurilor (Consiliul Concurenței)",
@@ -4733,7 +4744,7 @@
    }
   },
   "selgros": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "store": "Selgros Baneasa",
    "addr": "Șos. Bucureşti-Ploieşti, nr. 55-65",
    "source": "Monitorul Prețurilor (Consiliul Concurenței)",
@@ -4976,11 +4987,6 @@
      "lbl": "D'ALE GURII GRIS DIN GRAU 500G \"",
      "pack": 500
     },
-    "painesecara": {
-     "p": 7.5,
-     "lbl": "TOPSELLER PAINE TOAST CU FAINA SECARA FELIATA 600G",
-     "pack": 600
-    },
     "fainaint": {
      "p": 4.02,
      "lbl": "PANIMON FAINA INTEGRALA 1KG",
@@ -5062,9 +5068,9 @@
      "pack": 350
     },
     "feta": {
-     "p": 68.9,
-     "lbl": "AXIOS FETA 200G \"",
-     "pack": 200
+     "p": 71.4,
+     "lbl": "KANAKI PACHETELE CROCANTE CU VINETE SI BRANZA FETA 420G",
+     "pack": 420
     },
     "parmezan": {
      "p": 105.89,
@@ -5195,8 +5201,8 @@
      "pack": 500
     },
     "zahar": {
-     "p": 4.58,
-     "lbl": "MARGARITAR ZAHAR CRISTAL ALB ROM. 1KG",
+     "p": 4.6,
+     "lbl": "TRANSGOURMET QUALITY ZAHAR ALB 1KG",
      "pack": 1000
     },
     "maioneza": {
@@ -5222,7 +5228,7 @@
    }
   },
   "supeco": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "store": "Supeco Titan",
    "addr": "Str. Postavarul, nr. 24-52, Sector 3, Bucuresti",
    "source": "Monitorul Prețurilor (Consiliul Concurenței)",

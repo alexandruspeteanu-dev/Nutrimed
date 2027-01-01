@@ -2,8 +2,8 @@
 /* ===== Design nou (CosmoFood): negru + portocaliu, varianta luminoasă crem + portocaliu, font Montserrat ===== */
 :root:root:root{
   --bg:#F7F5F2; --surface:#FFFFFF; --ink:#1C1C1C; --muted:#6E6A65; --line:#E7E2DB;
-  --accent:#F26A0F; --accent-ink:#FFFFFF; --accent-soft:#FFF0E3; --chip:#F3EFE9; --track:#ECE6DE;
-  --good:#16A34A; --warn:#B45309; --bad:#DC2626; --sun:#FFB81C;
+  --accent:#F26A0F; --accent-text:#B84D06; --accent-ink:#FFFFFF; --accent-soft:#FFF0E3; --chip:#F3EFE9; --track:#ECE6DE;
+  --good:#15803D; --warn:#B45309; --bad:#DC2626; --sun:#FFB81C;
   --good-bg:#DCFCE7; --warn-bg:#FEF3C7; --bad-bg:#FEE2E2;
   --gold:#FFB81C; --glow:242,106,15;
   --display:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -13,14 +13,14 @@
 @media (prefers-color-scheme:dark){
   :root:root:not([data-theme="light"]){
     --bg:#000000; --surface:#141414; --ink:#F5F5F5; --muted:#9A9A9A; --line:#262626;
-    --accent:#FF6B0A; --accent-ink:#FFFFFF; --accent-soft:#2A1608; --chip:#1F1F1F; --track:#2A2A2A;
+    --accent:#FF6B0A; --accent-text:#FF6B0A; --accent-ink:#FFFFFF; --accent-soft:#2A1608; --chip:#1F1F1F; --track:#2A2A2A;
     --good:#22C55E; --warn:#F5A524; --bad:#F87171; --sun:#FFC23A;
     --good-bg:#0F2A18; --warn-bg:#2E2210; --bad-bg:#2E1212; --gold:#FFC23A; --glow:255,107,10; color-scheme:dark;
   }
 }
 :root:root[data-theme="dark"]{
   --bg:#000000; --surface:#141414; --ink:#F5F5F5; --muted:#9A9A9A; --line:#262626;
-  --accent:#FF6B0A; --accent-ink:#FFFFFF; --accent-soft:#2A1608; --chip:#1F1F1F; --track:#2A2A2A;
+  --accent:#FF6B0A; --accent-text:#FF6B0A; --accent-ink:#FFFFFF; --accent-soft:#2A1608; --chip:#1F1F1F; --track:#2A2A2A;
   --good:#22C55E; --warn:#F5A524; --bad:#F87171; --sun:#FFC23A;
   --good-bg:#0F2A18; --warn-bg:#2E2210; --bad-bg:#2E1212; --gold:#FFC23A; --glow:255,107,10; color-scheme:dark;
 }

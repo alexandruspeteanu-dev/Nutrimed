@@ -21,7 +21,7 @@ SOCIAL = [
 TITLE = 'Urmărește-ne'
 
 CSS = ('.soc{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:12px 0}'
-       '.soc-t{width:100%;text-align:center;font-size:13px;font-weight:600;opacity:.8}'
+       '.soc-t{width:100%;text-align:center;font-size:13px;font-weight:600}'
        '.soc a{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;transition:transform .15s}'
        '.soc a:hover,.soc a:focus-visible{transform:scale(1.08)}.soc svg{width:21px;height:21px;fill:currentColor}'
        '.soc-fb{background:#0866FF}.soc-ig{background:#FF0069}.soc-yt{background:#FF0000}.soc-tt{background:#000;box-shadow:inset 0 0 0 1px #555}')

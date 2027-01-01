@@ -119,7 +119,7 @@ function cbAcctPage(){
 function mascImg(n,cls){
   var src='img/m-'+n+'.webp',im='<img src="'+src+'" alt="" loading="lazy" decoding="async" draggable="false"';
   /* 3D: două copii întunecate în spate dau grosime când se rotește, plus luciu și umbră pe sol */
-  return '<span class="masc-img m3d'+(cls?' '+cls:'')+'" style="--src:url('+src+')" aria-hidden="true"><span class="m3d-in">'+im+' class="m3d-b m3d-b2 mi-'+n+'">'+im+' class="m3d-b m3d-b1 mi-'+n+'">'+im+' class="m3d-img mi-'+n+'"><i class="m3d-gl"></i></span><i class="m3d-sh"></i></span>';
+  return '<span class="masc-img m3d'+(cls?' '+cls:'')+'" style="--src:url('+src+')" aria-hidden="true"><span class="m3d-in">'+im+' class="m3d-b m3d-b2 mi-'+n+'">'+im+' class="m3d-b m3d-b1 mi-'+n+'">'+im.replace(' loading="lazy"','')+' class="m3d-img mi-'+n+'"><i class="m3d-gl"></i></span><i class="m3d-sh"></i></span>';
 }
 /* înclinare după deget, mouse sau giroscop; atingerea o face să se învârtă */
 var CB3={x:0,y:0,raf:0,base:null,asked:false};

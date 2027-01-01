@@ -25,7 +25,7 @@ blender:'<path d="M14 6h20l-3 24H17z"/><rect x="15" y="32" width="18" height="10
 };
 function wiz(){return el('wiz');}
 function heroSvg(n){
-  if(typeof mascImg==='function')return '<div class="wz-masc">'+mascImg(['fly','think','calc'][n]||'ok','big')+'</div>';
+  if(typeof mascImg==='function')return '<div class="wz-masc">'+mascImg(['fly','think','cart'][n]||'ok','big')+'</div>';
   var a=[['#B4275A','#F2B632','#2F7D4F'],['#2F7D4F','#B4275A','#F2B632'],['#F2B632','#2F7D4F','#B4275A']][n];
   var g='<svg class="hero" viewBox="0 0 240 150" aria-hidden="true"><rect width="240" height="150" rx="24" fill="'+a[0]+'" opacity=".13"/>';
   if(n===0)g+='<circle cx="120" cy="82" r="44" fill="'+a[0]+'"/><circle cx="120" cy="82" r="30" fill="#fff" opacity=".9"/><rect x="58" y="108" width="124" height="10" rx="5" fill="'+a[1]+'"/><circle cx="190" cy="40" r="14" fill="'+a[1]+'"/><circle cx="52" cy="46" r="9" fill="'+a[2]+'"/>';
@@ -47,7 +47,7 @@ function stepper2(act,id,v,min,max,unit){return '<div class="wz-st"><button type
 var WB={
 i1:function(){return '<div class="wz-lang" role="group" aria-label="Limba"><button type="button" data-l="ro" aria-pressed="'+(LANG==='ro')+'">Română</button><button type="button" data-l="pt" aria-pressed="'+(LANG==='pt')+'">Português</button><button type="button" data-l="en" aria-pressed="'+(LANG==='en')+'">English</button></div>'+heroSvg(0)+'<h1 class="wz-h">O săptămână de mâncare, pe bugetul tău</h1><p class="wz-p">Spui câți lei ai. CosmoBite Budget alege mesele și face lista de cumpărături, cu prețuri reale din Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan, Selgros și Profi.</p><p class="hint wz-lg">Platformă independentă, neafiliată magazinelor. Prețurile sunt orientative. <button type="button" class="lnk" data-x="terms">Termeni</button> · <button type="button" class="lnk" data-x="priv">Confidențialitate</button></p>'+SOCIAL_HTML;},
 i2:function(){return heroSvg(1)+'<h1 class="wz-h">Proteine și calorii, zi de zi</h1><p class="wz-p">Fiecare zi se verifică față de ținta ta. Vezi imediat dacă planul acoperă ce ai nevoie.</p>';},
-i3:function(){return heroSvg(2)+'<h1 class="wz-h">Ce rămâne dintr-un ambalaj se mănâncă a doua zi</h1><p class="wz-p">Cumperi ambalaje întregi, iar resturile intră în alte mese. Nu aruncăm nimic.</p>';},
+i3:function(){return heroSvg(2)+'<h1 class="wz-h">Lista ta, la magazinul cel mai ieftin de lângă tine</h1><p class="wz-p">Scrii ce vrei să cumperi și vezi unde iese toată lista mai ieftin, cu prețul fiecărui produs. Iar în Frigider afli ce poți găti cu ce ai deja în casă.</p>';},
 goal:function(){var g=S.prof.goal;return '<h1 class="wz-h">Ce vrei să obții?</h1><p class="wz-p">Alege ce contează cel mai mult acum.</p>'+
  opt('goal','data-v="buget"',g==='buget','Cheltuiesc mai puțin pe mâncare')+opt('goal','data-v="slab"',g==='slab','Vreau să slăbesc','Țintă de calorii mai mică, cu destule proteine')+opt('goal','data-v="masa"',g==='masa','Vreau masă musculară','Mai multe calorii și proteine')+opt('goal','data-v="sanat"',g==='sanat','Vreau să mănânc mai sănătos')+opt('goal','data-v="familie"',g==='familie','Gătesc pentru familie, fără stres');},
 body:function(){var p=S.prof;return '<h1 class="wz-h">Câteva date despre tine</h1><p class="wz-p">Le folosim doar ca să calculăm câte calorii și proteine îți trebuie. Rămân în telefonul tău.</p>'+

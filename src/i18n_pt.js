@@ -67,6 +67,8 @@ var PT_UI={
 "Ce mese vrei în plan?":"Quais refeições você quer no plano?",
 "Ce nu se termină în plan și cu ce poți folosi restul.":"O que sobra do plano e como aproveitar o resto.",
 "Ce nu vrei să vezi niciodată?":"O que você nunca quer ver?",
+"Lista ta, la magazinul cel mai ieftin de lângă tine":"A sua lista, na loja mais barata perto de si",
+"Scrii ce vrei să cumperi și vezi unde iese toată lista mai ieftin, cu prețul fiecărui produs. Iar în Frigider afli ce poți găti cu ce ai deja în casă.":"Escreva o que quer comprar e veja onde a lista inteira fica mais barata, com o preço de cada produto. E no Frigorífico descubra o que pode cozinhar com o que já tem em casa.",
 "Ce rămâne dintr-un ambalaj se mănâncă a doua zi":"O que sobra de uma embalagem é comido no dia seguinte",
 "Ce vrei să obții?":"O que você quer alcançar?",
 "Ce zile planificăm?":"Quais dias vamos planejar?",

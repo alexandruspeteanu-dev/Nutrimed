@@ -170,6 +170,16 @@ def km(a, b, c, d):
     return 2 * 6371 * math.asin(math.sqrt(x * x + math.cos(a * r) * math.cos(c * r) * y * y))
 
 
+def fix_ll(lat, lon):
+    """Coordonatele din sursă: unele magazine au lat/lon inversate, altele sunt în afara țării.
+    Întoarce (lat, lon) ca text, sau ('', '') dacă nu sunt în România."""
+    try: la, lo = float(lat), float(lon)
+    except (TypeError, ValueError): return '', ''
+    if 20 <= la <= 30.5 and 43.5 <= lo <= 48.5: la, lo = lo, la
+    if 43.5 <= la <= 48.5 and 20 <= lo <= 30.5: return str(la), str(lo)
+    return '', ''
+
+
 def parse(root, stores, city, national, refp, pid2ing):
     """Adaugă magazinele din răspuns; întoarce câte magazine a avut răspunsul."""
     n = 0
@@ -177,9 +187,9 @@ def parse(root, stores, city, national, refp, pid2ing):
         n += 1
         sid = t(s, 'Id'); addr = s.find(NS + 'Addr')
         loc = addr.find(NS + 'Location') if addr is not None else None
+        la, lo = fix_ll(t(loc, 'Lat'), t(loc, 'Lon')) if loc is not None else ('', '')
         st = stores.setdefault(sid, {'id': sid, 'n': t(s, 'Name'), 'a': t(addr, 'Addrstring') if addr is not None else '',
-                                     'lat': t(loc, 'Lat') if loc is not None else '', 'lon': t(loc, 'Lon') if loc is not None else '',
-                                     'c': city, 'f': {}})
+                                     'lat': la, 'lon': lo, 'c': city, 'f': {}})
         if national: continue
         for p in s.iter(NS + 'Product'):
             cp = p.find(NS + 'Catprod'); pid = t(cp, 'Id') if cp is not None else ''
@@ -222,6 +232,20 @@ def find_unit(net, part):
 
 
 LEAF = 2.5  # km: cererile pe coordonate par limitate la câțiva km, așa că mergem pe pătrate mici
+
+
+def zone(pts):
+    """Pătratul de acoperit în jurul magazinelor găsite: centrul pe mediană, fără magazinele aflate la peste 40 km
+    (coordonate greșite în sursă), latura cel mult 2×30 km. Un singur magazin greșit făcea pătratul de sute de km
+    și toate cererile se duceau pe câmp."""
+    ml = sorted(p[0] for p in pts)[len(pts) // 2]; mg = sorted(p[1] for p in pts)[len(pts) // 2]
+    k = 111.0 * math.cos(math.radians(ml))
+    near = [p for p in pts if math.hypot((p[0] - ml) * 111.0, (p[1] - mg) * k) <= 40] or [(ml, mg)]
+    la0, la1 = min(p[0] for p in near), max(p[0] for p in near)
+    lo0, lo1 = min(p[1] for p in near), max(p[1] for p in near)
+    cl, cg = (la0 + la1) / 2, (lo0 + lo1) / 2
+    half = max((la1 - la0) * 111.0, (lo1 - lo0) * k) / 2 + 5
+    return cl, cg, min(half, 30.0)
 
 
 def cover(net, part, lat, lon, half, stores, city, national, refp, pid2ing, depth=0, tiles=None):
@@ -322,10 +346,7 @@ def main(d, outf):
                     # apoi cerem prețurile tuturor produselor doar în zonele cu magazine
                     pts = [(float(s['lat']), float(s['lon'])) for s in stores.values() if s['c'] == city and s['lat'] and s['lon']]
                     if pts:
-                        la0, la1 = min(p[0] for p in pts), max(p[0] for p in pts)
-                        lo0, lo1 = min(p[1] for p in pts), max(p[1] for p in pts)
-                        cl, cg = (la0 + la1) / 2, (lo0 + lo1) / 2
-                        half = max((la1 - la0) * 111.0, (lo1 - lo0) * 111.0 * math.cos(math.radians(cl))) / 2 + 5
+                        cl, cg, half = zone(pts)
                         tiles, e0 = [], ERR[0]
                         nq = cover(net, pids[:20], cl, cg, half, stores, city, True, refp, pid2ing, tiles=tiles)
                         print(f'  {key} {city}: plafon atins, {nq} cereri pe zone, {len(tiles)} zone cu magazine, {ERR[0] - e0} erori', flush=True)
@@ -356,7 +377,9 @@ def merge(outf, parts):
         for key, C in P.get('chains', {}).items():
             R = res['chains'].setdefault(key, {'national': C.get('national'), 'stores': []})
             seen = {s['id'] for s in R['stores']}
-            R['stores'] += [s for s in C['stores'] if s['id'] not in seen]
+            for s in C['stores']:
+                s['lat'], s['lon'] = fix_ll(s.get('lat'), s.get('lon'))
+            R['stores'] += [s for s in C['stores'] if s['id'] not in seen and s['lat']]
     if res:
         json.dump(res, open(outf, 'w'), ensure_ascii=False, separators=(',', ':'))
         print('unit:', {k: len(v['stores']) for k, v in res['chains'].items()})

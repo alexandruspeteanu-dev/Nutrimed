@@ -3,14 +3,14 @@
 termeni.html și confidentialitate.html. Rulat automat de tools/build.py."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from legal_content import T, OP, MAIL, DATE, STORES
+from legal_content import T, OP, MAIL, DATE, DATE_T, STORES
 import social
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def fill(s, lang):
     return (s.replace('{OP}', OP['name']).replace('{OPID}', OP['id_' + lang])
-             .replace('{MAIL}', MAIL).replace('{DATE}', DATE[lang]).replace('{STORES}', STORES)).strip()
+             .replace('{MAIL}', MAIL).replace('{DATE_T}', DATE_T[lang]).replace('{DATE}', DATE[lang]).replace('{STORES}', STORES)).strip()
 
 def data():
     return {l: {k: fill(v, l) for k, v in d.items()} for l, d in T.items()}

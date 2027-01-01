@@ -65,7 +65,16 @@ def main():
 
 
 def dump(out):
-    """pentru dezvoltare: arată în log ce a venit (structura, nu tot conținutul)"""
+    """pentru dezvoltare: pune în log fișierele întregi (comprimate), ca să poată fi citite în afara GitHub"""
+    import base64, zlib
+    for f in sorted(os.listdir(out)):
+        b = base64.b64encode(zlib.compress(open(os.path.join(out, f), 'rb').read(), 9)).decode()
+        print('@@BEGIN', f)
+        for i in range(0, len(b), 4000): print('@@', b[i:i + 4000])
+        print('@@END', f)
+
+
+def dump_old(out):
     for f in sorted(os.listdir(out)):
         p = os.path.join(out, f)
         s = open(p, encoding='utf-8', errors='ignore').read()

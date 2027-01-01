@@ -49,7 +49,9 @@ function frRenderSel(){
   var ids=Object.keys(FR.sel);
   el('frSel').innerHTML=ids.length?ids.map(function(id){return '<button type="button" class="chip frc" data-fr="del" data-i="'+id+'" aria-pressed="true"><span>'+ING[id].n+'</span> <span aria-hidden="true">×</span></button>';}).join('')+'<button type="button" class="chip ghost" data-fr="clear">Șterge tot</button>':'<p class="hint">Încă nu ai adăugat nimic.</p>';
   var qd=el('frQd');if(qd&&!FR.qt)qd.open=ids.length<3;
-  el('frQuick').innerHTML=FR_QUICK.filter(function(id){return ING[id]&&!FR.sel[id];}).slice(0,14).map(function(id){return '<button type="button" class="chip" data-fr="add" data-i="'+id+'">+ <span>'+ING[id].n+'</span></button>';}).join('');
+  var qa=FR_QUICK.filter(function(id){return ING[id]&&!FR.sel[id];}),qs=FR.qall?qa:qa.slice(0,8);
+  el('frQuick').innerHTML=qs.map(function(id){return '<button type="button" class="chip" data-fr="add" data-i="'+id+'">+ <span>'+ING[id].n+'</span></button>';}).join('')+
+    (qa.length>qs.length?'<button type="button" class="chip dmore" data-fr="qmore">+ încă '+(qa.length-qs.length)+'</button>':'');
 }
 function frRenderSug(){
   var l=frSearch(FR.q).filter(function(id){return !FR.sel[id];});
@@ -78,6 +80,7 @@ function frRender(){
     el('frQ').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var l=frSearch(FR.q).filter(function(id){return !FR.sel[id];});if(l.length)frAdd(l[0]);}});
     el('frSt').addEventListener('change',function(){FR.st=this.checked;frSave();frRenderRes();});
     v.addEventListener('click',function(e){var t=e.target.closest('[data-fr]');if(!t)return;var a=t.dataset.fr;
+      if(a==='qmore'){FR.qall=true;frRenderSel();return;}
       if(a==='add')frAdd(t.dataset.i);
       else if(a==='del'){delete FR.sel[t.dataset.i];frSave();frRenderSel();frRenderSug();frRenderRes();}
       else if(a==='clear'){FR.sel={};frSave();frRenderSel();frRenderSug();frRenderRes();}});

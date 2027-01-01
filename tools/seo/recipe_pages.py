@@ -87,7 +87,7 @@ CSS = (':root{color-scheme:light dark}body{margin:0;background:#f6f4f1;color:#1d
 
 DISC = ('<p>CosmoBite Budget este o platformă independentă și nu este afiliată, asociată sau sponsorizată de Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan, Selgros sau Profi.</p>'
         '<p>Prețurile sunt orientative, preluate din surse publice, și pot diferi de prețul de la raft. Informațiile nutriționale sunt estimative și nu înlocuiesc sfatul unui medic sau nutriționist.</p>'
-        '<p><a href="/termeni">Termeni și condiții</a> · <a href="/confidentialitate">Confidențialitate</a> · <a href="mailto:contact@cosmobitebudget.ro">contact@cosmobitebudget.ro</a></p>' +
+        '<p><a href="/intrebari">Întrebări frecvente</a> · <a href="/termeni">Termeni și condiții</a> · <a href="/confidentialitate">Confidențialitate</a> · <a href="mailto:contact@cosmobitebudget.ro">contact@cosmobitebudget.ro</a></p>' +
         social.html() +
         '<p><a class="sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener"><img src="/img/anpc-sal.png" width="201" height="50" alt="ANPC – Soluționarea alternativă a litigiilor"></a></p>')
 
@@ -250,6 +250,33 @@ if CAT:
     open(os.path.join(R, 'oferte.html'), 'w', encoding='utf-8').write(h)
     print('oferte:', n_all)
 
+# pagina /intrebari: întrebări frecvente (cu FAQPage pentru Google)
+FAQ = [
+ ('Ce face CosmoBite Budget?', 'Îți face meniul pe o săptămână după bugetul, gusturile și obiectivul tău, cu rețete simple, calorii și proteine pe zi, și lista de cumpărături cu prețuri reale din magazinele din România.'),
+ ('Costă ceva?', 'Nu. Planul de mese, rețetele, Frigiderul, Lista și lista de cumpărături sunt gratuite. Contul e gratuit și îți salvează planul pe orice telefon. Premium e opțional.'),
+ ('Ce primesc cu Premium?', 'Aplicația fără reclame și planul de familie: până la 8 persoane văd același meniu și aceeași listă de cumpărături, fiecare pe telefonul lui.'),
+ ('Cum anulez abonamentul Premium?', 'Din aplicație: Cont → Gestionează abonamentul → Anulează. Premium rămâne activ până la sfârșitul perioadei deja plătite și nu se mai reînnoiește.'),
+ ('De unde sunt prețurile?', 'Din Monitorul Prețurilor (Consiliul Concurenței), din lista de prețuri Lidl și din ofertele publicate de magazine. Le actualizăm automat în fiecare zi, iar catalogul complet o dată pe săptămână.'),
+ ('Cât de exacte sunt prețurile?', 'Sunt orientative. Prețul de la raft poate diferi după magazin, stoc și ofertă. Unde un magazin nu are încă un preț publicat, aplicația scrie „estimat” lângă produs. Prețul valabil e mereu cel din magazin.'),
+ ('Cum găsește aplicația magazinul cel mai ieftin de lângă mine?', 'Dacă apeși „Folosește locația mea”, aplicația compară prețurile magazinelor din jur pentru lista ta și ți-l arată pe cel mai ieftin. Locația rămâne numai pe telefonul tău și nu o trimitem nicăieri.'),
+ ('Ce este tab-ul Listă?', 'Scrii ce vrei să cumperi, iar aplicația caută în produsele magazinelor și îți arată unde iese cea mai ieftină toată lista, cu prețul fiecărui produs. În magazin bifezi produsele, iar lista o poți trimite pe WhatsApp.'),
+ ('Ce face Frigiderul?', 'Adaugi alimentele pe care le ai deja în casă, iar aplicația îți arată ce poți găti cu ele, fără să mai cumperi nimic.'),
+ ('Meniurile sunt potrivite dacă am o afecțiune sau o dietă?', 'Aplicația are filtre pentru câteva afecțiuni și alergii, dar informațiile au scop informativ și nu înlocuiesc sfatul medicului sau al nutriționistului. Dacă ai alergii, verifică mereu eticheta produsului.'),
+ ('Ce date păstrați despre mine?', 'Doar ce e nevoie ca aplicația să meargă: emailul contului, preferințele și planurile. Nu vindem datele și nu le folosim pentru reclame. Detaliile sunt în Politica de confidențialitate.'),
+ ('Cum vă contactez?', 'Ne scrii la contact@cosmobitebudget.ro sau apeși „Raportează o problemă” în subsolul aplicației.'),
+]
+faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+    {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}
+desc = 'Răspunsuri la întrebările frecvente despre CosmoBite Budget: cum funcționează meniul pe buget, de unde sunt prețurile, ce include Premium și cum îl anulezi.'
+h = head('Întrebări frecvente | CosmoBite Budget', desc, SITE + '/intrebari', SITE + '/img/og-cover.jpg', ld(faq_ld))
+h += '<div class="crumb"><a href="/">Acasă</a> › Întrebări frecvente</div><h1>Întrebări frecvente</h1>'
+h += ''.join('<details class="faq"><summary>%s</summary><p>%s</p></details>' % (E(q), E(a).replace('contact@cosmobitebudget.ro', '<a href="mailto:contact@cosmobitebudget.ro">contact@cosmobitebudget.ro</a>')) for q, a in FAQ)
+h += '<div class="card"><b>Încearcă acum</b><p>Spui câți lei ai pentru o săptămână și primești meniul și lista de cumpărături.</p><a class="cta" href="/">Fă-ți meniul gratuit</a></div>'
+h += '<footer>%s</footer></main>%s</body></html>\n' % (DISC, NAV.replace(' aria-current="page"', ''))
+h = h.replace('</style>', 'details.faq{background:#fff;border:1px solid #e7e2dc;border-radius:14px;padding:4px 16px;margin:10px 0}details.faq summary{font-weight:700;padding:10px 0;cursor:pointer}details.faq p{margin:0 0 12px}'
+              '@media (prefers-color-scheme:dark){details.faq{background:#181818;border-color:#2a2a2a}}</style>', 1)
+open(os.path.join(R, 'intrebari.html'), 'w', encoding='utf-8').write(h)
+
 # sitemap
 def u(loc, last, freq, pr): return '  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>\n' % (loc, last, freq, pr)
 last_pub = max(d for d, _ in pub)
@@ -257,6 +284,7 @@ sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps
 sm += u(SITE + '/', '2026-12-24', 'weekly', '1.0') + u(SITE + '/retete', last_pub, 'weekly', '0.8')
 sm += ''.join(u('%s/reteta/%s' % (SITE, p['sl']), p['date'], 'monthly', '0.7') for p in pages)
 sm += (u(SITE + '/oferte', (CAT or {}).get('date', last_pub) or last_pub, 'weekly', '0.6') if CAT else '')
+sm += u(SITE + '/intrebari', '2027-01-01', 'monthly', '0.5')
 sm += u(SITE + '/termeni', '2026-12-24', 'yearly', '0.3') + u(SITE + '/confidentialitate', '2026-12-24', 'yearly', '0.3') + '</urlset>\n'
 open(os.path.join(R, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
 print('rețete publicate:', len(pages))

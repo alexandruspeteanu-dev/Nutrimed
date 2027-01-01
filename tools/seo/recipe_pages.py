@@ -220,18 +220,66 @@ for idx, p in enumerate(pages):
     h += '<footer>%s</footer></main>%s</body></html>\n' % (DISC, NAV)
     open(os.path.join(R, 'reteta', sl + '.html'), 'w', encoding='utf-8').write(h)
 
-# pagina /retete
+# pagina /retete, grupată pe categorii, și câte o pagină /retete/<categorie>
+def _nf(x): return unicodedata.normalize('NFKD', x).encode('ascii', 'ignore').decode().lower()
+CATS = [('supe-si-ciorbe', 'Supe și ciorbe', 'Supe și ciorbe ieftine', r'\b(supa|ciorba|bors|supe)\b'),
+        ('mic-dejun', 'Mic dejun', 'Mic dejun ieftin', None),
+        ('peste', 'Pește', 'Rețete ieftine cu pește', r'\b(peste|pastrav|ton|somon|macrou|crevet\w*|biban|hering|sardin\w*|cod|hamsii|calamar\w*|dorada)\b'),
+        ('pui-si-curcan', 'Pui și curcan', 'Rețete ieftine cu pui și curcan', r'\b(pui|curcan|frango|piept|pulp\w*|aripioare|ficat)\b'),
+        ('porc-si-vita', 'Porc și vită', 'Rețete ieftine cu porc și vită', r'\b(porc|vita|vitel|mici|tocata|chiftel\w*|carnati|ceafa|costit\w*|bolognese|musaca|sarmale|chili con carne|tochitura|sunca|bacon)\b'),
+        ('fara-carne', 'Fără carne', 'Rețete ieftine fără carne', None),
+        ('gustari-si-deserturi', 'Gustări și deserturi', 'Gustări și deserturi ieftine', None)]
+def rcat(r):
+    n = _nf(r['name'])
+    if re.search(CATS[0][3], n): return CATS[0][0]
+    if r.get('meals') == 'b': return 'mic-dejun'
+    if r.get('meals') == 's': return 'gustari-si-deserturi'
+    for k, _, _, rx in CATS[2:5]:
+        if rx and re.search(rx, n): return k
+    return 'fara-carne'
+BYCAT = {k: [p for p in pages if rcat(p['r']) == k] for k, *_ in CATS}
+CAT_CSS = ('.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:8px 0 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}'
+           '.chips a{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid #e7e2dc;background:#fff;text-decoration:none;font-size:14px;font-weight:600;color:inherit;white-space:nowrap}'
+           '.chips a[aria-current=page]{background:#F26A0F;border-color:#F26A0F;color:#fff}.chips small{opacity:.6;font-weight:500;margin-left:4px}'
+           '.more{display:inline-block;margin:4px 0 18px;font-weight:700}'
+           '@media (prefers-color-scheme:dark){.chips a{background:#181818;border-color:#2a2a2a}}')
+def chips(cur):
+    a = '<a href="/retete"%s>Toate<small>%d</small></a>' % (' aria-current="page"' if cur is None else '', len(pages))
+    a += ''.join('<a href="/retete/%s"%s>%s<small>%d</small></a>' % (k, ' aria-current="page"' if cur == k else '', E(t), len(BYCAT[k]))
+                 for k, t, *_ in sorted(CATS, key=lambda c: c[0] != cur) if BYCAT[k])
+    return '<nav class="chips" aria-label="Categorii de rețete">%s</nav>' % a
+def cards(L):
+    return '<div class="grid">%s</div>' % ''.join(
+        '<a href="/reteta/%s">%s<span>%s</span><small class="muted">%d min · ≈ %s lei</small></a>'
+        % (p['sl'], thumb(p), E(p['r']['name']), p['r']['min'], ('%.2f' % p['r']['cost']).replace('.', ',')) for p in L)
+CTA = ('<div class="card"><b>Toate rețetele, într-un meniu pe bugetul tău</b><p>Aplicația are peste 1.000 de rețete și le potrivește pe gustul, timpul și banii tăi.</p>'
+       '<a class="cta" href="/">Fă-ți meniul gratuit</a></div>')
 desc = 'Rețete ieftine și sățioase, cu cost pe porție calculat la prețuri reale din supermarketuri, plus calorii și proteine. Alege una sau fă-ți tot meniul săptămânii pe buget.'
 lst = {'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [
     {'@type': 'ListItem', 'position': k + 1, 'url': '%s/reteta/%s' % (SITE, p['sl'])} for k, p in enumerate(pages)]}
 h = head('Rețete ieftine cu cost pe porție | CosmoBite Budget', desc, SITE + '/retete', og(pages[0]), ld(lst))
+h = h.replace('</style>', CAT_CSS + '</style>', 1)
 h += '<div class="crumb"><a href="/">Acasă</a> › Rețete</div><h1>Rețete ieftine, cu costul pe porție</h1><p>%s</p><p><a href="/oferte">Vezi și ofertele săptămânii din supermarketuri</a></p>' % E(desc)
-h += '<div class="grid">%s</div>' % ''.join(
-    '<a href="/reteta/%s">%s<span>%s</span><small class="muted">%d min · ≈ %s lei</small></a>'
-    % (p['sl'], thumb(p), E(p['r']['name']), p['r']['min'], ('%.2f' % p['r']['cost']).replace('.', ',')) for p in pages)
-h += '<div class="card"><b>Toate rețetele, într-un meniu pe bugetul tău</b><p>Aplicația are peste 1.000 de rețete și le potrivește pe gustul, timpul și banii tăi.</p><a class="cta" href="/">Fă-ți meniul gratuit</a></div>'
-h += '<footer>%s</footer></main>%s</body></html>\n' % (DISC, NAV)
+h += chips(None)
+for k, t, *_ in CATS:
+    L = BYCAT[k]
+    if not L: continue
+    h += '<h2>%s</h2>%s' % (E(t), cards(L[:4]))
+    if len(L) > 4: h += '<a class="more" href="/retete/%s">Vezi toate cele %d rețete ›</a>' % (k, len(L))
+h += CTA + '<footer>%s</footer></main>%s</body></html>\n' % (DISC, NAV)
 open(os.path.join(R, 'retete.html'), 'w', encoding='utf-8').write(h)
+os.makedirs(os.path.join(R, 'retete'), exist_ok=True)
+for k, t, h1, _ in CATS:
+    L = BYCAT[k]
+    if not L: continue
+    d2 = '%s: %d rețete cu costul pe porție calculat la prețuri reale din supermarketuri, cu timpul de gătit, calorii și proteine.' % (h1, len(L))
+    lst2 = {'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'url': '%s/reteta/%s' % (SITE, p['sl'])} for i, p in enumerate(L)]}
+    h = head('%s | CosmoBite Budget' % h1, d2, '%s/retete/%s' % (SITE, k), og(L[0]), ld(lst2))
+    h = h.replace('</style>', CAT_CSS + '</style>', 1)
+    h += '<div class="crumb"><a href="/">Acasă</a> › <a href="/retete">Rețete</a> › %s</div><h1>%s</h1><p>%s</p>' % (E(t), E(h1), E(d2))
+    h += chips(k) + cards(L) + CTA + '<footer>%s</footer></main>%s</body></html>\n' % (DISC, NAV)
+    open(os.path.join(R, 'retete', k + '.html'), 'w', encoding='utf-8').write(h)
 
 
 # pagina /oferte: produsele de bază aflate în ofertă în catalogul magazinelor (catalog.json, actualizat săptămânal)
@@ -329,6 +377,7 @@ last_pub = max(d for d, _ in pub)
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 sm += u(SITE + '/', '2026-12-24', 'weekly', '1.0') + u(SITE + '/retete', last_pub, 'weekly', '0.8')
 sm += ''.join(u('%s/reteta/%s' % (SITE, p['sl']), p['date'], 'monthly', '0.7') for p in pages)
+sm += ''.join(u('%s/retete/%s' % (SITE, k), last_pub, 'weekly', '0.6') for k, *_ in CATS if BYCAT[k])
 sm += (u(SITE + '/oferte', (CAT or {}).get('date', last_pub) or last_pub, 'weekly', '0.6') if CAT else '')
 sm += u(SITE + '/intrebari', '2027-01-01', 'monthly', '0.5')
 sm += u(SITE + '/termeni', '2026-12-24', 'yearly', '0.3') + u(SITE + '/confidentialitate', '2026-12-24', 'yearly', '0.3') + '</urlset>\n'

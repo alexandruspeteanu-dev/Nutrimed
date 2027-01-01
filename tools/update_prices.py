@@ -80,6 +80,7 @@ def weekly(d):
             except ValueError: age = 999
             if age <= 21: v = dict(v); v['d'] = dd[:10]; n[k] = v            # rămâne cu data lui, max. 3 săptămâni
         save(P)
+    P = load(); sanity(P); save(P)  # o dată pe săptămână, pe prețurile proaspăt potrivite (zilnic ar tot tăia din ele)
 
 def sanity(P, lo=0.4, lo_nopack=0.6, hi=2.2, min_n=4):
     """Prețurile greșite din sursă: pentru fiecare ingredient comparăm prețul pe kg / l / bucată între rețele.
@@ -103,7 +104,6 @@ def sanity(P, lo=0.4, lo_nopack=0.6, hi=2.2, min_n=4):
 
 def prune():
     P = load()
-    sanity(P)
     for k, O_ in (P.get('offers') or {}).items():
         for i in [i for i, o in O_.items() if o.get('until', '9') < today]: del O_[i]
     save(P)

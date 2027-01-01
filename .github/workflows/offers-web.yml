@@ -52,7 +52,7 @@ jobs:
       - name: Urcă pe main dacă s-a schimbat ceva
         run: |
           git config user.name "Claude"; git config user.email "noreply@anthropic.com"
-          git add -A prices.json catalog.json index.html _headers oferte.html sitemap.xml i18n-*.js || true
+          git add -A prices.json catalog.json offers_web.json index.html _headers oferte.html sitemap.xml i18n-*.js || true
           git diff --cached --quiet && { echo "nimic nou"; exit 0; }
           git commit -qm "Oferte magazine (site-uri) $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && break; sleep 5; done

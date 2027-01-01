@@ -103,6 +103,12 @@ def main(d, outf, pdf=None):
     if not res['chains']:
         print('niciun fișier, catalogul rămâne cum era'); return
     res['date'] = max(c['date'] for c in res['chains'].values())
+    # ofertele citite zilnic de pe site-urile magazinelor (offers_web.json) se pun din nou peste catalogul nou
+    wj = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'offers_web.json')
+    if os.path.exists(wj):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'offers'))
+        from web_merge import apply_catalog
+        res = apply_catalog(res, json.load(open(wj)))
     json.dump(res, open(outf, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('scris', outf, os.path.getsize(outf), 'octeți')
 

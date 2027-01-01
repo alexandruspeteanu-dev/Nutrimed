@@ -18,7 +18,7 @@ STORES = {
 FOLLOW = {'penny': r'href="(/categorie/oferte-site-kw-\d+)"'}
 # paginare: cum arată adresa paginii n (robots.txt permite ?page= la Auchan; la Mega Image /c/ e permis)
 PAGES = {'auchan': ('https://www.auchan.ro/promotii/profita?page={n}', 2, 60),
-         'mega': ('https://www.mega-image.ro/Mega-Promotia-Saptamanii/c/7_newcateg?q=%3Arelevance&page={n}', 1, 34),
+         'mega': ('https://www.mega-image.ro/Mega-Promotia-Saptamanii/c/7_newcateg?pageNumber={n}', 1, 34),
          'penny_follow': ('{u}?page={n}', 2, 15)}
 UA = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Mobile Safari/537.36 CosmoBiteBudget/1.0 (+https://cosmobitebudget.ro)'
 BUDGET = 8 * 60
@@ -50,7 +50,7 @@ def main():
         page.on('response', on_resp)
 
         urls = list(STORES[store]); seen = set(); k = 0
-        def visit(url, scrolls=25):
+        def visit(url, scrolls=25, keep=True):
             nonlocal k
             page.goto(url, timeout=60000, wait_until='domcontentloaded')
             page.wait_for_timeout(3500)
@@ -59,8 +59,9 @@ def main():
                 page.mouse.wheel(0, 2500); page.wait_for_timeout(400)
             page.wait_for_timeout(1200)
             html = page.content()
-            open(os.path.join(out, f'p{k}.html'), 'w', encoding='utf-8').write(html); k += 1
+            if keep: open(os.path.join(out, f'p{k}.html'), 'w', encoding='utf-8').write(html); k += 1
             print(store, url, len(html), 'octeți', f'{time.time() - t0:.0f}s', flush=True)
+            if len(html) < 2000: print('  pagină aproape goală (posibil blocată):', html[:300].replace('\n', ' '))
             if 'Doar un moment' in html[:3000] or 'challenges.cloudflare.com' in html[:5000]:
                 print(store, 'pagina cere verificare anti-bot: nu o ocolim, mă opresc'); return None
             return html
@@ -84,8 +85,9 @@ def main():
                     for n in range(a, b):
                         if time.time() - t0 > BUDGET: print('buget de timp depășit la pagina', n); break
                         before = n_json
-                        h2 = visit(tpl.format(n=n), scrolls=6)
+                        h2 = visit(tpl.format(n=n), scrolls=3, keep=False)
                         if h2 is None: break
+                        if n_json == before: print('nicio pagină nouă, gata'); break
                         time.sleep(1)
             except Exception as e:
                 print('EROARE', url, str(e)[:200], flush=True)

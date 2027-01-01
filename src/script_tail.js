@@ -54,7 +54,7 @@ function load(){
       S.w[m.k]=isFinite(w)?Math.min(60,Math.max(10,w)):DEF.w[m.k];
     });
     S.restr={};RESTR.forEach(function(x){if(s.restr&&s.restr[x[0]])S.restr[x[0]]=true;});
-    S.pantry={};PANTRY.forEach(function(id){if(s.pantry&&s.pantry[id])S.pantry[id]=true;});
+    S.pantry={};if(s.pantry)Object.keys(s.pantry).forEach(function(id){if(ING[id]&&s.pantry[id])S.pantry[id]=true;});
     S.recent=[];if(Array.isArray(s.recent))s.recent.slice(0,3).forEach(function(a){if(Array.isArray(a))S.recent.push(a.filter(function(id){return typeof id==='string'&&RBY[id];}).slice(0,60));});
     S.up={};if(s.up&&typeof s.up==='object')Object.keys(s.up).forEach(function(id){var v=parseFloat(s.up[id]);if(ING[id]&&PK[id]&&isFinite(v)&&v>0&&v<10000)S.up[id]=Math.round(v*100)/100;});
     S.onb=!!s.onb;S.pf=(+s.pf>0&&+s.pf<=12)?+s.pf:0;
@@ -401,8 +401,8 @@ function buildSettings(){
   h+=settingsExtra();
   h+='<div class="grp"><h2>Alimente pe care nu le vreau</h2>'+foodSearchHtml('set')+CATS.map(function(c){var top=DIS_TOP[c]||[],ids=Object.keys(ING).filter(function(id){return ING[id].c===c&&id!=='ulei';}).sort(function(a,b){var x=top.indexOf(a),y=top.indexOf(b);x=x<0?99:x;y=y<0?99:y;return x-y||ING[a].n.localeCompare(ING[b].n,'ro');});return '<h4 class="sub">'+c+'</h4><div class="chips lim">'+ids.map(function(id,i){return '<button type="button" class="chip sm'+(i>=DIS_N?' xtra':'')+'" data-a="dis" data-i="'+id+'" aria-pressed="false">'+ING[id].n+'</button>';}).join('')+(ids.length>DIS_N?'<button type="button" class="chip sm dmore" data-a="dismore">+ încă '+(ids.length-DIS_N)+'</button>':'')+'</div>';}).join('')+'<p class="hint">Nu găsești un aliment? Scrie-l în căsuța de căutare de mai sus.</p><p class="hint">Rețetele care conțin aceste alimente nu apar în plan și nici în lista de rețete.</p></div>';
   h+='<div class="grp"><h2>Restricții alimentare</h2><div class="chips">'+RESTR.map(function(x){return '<button type="button" class="chip" data-a="restr" data-r="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>';}).join('')+'</div><p class="hint">Pentru alergii serioase, verifică și etichetele produselor.</p><p class="hint">Rețetele sunt orientate spre proteine și carbohidrați din legume, leguminoase și cereale integrale. Valorile nutriționale vin din tabelul Ciqual (ANSES, Franța) și din USDA FoodData Central și sunt orientative.</p></div>';
-  h+='<div class="grp"><h2>Am deja în casă</h2><div class="chips">'+PANTRY.map(function(id){return '<button type="button" class="chip" data-a="pantry" data-p="'+id+'" aria-pressed="false">'+ING[id].n+'</button>';}).join('')+'</div><p class="hint">Aceste produse nu intră în cost și nu apar pe lista de cumpărături. Sarea, piperul și condimentele sunt presupuse din casă.</p></div>';
-  h+='<div class="grp"><button type="button" class="btn" id="genbtn" data-a="gen">Generează planul</button><p class="hint">Rețetele alese de tine din listă rămân în plan. Prototip: o parte din prețuri sunt din oferta Lidl 14–20 decembrie, restul sunt estimări.</p></div>';
+  h+='<div class="grp"><h2>Am deja în casă</h2><div class="fs"><input id="pan-q" class="wz-find" type="search" placeholder="Caută ce ai în casă" autocomplete="off" aria-label="Caută un aliment pe care îl ai în casă" enterkeyhint="search"><div id="pan-r" class="frs" hidden></div></div>'+pantryChips()+'<p class="hint">Aceste produse nu intră în cost și nu apar pe lista de cumpărături. Sarea, piperul și condimentele sunt presupuse din casă.</p></div>';
+  h+='<div class="grp"><button type="button" class="btn" id="genbtn" data-a="gen">Generează planul</button><p class="hint">Rețetele alese de tine din listă rămân în plan.</p></div>';
   h+='<div class="grp lg-set"><p class="hint">'+LEGAL.ro.brand+'</p><p>'+legalLinks()+'</p>'+SOCIAL_HTML+'</div>';
   el('v-setari').innerHTML=h;
 }
@@ -712,7 +712,7 @@ function renderShop(){
   }
   h+='<div class="shtot"><span>Total estimat</span><span>'+money(total)+' lei</span></div>';
   h+='<p class="hint">Totalul include ambalajele întregi. Prețurile reale diferă puțin de la magazin la magazin.</p>';
-  var home=PANTRY.filter(function(id){return S.pantry[id];}).map(function(id){return ING[id].n.toLowerCase();});
+  var home=Object.keys(S.pantry).filter(function(id){return S.pantry[id]&&ING[id];}).map(function(id){return ING[id].n.toLowerCase();});
   if(home.length)h+='<p class="hint">Nu am inclus ce ai în casă: '+home.join(', ')+'.</p>';
   h+=legalFoot();
   box.innerHTML=h;
@@ -809,6 +809,22 @@ var DIS_N=8,DIS_TOP={};DIS_TOP[LF]=['ceapa','usturoi','ciuperci','vinete','dovle
 DIS_TOP[LO]=['lapte','oua','branzavaci','telemea','smantana','cascaval','iaurtg','unt','feta','branzatopita'];
 DIS_TOP[CP]=['peste','ton','somon','creveti','ficat','tocata','ceafa','pui','curcan','bacon','carnati','miel'];
 DIS_TOP[CM]=['fasole','nut','linte','masline','maioneza','nuci','arahide','tofu','cuscus','quinoa','malai','zacusca'];
+/* „Am deja în casă”: 8 produse de bază, „+ încă N” din cămară, restul alimentelor doar din căutare (apar când sunt bifate) */
+function pantryChips(){
+  var cm=Object.keys(ING).filter(function(id){return ING[id].c===CM&&PANTRY.indexOf(id)<0;}).sort(function(a,b){return ING[a].n.localeCompare(ING[b].n,'ro');});
+  var rest=Object.keys(ING).filter(function(id){return ING[id].c!==CM&&PANTRY.indexOf(id)<0;}).sort(function(a,b){return ING[a].n.localeCompare(ING[b].n,'ro');});
+  var b=function(id,cls){return '<button type="button" class="chip'+cls+'" data-a="pantry" data-p="'+id+'" aria-pressed="'+(!!S.pantry[id])+'">'+ING[id].n+'</button>';};
+  return '<div class="chips lim">'+PANTRY.map(function(id){return b(id,'');}).join('')+cm.map(function(id){return b(id,' xtra');}).join('')+rest.map(function(id){return b(id,' xtra2');}).join('')+
+    '<button type="button" class="chip dmore" data-a="dismore">+ încă '+cm.length+'</button></div>';
+}
+function pantrySearch(q){
+  var box=el('pan-r');if(!box)return;var n=fnz(q.trim());
+  if(n.length<2){box.hidden=true;box.innerHTML='';return;}
+  var r=Object.keys(ING).filter(function(id){return fnz(ING[id].n).indexOf(n)>-1;}).slice(0,8);
+  box.hidden=false;
+  box.innerHTML=r.length?r.map(function(id){return '<button type="button" class="fr" data-a="pantry" data-p="'+id+'">'+ING[id].n+(S.pantry[id]?' ✓':'')+'</button>';}).join(''):
+    '<p class="hint">Nu folosim acest aliment în rețete, așa că nu schimbă costul planului.</p>';
+}
 function histLabel(e){
   var d=new Date(e.t),z=function(n){return ('0'+n).slice(-2);};
   var p=e.plan[0]||{},nm=[];['b','l','d'].forEach(function(k){if(p[k]&&RBY[p[k]])nm.push(RBY[p[k]].name);});
@@ -852,7 +868,7 @@ document.addEventListener('click',function(e){
   else if(a==='addsnack'){var dd=parseInt(t.dataset.d,10),day=plan[dd];if(day){if(SNACKS.every(function(k){return day[k];}))toast('Ai deja trei gustări în ziua asta.');else if(addSnackTo(day)){save();refresh();toast('Gustare adăugată');}else toast('Nu am găsit o gustare care să încapă în lipidele zilei.');}}
   else if(a==='meal'){mealToggle(t.dataset.k);save();syncSettings();refresh();}
   else if(a==='restr'){S.restr[t.dataset.r]=!S.restr[t.dataset.r];save();syncSettings();refresh();}
-  else if(a==='pantry'){S.pantry[t.dataset.p]=!S.pantry[t.dataset.p];save();syncSettings();refresh();}
+  else if(a==='pantry'){S.pantry[t.dataset.p]=!S.pantry[t.dataset.p];if(!S.pantry[t.dataset.p])delete S.pantry[t.dataset.p];save();syncSettings();refresh();var pq=el('pan-q');if(pq&&t.classList.contains('fr')){pq.value='';pantrySearch('');}}
   else if(a==='gen')gen();
   else if(a==='mascreset'){locks={};gen();toast('Am pus la loc meniul meu');}
   else if(a==='rmmeal'){e.preventDefault();var rmd=t.dataset.d,rmk=t.dataset.k;if(plan[rmd]){delete plan[rmd][rmk];delete locks[rmd+'-'+rmk];keepOpen=null;save();refresh();toast('Masa a fost scoasă din meniu.');}}
@@ -901,6 +917,7 @@ document.addEventListener('click',function(e){
   else if(a==='choose'){var chid=t.dataset.id;adSwap(function(){choose(chid);});}
 });
 document.addEventListener('input',function(e){
+  if(e.target&&e.target.id==='pan-q'){pantrySearch(e.target.value);return;}
   var t=e.target;
   if(t.id==='budget'){
     var v=parseFloat(t.value);S.budget=isFinite(v)&&v>=0?v:0;

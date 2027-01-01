@@ -106,3 +106,26 @@ def test_portuguese_words_and_nothing_found(page_factory, base_url):
     assert 'în niciun magazin' in pg.inner_text('#cosRes')
     assert pg.locator('.cosbest').count() == 0
     w.clean()
+
+
+def test_tick_products_and_share_text(page_factory, base_url):
+    if not has_local():
+        import pytest; pytest.skip('fără prices_local.json')
+    pg, w = open_list(page_factory, base_url)
+    add(pg, 'broccoli'); add(pg, 'cartofi')
+    assert pg.locator('.costick').count() == 2
+    pg.evaluate("document.querySelector('.costick').click()"); pg.wait_for_timeout(300)
+    assert pg.locator('.costk.done').count() == 1
+    assert 'Ai bifat 1 din 2' in pg.inner_text('.cosact')
+    # bifele rămân după reîncărcare
+    pg.reload(); pg.wait_for_timeout(2500)
+    pg.evaluate("document.querySelector('nav button[data-v=cos]').click()"); pg.wait_for_timeout(800)
+    assert pg.locator('.costk.done').count() == 1
+    # textul trimis pe WhatsApp: magazinul, produsele cu bifă, totalul și linkul
+    pg.evaluate("() => { window.__shared = null; Object.defineProperty(navigator, 'share', {configurable: true, value: (o) => { window.__shared = o.text; return Promise.resolve(); }}); }")
+    pg.evaluate("document.querySelector('[data-cos=share]').click()"); pg.wait_for_timeout(300)
+    t = pg.evaluate('window.__shared')
+    assert t and t.startswith('Lista mea CosmoBite') and '☑' in t and '☐' in t and 'Total:' in t and 'cosmobitebudget.ro' in t, t
+    pg.evaluate("document.querySelector('[data-cos=untick]').click()"); pg.wait_for_timeout(300)
+    assert pg.locator('.costk.done').count() == 0
+    w.clean()

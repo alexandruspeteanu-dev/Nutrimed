@@ -2,10 +2,10 @@
    Scrii alimentele cu care vrei să gătești, iar aplicația caută magazinul din apropiere unde lista iese cea mai ieftină.
    Prețurile vin din aceleași surse ca planul (lista Lidl, Monitorul Prețurilor, ofertele săptămânii), pe ambalaje întregi.
    Fără locație, compară lanțurile între ele. Coșul se păstrează doar pe telefon. */
-var COS={items:{},f:{},ch:{},open:{},q:'',pick:null,built:false};
+var COS={items:{},f:{},ch:{},done:{},open:{},q:'',pick:null,built:false};
 function cosKey(){return KEY+'-cart';}
-function cosLoad(){try{var o=JSON.parse(localStorage.getItem(cosKey())||'{}');COS.items={};Object.keys(o.items||{}).forEach(function(id){if((ING[id]&&PK[id])||cosIsTerm(id))COS.items[id]=Math.max(1,Math.min(20,parseInt(o.items[id],10)||1));});COS.f=o.f||{};COS.ch=o.ch||{};}catch(e){}}
-function cosSave(){try{localStorage.setItem(cosKey(),JSON.stringify({items:COS.items,f:COS.f,ch:COS.ch}));}catch(e){}}
+function cosLoad(){try{var o=JSON.parse(localStorage.getItem(cosKey())||'{}');COS.items={};Object.keys(o.items||{}).forEach(function(id){if((ING[id]&&PK[id])||cosIsTerm(id))COS.items[id]=Math.max(1,Math.min(20,parseInt(o.items[id],10)||1));});COS.f=o.f||{};COS.ch=o.ch||{};COS.done={};Object.keys(o.done||{}).forEach(function(id){if(COS.items[id])COS.done[id]=1;});}catch(e){}}
+function cosSave(){try{localStorage.setItem(cosKey(),JSON.stringify({items:COS.items,f:COS.f,ch:COS.ch,done:COS.done||{}}));}catch(e){}}
 function cosIds(){return Object.keys(COS.items);}
 /* produse scrise liber („q:broccoli”): se caută în catalogul de produse al fiecărui lanț */
 function cosIsTerm(id){return /^q:.{2,40}$/.test(id);}
@@ -81,6 +81,19 @@ function cosPrice(cand){
     return {rows:rows,total:rows.reduce(function(a,r){return a+r.cost;},0),miss:rows.filter(function(r){return r.miss;}).length};
   });
 }
+function cosTick(id,name){var on=!!(COS.done&&COS.done[id]);
+  return '<button type="button" class="costick" data-cos="tick" data-i="'+frEsc(id)+'" role="checkbox" aria-checked="'+on+'" aria-label="'+(on?'Debifează ':'Bifează ')+frEsc(name)+'">'+(on?'✓':'')+'</button>';}
+function cosWithTick(li,id,name){var on=!!(COS.done&&COS.done[id]);return li.replace(/^<li class="([^"]*)">/,function(m,c){return '<li class="'+c+' costk'+(on?' done':'')+'">'+cosTick(id,name);});}
+function cosShareText(cur){
+  var L=['Lista mea CosmoBite · '+cosChainName(cur.x.c)+(cur.x.s?' '+geoName(cur.x.s.n):'')+' · '+money(cur.p.total)+' lei',''];
+  cur.p.rows.forEach(function(r){var nm=r.term?cosTermText(r.id):ING[r.id].n;
+    if(r.miss)L.push('☐ '+nm+' (nu e la acest magazin)');
+    else L.push((COS.done&&COS.done[r.id]?'☑ ':'☐ ')+(r.term?r.prod:nm)+' · '+(r.term?r.lbl:cosPackLbl(r)).replace(/\u00a0/g,' ')+' · '+money(r.cost)+' lei');});
+  L.push('','Total: '+money(cur.p.total)+' lei','Făcută cu CosmoBite: https://cosmobitebudget.ro/#cos');
+  return L.join('\n');}
+function cosShare(){var t=COS.lastText;if(!t)return;
+  if(navigator.share){navigator.share({text:t}).catch(function(){});return;}
+  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');}
 function cosPackLbl(r){return r.u==='buc'?(r.pack*r.n)+'\u00a0buc':(r.n>1?r.n+' × ':'')+fmtAmt(r.pack,r.u);}
 function cosRenderItems(){
   var ids=cosIds();
@@ -129,9 +142,14 @@ function cosRenderRes(){
     '<span class="costot">'+money(cur.p.total)+' lei</span></div>';
   h+='<ul class="cosrows">'+cur.p.rows.map(function(r){
       if(r.term)return r.miss?'<li class="cosmiss"><span>'+frEsc(cosTermText(r.id))+'<small>nu l-am găsit la acest magazin</small></span><b>–</b></li>':
-        cosTermRow(r,cur.x.c);
-      return '<li><span>'+frEsc(ING[r.id].n)+'<small>'+cosPackLbl(r)+(r.offer?' · <em class="cosof">ofertă</em>':r.real?'':' · estimat')+'</small></span><b>'+money(r.cost)+' lei</b></li>';}).join('')+
+        cosWithTick(cosTermRow(r,cur.x.c),r.id,r.prod);
+      return cosWithTick('<li class="cosing"><span>'+frEsc(ING[r.id].n)+'<small>'+cosPackLbl(r)+(r.offer?' · <em class="cosof">ofertă</em>':r.real?'':' · estimat')+'</small></span><b>'+money(r.cost)+' lei</b></li>',r.id,ING[r.id].n);}).join('')+
     '<li class="costr"><span>Total</span><b>'+money(cur.p.total)+' lei</b></li></ul>';
+  var nd=cur.p.rows.filter(function(r){return !r.miss&&COS.done&&COS.done[r.id];}).length,nt=cur.p.rows.filter(function(r){return !r.miss;}).length;
+  COS.lastText=cosShareText(cur);
+  h+='<div class="cosact"><span class="hint">'+(nd?'Ai bifat '+nd+' din '+nt+(nd===nt?'. Gata cumpărăturile!':''):'Bifează produsele pe măsură ce le pui în coș.')+'</span>'+
+    (nd?'<button type="button" class="linkbtn" data-cos="untick">Debifează tot</button>':'')+'</div>'+
+    '<button type="button" class="btn wa" data-cos="share">Trimite lista pe WhatsApp</button>';
   if(nowhere.length)h+='<p class="hint">Nu am găsit în niciun magazin: '+nowhere.map(function(id){return '„'+frEsc(cosTermText(id))+'”';}).join(', ')+'. Le poți scoate din listă sau încerca alt cuvânt.</p>';
   if(cur!==best)h+='<p class="hint">La '+frEsc(cosChainName(best.x.c))+' ar fi '+money(best.p.total)+' lei, cu '+money(cur.p.total-best.p.total)+' lei mai puțin.</p>';
   h+='<h3 class="frh3">'+(geo?'Magazinele din jur':'Toate lanțurile')+'</h3><div class="geolist" role="list">';
@@ -167,8 +185,11 @@ function cosRender(){
       else if(a==='choose'){COS.ch[id+'|'+t.dataset.c]=t.dataset.n;COS.open[id]=false;cosSave();cosRenderRes();}
       else if(a==='plus'){COS.items[id]=Math.min(20,COS.items[id]+1);cosSave();cosRenderItems();cosRenderRes();}
       else if(a==='minus'){if(COS.items[id]>1)COS.items[id]--;else delete COS.items[id];cosSave();cosRenderItems();cosRenderSug();cosRenderRes();}
-      else if(a==='del'){delete COS.items[id];delete COS.f[id];cosSave();cosRenderItems();cosRenderSug();cosRenderRes();}
-      else if(a==='clear'){COS.items={};COS.f={};COS.ch={};COS.pick=null;cosSave();cosRenderAll();}
+      else if(a==='del'){delete COS.items[id];delete COS.f[id];if(COS.done)delete COS.done[id];cosSave();cosRenderItems();cosRenderSug();cosRenderRes();}
+      else if(a==='clear'){COS.items={};COS.f={};COS.ch={};COS.done={};COS.pick=null;cosSave();cosRenderAll();}
+      else if(a==='tick'){COS.done=COS.done||{};if(COS.done[id])delete COS.done[id];else COS.done[id]=1;cosSave();cosRenderRes();}
+      else if(a==='untick'){COS.done={};cosSave();cosRenderRes();}
+      else if(a==='share')cosShare();
       else if(a==='pick'){COS.pick=t.dataset.k;cosRenderRes();var r=el('cosRes');if(r&&r.scrollIntoView)r.scrollIntoView({behavior:'smooth',block:'start'});}});
     COS.built=true;
   }
@@ -183,14 +204,14 @@ document.addEventListener('cb-geo',function(){if(COS.built&&!el('v-cos').hidden)
   var en={'Listă':'List','Lista mea':'My list','Scrie alimentele cu care vrei să gătești. Îți arătăm magazinul din apropiere unde lista iese cea mai ieftină, cu prețul fiecărui produs.':'Type the foods you want to cook with. We show you the nearby store where the list is cheapest, with the price of each product.',
     'Caută un aliment':'Search for a food','În listă':'In the list','Golește lista':'Clear the list','Lista e goală. Caută și adaugă alimentele cu care vrei să gătești.':'The list is empty. Search and add the foods you want to cook with.',
     'Nu găsesc alimentul. Încearcă alt cuvânt.':'I cannot find that food. Try another word.','Mai puțin':'Less','Mai mult':'More','Toate':'All','Proaspăt':'Fresh','Congelat':'Frozen','Ascunde variantele':'Hide the options','Ce fel':'What kind','Caută în magazine, de exemplu broccoli':'Search the stores, e.g. broccoli','Caută în magazine':'Search the stores','Scrie alimentele cu care vrei să gătești. Căutăm în toate produsele magazinelor din jur și îți arătăm unde lista iese cea mai ieftină, cu prețul fiecărui produs.':'Type the foods you want to cook with. We search all the products of the stores around you and show you where the list is cheapest, with the price of each product.','căutat în magazine':'searched in stores','nu l-am găsit la acest magazin':'not found at this store','Caut produsele în magazine…':'Searching the stores…',
-    'Cea mai ieftină listă':'Cheapest list','Lista la magazinul ales':'List at the chosen store','prețuri pentru tot lanțul':'prices for the whole chain','tot lanțul':'whole chain','Total':'Total',
+    'Bifează produsele pe măsură ce le pui în coș.':'Tick the products as you put them in the cart.','Ai bifat {n} din {n}':'Ticked {n} of {n}','Ai bifat {n} din {n}. Gata cumpărăturile!':'Ticked {n} of {n}. Shopping done!','Debifează tot':'Untick all','Trimite lista pe WhatsApp':'Send the list on WhatsApp','Cea mai ieftină listă':'Cheapest list','Lista la magazinul ales':'List at the chosen store','prețuri pentru tot lanțul':'prices for the whole chain','tot lanțul':'whole chain','Total':'Total',
     'Magazinele din jur':'Nearby stores','Toate lanțurile':'All chains','ofertă':'offer','estimat':'estimate','Nu am putut calcula prețurile acum.':'We could not calculate the prices right now.',
     'Vrei magazinele de lângă tine?':'Want the stores near you?','Folosește locația mea':'Use my location',
     'Prețurile sunt pentru cantitatea din listă, după prețul pe kilogram sau pe bucată al fiecărui magazin, din lista Lidl, din Monitorul Prețurilor (Consiliul Concurenței) și din ofertele săptămânii. Unde scrie „estimat”, magazinul nu are încă un preț publicat pentru acel produs.':'Prices are for the amount in your list, using each store’s price per kilogram or per piece, from the Lidl list, the Price Monitor (Romanian Competition Council) and this week’s offers. Where it says “estimate”, the store has no published price for that product yet.'};
   var pt={'Listă':'Lista','Lista mea':'A minha lista','Scrie alimentele cu care vrei să gătești. Îți arătăm magazinul din apropiere unde lista iese cea mai ieftină, cu prețul fiecărui produs.':'Escreva os alimentos com que quer cozinhar. Mostramos a loja próxima onde a lista fica mais barata, com o preço de cada produto.',
     'Caută un aliment':'Procure um alimento','În listă':'Na lista','Golește lista':'Limpar a lista','Lista e goală. Caută și adaugă alimentele cu care vrei să gătești.':'A lista está vazia. Procure e adicione os alimentos com que quer cozinhar.',
     'Nu găsesc alimentul. Încearcă alt cuvânt.':'Não encontro esse alimento. Tente outra palavra.','Mai puțin':'Menos','Mai mult':'Mais','Toate':'Todos','Proaspăt':'Fresco','Congelat':'Congelado','Ascunde variantele':'Esconder as opções','Ce fel':'Que tipo','Caută în magazine, de exemplu broccoli':'Procure nas lojas, por ex. brócolos','Caută în magazine':'Procurar nas lojas','Scrie alimentele cu care vrei să gătești. Căutăm în toate produsele magazinelor din jur și îți arătăm unde lista iese cea mai ieftină, cu prețul fiecărui produs.':'Escreva os alimentos com que quer cozinhar. Procuramos em todos os produtos das lojas perto de si e mostramos onde a lista fica mais barata, com o preço de cada produto.','căutat în magazine':'procurado nas lojas','nu l-am găsit la acest magazin':'não encontrado nesta loja','Caut produsele în magazine…':'A procurar nas lojas…',
-    'Cea mai ieftină listă':'Lista mais barata','Lista la magazinul ales':'Lista na loja escolhida','prețuri pentru tot lanțul':'preços para toda a cadeia','tot lanțul':'toda a cadeia','Total':'Total',
+    'Bifează produsele pe măsură ce le pui în coș.':'Marque os produtos à medida que os coloca no carrinho.','Ai bifat {n} din {n}':'Marcou {n} de {n}','Ai bifat {n} din {n}. Gata cumpărăturile!':'Marcou {n} de {n}. Compras feitas!','Debifează tot':'Desmarcar tudo','Trimite lista pe WhatsApp':'Enviar a lista no WhatsApp','Cea mai ieftină listă':'Lista mais barata','Lista la magazinul ales':'Lista na loja escolhida','prețuri pentru tot lanțul':'preços para toda a cadeia','tot lanțul':'toda a cadeia','Total':'Total',
     'Magazinele din jur':'Lojas próximas','Toate lanțurile':'Todas as cadeias','ofertă':'promoção','estimat':'estimado','Nu am putut calcula prețurile acum.':'Não foi possível calcular os preços agora.',
     'Vrei magazinele de lângă tine?':'Quer as lojas perto de si?','Folosește locația mea':'Usar a minha localização',
     'Prețurile sunt pentru cantitatea din listă, după prețul pe kilogram sau pe bucată al fiecărui magazin, din lista Lidl, din Monitorul Prețurilor (Consiliul Concurenței) și din ofertele săptămânii. Unde scrie „estimat”, magazinul nu are încă un preț publicat pentru acel produs.':'Os preços são para a quantidade da lista, pelo preço por quilo ou por unidade de cada loja, da lista do Lidl, do Monitor de Preços (Conselho da Concorrência da Roménia) e das promoções da semana. Onde diz “estimado”, a loja ainda não tem um preço publicado para esse produto.'};

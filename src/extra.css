@@ -223,3 +223,11 @@ html,body{overflow-x:hidden}
 .cosvar{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:8px 10px;margin:4px 0;border-radius:12px;border:1px solid var(--line,#262626);background:var(--surface,#141414);color:inherit;font:inherit;font-size:14px;cursor:pointer}
 .cosvar span{display:flex;flex-direction:column;min-width:0}
 .cosvar.on{border-color:var(--accent,#ff6b0a)}
+
+.cosrows li.costk{align-items:center}
+.cosrows li.costk>span{flex:1}
+.costick{flex:0 0 26px;width:26px;height:26px;border-radius:8px;border:2px solid var(--line,#444);background:transparent;color:var(--accent-ink,#000);font:700 15px/1 var(--body);cursor:pointer;padding:0}
+.costk.done .costick{background:var(--accent);border-color:var(--accent)}
+.costk.done>span,.costk.done>b{opacity:.5;text-decoration:line-through}
+.cosact{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}
+.btn.wa{background:#25d366;color:#07361b;margin:6px 0 14px}

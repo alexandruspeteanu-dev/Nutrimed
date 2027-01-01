@@ -125,7 +125,7 @@ def test_tick_products_and_share_text(page_factory, base_url):
     pg.evaluate("() => { window.__shared = null; Object.defineProperty(navigator, 'share', {configurable: true, value: (o) => { window.__shared = o.text; return Promise.resolve(); }}); }")
     pg.evaluate("document.querySelector('[data-cos=share]').click()"); pg.wait_for_timeout(300)
     t = pg.evaluate('window.__shared')
-    assert t and t.startswith('Lista mea CosmoBite') and '☑' in t and '☐' in t and 'Total:' in t and 'cosmobitebudget.ro' in t, t
+    assert t and t.startswith('Lista mea CosmoBite') and '☑ ~' in t and t.count('~') == 2 and '☐' in t and 'Total:' in t and 'cosmobitebudget.ro' in t, t
     pg.evaluate("document.querySelector('[data-cos=untick]').click()"); pg.wait_for_timeout(300)
     assert pg.locator('.costk.done').count() == 0
     w.clean()

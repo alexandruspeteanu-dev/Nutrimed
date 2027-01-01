@@ -658,7 +658,7 @@ function shopText(){
     var list=items.filter(function(i){return i.c===c;}).sort(function(a,b){return a.n.localeCompare(b.n,'ro');});
     if(!list.length)return;
     L.push(tx(c).toUpperCase());
-    list.forEach(function(i){L.push('☐ '+tx(i.n)+' · '+tx(packLabel(i).replace(/\u00a0/g,' '))+' · '+money(i.cost)+' lei');any=true;});
+    list.forEach(function(i){var ln=tx(i.n)+' · '+tx(packLabel(i).replace(/\u00a0/g,' '))+' · '+money(i.cost)+' lei';L.push(checked[i.id]?'☑ ~'+ln+'~':'☐ '+ln);any=true;});
     L.push('');
   });
   L.push(tx('Total estimat')+': ≈ '+money(total)+' lei');

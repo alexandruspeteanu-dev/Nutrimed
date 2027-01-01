@@ -88,7 +88,7 @@ function cosShareText(cur){
   var L=['Lista mea CosmoBite · '+cosChainName(cur.x.c)+(cur.x.s?' '+geoName(cur.x.s.n):'')+' · '+money(cur.p.total)+' lei',''];
   cur.p.rows.forEach(function(r){var nm=r.term?cosTermText(r.id):ING[r.id].n;
     if(r.miss)L.push('☐ '+nm+' (nu e la acest magazin)');
-    else L.push((COS.done&&COS.done[r.id]?'☑ ':'☐ ')+(r.term?r.prod:nm)+' · '+(r.term?r.lbl:cosPackLbl(r)).replace(/\u00a0/g,' ')+' · '+money(r.cost)+' lei');});
+    else{var ln=(r.term?r.prod:nm)+' · '+(r.term?r.lbl:cosPackLbl(r)).replace(/\u00a0/g,' ')+' · '+money(r.cost)+' lei';L.push(COS.done&&COS.done[r.id]?'☑ ~'+ln+'~':'☐ '+ln);}});
   L.push('','Total: '+money(cur.p.total)+' lei','Făcută cu CosmoBite: https://cosmobitebudget.ro/#cos');
   return L.join('\n');}
 function cosShare(){var t=COS.lastText;if(!t)return;

@@ -13,6 +13,7 @@ STORES = {
     'profi': ['https://www.profi.ro/'],   # are verificare anti-bot (Cloudflare): nu o ocolim, doar încercăm o dată
     'auchan': ['https://www.auchan.ro/promotii/profita'],
     'mega': ['https://www.mega-image.ro/Mega-Promotia-Saptamanii/c/7_newcateg'],
+    'kaufland': ['https://www.kaufland.ro/oferte/prezentare-generala-oferte.html'],
 }
 # link-uri de urmat de pe prima pagină (Penny: lista completă a săptămânii)
 FOLLOW = {'penny': r'href="(/categorie/oferte-site-kw-\d+)"'}
@@ -73,6 +74,7 @@ def main():
             try:
                 html = visit(url)
                 if html is None: break
+                if store == 'kaufland': kaufland_clicks(page, out, t0)
                 if store in FOLLOW:
                     for m in re.finditer(FOLLOW[store], html):
                         u = 'https://www.penny.ro' + m.group(1)
@@ -105,6 +107,35 @@ def dump(out):
         print('@@BEGIN', f)
         for i in range(0, len(b), 4000): print('@@', b[i:i + 4000])
         print('@@END', f)
+
+
+def kaufland_clicks(page, out, t0):
+    """Kaufland arată câteva produse pe categorie; restul apar la „Vezi mai multe” și pe celelalte cicluri (zile) de oferte"""
+    def more():
+        for _ in range(60):
+            if time.time() - t0 > BUDGET: return
+            b = page.locator('text="Vezi mai multe"')
+            if b.count() == 0: return
+            try: b.first.scroll_into_view_if_needed(timeout=3000); b.first.click(timeout=3000); page.wait_for_timeout(700)
+            except Exception: return
+    more()
+    open(os.path.join(out, 'k_0.html'), 'w', encoding='utf-8').write(page.content())
+    # ciclurile: butoanele din lista de sub „Oferte Actuale” și cele cu perioade
+    labels = []
+    for sel in ['nav[aria-label="Prezentare Generala Oferte"] button']:
+        try: labels += [x.strip() for x in page.locator(sel).all_inner_texts() if x.strip()]
+        except Exception: pass
+    print('kaufland butoane:', labels[:30], flush=True)
+    seen = set()
+    for i, lab in enumerate(labels):
+        if lab in seen or time.time() - t0 > BUDGET: continue
+        seen.add(lab)
+        try:
+            page.locator('nav[aria-label="Prezentare Generala Oferte"] button').nth(i).click(timeout=4000)
+            page.wait_for_timeout(2500); more()
+            open(os.path.join(out, f'k_{i + 1}.html'), 'w', encoding='utf-8').write(page.content())
+        except Exception as e:
+            print('  nu merge', lab, str(e)[:80])
 
 
 def brief(out):

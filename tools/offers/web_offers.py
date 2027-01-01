@@ -191,6 +191,35 @@ def mega(d):
     return P
 
 
+# ---------------- Kaufland: JSON-ul window.SSR din fiecare pagină salvată (după „Vezi mai multe” și pe fiecare ciclu)
+def kaufland(d):
+    P = {}
+    def f(x): return float(x.replace('.', '').replace(',', '.')) if x else None
+    for fn in pages(d, 'html'):
+        s = open(fn, encoding='utf-8').read()
+        for m in re.finditer(r'\{"component":"OfferTemplate"', s):
+            try: D, _ = json.JSONDecoder().raw_decode(s[m.start():])
+            except Exception: continue
+            for cyc in (D.get('props') or {}).get('offerData', {}).get('cycles', []):
+                for cat in cyc.get('categories', []):
+                    for o in cat.get('offers', []):
+                        price = f(o.get('formattedPrice')); card = f(o.get('loyaltyFormattedPrice'))
+                        reg = price if price is not None else (f(o.get('loyaltyFormattedOldPrice')) if card is not None else None)
+                        if not reg: continue
+                        unit = (o.get('unit') or '').strip().lower(); sub = (o.get('subtitle') or '').replace('\n', ' ')
+                        n = ((o.get('title') or '') + ' ' + sub).strip(); u = ''
+                        if re.fullmatch(r'kg|1 kg', unit) and not re.search(r'\d\s*(g|kg)\b', sub, re.I): u = 'kg'
+                        elif unit and unit not in n.lower() and unit not in ('buc', 'buc.'): n += ' ' + unit
+                        old = f(o.get('formattedOldPrice')) if price is not None else None
+                        add(P, o.get('offerId'), n, reg, u, cat=cat.get('displayName', ''), frm=o.get('dateFrom', ''), until=o.get('dateTo', ''),
+                            old=old if old and old > reg else None, plus=card if card and card < reg else None)
+    # și răspunsurile JSON ale paginii, dacă au aceeași structură
+    for url, b in jsons(d):
+        if isinstance(b, dict) and 'cycles' in json.dumps(b)[:2000]:
+            print('kaufland json cu cicluri:', url[:120])
+    return P
+
+
 def profi(d):
     return {}   # site-ul cere verificare anti-bot: ofertele Profi vin doar din Monitorul Prețurilor
 

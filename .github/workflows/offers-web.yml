@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       debug: {description: 'Arată structura paginilor în log', type: boolean, default: false}
+      only: {description: 'Doar acest magazin (gol = toate)', type: string, default: ''}
 permissions: {contents: write}
 concurrency: {group: offers-web, cancel-in-progress: false}
 jobs:
@@ -18,17 +19,22 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        store: [penny, carrefour, selgros, profi, auchan, mega]
+        store: [penny, carrefour, selgros, profi, auchan, mega, kaufland]
     steps:
       - uses: actions/checkout@v5
+        if: inputs.only == '' || inputs.only == matrix.store
       - uses: actions/setup-python@v5
+        if: inputs.only == '' || inputs.only == matrix.store
         with: {python-version: '3.12'}
       - name: Browser
+        if: inputs.only == '' || inputs.only == matrix.store
         run: pip install -q playwright==1.47.0 && python -m playwright install --with-deps chromium >/dev/null
       - name: Descarcă paginile de oferte
+        if: inputs.only == '' || inputs.only == matrix.store
         timeout-minutes: 10
-        run: python tools/offers/web_fetch.py ${{ matrix.store }} /tmp/o/${{ matrix.store }} ${{ inputs.debug && 'brief' || '' }}
+        run: python tools/offers/web_fetch.py ${{ matrix.store }} /tmp/o/${{ matrix.store }} ${{ inputs.debug && 'full' || '' }}
       - name: Citește ofertele
+        if: inputs.only == '' || inputs.only == matrix.store
         timeout-minutes: 2
         run: |
           mkdir -p out

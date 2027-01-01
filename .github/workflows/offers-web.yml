@@ -1,0 +1,58 @@
+name: Oferte magazine (site-uri)
+# Zilnic: citește paginile publice de oferte ale magazinelor (fără Lidl/Kaufland, care au workflow-ul lor)
+# și le pune în prices.json (plan) și catalog.json (Listă, /oferte).
+# Fiecare magazin rulează separat, cu limită de 15 minute: dacă unul se blochează, restul merg mai departe.
+on:
+  schedule:
+    - cron: '20 4 * * *'   # 06:20 ora României
+  workflow_dispatch:
+    inputs:
+      debug: {description: 'Arată structura paginilor în log', type: boolean, default: false}
+permissions: {contents: write}
+concurrency: {group: offers-web, cancel-in-progress: false}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        store: [penny, carrefour, selgros, profi, auchan, mega]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Browser
+        run: pip install -q playwright==1.47.0 && python -m playwright install --with-deps chromium >/dev/null
+      - name: Descarcă paginile de oferte
+        timeout-minutes: 10
+        run: python tools/offers/web_fetch.py ${{ matrix.store }} /tmp/o/${{ matrix.store }} ${{ inputs.debug && 'debug' || '' }}
+      - name: Citește ofertele
+        timeout-minutes: 2
+        run: |
+          mkdir -p out
+          python tools/offers/web_offers.py ${{ matrix.store }} /tmp/o/${{ matrix.store }} out/raw_${{ matrix.store }}.json || echo "cititorul ${{ matrix.store }} a eșuat"
+      - uses: actions/upload-artifact@v4
+        with: {name: 'off-${{ matrix.store }}', path: out/, if-no-files-found: ignore, retention-days: 3}
+  merge:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'off-*', path: /tmp/raw, merge-multiple: true}
+      - name: Pune ofertele în prices.json și catalog.json
+        run: |
+          ls -la /tmp/raw || true
+          python tools/offers/web_merge.py /tmp/raw
+          python tools/build.py
+      - name: Urcă pe main dacă s-a schimbat ceva
+        run: |
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add -A prices.json catalog.json index.html _headers oferte.html sitemap.xml i18n-*.js || true
+          git diff --cached --quiet && { echo "nimic nou"; exit 0; }
+          git commit -qm "Oferte magazine (site-uri) $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && break; sleep 5; done

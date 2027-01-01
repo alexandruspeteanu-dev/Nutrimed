@@ -1,5 +1,5 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "source": "Lista zilnică de prețuri Lidl România",
  "items": {
   "ovaz": {
@@ -5646,12 +5646,6 @@
     "from": "2026-12-27",
     "until": "2027-01-03"
    },
-   "portocale": {
-    "p": 3.49,
-    "lbl": "Portocale",
-    "from": "2026-12-27",
-    "until": "2026-12-31"
-   },
    "cascaval": {
     "p": 38.3,
     "lbl": "PILOS Cașcaval Dalia 300 g",
@@ -5671,30 +5665,12 @@
     "from": "2026-12-27",
     "until": "2027-01-03"
    },
-   "ananas": {
-    "p": 6.99,
-    "lbl": "Ananas",
-    "from": "2026-12-27",
-    "until": "2026-12-31"
-   },
    "somon": {
     "p": 92.9,
     "lbl": "FRESH FISH TODAY File de somon norvegian cu piele",
     "from": "2026-12-27",
     "until": "2027-01-03",
     "plus": 1
-   },
-   "kiwi": {
-    "p": 22.19,
-    "lbl": "Kiwi cu miez roșu 3 buc.",
-    "from": "2026-12-27",
-    "until": "2026-12-31"
-   },
-   "ciuperci": {
-    "p": 13.98,
-    "lbl": "Ciuperci Champignon albe 500 g",
-    "from": "2026-12-27",
-    "until": "2026-12-31"
    },
    "nut": {
     "p": 12.46,
@@ -5726,12 +5702,6 @@
     "lbl": "Chefir 900 g",
     "from": "2026-12-27",
     "until": "2027-01-03"
-   },
-   "struguri": {
-    "p": 7.99,
-    "lbl": "Struguri negri cu sâmburi",
-    "from": "2026-12-27",
-    "until": "2026-12-31"
    },
    "cocosfulgi": {
     "p": 35.15,
@@ -5929,25 +5899,6 @@
     "plus": 1
    }
   },
-  "kaufland": {
-   "smantana": {
-    "p": 48.17,
-    "lbl": "Crasssh Arahide prăjite aromă de ceapă şi smântână 60 g",
-    "from": "2026-12-23",
-    "until": "2026-12-31"
-   },
-   "nut": {
-    "p": 54.9,
-    "lbl": "Nucina Năut glazurat 100 g",
-    "from": "2026-12-23",
-    "until": "2026-12-31"
-   },
-   "arahide": {
-    "p": 19.98,
-    "lbl": "Soltino Arahide 500 g",
-    "from": "2026-12-23",
-    "until": "2026-12-31"
-   }
-  }
+  "kaufland": {}
  }
 }

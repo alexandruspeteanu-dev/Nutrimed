@@ -6,6 +6,7 @@ Are nevoie de SUPABASE_ACCESS_TOKEN (secret GitHub). Nu afișează nimic altceva
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 
 SITE = 'https://cosmobitebudget.ro'
@@ -54,8 +55,11 @@ def api(ref, method='GET', body=None):
                                  data=json.dumps(body).encode() if body else None,
                                  headers={'Authorization': 'Bearer ' + os.environ['SUPABASE_ACCESS_TOKEN'],
                                           'Content-Type': 'application/json', 'User-Agent': 'cosmobite-auth-emails'})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        print('eroare', e.code, e.read(300).decode('utf-8', 'replace')); sys.exit(1)
 
 
 def show(ref):

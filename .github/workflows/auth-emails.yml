@@ -4,7 +4,7 @@ name: Emailuri de cont (română, cu siglă)
 on:
   workflow_dispatch:
     inputs:
-      mode: {description: 'show sau apply', default: 'show'}
+      mode: {description: 'show, copy (de pe producție pe test) sau apply', default: 'show'}
       project: {description: 'test sau productie', default: 'test'}
 permissions: {contents: read}
 jobs:
@@ -20,5 +20,6 @@ jobs:
           PROJ: ${{ inputs.project }}
         run: |
           case "$PROJ" in test) REF=dgbbucuborzpwxjugdkm;; productie) REF=ogxcuxvbpkxcmuavckri;; *) echo "proiect necunoscut"; exit 1;; esac
-          case "$MODE" in show|apply) ;; *) echo "mod necunoscut"; exit 1;; esac
-          python3 tools/auth_emails.py "$MODE" "$REF"
+          case "$MODE" in show|apply) python3 tools/auth_emails.py "$MODE" "$REF";;
+            copy) [ "$REF" = dgbbucuborzpwxjugdkm ] || { echo "copy merge doar pe test"; exit 1; }; python3 tools/auth_emails.py copy "$REF" ogxcuxvbpkxcmuavckri;;
+            *) echo "mod necunoscut"; exit 1;; esac

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Emailurile de cont (Supabase Auth) în română, cu sigla CosmoBite.
-Uz: auth_emails.py show <ref>   – arată subiectele de acum și dacă șabloanele sunt deja în română
+Uz: auth_emails.py copy <ref_destinație> <ref_sursă> – copiază șabloanele existente (RO/PT/EN)
+    auth_emails.py show <ref>   – arată subiectele de acum și dacă șabloanele sunt deja în română
     auth_emails.py apply <ref>  – pune subiectele și șabloanele de mai jos
 Are nevoie de SUPABASE_ACCESS_TOKEN (secret GitHub). Nu afișează nimic altceva din configurare."""
 import json
@@ -85,6 +86,16 @@ def apply(ref):
     show(ref)
 
 
+def copy(src, dst):
+    """Copiază subiectele și șabloanele (toate limbile) de pe un proiect pe altul, fără să atingă restul setărilor."""
+    c = api(src)
+    body = {k: v for k, v in c.items() if k.startswith(('mailer_subjects_', 'mailer_templates_')) and v}
+    api(dst, 'PATCH', body)
+    print('copiate', len(body), 'câmpuri')
+    show(dst)
+
+
 if __name__ == '__main__':
     mode, ref = sys.argv[1], sys.argv[2]
-    (apply if mode == 'apply' else show)(ref)
+    if mode == 'copy': copy(sys.argv[3], ref)
+    else: (apply if mode == 'apply' else show)(ref)

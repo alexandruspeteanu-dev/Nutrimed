@@ -5921,12 +5921,6 @@
     "from": "2026-12-27",
     "until": "2027-01-03"
    },
-   "creveti": {
-    "p": 84.97,
-    "lbl": "Shrimp Fried Rice 300g",
-    "from": "2026-12-23",
-    "until": "2027-01-03"
-   },
    "cascaval": {
     "p": 64.56,
     "lbl": "Cascaval Sofia 250g",
@@ -6079,13 +6073,6 @@
     "lbl": "Zahar cubic pentru cafea Coffee Sugar 350g",
     "from": "2026-12-29",
     "until": "2027-01-03"
-   },
-   "ciocolata": {
-    "p": 54.0,
-    "lbl": "Ciocolata calda amaruie 25g",
-    "from": "2026-12-27",
-    "until": "2027-01-03",
-    "plus": 1
    },
    "somonaf": {
     "p": 159.9,

@@ -289,3 +289,5 @@ for _k, _v in {'calamar': r"walker|whisk|squidgame|\b0[.,]7 ?l\b", 'arahide': r"
 for _k, _v in {'masline': r"soocitzi|snack|crackers|covrig|biscuit|chips|grisin|focaccia", 'fasole': r"ciolan|carnati|cu carne",
                'susan': r"goldfish|bigster|snack|mix\b", 'arahide': r"\bmiere\b|nutline.*cu|crusta|fusion|paprica", 'floarea': r"sarate|coapte|prajite"}.items():
     if _k in R: R[_k] = (R[_k][0], (R[_k][1] + '|' if R[_k][1] else '') + _v, R[_k][2])
+for _k, _v in {'creveti': r"fried rice|\brice\b|orez|wok|noodle", 'ciocolata': r"\bcalda\b|bautur|cacao instant"}.items():
+    if _k in R: R[_k] = (R[_k][0], (R[_k][1] + '|' if R[_k][1] else '') + _v, R[_k][2])

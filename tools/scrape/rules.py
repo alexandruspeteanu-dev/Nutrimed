@@ -278,3 +278,9 @@ R['feta'] = (R['feta'][0], R['feta'][1] + r"|rulou|placinta|branzoaic|pateu", R[
 R['rosiicherry'] = (r"rosii.*cherry|cherry.*rosii|tomate cherry", r"uscat|sos|pasta|conserv|in suc|bulion|deshidrat|marinat|pesto", 'g')
 R['mozzmini'] = (r"mozzarella.*(mini|perle|bocconcini|cherry|ciliegine)|(mini|perle|bocconcini|ciliegine).*mozzarella", r"pizza|rasa|light|fum|pane|crispy|sticks|bastonas", 'g')
 R['balsamic'] = (r"otet.*balsamic|aceto balsamico|balsamic.*vinegar", r"crema|glazura|reductie|sos|alb|bianco", 'ml')
+
+# Adăugate 01.01.2027: produse greșite găsite la verificarea prețurilor între rețele
+for _k, _v in {'calamar': r"walker|whisk|squidgame|\b0[.,]7 ?l\b", 'arahide': r"\bulei\b|m&m|\bm ?& ?m\b",
+               'ceafa': r"condiment", 'tarate': r"fulgi cu", 'quinoa': r"bautur|\b1 ?l\b",
+               'chilid': r"hot ?& ?sweet|hot and sweet", 'curcan': r"\bcopt\b"}.items():
+    R[_k] = (R[_k][0], (R[_k][1] + '|' if R[_k][1] else '') + _v, R[_k][2])

@@ -5,7 +5,7 @@
   update_prices.py weekly <dir>   – fișierele din Monitorul Prețurilor (<dir>/*.json, de la mp_scrape.py)
 
 Scrie prices.json din rădăcina repo-ului. Ofertele expirate sunt șterse."""
-import datetime as dt, glob, json, os, subprocess, sys
+import datetime as dt, glob, json, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = os.path.join(ROOT, 'tools'); S = os.path.join(T, 'scrape'); O = os.path.join(T, 'offers')
 ING = os.path.join(S, 'ref', 'ing.json'); PJ = os.path.join(ROOT, 'prices.json')
@@ -81,8 +81,29 @@ def weekly(d):
             if age <= 21: v = dict(v); v['d'] = dd[:10]; n[k] = v            # rămâne cu data lui, max. 3 săptămâni
         save(P)
 
+def sanity(P, lo=0.4, lo_nopack=0.6, hi=2.2, min_n=4):
+    """Prețurile greșite din sursă: pentru fiecare ingredient comparăm prețul pe kg / l / bucată între rețele.
+    Un preț peste 220% din mediană sau sub 40% (sub 60% când gramajul nu apare în nume, deci unitatea e nesigură),
+    cu cel puțin 4 rețele, e de obicei gramaj citit greșit sau produs greșit; îl scoatem, iar aplicația folosește pentru acel magazin prețul național sau estimarea."""
+    import statistics
+    rows = {}
+    for key, S in (P.get('stores') or {}).items():
+        for k, v in S.get('items', {}).items():
+            if v.get('p') and not v.get('cat'): rows.setdefault(k, []).append((key, v['p'], bool(v.get('pack')) or bool(re.search(r'\b(kg|vrac)\b', v.get('lbl', '').lower()))))
+    out = []
+    for k, L in rows.items():
+        if len(L) < min_n: continue
+        med = statistics.median(p for _, p, _ in L)
+        for key, p, pk in L:
+            if med > 0 and not ((lo if pk else lo_nopack) * med <= p <= hi * med):
+                v = P['stores'][key]['items'].pop(k)
+                out.append((k, key, p, round(med, 2), v.get('lbl', '')))
+    for o in sorted(out): print('preț suspect scos:', *o)
+    return out
+
 def prune():
     P = load()
+    sanity(P)
     for k, O_ in (P.get('offers') or {}).items():
         for i in [i for i, o in O_.items() if o.get('until', '9') < today]: del O_[i]
     save(P)

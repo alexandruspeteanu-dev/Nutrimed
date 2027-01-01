@@ -690,10 +690,6 @@
      "lbl": "ALPRO BAUTURA DIN SOIA NEINDULCITA 1L",
      "pack": 1000
     },
-    "mar": {
-     "p": 18.79,
-     "lbl": "MERE JONAGOLD KG"
-    },
     "paine": {
      "p": 7.18,
      "lbl": "STELA PAINE ALBA FEL. 500G",
@@ -721,11 +717,6 @@
      "p": 11.45,
      "lbl": "VDR SMANTANA 12% 200G",
      "pack": 200
-    },
-    "cartofi": {
-     "p": 6.0,
-     "lbl": "CARTOFI ALBI 5KG",
-     "pack": 5000
     },
     "spanac": {
      "p": 8.49,
@@ -891,11 +882,6 @@
      "lbl": "KLC STAFIDE 250 G",
      "pack": 250
     },
-    "arahide": {
-     "p": 91.56,
-     "lbl": "Shan Shi Ulei de arahide 250ml",
-     "pack": 250
-    },
     "branzacrema": {
      "p": 32.45,
      "lbl": "KLC CREMA DE BRANZA NATUR.65% 200G",
@@ -1000,11 +986,6 @@
      "lbl": "VDR ARPACAS 1KG",
      "pack": 1000
     },
-    "gem": {
-     "p": 16.19,
-     "lbl": "Gem extra Kandylas de cirese cornelian cu stevia, 370g",
-     "pack": 370
-    },
     "untmigdale": {
      "p": 115.96,
      "lbl": "K-BIO UNT DE MIGDALE 250G",
@@ -1049,11 +1030,6 @@
      "p": 13.18,
      "lbl": "NATURA BULGUR 500 G",
      "pack": 500
-    },
-    "laptecocos": {
-     "p": 12.47,
-     "lbl": "K-ASIA LAPTE DE COCOS LIGHT 400 ML",
-     "pack": 400
     },
     "curry": {
      "p": 228.43,
@@ -1277,11 +1253,6 @@
      "p": 27.95,
      "lbl": "Curmale deshidratate Orlandos, fara samburi, 200 g",
      "pack": 200
-    },
-    "ceafa": {
-     "p": 78.12,
-     "lbl": "Condimente pentru ceafa de porc Galeo, 16 g",
-     "pack": 16
     },
     "ficat": {
      "p": 14.58,
@@ -1571,11 +1542,6 @@
      "p": 13.58,
      "lbl": "VEL PITAR PAINE CU SECARA FEL 500G",
      "pack": 500
-    },
-    "tarate": {
-     "p": 41.96,
-     "lbl": "Fulgi cu tarate de grau Solaris, 250g",
-     "pack": 250
     },
     "unt": {
      "p": 30.95,
@@ -1872,16 +1838,6 @@
      "p": 50.99,
      "lbl": "GR CARNE TOCATA VITA"
     },
-    "curmale": {
-     "p": 97.17,
-     "lbl": "CURMALE 180G",
-     "pack": 180
-    },
-    "curcan": {
-     "p": 183.4,
-     "lbl": "CITTERIO PIEPT CURCAN COPT 100G",
-     "pack": 100
-    },
     "cotlet": {
      "p": 34.99,
      "lbl": "GR COTLET PORC  FARA OS PACHET MARE"
@@ -1933,10 +1889,6 @@
      "p": 47.45,
      "lbl": "NAVODUL PLIN MACROU IN SOS TOM200G",
      "pack": 200
-    },
-    "cartofid": {
-     "p": 8.99,
-     "lbl": "CARTOFI DULCI CAL1 IMP"
     },
     "ricotta": {
      "p": 22.38,
@@ -2188,11 +2140,6 @@
      "lbl": "EMMA MUSLI FR NUCIFERE&SEMINTE 1KG",
      "pack": 1000
     },
-    "granola": {
-     "p": 113.22,
-     "lbl": "LIZI S CEREALE GRANOLA ECO 400G",
-     "pack": 400
-    },
     "quinoa": {
      "p": 21.69,
      "lbl": "BAUT.BIO DIN QUINOA 1L BRIDGE",
@@ -2212,11 +2159,6 @@
      "p": 13.58,
      "lbl": "VEL PITAR PAINE CU SECARA FEL 500G",
      "pack": 500
-    },
-    "fainaint": {
-     "p": 10.49,
-     "lbl": "NP BIO FAINA DE GRAU INTEGRALA 1KG",
-     "pack": 1000
     },
     "unt": {
      "p": 42.38,
@@ -2570,15 +2512,6 @@
      "lbl": "CREVETI ROZ 40/60 300GR",
      "pack": 300
     },
-    "humus": {
-     "p": 15.16,
-     "lbl": "CRISTIM HUMUS 250G",
-     "pack": 250
-    },
-    "ananas": {
-     "p": 29.16,
-     "lbl": "ANANAS BUCATA"
-    },
     "porumb": {
      "p": 12.3,
      "lbl": "Porumb dulce boabe in saramura Auchan, 400g",
@@ -2588,11 +2521,6 @@
      "p": 53.3,
      "lbl": "HAMBURGER VITA 300G-",
      "pack": 300
-    },
-    "chilid": {
-     "p": 59.95,
-     "lbl": "MAGGI SOS HOT&SWEET CHILI 200ML",
-     "pack": 200
     },
     "curmale": {
      "p": 19.98,
@@ -2744,10 +2672,6 @@
      "lbl": "Bautura din ovaz eco Auchan, 1L",
      "pack": 1000
     },
-    "banana": {
-     "p": 21.99,
-     "lbl": "BANANE ROSII KG"
-    },
     "mar": {
      "p": 3.39,
      "lbl": "MERE JONATHAN KG"
@@ -2756,10 +2680,6 @@
      "p": 12.99,
      "lbl": "Kiwi, +/- 1kg",
      "pack": 1000
-    },
-    "portocale": {
-     "p": 16.99,
-     "lbl": "PORTOCALE KG"
     },
     "avocado": {
      "p": 4.8,
@@ -2774,11 +2694,6 @@
     "paine": {
      "p": 8.38,
      "lbl": "PAINE PAVE 500G**",
-     "pack": 500
-    },
-    "paineint": {
-     "p": 19.98,
-     "lbl": "Paine din faina integrala de secara Vel Pitar, feliata 500 g",
      "pack": 500
     },
     "telemea": {
@@ -2836,10 +2751,6 @@
     "varza": {
      "p": 3.88,
      "lbl": "Varza ECO varietate Teama, pret/bucata"
-    },
-    "dovlecei": {
-     "p": 4.49,
-     "lbl": "DOVLECEI KG LOCAL"
     },
     "spanac": {
      "p": 11.42,
@@ -2979,11 +2890,6 @@
      "lbl": "Paine toast cu secara Auchan 600 g",
      "pack": 600
     },
-    "tarate": {
-     "p": 43.45,
-     "lbl": "Sanovita Tarate de ovaz 200g",
-     "pack": 200
-    },
     "fainaint": {
      "p": 2.8,
      "lbl": "Faina dietetica integrala Auchan din grau romanesc,1 Kg"
@@ -3002,11 +2908,6 @@
      "p": 57.98,
      "lbl": "GO ON UNT DE ARAHIDE CRUNCHY 500G",
      "pack": 500
-    },
-    "cacao": {
-     "p": 24.0,
-     "lbl": "Cacao pudra BIO 100% Auchan 250g",
-     "pack": 250
     },
     "seminteinul": {
      "p": 17.0,
@@ -3221,11 +3122,6 @@
      "lbl": "FILE COD ALASKA POLLOK 500G",
      "pack": 500
     },
-    "calamar": {
-     "p": 232.86,
-     "lbl": "J.WALKER BLACK SQUIDGAME 0.7L",
-     "pack": 700
-    },
     "carnati": {
      "p": 13.18,
      "lbl": "PERIS & LAMINUT CARNATI DE PORC 500G",
@@ -3291,11 +3187,6 @@
      "lbl": "ARDEALUL COMOARA PATE PORC CU CIOLAN AFUMAT 100G",
      "pack": 100
     },
-    "rata": {
-     "p": 222.0,
-     "lbl": "Piept de rata cu piele Polifresh, caserola +/- 450g",
-     "pack": 450
-    },
     "somonaf": {
      "p": 143.57,
      "lbl": "FILE SOMON AFUMAT 140G GN",
@@ -3357,10 +3248,6 @@
      "lbl": "MANDY HUMMUS CU TAHINI 100G",
      "pack": 100
     },
-    "ananas": {
-     "p": 33.33,
-     "lbl": "ANANAS EXTRA SWEET BUCATA"
-    },
     "porumb": {
      "p": 19.47,
      "lbl": "FRESCOVERDE PORUMB DULCE 400G",
@@ -3374,10 +3261,6 @@
      "p": 20.38,
      "lbl": "UNIVER SOS SWEET CHILI 500G",
      "pack": 500
-    },
-    "curmale": {
-     "p": 49.99,
-     "lbl": "CURMALE MEDJOUL"
     },
     "cotlet": {
      "p": 19.9,
@@ -3515,10 +3398,6 @@
      "p": 8.99,
      "lbl": "BANANE DOLE"
     },
-    "mar": {
-     "p": 2.79,
-     "lbl": "MERE ROSII CAL II RO"
-    },
     "kiwi": {
      "p": 12.99,
      "lbl": "KIWI"
@@ -3603,10 +3482,6 @@
     "varza": {
      "p": 2.49,
      "lbl": "VARZA ALBA IMP"
-    },
-    "dovlecei": {
-     "p": 4.99,
-     "lbl": "DOVLECEI ROTUNZI RO"
     },
     "spanac": {
      "p": 7.99,
@@ -3864,11 +3739,6 @@
      "lbl": "SARDINE SOS TOMAT 215GR GIANA",
      "pack": 215
     },
-    "scortisoara": {
-     "p": 74.88,
-     "lbl": "COSMIN SCORTISOARA MACINATA 80G",
-     "pack": 80
-    },
     "cocosfulgi": {
      "p": 49.95,
      "lbl": "MOGYI NUCA COCOS RAZUITA 200G",
@@ -3943,11 +3813,6 @@
      "p": 3.49,
      "lbl": "ARPACAS DIN GRAU 1KG DDR",
      "pack": 1000
-    },
-    "gem": {
-     "p": 16.46,
-     "lbl": "Gem extra Kandylas de cirese cornelian cu stevia, 370g",
-     "pack": 370
     },
     "untmigdale": {
      "p": 200.88,
@@ -4095,10 +3960,6 @@
     "masline": {
      "p": 15.9,
      "lbl": "MASLINE NATURALE KALAMATA SUPERIOR VRAC"
-    },
-    "creveti": {
-     "p": 29.99,
-     "lbl": "CREVETI PREF.100/200"
     },
     "humus": {
      "p": 51.9,
@@ -4373,14 +4234,6 @@
      "p": 20.49,
      "lbl": "PIEPT PUI DEZOSAT FILE FARA PIELE  ATM"
     },
-    "pulpe": {
-     "p": 7.79,
-     "lbl": "PULPE PUI PIELE SI O PORTIUNE SPATE ATASAT  PUNGA"
-    },
-    "tocata": {
-     "p": 10.39,
-     "lbl": "CARNE TOCATA DE VITE"
-    },
     "peste": {
      "p": 25.59,
      "lbl": "ALFREDO SEAFOOD PASTRAV EVISCERAT ATM"
@@ -4430,10 +4283,6 @@
      "p": 12.39,
      "lbl": "NATUR ALL GREEN MUSLI CU FRUCTE 1KG",
      "pack": 1000
-    },
-    "granola": {
-     "p": 21.99,
-     "lbl": "SANO VITA GRANOLA LO"
     },
     "gris": {
      "p": 6.1,
@@ -4719,10 +4568,6 @@
      "p": 7.49,
      "lbl": "Portocale kg"
     },
-    "avocado": {
-     "p": 15.99,
-     "lbl": "Avocado Hass"
-    },
     "oua": {
      "p": 1.55,
      "lbl": "OUA 10 M/L FREE RANG",
@@ -4737,11 +4582,6 @@
      "p": 52.26,
      "lbl": "HOCHLAND TELEMEA 350G",
      "pack": 350
-    },
-    "rosii": {
-     "p": 49.97,
-     "lbl": "Rosii Primora cas. 300g",
-     "pack": 300
     },
     "castraveti": {
      "p": 29.98,
@@ -4811,11 +4651,6 @@
      "lbl": "TRANSILVANIA NUTS MIEZ DE NUCA 500G",
      "pack": 500
     },
-    "clementine": {
-     "p": 15.98,
-     "lbl": "Bio Mandarine 500g",
-     "pack": 500
-    },
     "kaki": {
      "p": 29.98,
      "lbl": "Bio Kaki 500g",
@@ -4844,11 +4679,6 @@
      "p": 25.27,
      "lbl": "DOBROGEA POALE- BRAU CU STAFIDE 150G",
      "pack": 150
-    },
-    "arahide": {
-     "p": 86.56,
-     "lbl": "M&M ARAHIDE 90G",
-     "pack": 90
     },
     "branzacrema": {
      "p": 82.95,
@@ -4967,11 +4797,6 @@
      "p": 27.99,
      "lbl": "RUSTY CASCAVAL BLOC KG"
     },
-    "sfecla": {
-     "p": 7.58,
-     "lbl": "D`ALE GURII SFECLA ROSIE 4200G",
-     "pack": 4200
-    },
     "somon": {
      "p": 72.06,
      "lbl": "HOME GARDEN SOMON FILE 170G",
@@ -5022,10 +4847,6 @@
      "lbl": "CARPOS BAUTURA DE MIGDALE 1L OLYMPUS",
      "pack": 1000
     },
-    "mar": {
-     "p": 13.94,
-     "lbl": "MERE JONAGOLD KG"
-    },
     "oua": {
      "p": 1.11,
      "lbl": "OUA 10B COD3 TONELI"
@@ -5065,14 +4886,6 @@
      "lbl": "CASTRAVETI 6-9CM 720ML NATURAV",
      "pack": 720
     },
-    "ardei": {
-     "p": 31.66,
-     "lbl": "ARDEI GRAS ASCUTIT"
-    },
-    "dovlecei": {
-     "p": 36.39,
-     "lbl": "DOVLECEI"
-    },
     "orez": {
      "p": 10.48,
      "lbl": "DERONI OREZ BRUN 1KG",
@@ -5107,10 +4920,6 @@
      "p": 9.68,
      "lbl": "TRANSGOURMET ECONOMY NAUT BOABE. USCAT 1KG",
      "pack": 1000
-    },
-    "pulpe": {
-     "p": 33.49,
-     "lbl": "PROMO COCO RICO PULPE DE PUI INFER. TV"
     },
     "ton": {
      "p": 24.88,
@@ -5265,11 +5074,6 @@
      "p": 34.4,
      "lbl": "TOPSELLER SARDINE IN SOS TOMAT 125G",
      "pack": 125
-    },
-    "scortisoara": {
-     "p": 57.5,
-     "lbl": "ORLANDO SCORTISOARA MACINATA 100G",
-     "pack": 100
     },
     "cocosfulgi": {
      "p": 24.07,
@@ -5600,10 +5404,6 @@
      "p": 15.98,
      "lbl": "Struguri roze 500g",
      "pack": 500
-    },
-    "grapefruit": {
-     "p": 7.49,
-     "lbl": "GRAPEFRUIT ROSU"
     },
     "merisoare": {
      "p": 69.9,

@@ -10,10 +10,16 @@ STORES = {
     'penny': ['https://www.penny.ro/oferta-saptamanii'],
     'carrefour': ['https://carrefour.ro/campanii/oferte-saptamanale?l1Category=bacanie-lichide'],
     'selgros': ['https://www.selgros.ro/'],
-    'profi': ['https://www.profi.ro/', 'https://www.profi.ro/promotii/'],
+    'profi': ['https://www.profi.ro/'],   # are verificare anti-bot (Cloudflare): nu o ocolim, doar încercăm o dată
     'auchan': ['https://www.auchan.ro/promotii/profita'],
     'mega': ['https://www.mega-image.ro/Mega-Promotia-Saptamanii/c/7_newcateg'],
 }
+# link-uri de urmat de pe prima pagină (Penny: lista completă a săptămânii)
+FOLLOW = {'penny': r'href="(/categorie/oferte-site-kw-\d+)"'}
+# paginare: cum arată adresa paginii n (robots.txt permite ?page= la Auchan; la Mega Image /c/ e permis)
+PAGES = {'auchan': ('https://www.auchan.ro/promotii/profita?page={n}', 2, 60),
+         'mega': ('https://www.mega-image.ro/Mega-Promotia-Saptamanii/c/7_newcateg?q=%3Arelevance&page={n}', 1, 34),
+         'penny_follow': ('{u}?page={n}', 2, 15)}
 UA = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Mobile Safari/537.36 CosmoBiteBudget/1.0 (+https://cosmobitebudget.ro)'
 BUDGET = 8 * 60
 
@@ -43,25 +49,50 @@ def main():
                 pass
         page.on('response', on_resp)
 
-        for i, url in enumerate(STORES[store]):
+        urls = list(STORES[store]); seen = set(); k = 0
+        def visit(url, scrolls=25):
+            nonlocal k
+            page.goto(url, timeout=60000, wait_until='domcontentloaded')
+            page.wait_for_timeout(3500)
+            for _ in range(scrolls):   # derulare pentru produsele încărcate pe măsură ce cobori
+                if time.time() - t0 > BUDGET: break
+                page.mouse.wheel(0, 2500); page.wait_for_timeout(400)
+            page.wait_for_timeout(1200)
+            html = page.content()
+            open(os.path.join(out, f'p{k}.html'), 'w', encoding='utf-8').write(html); k += 1
+            print(store, url, len(html), 'octeți', f'{time.time() - t0:.0f}s', flush=True)
+            if 'Doar un moment' in html[:3000] or 'challenges.cloudflare.com' in html[:5000]:
+                print(store, 'pagina cere verificare anti-bot: nu o ocolim, mă opresc'); return None
+            return html
+        while urls:
+            url = urls.pop(0)
+            if url in seen: continue
+            seen.add(url)
             if time.time() - t0 > BUDGET: print('buget de timp depășit, mă opresc'); break
             try:
-                page.goto(url, timeout=60000, wait_until='domcontentloaded')
-                page.wait_for_timeout(4000)
-                # derulare pentru produsele încărcate pe măsură ce cobori
-                for _ in range(25):
-                    if time.time() - t0 > BUDGET: break
-                    page.mouse.wheel(0, 2500); page.wait_for_timeout(500)
-                page.wait_for_timeout(1500)
-                html = page.content()
-                open(os.path.join(out, f'p{i}.html'), 'w', encoding='utf-8').write(html)
-                print(store, url, len(html), 'octeți', f'{time.time() - t0:.0f}s', flush=True)
+                html = visit(url)
+                if html is None: break
+                if store in FOLLOW:
+                    for m in re.finditer(FOLLOW[store], html):
+                        u = 'https://www.penny.ro' + m.group(1)
+                        if u not in seen:
+                            urls.append(u)
+                            tpl, a, b = PAGES['penny_follow']
+                            for n in range(a, b): urls.append(tpl.format(u=u, n=n))
+                if store in PAGES and url == STORES[store][0]:
+                    tpl, a, b = PAGES[store]
+                    for n in range(a, b):
+                        if time.time() - t0 > BUDGET: print('buget de timp depășit la pagina', n); break
+                        before = n_json
+                        h2 = visit(tpl.format(n=n), scrolls=6)
+                        if h2 is None: break
+                        time.sleep(1)
             except Exception as e:
                 print('EROARE', url, str(e)[:200], flush=True)
-            time.sleep(2)
+            time.sleep(1.5)
         br.close()
     print(store, 'json:', n_json, f'total {time.time() - t0:.0f}s')
-    if debug: dump(out)
+    if debug: (dump if sys.argv[3] == 'full' else brief)(out)
 
 
 def dump(out):
@@ -72,6 +103,17 @@ def dump(out):
         print('@@BEGIN', f)
         for i in range(0, len(b), 4000): print('@@', b[i:i + 4000])
         print('@@END', f)
+
+
+def brief(out):
+    for f in sorted(os.listdir(out)):
+        p = os.path.join(out, f); s = open(p, encoding='utf-8', errors='ignore').read()
+        if f.endswith('.json'):
+            d = json.loads(s); b = d['body']
+            m = re.findall(r'"(?:totalResults|recordsFiltered|currentPage|totalPages|pageNumber)":\s*\d+', b)
+            if m or 'product' in b[:3000].lower(): print('== JSON', f, len(b), d['url'][:140], m[:4])
+        else:
+            print('== HTML', f, len(s), s.count('product-tile'), s.count('product_card'), s.count('product-item'))
 
 
 def dump_old(out):

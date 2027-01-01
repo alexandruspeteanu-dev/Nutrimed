@@ -27,7 +27,7 @@ jobs:
         run: pip install -q playwright==1.47.0 && python -m playwright install --with-deps chromium >/dev/null
       - name: Descarcă paginile de oferte
         timeout-minutes: 10
-        run: python tools/offers/web_fetch.py ${{ matrix.store }} /tmp/o/${{ matrix.store }} ${{ inputs.debug && 'debug' || '' }}
+        run: python tools/offers/web_fetch.py ${{ matrix.store }} /tmp/o/${{ matrix.store }} ${{ inputs.debug && 'brief' || '' }}
       - name: Citește ofertele
         timeout-minutes: 2
         run: |

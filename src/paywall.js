@@ -42,7 +42,8 @@ function payHtml(why){
     card('y',y,L?'Preț de lansare':'Cea mai bună alegere','Anual',payLei(yv)+' lei / an',
       (L?'apoi '+payLei(Y.after)+' lei / an · ':'')+payLei(pm)+' lei pe lună · economisești '+save+' lei',payFunList('y')[PAY.fy||0].replace(/%PM%/g,String(Math.round(pm))))+
     card('m',!y,'','Lunar',payLei(mv)+' lei / lună',L?'apoi '+payLei(M.after)+' lei / lună':'Plătești lună de lună',payFunList('m')[PAY.fm||0])+
-    '<button type="button" class="btn paygo" data-pay="go">'+(y?'Continuă cu planul anual':'Continuă cu planul lunar')+'</button>'+
+    '<label class="paywv"><input type="checkbox" data-pay="wv"'+(PAY.wv?' checked':'')+'> <span>Cer să pornească Premium imediat. Știu că, dacă mă retrag în 14 zile, primesc banii înapoi minus zilele în care am avut Premium. <a href="termeni.html" target="_blank" rel="noopener">Termeni</a></span></label>'+
+    '<button type="button" class="btn paygo" data-pay="go"'+(PAY.wv?'':' aria-disabled="true"')+'>'+(y?'Continuă cu planul anual':'Continuă cu planul lunar')+'</button>'+
     '<p class="payfine">Abonamentul se reînnoiește automat la același preț până îl anulezi. Anulezi oricând din Cont → Gestionează abonamentul, iar Premium rămâne activ până la sfârșitul perioadei plătite. Plata se face pe pagina securizată Stripe.</p>'+
     '<button type="button" class="adno" data-pay="no">Nu acum</button></div>';
 }
@@ -60,6 +61,8 @@ function payOpen(why){
     var a=t.dataset.pay;
     if(a==='no'){o.remove();return;}
     if(a==='pick'){PAY.plan=t.dataset.k;o.innerHTML=payHtml(PAY.why);return;}
+    if(a==='wv'){PAY.wv=t.checked;var g=o.querySelector('.paygo');if(g){if(PAY.wv)g.removeAttribute('aria-disabled');else g.setAttribute('aria-disabled','true');}return;}
+    if(a==='go'&&!PAY.wv){var w=o.querySelector('.paywv');if(w){w.classList.add('need');w.scrollIntoView({block:'center'});}toast('Bifează mai întâi căsuța de deasupra butonului.');return;}
     if(a==='go'){t.disabled=true;t.textContent='Se deschide pagina de plată…';
       var done=function(){var b=o.querySelector('.paygo');if(b&&!ACCT.subBusy){o.remove();}};
       acctSubBuy(PAY.plan==='y'?SUB_PRICES.y:SUB_PRICES.m);setTimeout(done,8000);}

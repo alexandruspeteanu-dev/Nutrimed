@@ -11,7 +11,7 @@ OP = {
     'id_en': 'individual, Romania (sole proprietorship being registered)',
 }
 MAIL = 'contact@cosmobitebudget.ro'
-DATE_T = {'ro': '28 decembrie 2026', 'pt': '28 de dezembro de 2026', 'en': '28 December 2026'}  # termenii
+DATE_T = {'ro': '1 ianuarie 2027', 'pt': '1 de janeiro de 2027', 'en': '1 January 2027'}  # termenii
 DATE = {'ro': '1 ianuarie 2027', 'pt': '1 de janeiro de 2027', 'en': '1 January 2027'}
 STORES = 'Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan, Selgros și Profi'
 
@@ -86,7 +86,15 @@ T['ro'] = {
 <h4>1. Cine suntem</h4>
 <p>Aplicația CosmoBite Budget, disponibilă la cosmobitebudget.ro, este oferită de {OP}, {OPID} (denumit mai departe „noi”). Contact: <a href="mailto:{MAIL}">{MAIL}</a>.</p>
 <h4>2. Ce face aplicația</h4>
-<p>CosmoBite Budget generează meniuri săptămânale în funcție de bugetul și preferințele tale, estimează costul lor și face lista de cumpărături. Serviciul este gratuit. Folosind aplicația, accepți acești termeni; dacă nu ești de acord, te rugăm să nu o folosești.</p>
+<p>CosmoBite Budget generează meniuri săptămânale în funcție de bugetul și preferințele tale, estimează costul lor și face lista de cumpărături. Funcțiile de bază sunt gratuite. Opțional, poți cumpăra abonamentul <b>CosmoBite Premium</b> (fără reclame și plan de familie pentru până la 8 persoane):</p>
+<ul>
+<li><b>Preț.</b> Prețul final, cu toate taxele incluse, și perioada de facturare (lunar sau anual) sunt afișate înainte de plată. Preț de lansare până la 31 mai 2027: 17,99 lei pe lună sau 119,99 lei pe an; după această dată, 25,99 lei pe lună sau 149,99 lei pe an. Cine se abonează în perioada de lansare păstrează prețul de lansare cât timp nu anulează.</li>
+<li><b>Reînnoire automată.</b> Abonamentul se reînnoiește automat la sfârșitul fiecărei perioade, la același preț, până îl anulezi.</li>
+<li><b>Anulare.</b> Anulezi oricând din Cont → Gestionează abonamentul, înainte de data reînnoirii. Premium rămâne activ până la sfârșitul perioadei deja plătite; nu se mai face nicio plată după aceea.</li>
+<li><b>Dreptul de retragere (OUG nr. 34/2014).</b> Ca consumator, ai 14 zile de la plată să te retragi din contract, fără motiv. Premium pornește imediat după plată numai dacă ceri expres acest lucru, printr-o bifă înainte de plată. Dacă te retragi în cele 14 zile, îți returnăm banii, minus o sumă proporțională cu zilele în care ai avut Premium. Ne scrii la adresa de contact de mai sus.</li>
+<li><b>Plata</b> se face prin Stripe; noi nu vedem și nu păstrăm datele cardului. Abonamentele cumpărate prin Google Play sau App Store urmează și regulile acelor magazine pentru plată, anulare și rambursare.</li>
+</ul>
+<p>Folosind aplicația, accepți acești termeni; dacă nu ești de acord, te rugăm să nu o folosești.</p>
 <h4>3. Contul</h4>
 <p>Unele funcții (plan pe 7 zile, lista completă, planul de familie, salvarea în cont) cer un cont. Trebuie să ai cel puțin 16 ani, să dai o adresă de email reală și să-ți păstrezi parola secretă. Răspunzi de ce se întâmplă în contul tău. Poți renunța oricând la cont, conform Politicii de confidențialitate.</p>
 <h4>4. Prețurile sunt orientative</h4>
@@ -182,7 +190,15 @@ T['pt'] = {
 <h4>1. Quem somos</h4>
 <p>A aplicação CosmoBite Budget, disponível em cosmobitebudget.ro, é oferecida por {OP}, {OPID} (doravante “nós”). Contacto: <a href="mailto:{MAIL}">{MAIL}</a>.</p>
 <h4>2. O que a aplicação faz</h4>
-<p>O CosmoBite Budget gera menus semanais conforme o seu orçamento e preferências, estima o custo e cria a lista de compras. O serviço é gratuito. Ao usar a aplicação, aceita estes termos; se não concordar, por favor não a use.</p>
+<p>O CosmoBite Budget gera menus semanais conforme o seu orçamento e preferências, estima o custo e cria a lista de compras. As funções básicas são gratuitas. Opcionalmente, pode comprar a assinatura <b>CosmoBite Premium</b> (sem anúncios e plano familiar para até 8 pessoas):</p>
+<ul>
+<li><b>Preço.</b> O preço final, com todos os impostos incluídos, e o período de faturação (mensal ou anual) são mostrados antes do pagamento. Preço de lançamento até 31 de maio de 2027: 17,99 lei por mês ou 119,99 lei por ano; depois, 25,99 lei por mês ou 149,99 lei por ano. Quem subscrever no período de lançamento mantém esse preço enquanto não cancelar.</li>
+<li><b>Renovação automática.</b> A assinatura renova-se automaticamente no fim de cada período, ao mesmo preço, até a cancelar.</li>
+<li><b>Cancelamento.</b> Cancela a qualquer momento em Conta → Gerir assinatura, antes da data de renovação. O Premium fica ativo até ao fim do período já pago; depois disso não há mais pagamentos.</li>
+<li><b>Direito de livre resolução.</b> Como consumidor, tem 14 dias a partir do pagamento para desistir do contrato, sem motivo. O Premium começa logo após o pagamento apenas se o pedir expressamente, marcando uma caixa antes de pagar. Se desistir nesses 14 dias, devolvemos o dinheiro, menos um valor proporcional aos dias em que teve Premium. Escreva-nos para o endereço de contacto acima.</li>
+<li><b>O pagamento</b> é feito através da Stripe; não vemos nem guardamos os dados do cartão. As assinaturas compradas pelo Google Play ou pela App Store seguem também as regras dessas lojas para pagamento, cancelamento e reembolso.</li>
+</ul>
+<p>Ao usar a aplicação, aceita estes termos; se não concordar, por favor não a use.</p>
 <h4>3. A conta</h4>
 <p>Algumas funções (plano de 7 dias, lista completa, plano familiar, guardar na conta) exigem conta. Tem de ter pelo menos 16 anos, indicar um e-mail real e manter a palavra-passe secreta. É responsável pelo que acontece na sua conta. Pode desistir da conta a qualquer momento, segundo a Política de privacidade.</p>
 <h4>4. Os preços são indicativos</h4>
@@ -278,7 +294,15 @@ T['en'] = {
 <h4>1. Who we are</h4>
 <p>The CosmoBite Budget app, available at cosmobitebudget.ro, is provided by {OP}, {OPID} (“we”). Contact: <a href="mailto:{MAIL}">{MAIL}</a>.</p>
 <h4>2. What the app does</h4>
-<p>CosmoBite Budget generates weekly menus based on your budget and preferences, estimates their cost and builds the shopping list. The service is free. By using the app you accept these terms; if you do not agree, please do not use it.</p>
+<p>CosmoBite Budget generates weekly menus based on your budget and preferences, estimates their cost and builds the shopping list. The basic features are free. Optionally, you can buy a <b>CosmoBite Premium</b> subscription (no ads and a family plan for up to 8 people):</p>
+<ul>
+<li><b>Price.</b> The final price, with all taxes included, and the billing period (monthly or yearly) are shown before payment. Launch price until 31 May 2027: 17.99 lei per month or 119.99 lei per year; after that, 25.99 lei per month or 149.99 lei per year. If you subscribe during the launch period you keep the launch price as long as you do not cancel.</li>
+<li><b>Automatic renewal.</b> The subscription renews automatically at the end of each period, at the same price, until you cancel it.</li>
+<li><b>Cancellation.</b> Cancel at any time in Account → Manage subscription, before the renewal date. Premium stays active until the end of the period already paid; no further payments are taken.</li>
+<li><b>Right of withdrawal.</b> As a consumer, you have 14 days from payment to withdraw from the contract without giving a reason. Premium starts right after payment only if you expressly ask for it by ticking a box before paying. If you withdraw within those 14 days, we refund you, minus an amount proportional to the days you had Premium. Write to us at the contact address above.</li>
+<li><b>Payment</b> is processed by Stripe; we do not see or keep your card details. Subscriptions bought through Google Play or the App Store also follow those stores' rules for payment, cancellation and refunds.</li>
+</ul>
+<p>By using the app you accept these terms; if you do not agree, please do not use it.</p>
 <h4>3. Your account</h4>
 <p>Some features (7-day plan, full list, family plan, saving to your account) require an account. You must be at least 16, give a real email address and keep your password secret. You are responsible for what happens in your account. You can give up your account at any time, as described in the Privacy policy.</p>
 <h4>4. Prices are indicative</h4>

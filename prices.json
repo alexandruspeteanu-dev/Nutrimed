@@ -5705,7 +5705,15 @@
     "plus": 1
    }
   },
-  "kaufland": {},
+  "kaufland": {
+   "calamar": {
+    "p": 63.98,
+    "lbl": "DSD calamar tub 25% glazură 500 g",
+    "from": "2026-12-28",
+    "until": "2027-01-03",
+    "plus": 1
+   }
+  },
   "auchan": {
    "porumb": {
     "p": 19.09,

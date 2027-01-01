@@ -128,13 +128,13 @@ CSS = (':root{color-scheme:light dark}body{margin:0;background:#f6f4f1;color:#1d
        '@media (prefers-color-scheme:dark){.ing{background:#181818;border-color:#2a2a2a}}'
        '@media (max-width:620px){.rx{display:block}.ings{position:static;flex-direction:row;overflow-x:auto;margin:10px -18px 2px;padding:2px 18px 8px;scroll-snap-type:x mandatory;scroll-padding-left:18px}'
        '.ing{flex:0 0 82px;scroll-snap-align:start}}'
-       'footer{margin-top:40px;font-size:13px}footer p{margin:6px 0}.sal img{width:201px;height:50px}' + social.CSS)
+       'footer{margin-top:40px;font-size:13px}footer p{margin:6px 0}.sal img{width:250px;height:50px;max-width:100%;object-fit:contain}' + social.CSS)
 
 DISC = ('<p>CosmoBite Budget este o platformă independentă și nu este afiliată, asociată sau sponsorizată de Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan, Selgros sau Profi.</p>'
         '<p>Prețurile sunt orientative, preluate din surse publice, și pot diferi de prețul de la raft. Informațiile nutriționale sunt estimative și nu înlocuiesc sfatul unui medic sau nutriționist.</p>'
         '<p><a href="/intrebari">Întrebări frecvente</a> · <a href="/termeni">Termeni și condiții</a> · <a href="/confidentialitate">Confidențialitate</a> · <a href="mailto:contact@cosmobitebudget.ro">contact@cosmobitebudget.ro</a></p>' +
         social.html() +
-        '<p><a class="sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener"><img src="/img/anpc-sal.png" width="201" height="50" alt="ANPC – Soluționarea alternativă a litigiilor"></a></p>')
+        '<p><a class="sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener"><img src="/img/anpc-sal-v2.png" width="250" height="50" alt="ANPC – Soluționarea alternativă a litigiilor"></a></p>')
 
 FONTS = ''.join(l for l in open(os.path.join(R, 'src', 'fonts.css'), encoding='utf-8').read().splitlines() if l.startswith('@font-face')).replace('url(fonts/', 'url(/fonts/')
 

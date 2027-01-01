@@ -11,9 +11,9 @@ export const admin = createClient(
   { auth: { persistSession: false } },
 );
 
-// Doar prețurile noastre pot fi cumpărate (lunar, anual)
+// Doar prețurile noastre pot fi cumpărate (lunar 17,99 și anual 119,99, prețurile de lansare)
 export const PRICES = (Deno.env.get("STRIPE_PRICES") ??
-  "price_1UrkQRRrFdh0MJw3pLiwvjnm,price_1UrkQRRrFdh0MJw3pPmbGhML").split(",").map((s) => s.trim());
+  "price_1Ut5AeRrFdh0MJw3gE9Ae1lM,price_1Ut5DORrFdh0MJw3ocjaXvq0").split(",").map((s) => s.trim());
 
 // Adresele de unde poate porni plata și unde se întoarce utilizatorul
 const ORIGINS = [

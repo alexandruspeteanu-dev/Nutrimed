@@ -414,7 +414,9 @@ function add(){var ch=false;if(typeof EN_UI!=='undefined')Object.keys(en).forEac
 add();setTimeout(add,0);setTimeout(add,1500);})();
 
 /* ===== Abonament Premium (Stripe). Deocamdată doar în mediul de test (sandbox Stripe). ===== */
-var SUB_PRICES={m:'price_1UrkQRRrFdh0MJw3pLiwvjnm',y:'price_1UrkQRRrFdh0MJw3pPmbGhML'};
+/* prețurile de lansare din Stripe (test): 17,99 lei/lună și 119,99 lei/an; SUB_YEARLY recunoaște și anualul vechi */
+var SUB_PRICES={m:'price_1Ut5AeRrFdh0MJw3gE9Ae1lM',y:'price_1Ut5DORrFdh0MJw3ocjaXvq0'};
+var SUB_YEARLY=[SUB_PRICES.y,'price_1UrkQRRrFdh0MJw3pPmbGhML'];
 function acctSubOn(){var c=acctCfg();return !!(c&&c.env==='test');}
 function acctSubActive(){var r=ACCT.sub;return !!(r&&(r.status==='active'||r.status==='trialing')&&r.current_period_end&&new Date(r.current_period_end)>new Date());}
 function acctSubLoad(){if(!acctSubOn()||!ACCT.sb||!ACCT.user)return;
@@ -423,7 +425,7 @@ function acctSubDate(d){try{return new Date(d).toLocaleDateString(LANG==='en'?'e
 function acctSubHtml(){if(!acctSubOn()||!ACCT.user)return '';
   var h='<section class="acp-box"><h3>Abonament Premium</h3>';
   if(ACCT.subBusy)h+='<p class="acp-sub">Se deschide pagina de plată…</p>';
-  else if(acctSubActive()){var r=ACCT.sub,yr=r.price_id===SUB_PRICES.y;
+  else if(acctSubActive()){var r=ACCT.sub,yr=SUB_YEARLY.indexOf(r.price_id)>=0;
     h+='<p class="acp-sub"><span>'+(yr?'Premium activ (anual).':'Premium activ (lunar).')+'</span> <span>'+(r.cancel_at_period_end?'Se încheie pe:':'Se reînnoiește pe:')+'</span> <b>'+acctSubDate(r.current_period_end)+'</b></p>';
     h+='<button type="button" class="acp-btn" data-x="acctportal">Gestionează abonamentul</button>';}
   else{h+='<p class="acp-sub">Fără reclame și plan de familie.</p>';

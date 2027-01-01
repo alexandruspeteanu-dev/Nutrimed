@@ -107,7 +107,7 @@ jobs:
       - name: Actualizează prices.json
         run: |
           set -e
-          if [ -d /tmp/art ]; then mkdir -p /tmp/mp && find /tmp/art -name '*.json' ! -name 'out_local*.json' -exec cp {} /tmp/mp/ \; && python3 tools/update_prices.py weekly /tmp/mp && python3 tools/catalog.py /tmp/mp catalog.json; fi
+          if [ -d /tmp/art ]; then mkdir -p /tmp/mp && find /tmp/art -name '*.json' ! -name 'out_local*.json' -exec cp {} /tmp/mp/ \; && python3 tools/update_prices.py weekly /tmp/mp && python3 tools/catalog.py /tmp/mp catalog.json /tmp/d/lidl/preturiZilniceLidl.pdf; fi
           L=$(find /tmp/art -name 'out_local_*.json' 2>/dev/null | sort | tr '\n' ' '); if [ -n "$L" ]; then python3 tools/scrape/mp_local.py merge /tmp/local.json $L; if [ -f /tmp/local.json ] && [ $(stat -c%s /tmp/local.json) -gt 2000 ]; then cp /tmp/local.json prices_local.json; fi; fi
           python3 tools/update_prices.py daily /tmp/d
           python3 tools/build.py

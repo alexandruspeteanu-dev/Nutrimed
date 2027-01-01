@@ -23,7 +23,9 @@ jobs:
       - name: Construiește catalogul
         run: |
           mkdir -p /tmp/mp && find /tmp/art -name '*.json' -exec cp {} /tmp/mp/ \;
-          python3 tools/catalog.py /tmp/mp catalog.json
+          sudo apt-get -qq install -y poppler-utils >/dev/null 2>&1 || true
+          curl -sSL --max-time 60 -A "Mozilla/5.0 (CosmoBite catalog)" "https://www.lidl.ro/explore/assets/webPriceData/ro/preturiZilniceLidl.pdf" -o /tmp/lidl.pdf || true
+          python3 tools/catalog.py /tmp/mp catalog.json /tmp/lidl.pdf
       - name: Urcă pe main
         run: |
           git config user.name "Claude"; git config user.email "noreply@anthropic.com"

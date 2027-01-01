@@ -231,3 +231,4 @@ html,body{overflow-x:hidden}
 .costk.done>span,.costk.done>b{opacity:.5;text-decoration:line-through}
 .cosact{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}
 .btn.wa{background:#25d366;color:#07361b;margin:6px 0 14px}
+.paylaunch{margin:10px 0 14px;padding:10px 12px;border-radius:12px;background:var(--accent-soft,#fff0e3);font-size:13.5px;line-height:1.45}

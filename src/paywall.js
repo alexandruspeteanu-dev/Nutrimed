@@ -42,7 +42,7 @@ function payHtml(why){
     card('y',y,L?'Preț de lansare':'Cea mai bună alegere','Anual',payLei(yv)+' lei / an',
       (L?'apoi '+payLei(Y.after)+' lei / an · ':'')+payLei(pm)+' lei pe lună · economisești '+save+' lei',payFunList('y')[PAY.fy||0].replace(/%PM%/g,String(Math.round(pm))))+
     card('m',!y,'','Lunar',payLei(mv)+' lei / lună',L?'apoi '+payLei(M.after)+' lei / lună':'Plătești lună de lună',payFunList('m')[PAY.fm||0])+
-    '<label class="paywv"><input type="checkbox" data-pay="wv"'+(PAY.wv?' checked':'')+'> <span>Cer să pornească Premium imediat. Știu că, dacă mă retrag în 14 zile, primesc banii înapoi minus zilele în care am avut Premium. <a href="termeni.html" target="_blank" rel="noopener">Termeni</a></span></label>'+
+    '<label class="paywv"><input type="checkbox" data-pay="wv"'+(PAY.wv?' checked':'')+'> <span>Solicit începerea imediată a serviciului Premium și iau la cunoștință că, în cazul retragerii în termen de 14 zile, voi fi rambursat proporțional cu perioada rămasă neutilizată. <a href="termeni.html" target="_blank" rel="noopener">Termeni și condiții</a></span></label>'+
     '<button type="button" class="btn paygo" data-pay="go"'+(PAY.wv?'':' aria-disabled="true"')+'>'+(y?'Continuă cu planul anual':'Continuă cu planul lunar')+'</button>'+
     '<p class="payfine">Abonamentul se reînnoiește automat la același preț până îl anulezi. Anulezi oricând din Cont → Gestionează abonamentul, iar Premium rămâne activ până la sfârșitul perioadei plătite. Plata se face pe pagina securizată Stripe.</p>'+
     '<button type="button" class="adno" data-pay="no">Nu acum</button></div>';

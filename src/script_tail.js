@@ -70,7 +70,7 @@ function load(){
     S.whey=Math.round(clampInt(s.whey,0,120,0)/5)*5;S.noAuto={};S.autoM={};['noAuto','autoM'].forEach(function(f){if(s[f]&&typeof s[f]==='object')MEALS.forEach(function(m){if(s[f][m.k])S[f][m.k]=1;});});
     S.rep=/^(var|mix|same)$/.test(s.rep)?s.rep:'mix';
     S.dayset=(Array.isArray(s.dayset)&&s.dayset.length===7&&s.dayset.some(function(v){return v;}))?s.dayset.map(function(v){return v?1:0;}):[1,1,1,1,1,1,1];
-    S.startOff=clampInt(s.startOff,0,7,1);S.fast=!!s.fast;
+    S.startOff=clampInt(s.startOff,0,7,1);S.fast=!!s.fast;S.hcons=!!s.hcons;
     S.cuis={};if(s.cuis&&typeof s.cuis==='object')CUIS.forEach(function(c){if(s.cuis[c[0]])S.cuis[c[0]]=1;});
     ['like','dis','fav'].forEach(function(f){S[f]={};if(s[f]&&typeof s[f]==='object')Object.keys(s[f]).forEach(function(id){if(RBY[id]&&s[f][id])S[f][id]=1;});});
     S.rate={};if(s.rate&&typeof s.rate==='object')Object.keys(s.rate).forEach(function(id){var v=parseInt(s.rate[id],10);if(RBY[id]&&v>=1&&v<=5)S.rate[id]=v;});

@@ -229,7 +229,7 @@ function cbFamRender(){
   if(ACCT.msg)h+='<p class="hint wn acp-msg">'+cbEsc(ACCT.msg)+'</p>';
   if(ACCT.famOk===false)h+='<section class="acp-box"><p class="acp-sub">'+(ACCT.famPerm?'Baza de date nu permite încă citirea planului de familie. Administratorul aplicației trebuie să ruleze din nou fișierul family.sql în Supabase.':'Planul de familie nu e pornit încă în baza de date.')+'</p></section>';
   else if(!f){
-    h+='<div class="acp-hero">'+mascImg('jump')+'<p>Vedeți și modificați același plan de mese și aceeași listă de cumpărături, fiecare de pe contul lui.</p></div>';
+    h+='<div class="acp-hero">'+mascImg('jump')+'<p>Vedeți și modificați același plan de mese și aceeași listă de cumpărături, fiecare de pe contul lui.</p></div><p class="hint">Afecțiunile și intoleranțele tale ajung în planul comun doar dacă ai bifat „Salvez afecțiunile și intoleranțele și în cont” din Setări → Afecțiuni medicale.</p>';
     h+='<section class="acp-box"><h3>Ai primit un cod?</h3>';
     h+='<label class="acp-lbl" for="cbFamCode">Codul primit de la familie</label><input id="cbFamCode" class="acp-code-in" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD2345">';
     h+='<p class="acp-note">Planul tău de acum va fi înlocuit cu planul familiei.</p><button type="button" class="acp-btn acp-pri" data-cbgo="famjoin">Intră în familie</button></section>';

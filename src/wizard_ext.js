@@ -44,6 +44,7 @@ document.addEventListener('click',function(e){
   var a=t.dataset.x;
   if(a==='hc'){S.health[t.dataset.c]=S.health[t.dataset.c]?0:1;if(!S.health[t.dataset.c])delete S.health[t.dataset.c];save();afterChange();}
   else if(a==='hq'){healthAsk=t.dataset.v==='yes';if(!healthAsk)HC.forEach(function(c){delete S.health[c[0]];});save();wzRender(true);}
+  else if(a==='hcons'){S.hcons=!S.hcons;save();afterChange();}
   else if(a==='mf'){if(t.dataset.c==='meat')S.meat=S.meat===false;else S.lightL=!S.lightL;save();afterChange();}
   else if(a==='store'){S.store=t.dataset.s;applyStore();save();afterChange();}
   else if(a==='fadd'){foodToggle(t.dataset.k,t.dataset.l);var inp=el(t.dataset.p+'-fs');if(inp)inp.value='';var bx=el(t.dataset.p+'-fr');if(bx){bx.hidden=true;bx.innerHTML='';}if(inWiz()){wzRender(true);}else{syncSettings();refresh();}}

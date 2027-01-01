@@ -50,7 +50,12 @@ function acctCanon(o){if(o===null||typeof o!=='object')return JSON.stringify(o);
 function acctSetBase(){try{ACCT.base=acctCanon(acctPayload());localStorage.setItem(KEY+'-base',ACCT.base);}catch(e){}}
 function acctDirty(){if(!ACCT.user)return false;if(ACCT.changed)return true;try{return localStorage.getItem(KEY+'-dirty')==='1';}catch(e){return false;}}
 function acctClean(){ACCT.changed=false;try{localStorage.removeItem(KEY+'-dirty');}catch(e){}}
-function acctPayload(){return {S:S,plan:plan,locks:locks,sig:sig,checked:checked,hist:hist,hv:2};}
+/* Afecțiunile și intoleranțele (date despre sănătate, art. 9 GDPR) pleacă în cont / planul de familie doar cu acordul explicit din Setări (S.hcons) */
+var HREST=['gluten','lact','nuci','ou'];
+function acctFull(){return {S:S,plan:plan,locks:locks,sig:sig,checked:checked,hist:hist,hv:2};}
+function acctPayload(){var s=S;if(!S.hcons){s=JSON.parse(JSON.stringify(S));s.health={};s.restr=s.restr||{};HREST.forEach(function(k){delete s.restr[k];});s.hx=1;}return {S:s,plan:plan,locks:locks,sig:sig,checked:checked,hist:hist,hv:2};}
+/* la încărcare: dacă datele din cont nu au afecțiunile (fără acord), le păstrăm pe cele de pe telefon; acordul e al fiecăruia, nu se preia de la altcineva */
+function acctKeepLocalHealth(d){if(!d||!d.S)return d;if(d.S.hx){d.S.health=JSON.parse(JSON.stringify(S.health||{}));d.S.restr=d.S.restr||{};HREST.forEach(function(k){if(S.restr&&S.restr[k])d.S.restr[k]=true;else delete d.S.restr[k];});}delete d.S.hx;d.S.hcons=!!S.hcons;return d;}
 function acctPush(){
   if(ACCT.user&&!ACCT.syncing&&!ACCT.pulling&&!ACCT.quiet){ACCT.changed=true;try{localStorage.setItem(KEY+'-dirty','1');}catch(e){}}
   acctBtn();
@@ -99,11 +104,11 @@ function acctSyncProfile(){
 function acctApply(d,note){
   ACCT.pulling=true;ACCT.cloud=null;
   try{
-    localStorage.setItem(KEY,JSON.stringify(d));plan=null;locks={};checked={};
+    d=acctKeepLocalHealth(d);localStorage.setItem(KEY,JSON.stringify(d));plan=null;locks={};checked={};
     load();applyStore();TT=targets();
     if(!plan){plan=generate(lockedMap());sig=curSig();}
     buildSettings();syncSettings();refresh();
-    localStorage.setItem(KEY,JSON.stringify(acctPayload()));
+    localStorage.setItem(KEY,JSON.stringify(acctFull()));
   }catch(e){}
   ACCT.pulling=false;acctMark();acctClean();acctBtn();ACCT.msg='';acctRender();toast(note||'Datele din cont au fost încărcate');
 }

@@ -7995,5 +7995,6 @@ if(typeof PT_UI!=="undefined")Object.keys(P).forEach(function(k){PT_UI[k]=P[k];}
 (function(){var A={'Rețete ieftine':['Budget recipes','Receitas baratas']};Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});})();
 (function(){var A={'Rețete':['Recipes','Receitas']};Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});})();
 (function(){['PENNY Card','cardul Connect','cardul MyCLUB','cardul Act for Good','cardul Selgros'].forEach(function(c){var e=c.replace(/^cardul /,'')+(c.indexOf('cardul')===0?' card':''),k='(cu '+c+' e și mai ieftin)';if(typeof EN_UI!=='undefined')EN_UI[k]='(even cheaper with '+e+')';if(typeof PT_UI!=='undefined')PT_UI[k]='(ainda mais barato com '+(c.indexOf('cardul')===0?'o cartão '+c.replace(/^cardul /,''):c)+')';});})();
+(function(){var A={'Salvez afecțiunile și intoleranțele și în cont':['Save my conditions and intolerances to my account too','Guardar as condições e intolerâncias também na conta']};Object.keys(A).forEach(function(k){if(typeof EN_UI!=='undefined')EN_UI[k]=A[k][0];if(typeof PT_UI!=='undefined')PT_UI[k]=A[k][1];});})();
 
 return {PT_UI:PT_UI,PT_PH:PT_PH,PT_DATA:PT_DATA,EN_UI:EN_UI,EN_PH:EN_PH,EN_DATA:EN_DATA};})();

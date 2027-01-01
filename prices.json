@@ -5705,6 +5705,524 @@
     "plus": 1
    }
   },
-  "kaufland": {}
+  "kaufland": {},
+  "auchan": {
+   "porumb": {
+    "p": 19.09,
+    "lbl": "Porumb boabe Bonduelle, dulce si crocant, 340 g",
+    "from": "",
+    "until": "2027-01-01"
+   },
+   "cascaval": {
+    "p": 46.6,
+    "lbl": "Cascaval felii Auchan, 150 g",
+    "from": "",
+    "until": "2027-01-01"
+   },
+   "chia": {
+    "p": 32.48,
+    "lbl": "Seminte de chia Dry Fruits Transilvania, 400 g",
+    "from": "",
+    "until": "2027-01-04"
+   },
+   "lapte": {
+    "p": 7.99,
+    "lbl": "Lapte de consum integral Olympus, 3.7% grasime, 1.5 l",
+    "from": "",
+    "until": "2027-01-01"
+   },
+   "oua": {
+    "p": 1.0,
+    "lbl": "Oua de gaina Toneli, cod 3, marime M/L, 30 bucati",
+    "from": "",
+    "until": "2027-01-01"
+   },
+   "paine": {
+    "p": 10.84,
+    "lbl": "Paine 7 seminte Vel Pitar, 700 g",
+    "from": "",
+    "until": "2027-01-04"
+   },
+   "telemea": {
+    "p": 37.11,
+    "lbl": "Telemea de vaca Napolact, 350 g",
+    "from": "",
+    "until": "2027-01-01"
+   },
+   "orez": {
+    "p": 17.98,
+    "lbl": "Orez Basmati integral Riso Scotti Gourmet, 500 g",
+    "from": "",
+    "until": "2027-01-04"
+   },
+   "paste": {
+    "p": 13.73,
+    "lbl": "Tagliatelle Baneasa Premium, 400 g",
+    "from": "",
+    "until": "2027-01-01"
+   },
+   "nut": {
+    "p": 9.98,
+    "lbl": "Naut boabe Amata, 400 g",
+    "from": "",
+    "until": "2027-01-04"
+   },
+   "pui": {
+    "p": 59.3,
+    "lbl": "Gujoane din piept de pui Agricola 300 g",
+    "from": "",
+    "until": "2027-01-01"
+   },
+   "ton": {
+    "p": 56.19,
+    "lbl": "Ton in suc propriu Tapas, 160g",
+    "from": "",
+    "until": "2027-01-04"
+   },
+   "nuci": {
+    "p": 54.95,
+    "lbl": "Miez de nuca Auchan, 200g",
+    "from": "",
+    "until": "2027-01-04"
+   },
+   "granola": {
+    "p": 63.3,
+    "lbl": "Granola vegana cu cacao si migdale Cerbona, 300 g",
+    "from": "",
+    "until": "2027-01-04"
+   },
+   "painesecara": {
+    "p": 10.19,
+    "lbl": "Paine cu secara si cartofi Postavaru Vel Pitar, 1 kg",
+    "from": "",
+    "until": "2027-01-04"
+   },
+   "zmeura": {
+    "p": 133.22,
+    "lbl": "Zmeura uscata prin congelare in glazura de cacao cu lapte Pergale Picks, 90 g",
+    "from": "",
+    "until": "2027-01-04"
+   },
+   "mustar": {
+    "p": 16.63,
+    "lbl": "Mustar clasic La Minut Lux, 300 g",
+    "from": "",
+    "until": "2027-01-01"
+   },
+   "castravetimurati": {
+    "p": 9.54,
+    "lbl": "Castraveti intregi in otet Auchan, 680 g",
+    "from": "",
+    "until": "2027-01-04"
+   },
+   "ardeicopt": {
+    "p": 10.75,
+    "lbl": "Gogosari in otet din vin taiati Auchan, 650 g",
+    "from": "",
+    "until": "2027-01-04"
+   },
+   "drojdie": {
+    "p": 25.8,
+    "lbl": "Drojdie proaspata Pakmaya, 50 g",
+    "from": "",
+    "until": "2027-01-01"
+   }
+  },
+  "carrefour": {
+   "taitei": {
+    "p": 16.45,
+    "lbl": "Baneasa Taitei Lungi Cu Oua 200G",
+    "from": "2026-12-28",
+    "until": "2027-01-07"
+   },
+   "porumb": {
+    "p": 23.21,
+    "lbl": "Porumb dulce Carrefour Bio 340g",
+    "from": "2026-12-28",
+    "until": "2027-01-07"
+   },
+   "paste": {
+    "p": 8.98,
+    "lbl": "Farfalle cu grau dur Antonio di Vaio  500 g",
+    "from": "2026-12-28",
+    "until": "2027-01-07"
+   },
+   "ton": {
+    "p": 65.0,
+    "lbl": "Home Garden ton solid in ulei vegetal 170g",
+    "from": "2026-12-28",
+    "until": "2027-01-07"
+   },
+   "passata": {
+    "p": 19.99,
+    "lbl": "Pasta de rosii Mutti 700ml",
+    "from": "2026-12-28",
+    "until": "2027-01-07"
+   },
+   "granola": {
+    "p": 61.63,
+    "lbl": "Granola Bio cu Ovaz si Seminte Fructe de Padure si Cocos Fara Gluten Bettr 300 g",
+    "from": "2026-12-28",
+    "until": "2027-01-07"
+   },
+   "miere": {
+    "p": 41.73,
+    "lbl": "Miere de Tei Bio Apisrom 400g",
+    "from": "2026-12-28",
+    "until": "2027-01-07"
+   },
+   "floarea": {
+    "p": 52.07,
+    "lbl": "Dozz miez seminte de floarea-soarelui, 140g",
+    "from": "2026-12-28",
+    "until": "2027-01-07"
+   },
+   "scortisoara": {
+    "p": 239.75,
+    "lbl": "Scortisoara ceylon pudra bio, 40g Pronat",
+    "from": "2026-12-28",
+    "until": "2027-01-07"
+   },
+   "mustar": {
+    "p": 18.97,
+    "lbl": "Mustar La Minut Clasic Lux 300G",
+    "from": "2026-12-28",
+    "until": "2027-01-07"
+   },
+   "castravetimurati": {
+    "p": 31.02,
+    "lbl": "Castraveti cornison intregi Bonduelle 3-6 cm, in otet, 580ml",
+    "from": "2026-12-28",
+    "until": "2027-01-07"
+   },
+   "ardeicopt": {
+    "p": 19.98,
+    "lbl": "Gogosari sferturi Defne in otet 650g",
+    "from": "2026-12-28",
+    "until": "2027-01-07"
+   },
+   "untmigdale": {
+    "p": 148.36,
+    "lbl": "Unt de Migdale Cremos Bio Bettr 250 g",
+    "from": "2026-12-28",
+    "until": "2027-01-07"
+   },
+   "ciocolata": {
+    "p": 118.49,
+    "lbl": "Ciocolata de menaj neagra, Nestle Dessert Noir, 205g",
+    "from": "2026-12-28",
+    "until": "2027-01-07"
+   }
+  },
+  "mega": {
+   "masline": {
+    "p": 49.42,
+    "lbl": "Masline verzi fara samburi 360g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "creveti": {
+    "p": 84.97,
+    "lbl": "Shrimp Fried Rice 300g",
+    "from": "2026-12-23",
+    "until": "2027-01-03"
+   },
+   "cascaval": {
+    "p": 64.56,
+    "lbl": "Cascaval Sofia 250g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "mazare": {
+    "p": 16.57,
+    "lbl": "Mazare extra fina congelata 400g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "somon": {
+    "p": 186.72,
+    "lbl": "File de somon norvegian cu piele, congelat 2x200g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "lapte": {
+    "p": 10.57,
+    "lbl": "Lapte 3.7% grasime 1.5L",
+    "from": "2026-12-27",
+    "until": "2027-01-03",
+    "plus": 1
+   },
+   "paine": {
+    "p": 17.48,
+    "lbl": "Paine cu gust bland de maia 400g",
+    "from": "2026-12-23",
+    "until": "2027-01-03"
+   },
+   "telemea": {
+    "p": 47.97,
+    "lbl": "Telemea de vaca 350g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "smantana": {
+    "p": 29.97,
+    "lbl": "Smantana 15% grasime 300g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "rosii": {
+    "p": 29.98,
+    "lbl": "Rosii cocktail 500g",
+    "from": "2026-12-27",
+    "until": "2027-01-03",
+    "plus": 1
+   },
+   "ardei": {
+    "p": 10,
+    "lbl": "Ardei gras rosu, import",
+    "from": "2026-12-27",
+    "until": "2027-01-03",
+    "plus": 1
+   },
+   "ciuperci": {
+    "p": 43.95,
+    "lbl": "Ciuperci Portabella, import 200g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "orez": {
+    "p": 28.24,
+    "lbl": "Orez integral Gran Nero 500g",
+    "from": "2026-12-27",
+    "until": "2027-01-03",
+    "plus": 1
+   },
+   "paste": {
+    "p": 20.78,
+    "lbl": "Paste Tagliatelle No103 500g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "ton": {
+    "p": 68.59,
+    "lbl": "Ton bucati in ulei vegetal 185g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "ulei": {
+    "p": 9.43,
+    "lbl": "Ulei de floarea-soarelui 1L",
+    "from": "2026-12-23",
+    "until": "2027-01-03",
+    "plus": 1
+   },
+   "painesecara": {
+    "p": 17.48,
+    "lbl": "Paine din grau-secara cu gust mediu intens de maia 400g",
+    "from": "2026-12-23",
+    "until": "2027-01-03"
+   },
+   "branzacrema": {
+    "p": 39.34,
+    "lbl": "Crema de branza proaspata 350g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "chefir": {
+    "p": 11.54,
+    "lbl": "Chefir 3.3% grasime 900g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "rodie": {
+    "p": 4.99,
+    "lbl": "Rodie",
+    "from": "2026-12-27",
+    "until": "2027-01-03",
+    "plus": 1
+   },
+   "struguri": {
+    "p": 9.99,
+    "lbl": "Struguri negri, import",
+    "from": "2026-12-27",
+    "until": "2027-01-03",
+    "plus": 1
+   },
+   "rosiiuscate": {
+    "p": 76.04,
+    "lbl": "Rosii uscate in ulei 280g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "mustar": {
+    "p": 23.3,
+    "lbl": "Mustar clasic 300g",
+    "from": "2026-12-27",
+    "until": "2027-01-03",
+    "plus": 1
+   },
+   "castravetimurati": {
+    "p": 13.96,
+    "lbl": "Castraveti in otet 680g",
+    "from": "2026-12-27",
+    "until": "2027-01-03"
+   },
+   "zacusca": {
+    "p": 38.71,
+    "lbl": "Zacusca de vinete 550g",
+    "from": "2026-12-27",
+    "until": "2027-01-03",
+    "plus": 1
+   },
+   "zahar": {
+    "p": 21.69,
+    "lbl": "Zahar cubic pentru cafea Coffee Sugar 350g",
+    "from": "2026-12-29",
+    "until": "2027-01-03"
+   },
+   "ciocolata": {
+    "p": 54.0,
+    "lbl": "Ciocolata calda amaruie 25g",
+    "from": "2026-12-27",
+    "until": "2027-01-03",
+    "plus": 1
+   },
+   "somonaf": {
+    "p": 159.9,
+    "lbl": "Somon afumat la rece, feliat 100g",
+    "from": "2026-12-23",
+    "until": "2027-01-03",
+    "plus": 1
+   }
+  },
+  "penny": {
+   "cascaval": {
+    "p": 84.9,
+    "lbl": "DELACO DESENVIS CASCAVAL FELII 100 g",
+    "from": "2026-12-30",
+    "until": "2027-01-05",
+    "plus": 1
+   },
+   "cartofid": {
+    "p": 9.99,
+    "lbl": "CARTOFI DULCI 1 kg",
+    "from": "2026-12-30",
+    "until": "2027-01-05",
+    "plus": 1
+   },
+   "lamaie": {
+    "p": 9.58,
+    "lbl": "LAMAI PLASA 500 g",
+    "from": "2026-12-30",
+    "until": "2027-01-05",
+    "plus": 1
+   },
+   "mar": {
+    "p": 5.49,
+    "lbl": "MERE GOLDEN 1 kg",
+    "from": "2026-12-30",
+    "until": "2027-01-05",
+    "plus": 1
+   },
+   "kiwi": {
+    "p": 12.99,
+    "lbl": "KIWI 1 kg",
+    "from": "2026-12-30",
+    "until": "2027-01-05",
+    "plus": 1
+   },
+   "portocale": {
+    "p": 7.49,
+    "lbl": "PORTOCALE DIN PLIANTUL ACTUAL PORTOCALE 1 kg",
+    "from": "2026-12-30",
+    "until": "2027-01-05",
+    "plus": 1
+   },
+   "avocado": {
+    "p": 7.5,
+    "lbl": "AVOCADO READY TO EAT 2BUC",
+    "from": "2026-12-30",
+    "until": "2027-01-05",
+    "plus": 1
+   },
+   "telemea": {
+    "p": 55.69,
+    "lbl": "NAPOLACT TELEMEA VACA GUST DOMOL 350G",
+    "from": "2026-12-30",
+    "until": "2027-01-05",
+    "plus": 1
+   },
+   "rosii": {
+    "p": 25.98,
+    "lbl": "ROSII ROMA PLUM 500 g",
+    "from": "2026-12-30",
+    "until": "2027-01-05",
+    "plus": 1
+   },
+   "tocata": {
+    "p": 33.98,
+    "lbl": "HB CARNE TOCATA AMESTEC 500G HANUL BOIERESC",
+    "from": "2026-12-30",
+    "until": "2027-01-05",
+    "plus": 1
+   },
+   "nuci": {
+    "p": 64.95,
+    "lbl": "TRANSILVANIA NUTS MIEZ DE NUCA 200 g",
+    "from": "2026-12-30",
+    "until": "2027-01-05",
+    "plus": 1
+   },
+   "miere": {
+    "p": 28.38,
+    "lbl": "PENNY MIERE TEI 500 g",
+    "from": "2026-12-30",
+    "until": "2027-01-05",
+    "plus": 1
+   },
+   "grapefruit": {
+    "p": 3.06,
+    "lbl": "GRAPEFRUIT ROSU 1,5 kg",
+    "from": "2026-12-30",
+    "until": "2027-01-05",
+    "plus": 1
+   },
+   "branzatopita": {
+    "p": 53.5,
+    "lbl": "HOCHLAND BRANZA TOPITA  TRIUNGHI MIX CLASIC 140 g",
+    "from": "2026-12-30",
+    "until": "2027-01-05",
+    "plus": 1
+   },
+   "carnati": {
+    "p": 26.65,
+    "lbl": "PERIS CARNATI GROSI DE PORC 600 g",
+    "from": "2026-12-30",
+    "until": "2027-01-05",
+    "plus": 1
+   },
+   "costite": {
+    "p": 35.5,
+    "lbl": "MIX COASTE DE PORC VID KG 1 kg",
+    "from": "2026-12-30",
+    "until": "2027-01-05",
+    "plus": 1
+   },
+   "ciocolata": {
+    "p": 150.0,
+    "lbl": "SWEET&SAFE CIOCOLATA AMARUIE INDULCITOR STEVIE 25 g",
+    "from": "2026-12-30",
+    "until": "2027-01-05",
+    "plus": 1
+   }
+  },
+  "selgros": {
+   "masline": {
+    "p": 16.41,
+    "lbl": "OLIVIA MASLINE NEGRE VID 170G",
+    "from": "2026-12-11",
+    "until": "2027-01-21"
+   }
+  }
  }
 }

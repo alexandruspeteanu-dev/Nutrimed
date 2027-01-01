@@ -76,10 +76,12 @@ def penny(d):
             card = prices.get('preț cu penny card')
             p = reg or card
             if not p: continue
+            low = re.search(r'product-price-lowest-price"[^>]*>([^<]+)<', t)
+            low = num(H.unescape(low.group(1)).split(':')[-1]) if low else None   # prețul minim din ultimele 30 de zile
             n = name + (' ' + info if info and not re.search(r'\d', name) else '')
             u = 'kg' if re.fullmatch(r'1\s*kg', info.strip(), re.I) else ''
             add(P, slug.group(1), n, p, u, frm=dmy(vs[0]) if vs else '', until=dmy(vs[1]) if len(vs) > 1 else '',
-                plus=card if reg and card and card < reg else None)
+                old=low if low and p < low else None, plus=card if reg and card and card < reg else None)
     return P
 
 

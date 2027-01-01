@@ -12,3 +12,4 @@ wrangler.jsonc
 .assetsignore
 **/__pycache__
 tests
+img/og/*.txt

@@ -60,7 +60,52 @@ def strip(r):
         out.append('<div class="ing" role="listitem"><img src="/%s" alt="" width="56" height="56" loading="lazy"><small>%s</small></div>' % (icon_file(ic), E(nm)))
     return '<aside class="ings" role="list" aria-label="Ingredientele">%s</aside>' % ''.join(out) if out else ''
 
-def og(p): return '%s/%s' % (SITE, p['imgs'][1]) if p['imgs'] else SITE + '/img/og-cover.jpg'
+def og_card(p):
+    """Imaginea de previzualizare (WhatsApp, Facebook): 1200×630 JPEG cu poza rețetei și numele ei.
+    Prețul stă în titlul linkului (se schimbă zilnic; imaginea se reface doar când se schimbă numele sau poza)."""
+    os.makedirs(os.path.join(R, 'img', 'og'), exist_ok=True)
+    rel = 'img/og/%s.jpg' % p['sl']; f = os.path.join(R, rel); meta = f + '.txt'
+    src = os.path.join(R, 'src', 'photos', p['r']['id'] + '.jpg')
+    key = '%s|%d|%s' % (p['r']['name'], p['r']['min'], os.path.getsize(src) if os.path.exists(src) else 0)
+    try:
+        if os.path.exists(f) and open(meta, encoding='utf-8').read() == key: return rel
+    except OSError: pass
+    from PIL import Image, ImageDraw, ImageFont
+    W, H = 1200, 630
+    im = Image.new('RGB', (W, H), (242, 106, 15))
+    if os.path.exists(src):
+        ph = Image.open(src).convert('RGB'); pw, phh = ph.size; r = max(W / pw, H / phh)
+        ph = ph.resize((int(pw * r) + 1, int(phh * r) + 1)); x, y = (ph.width - W) // 2, (ph.height - H) // 2
+        im.paste(ph.crop((x, y, x + W, y + H)), (0, 0))
+    # bandă întunecată jos, pentru text lizibil
+    band = Image.new('L', (1, H)); [band.putpixel((0, yy), int(max(0, (yy - H * 0.38) / (H * 0.62)) ** 1.2 * 225)) for yy in range(H)]
+    im.paste(Image.new('RGB', (W, H), (0, 0, 0)), (0, 0), band.resize((W, H)))
+    d = ImageDraw.Draw(im); FD = os.path.join(HERE, 'fonts')
+    fb = lambda n: ImageFont.truetype(os.path.join(FD, 'Montserrat-800.ttf'), n)
+    fs = lambda n: ImageFont.truetype(os.path.join(FD, 'Montserrat-600.ttf'), n)
+    name = p['r']['name']; size = 60
+    while True:
+        font = fb(size); words, lines, cur = name.split(), [], ''
+        for w_ in words:
+            t = (cur + ' ' + w_).strip()
+            if d.textlength(t, font=font) <= W - 120: cur = t
+            else: lines.append(cur); cur = w_
+        lines.append(cur)
+        if len(lines) <= 2 or size <= 40: break
+        size -= 4
+    lines = lines[:3]
+    y = H - 70 - 88 - len(lines) * (size + 10)
+    for ln in lines:
+        d.text((60, y), ln, font=font, fill=(255, 255, 255)); y += size + 10
+    pill = 'Rețetă ieftină'; pf = fb(38); tw = d.textlength(pill, font=pf)
+    d.rounded_rectangle((60, y + 14, 60 + tw + 44, y + 14 + 64), radius=32, fill=(242, 106, 15))
+    d.text((82, y + 24), pill, font=pf, fill=(255, 255, 255))
+    d.text((60 + tw + 70, y + 30), '%d min · CosmoBite Budget' % p['r']['min'], font=fs(30), fill=(255, 255, 255))
+    im.save(f, 'JPEG', quality=82, optimize=True, progressive=True)
+    open(meta, 'w', encoding='utf-8').write(key)
+    return rel
+
+def og(p): return '%s/%s' % (SITE, p['og']) if p.get('og') else ('%s/%s' % (SITE, p['imgs'][1]) if p['imgs'] else SITE + '/img/og-cover.jpg')
 def thumb(p): return '<img src="/%s" alt="" loading="lazy" width="400" height="300">' % p['imgs'][1] if p['imgs'] else '<div class="ph"></div>'
 
 CSS = (':root{color-scheme:light dark}body{margin:0;background:#f6f4f1;color:#1d1d1d;font:16px/1.6 Montserrat,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}'
@@ -108,7 +153,7 @@ CSS += ('body{padding-bottom:84px}.tabs{position:fixed;left:0;right:0;bottom:0;z
         '.tabs a[aria-current=page]{background:#ff6a1320;color:#e85d0c;font-weight:700}'
         '@media (prefers-color-scheme:dark){.tabs{background:#141414;border-color:#2a2a2a}.tabs a{color:#9a9a9a}}')
 
-def head(title, desc, canon, img, extra=''):
+def head(title, desc, canon, img, extra='', ogt=None):
     return ('<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s">'
             '<meta property="og:type" content="article"><meta property="og:title" content="%s"><meta property="og:description" content="%s">'
@@ -117,7 +162,7 @@ def head(title, desc, canon, img, extra=''):
             '<link rel="preload" href="/fonts/montserrat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>'
             '<style>%s%s</style>%s</head><body><main>'
             '<header><img src="/img/favicon-96.png" alt="" width="34" height="34"><a href="/">CosmoBite Budget</a></header>'
-            % (E(title), E(desc), canon, E(title), E(desc), canon, img, SITE, FONTS, CSS, extra))
+            % (E(title), E(desc), canon, E(ogt or title), E(desc), canon, img, SITE, FONTS, CSS, extra))
 
 def ld(obj): return '<script type="application/ld+json">%s</script>' % json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
@@ -154,7 +199,8 @@ for idx, p in enumerate(pages):
         {'@type': 'ListItem', 'position': 3, 'name': r['name'], 'item': url}]}
     others = [q for q in pages if q is not p]
     rel = [others[(idx + k) % len(others)] for k in range(4)] if others else []
-    h = head(title, desc, url, og(p), ld(recipe) + ld(crumbs))
+    p['og'] = og_card(p)
+    h = head(title, desc, url, og(p), ld(recipe) + ld(crumbs), ogt='%s · ≈ %s lei pe porție' % (r['name'], cost))
     h += '<div class="crumb"><a href="/">Acasă</a> › <a href="/retete">Rețete</a></div><h1>%s</h1>' % E(r['name'])
     st = strip(r)
     h += '<div class="rx">' + st + '<div class="rxm">' if st else ''

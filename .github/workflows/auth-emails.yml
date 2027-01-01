@@ -1,0 +1,23 @@
+name: Emailuri de cont (română, cu siglă)
+# show = arată ce e acum; apply = pune șabloanele din tools/auth_emails.py. Proiectul: test sau productie.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: 'show sau apply', default: 'show'}
+      project: {description: 'test sau productie', default: 'test'}
+permissions: {contents: read}
+jobs:
+  emails:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Emailuri
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          MODE: ${{ inputs.mode }}
+          PROJ: ${{ inputs.project }}
+        run: |
+          case "$PROJ" in test) REF=dgbbucuborzpwxjugdkm;; productie) REF=ogxcuxvbpkxcmuavckri;; *) echo "proiect necunoscut"; exit 1;; esac
+          case "$MODE" in show|apply) ;; *) echo "mod necunoscut"; exit 1;; esac
+          python3 tools/auth_emails.py "$MODE" "$REF"

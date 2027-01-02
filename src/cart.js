@@ -74,7 +74,7 @@ function cosFix(w){if(w.length<5)return null;var V=cosVocab(),best=null;for(var 
 /* produs prelucrat: dacă nu l-ai cerut, alimentul simplu vine înainte */
 var COS_PROC=/ (pasate|pasat|tocate|uscate|uscat|murat|murati|murata|otet|saramura|conserva|borcan|pasta|pudra|praf|sos|pulbere|deshidratat|confiat|gem|dulceata|piure|suc|nectar|chips|afumat|afumate|marinat|marinate|pane|decojite|decojit|granulata|granulat|cuburi) /;
 /* altceva decât alimentul, oriunde ar apărea în nume */
-var COS_OTHER=/ (cioco|ciocolata|kinder|jeleu|bomboane|surpriza|surp|fara|baton|napolitan|biscuit|chips|snack|tortelloni|tortellini|ravioli|fidea|taitei) /;
+var COS_OTHER=/ (prepelita|cioco|ciocolata|kinder|jeleu|bomboane|surpriza|surp|fara|baton|napolitan|biscuit|chips|snack|tortelloni|tortellini|ravioli|fidea|taitei) /;
 var COS_MIXED=/ (cu|aroma|gust|sos|crema|chips|snack|biscuit|napolitan|bomboane|suc|nectar|bautura|ceai|condiment|cond|mix|salata de|pateu|pate|supa|ciorba|fidea|taitei|tortelloni|tortellini|ravioli|kinder|cioco|ciocolata|baton|jeleu) /;
 function cosTr(term){return cosDd(term).split(' ').map(function(w){var t=COS_TR[w]||COS_TR[w.replace(/s$/,'')];return t?cosDd(t):w;}).join(' ');}
 function cosPer(x){return x[3]==='kg'||x[3]==='l'?x[1]:x[3]==='buc'?x[1]/x[2]:x[1]/x[2]*1000;}

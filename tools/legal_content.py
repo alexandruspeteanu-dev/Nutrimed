@@ -22,7 +22,7 @@ T['ro'] = {
 'title_priv': 'Politica de confidențialitate și cookie-uri',
 'title_terms': 'Termeni și condiții',
 'brand': 'CosmoBite Budget este o platformă independentă și nu este afiliată, asociată sau sponsorizată de Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan, Selgros sau Profi. Mărcile menționate aparțin deținătorilor legali.',
-'price': 'Prețurile afișate sunt orientative, preluate din surse publice și oferte periodice, și pot diferi de prețul final de la raft în funcție de magazin și stoc.',
+'price': 'Prețurile afișate sunt orientative, preluate din surse publice și oferte periodice, și pot diferi de prețul final de la raft în funcție de magazin și stoc. Costul afișat pe porție se referă doar la cantitatea folosită în rețetă; la casă plătești ambalaje întregi. La produsele vândute la greutate (carne, legume, fructe), prețul este pe kilogram, iar greutatea pachetului diferă, astfel încât suma de plată poate fi diferită.',
 'med': 'Informațiile nutriționale și meniurile generate au scop exclusiv informativ și nu înlocuiesc sfatul unui medic sau nutriționist autorizat.',
 'priv': '''
 <p class="lg-d">Ultima actualizare: {DATE}</p>
@@ -101,7 +101,7 @@ T['ro'] = {
 <h4>3. Contul</h4>
 <p>Unele funcții (plan pe 7 zile, lista completă, planul de familie, salvarea în cont) cer un cont. Trebuie să ai cel puțin 16 ani, să dai o adresă de email reală și să-ți păstrezi parola secretă. Răspunzi de ce se întâmplă în contul tău. Poți renunța oricând la cont, conform Politicii de confidențialitate.</p>
 <h4>4. Prețurile sunt orientative</h4>
-<p>Prețurile afișate sunt orientative, preluate din surse publice și oferte periodice, și pot diferi de prețul final de la raft în funcție de magazin și stoc. Sursele includ date publice de prețuri (de exemplu Monitorul Prețurilor) și ofertele publicate de magazine pe paginile lor. Unele prețuri sunt estimate, iar aplicația arată acest lucru lângă produs. Prețul valabil este întotdeauna cel afișat în magazin la momentul cumpărării. Nu vindem produse și nu intermediem cumpărături.</p>
+<p>Prețurile afișate sunt orientative, preluate din surse publice și oferte periodice, și pot diferi de prețul final de la raft în funcție de magazin și stoc. Costul afișat pe porție se referă doar la cantitatea de ingrediente folosită în rețetă și are caracter informativ; suma de plată la casă corespunde ambalajelor întregi, iar aplicația o estimează separat, în „Cost la casă” și în lista de cumpărături, pe baza unor mărimi obișnuite de ambalaj. La produsele vândute la greutate (carne, legume, fructe), prețul este exprimat pe kilogram sau pe 100 g, iar greutatea reală a pachetului diferă de la un pachet la altul, astfel încât suma de plată poate fi mai mare sau mai mică decât estimarea. Sursele includ date publice de prețuri (de exemplu Monitorul Prețurilor) și ofertele publicate de magazine pe paginile lor. Unele prețuri sunt estimate, iar aplicația arată acest lucru lângă produs. Prețul valabil este întotdeauna cel afișat în magazin la momentul cumpărării. Nu vindem produse și nu intermediem cumpărături.</p>
 <h4>5. Informațiile nutriționale nu sunt sfat medical</h4>
 <p>Informațiile nutriționale și meniurile generate au scop exclusiv informativ și nu înlocuiesc sfatul unui medic sau nutriționist autorizat. Valorile de calorii, proteine, carbohidrați, lipide și celelalte sunt estimări calculate din baze de date publice și pot diferi de produsele pe care le cumperi.</p>
 <ul>
@@ -129,7 +129,7 @@ T['pt'] = {
 'title_priv': 'Política de privacidade e cookies',
 'title_terms': 'Termos e condições',
 'brand': 'O CosmoBite Budget é uma plataforma independente e não é afiliado, associado nem patrocinado pela Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan, Selgros ou Profi. As marcas mencionadas pertencem aos respetivos titulares.',
-'price': 'Os preços apresentados são indicativos, obtidos de fontes públicas e ofertas periódicas, e podem diferir do preço final na prateleira conforme a loja e o stock.',
+'price': 'Os preços apresentados são indicativos, obtidos de fontes públicas e ofertas periódicas, e podem diferir do preço final na prateleira conforme a loja e o stock. O custo por porção refere-se apenas à quantidade usada na receita; na caixa paga embalagens inteiras. Nos produtos vendidos a peso (carne, legumes, fruta), o preço é por quilograma e o peso da embalagem varia, pelo que o valor a pagar pode ser diferente.',
 'med': 'As informações nutricionais e os menus gerados têm fins exclusivamente informativos e não substituem o conselho de um médico ou nutricionista autorizado.',
 'priv': '''
 <p class="lg-d">Última atualização: {DATE}</p>
@@ -208,7 +208,7 @@ T['pt'] = {
 <h4>3. A conta</h4>
 <p>Algumas funções (plano de 7 dias, lista completa, plano familiar, guardar na conta) exigem conta. Tem de ter pelo menos 16 anos, indicar um e-mail real e manter a palavra-passe secreta. É responsável pelo que acontece na sua conta. Pode desistir da conta a qualquer momento, segundo a Política de privacidade.</p>
 <h4>4. Os preços são indicativos</h4>
-<p>Os preços apresentados são indicativos, obtidos de fontes públicas e ofertas periódicas, e podem diferir do preço final na prateleira conforme a loja e o stock. As fontes incluem dados públicos de preços (por exemplo o Monitorul Prețurilor, na Roménia) e as ofertas publicadas pelas lojas nas suas páginas. Alguns preços são estimados e a aplicação indica-o junto ao produto. O preço válido é sempre o da loja no momento da compra. Não vendemos produtos nem intermediamos compras.</p>
+<p>Os preços apresentados são indicativos, obtidos de fontes públicas e ofertas periódicas, e podem diferir do preço final na prateleira conforme a loja e o stock. O custo por porção refere-se apenas à quantidade de ingredientes usada na receita e tem caráter informativo; o valor a pagar na caixa corresponde a embalagens inteiras, que a aplicação estima separadamente, em „Custo na caixa” e na lista de compras, com base em tamanhos habituais de embalagem. Nos produtos vendidos a peso (carne, legumes, fruta), o preço é indicado por quilograma ou por 100 g, e o peso real da embalagem varia, pelo que o valor a pagar pode ser superior ou inferior à estimativa. As fontes incluem dados públicos de preços (por exemplo o Monitorul Prețurilor, na Roménia) e as ofertas publicadas pelas lojas nas suas páginas. Alguns preços são estimados e a aplicação indica-o junto ao produto. O preço válido é sempre o da loja no momento da compra. Não vendemos produtos nem intermediamos compras.</p>
 <h4>5. As informações nutricionais não são conselho médico</h4>
 <p>As informações nutricionais e os menus gerados têm fins exclusivamente informativos e não substituem o conselho de um médico ou nutricionista autorizado. Os valores de calorias, proteínas, hidratos de carbono, gorduras e outros são estimativas calculadas a partir de bases de dados públicas e podem diferir dos produtos que compra.</p>
 <ul>
@@ -236,7 +236,7 @@ T['en'] = {
 'title_priv': 'Privacy and cookie policy',
 'title_terms': 'Terms and conditions',
 'brand': 'CosmoBite Budget is an independent platform and is not affiliated with, associated with or sponsored by Lidl, Kaufland, Penny, Mega Image, Carrefour, Auchan, Selgros or Profi. The trademarks mentioned belong to their respective owners.',
-'price': 'Prices shown are indicative, taken from public sources and periodic offers, and may differ from the final shelf price depending on the store and stock.',
+'price': 'Prices shown are indicative, taken from public sources and periodic offers, and may differ from the final shelf price depending on the store and stock. The cost per serving covers only the quantity used in the recipe; at the checkout you pay for whole packages. For products sold by weight (meat, vegetables, fruit), the price is per kilogram and package weights vary, so the amount you pay may differ.',
 'med': 'Nutritional information and generated menus are for information only and do not replace the advice of a licensed doctor or nutritionist.',
 'priv': '''
 <p class="lg-d">Last updated: {DATE}</p>
@@ -315,7 +315,7 @@ T['en'] = {
 <h4>3. Your account</h4>
 <p>Some features (7-day plan, full list, family plan, saving to your account) require an account. You must be at least 16, give a real email address and keep your password secret. You are responsible for what happens in your account. You can give up your account at any time, as described in the Privacy policy.</p>
 <h4>4. Prices are indicative</h4>
-<p>Prices shown are indicative, taken from public sources and periodic offers, and may differ from the final shelf price depending on the store and stock. Sources include public price data (for example Monitorul Prețurilor in Romania) and offers published by stores on their own pages. Some prices are estimated, and the app says so next to the product. The valid price is always the one in the store at the time of purchase. We do not sell products or act as an intermediary for purchases.</p>
+<p>Prices shown are indicative, taken from public sources and periodic offers, and may differ from the final shelf price depending on the store and stock. The cost per serving covers only the quantity of ingredients used in the recipe and is for information only; the amount payable at the checkout corresponds to whole packages, which the app estimates separately, under „Cost at the checkout” and in the shopping list, based on usual package sizes. For products sold by weight (meat, vegetables, fruit), the price is given per kilogram or per 100 g, and the actual weight of a package varies, so the amount payable may be higher or lower than the estimate. Sources include public price data (for example Monitorul Prețurilor in Romania) and offers published by stores on their own pages. Some prices are estimated, and the app says so next to the product. The valid price is always the one in the store at the time of purchase. We do not sell products or act as an intermediary for purchases.</p>
 <h4>5. Nutritional information is not medical advice</h4>
 <p>Nutritional information and generated menus are for information only and do not replace the advice of a licensed doctor or nutritionist. Values for calories, protein, carbohydrates, fat and others are estimates calculated from public databases and may differ from the products you buy.</p>
 <ul>

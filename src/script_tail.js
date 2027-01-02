@@ -569,7 +569,7 @@ function renderPlan(){
   h+='<div class="barnote"><span>din '+money(B)+' lei · <button type="button" class="lnk" data-a="editbudget">schimbă suma</button></span><span>'+(left>=0?'rămân '+money(left)+' lei':'lipsesc '+money(-left)+' lei')+'</span></div>';
   h+='@@MASC@@';
   h+='<div class="budrow"><label for="budget2">Suma ta</label><input id="budget2" type="number" inputmode="decimal" step="any" min="1" value="'+S.budget+'" aria-label="Suma în lei"><span>lei</span><button type="button" class="btn" data-a="applybudget">Refă planul</button></div>';
-  h+='<p class="hint">Totalul e calculat pe ambalaje întregi, așa cum le cumperi. Restul dintr-un ambalaj e refolosit în alte mese din plan. Neutilizat la final: ≈ '+money(waste)+' lei din produse care se strică.</p>';
+  h+='<p class="hint">„Cost la casă” e suma pe ambalaje întregi, așa cum le cumperi; prețul de lângă fiecare masă e doar costul porției, din cantitatea folosită. La carnea și legumele vândute la greutate socotim pachete obișnuite (de exemplu pulpele, 1 kg), dar greutatea reală diferă de la pachet la pachet. Restul dintr-un ambalaj e refolosit în alte mese din plan. Neutilizat la final: ≈ '+money(waste)+' lei din produse care se strică.</p>';
   h+='<p class="hint">Linia marcată este limita de 90%. Ultimele 10% ('+money(B*0.1)+' lei) acoperă diferențele de preț din magazin.</p>';
   if(S.econ)h+='<p class="hint wn">Suma aleasă e mică pentru ținta ta. Am ales cele mai ieftine rețete (ouă, pui, cartofi, orez, fasole), ca să te apropii cât se poate de buget.'+(cls==='bad'?' Tot nu încape: mărește suma, scade ținta de calorii sau treci unele mese pe ouă, fasole și orez.':'')+'</p>';
   if(cls==='bad'&&!S.econ)h+='<p class="hint">Bugetul e prea mic pentru aceste setări. Încearcă mai puține mese, mai puține zile sau mai puține restricții.</p>';
@@ -617,7 +617,7 @@ function renderPlan(){
         h+='<li><span>'+g.n+(S.pantry[x.id]?'<em>din casă</em>':'')+'</span><span>'+houseAmt(x.id,x.q*PF()*slotScale(rec,m.k),g.u)+'</span></li>';
       });
       h+='</ul>'+condHtml(rec)+potHtml(id)+'<h4>Pași</h4><ol class="steps">'+rec.steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol><p class="hint">Pe porție: '+nfmt(nutr(rec,m.k))+'. Valori orientative.</p>';
-      h+='<div class="mfoot"><span>'+rec.min+' min · ≈ '+money(pc)+' lei / porție'+(S.kcal&&slotScale(rec,m.k)!==1?' · porție ×'+trim(slotScale(rec,m.k)):'')+'</span></div>';
+      h+='<div class="mfoot"><span>'+rec.min+' min · ≈ '+money(pc)+' lei / porție (cantitatea folosită)'+(S.kcal&&slotScale(rec,m.k)!==1?' · porție ×'+trim(slotScale(rec,m.k)):'')+'</span></div>';
       if(m.k!=='p')h+='<div class="acts"><button type="button" class="btn ghost" data-a="pick" data-d="'+d+'" data-k="'+m.k+'">Alege din listă</button><button type="button" class="btn ghost" data-a="swap" data-d="'+d+'" data-k="'+m.k+'">Altă rețetă</button>'+(own?'<button type="button" class="btn ghost" data-a="unlock" data-d="'+d+'" data-k="'+m.k+'">Lasă aplicația să aleagă</button>':'')+'</div>';
       h+='</div></details>';
     });

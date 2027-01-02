@@ -60,7 +60,7 @@ function cosTermRow(r,chain){
     return '<button type="button" role="listitem" class="cosvar'+(on?' on':'')+'" data-cos="choose" data-i="'+frEsc(r.id)+'" data-c="'+frEsc(chain)+'" data-n="'+frEsc(x[0])+'"'+(on?' aria-current="true"':'')+'><span>'+frEsc(x[0])+'<small>'+frEsc(cosQtyLbl(x,1))+cosTags(x)+' · '+money(cosPer(x))+' lei/'+(cosKind(x)==='w'?'kg':cosKind(x)==='v'?'l':'buc')+'</small></span><b>'+money(x[1])+' lei</b></button>';}).join('')+'</div></li>';
   return h;
 }
-function cosQtyLbl(x,n){if(x[3]==='kg'||x[3]==='l')return (n>1?n+' × ':'')+'1\u00a0'+x[3];if(x[3]==='buc')return x[2]>1?(n>1?n+' × ':'')+x[2]+'\u00a0buc':n+'\u00a0buc';return (n>1?n+' × ':'')+fmtAmt(x[2],x[3]==='g'?'g':'ml');}
+function cosQtyLbl(x,n){if(x[3]==='kg')return (n>1?n+' × ':'')+'preț pe kg · la greutate';if(x[3]==='l')return (n>1?n+' × ':'')+'1\u00a0l';if(x[3]==='buc')return x[2]>1?(n>1?n+' × ':'')+x[2]+'\u00a0buc':n+'\u00a0buc';return (n>1?n+' × ':'')+fmtAmt(x[2],x[3]==='g'?'g':'ml');}
 function cosChainName(c){var x=STORES.filter(function(y){return y[0]===c;})[0];return x?x[1]:c;}
 /* magazinele de comparat: cele din jur (cu locație) sau câte unul din fiecare lanț (fără locație) */
 function cosCandidates(){
@@ -145,6 +145,7 @@ function cosRenderRes(){
         cosWithTick(cosTermRow(r,cur.x.c),r.id,r.prod);
       return cosWithTick('<li class="cosing"><span>'+frEsc(ING[r.id].n)+'<small>'+cosPackLbl(r)+(r.offer?' · <em class="cosof">ofertă</em>':r.real?'':' · estimat')+'</small></span><b>'+money(r.cost)+' lei</b></li>',r.id,ING[r.id].n);}).join('')+
     '<li class="costr"><span>Total</span><b>'+money(cur.p.total)+' lei</b></li></ul>';
+  if(cur.p.rows.some(function(r){return r.x&&r.x[3]==='kg';}))h+='<p class="hint wn">La produsele la greutate (carne, legume, fructe vrac) prețul e pe kg. Caserola sau punga cântărește cât cântărește, deci la casă suma poate fi alta. Totalul de aici socotește 1 kg.</p>';
   var nd=cur.p.rows.filter(function(r){return !r.miss&&COS.done&&COS.done[r.id];}).length,nt=cur.p.rows.filter(function(r){return !r.miss;}).length;
   COS.lastText=cosShareText(cur);
   h+='<div class="cosact"><span class="hint">'+(nd?'Ai bifat '+nd+' din '+nt+(nd===nt?'. Gata cumpărăturile!':''):'Bifează produsele pe măsură ce le pui în coș.')+'</span>'+

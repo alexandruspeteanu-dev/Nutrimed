@@ -21,14 +21,21 @@ function cosMatches(chain,term,f){
   var idx=CAT_IDX[chain];if(!idx){idx=CAT_IDX[chain]=C.items.map(function(x){return ' '+cosDd(x[0])+' ';});}
   var W=cosTr(term).split(' ').filter(function(w){return w.length>1;});if(!W.length)return [];
   /* sinonime din magazin: „fasole boabe” (uscată) apare pe ambalaj ca „bob” sau „uscată”; „boabe” singur apare mai ales la conserve */
-  var ALT=function(w){return COS_ALT[w]||[w];};
-  var M=[];idx.forEach(function(n,i){if(W.every(function(w){return ALT(w).some(function(a){return n.indexOf(' '+a)>-1;});}))M.push(C.items[i]);});
+  /* cuvintele scurte („măr”, „ou”) se potrivesc doar ca un cuvânt întreg, altfel „mar” ar găsi și „mărar” */
+  var has=function(n,a){return n.indexOf(' '+a+(a.length<=3?' ':''))>-1;};
+  var run=function(W){var A=W.map(cosAlt),M=[];idx.forEach(function(n,i){if(A.every(function(L){return L.some(function(a){return has(n,a);});}))M.push(C.items[i]);});return M;};
+  var M=run(W);
+  if(!M.length){var W2=W.map(function(w){return cosFix(w)||w;});if(W2.join(' ')!==W.join(' ')){M=run(W2);W=W2;}}   /* greșeli de scriere */
   var dry=W.some(function(w){return w==='boabe'||w==='bob'||w.indexOf('uscat')===0;})&&!W.some(function(w){return w.indexOf('conserv')===0;});
   if(f==='fresh')M=M.filter(function(x){return !((x[4]||0)&6);});else if(f==='frozen')M=M.filter(function(x){return (x[4]||0)&2;});
   /* produsul „curat” înaintea amestecurilor: primul cuvânt căutat apare printre primele două din nume (după marcă) */
-  var w0=W[0],early=function(x){var t=cosDd(x[0]).split(' ').filter(Boolean).slice(0,2);return t.some(function(y){return y.indexOf(w0)===0;})?0:1;};
+  /* cât de devreme apare cuvântul căutat în nume: „Roșii cherry” înaintea „Varză roșie” */
+  var A0=cosAlt(W[0]),early=function(x){var t=cosDd(x[0]).split(' ').filter(Boolean);for(var i=0;i<Math.min(t.length,6);i++){if(A0.some(function(a){return a.length<=3?t[i]===a:t[i].indexOf(a)===0;}))return i;}return 6;};
   var can=function(x){return dry&&((x[4]||0)&6)?1:0;};   /* la „boabe / uscată”: întâi produsele uscate, apoi conservele și congelatele */
-  return M.sort(function(a,b){return can(a)-can(b)||early(a)-early(b)||cosPer(a)-cosPer(b);});
+  var qmix=COS_MIXED.test(' '+W.join(' ')+' ');
+  var mixed=function(x){if(qmix)return 0;var n=' '+cosDd(x[0])+' ';if(COS_OTHER.test(n))return 1;var p=n.search(COS_MIXED);if(p<0)return 0;var q=cosAlt(W[0]).map(function(a){return n.indexOf(' '+a);}).filter(function(i){return i>-1;});return q.length&&Math.min.apply(null,q)>p?1:0;};
+  var qproc=COS_PROC.test(' '+W.join(' ')+' '),proc=function(x){return !qproc&&COS_PROC.test(' '+cosDd(x[0])+' ')?1:0;};
+  return M.sort(function(a,b){return can(a)-can(b)||mixed(a)-mixed(b)||proc(a)-proc(b)||Math.min(early(a),2)-Math.min(early(b),2)||cosPer(a)-cosPer(b);});
 }
 /* cuvinte în portugheză / engleză -> cum apar în numele produselor din magazinele românești */
 var COS_TR={feijao:'fasole',feijoes:'fasole',beans:'fasole',bean:'fasole',frango:'pui',chicken:'pui',peito:'piept',breast:'piept',coxa:'pulpe',coxas:'pulpe',thigh:'pulpe',thighs:'pulpe',
@@ -44,7 +51,31 @@ var COS_TR={feijao:'fasole',feijoes:'fasole',beans:'fasole',bean:'fasole',frango
  alface:'salata',lettuce:'salata',pepino:'castraveti',cucumber:'castraveti',courgette:'dovlecei',abobrinha:'dovlecei',zucchini:'dovlecei',beringela:'vinete',eggplant:'vinete',aubergine:'vinete',
  couve:'varza',cabbage:'varza',grao:'naut',chickpeas:'naut',lentilhas:'linte',lentils:'linte',aveia:'ovaz',oats:'ovaz',mel:'miere',honey:'miere',nozes:'nuci',walnuts:'nuci',amendoas:'migdale',almonds:'migdale',
  presunto:'sunca',fiambre:'sunca',ham:'sunca',salsichas:'carnati',linguica:'carnati',sausages:'carnati',sausage:'carnati',peru:'curcan',turkey:'curcan',natas:'smantana',cream:'smantana'};
-var COS_ALT={boabe:['boabe','bob','uscat'],bob:['bob','boabe','uscat'],uscata:['uscat','bob','boabe'],uscat:['uscat','bob','boabe'],uscate:['uscat','bob','boabe']};
+/* Căutare „ca Google”: sinonime, prescurtări din bonurile magazinelor, singular/plural și greșeli de scriere */
+var COS_SYN=[['boabe','bob','uscat'],['rosii','rosie','tomate','tomat'],['dovlecel','dovlecei','zucchini','zuchini'],['vinete','vanata','vanat'],['mar','mere'],['para','pere'],
+ ['ceapa','cepe'],['ou','oua'],['cartof','cartofi'],['morcov','morcovi'],['broccoli','brocoli'],['salata','laptuci','lettuce'],['patrunjel','patrunj'],['telina','telin'],
+ ['smantana','smant'],['cascaval','casc'],['branza','branz','brinza'],['telemea','telem'],['mozzarella','mozarella','mozzarela','mozz'],['parmezan','parmigiano','parmesan'],
+ ['iaurt','iaurturi','yogurt'],['lapte','lactat'],['tocata','toc','tocatura'],['dezosat','dezosate','dez','dezos'],['superioare','superioara','sup'],['inferioare','inferioara','inf'],
+ ['aripi','aripioare','aripioara'],['pulpe','pulpa'],['carnati','carnat','carnaciori'],['crenvursti','crenvurst','frankfurter','wiener'],['sunca','jambon','prosciutto'],
+ ['costita','bacon'],['vita','vitel','manzat','vacuta'],['pui','gaina','puisor'],['hering','scrumbie'],['paste','spaghete','spaghetti','penne','fusilli','macaroane','tagliatelle'],
+ ['drojdie','drojdii'],['bulion','passata','pasta tomate'],['naut','naut'],['paine','franzela','pita'],['fulgi','fulg'],['ciuperci','ciuperca','champignon','champignons'],
+ ['congelat','congelate','congelata','cong'],['proaspat','proaspata','proaspete','prosp'],['castravete','castraveti','castrav'],['ardei','ardeii'],['usturoi','usturoiul']];
+var COS_SYNMAP=null;
+function cosSynMap(){if(COS_SYNMAP)return COS_SYNMAP;COS_SYNMAP={};COS_SYN.forEach(function(g){g.forEach(function(w){COS_SYNMAP[w]=g;});});return COS_SYNMAP;}
+/* tulpina unui cuvânt românesc: „rosie”→„rosi”, „castravete”→„castravet” (găsește și pluralul) */
+function cosStem(w){if(w.length<5)return w;var t=w.replace(/(urile|uri|ele|ii|ie|ea|ul|e|i|a)$/,'');return t.length>=4?t:w.slice(0,4);}
+function cosAlt(w){var g=cosSynMap()[w]||cosSynMap()[cosStem(w)];var L=(g||[w]).slice();if(L.indexOf(w)<0)L.push(w);var st=cosStem(w);if(L.indexOf(st)<0)L.push(st);return L;}
+/* o literă în plus / lipsă / greșită */
+function cosEd1(a,b){if(Math.abs(a.length-b.length)>1||a===b)return a===b;var i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue;}if(++d>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++;}}return d+(a.length-i)+(b.length-j)<=1;}
+var COS_VOC=null;
+function cosVocab(){if(COS_VOC)return COS_VOC;var V={};if(CAT&&CAT.chains)Object.keys(CAT.chains).forEach(function(c){(CAT.chains[c].items||[]).forEach(function(x){cosDd(x[0]).split(' ').forEach(function(t){if(t.length>=4)V[t]=1;});});});return (COS_VOC=Object.keys(V));}
+function cosFix(w){if(w.length<5)return null;var V=cosVocab(),best=null;for(var i=0;i<V.length;i++){if(V[i][0]===w[0]&&cosEd1(w,V[i])){best=V[i];break;}}return best;}
+/* cuvinte care arată că produsul e un amestec sau altceva decât alimentul căutat */
+/* produs prelucrat: dacă nu l-ai cerut, alimentul simplu vine înainte */
+var COS_PROC=/ (pasate|pasat|tocate|uscate|uscat|murat|murati|murata|otet|saramura|conserva|borcan|pasta|pudra|praf|sos|pulbere|deshidratat|confiat|gem|dulceata|piure|suc|nectar|chips|afumat|afumate|marinat|marinate|pane|decojite|decojit|granulata|granulat|cuburi) /;
+/* altceva decât alimentul, oriunde ar apărea în nume */
+var COS_OTHER=/ (cioco|ciocolata|kinder|jeleu|bomboane|surpriza|surp|fara|baton|napolitan|biscuit|chips|snack|tortelloni|tortellini|ravioli|fidea|taitei) /;
+var COS_MIXED=/ (cu|aroma|gust|sos|crema|chips|snack|biscuit|napolitan|bomboane|suc|nectar|bautura|ceai|condiment|cond|mix|salata de|pateu|pate|supa|ciorba|fidea|taitei|tortelloni|tortellini|ravioli|kinder|cioco|ciocolata|baton|jeleu) /;
 function cosTr(term){return cosDd(term).split(' ').map(function(w){var t=COS_TR[w]||COS_TR[w.replace(/s$/,'')];return t?cosDd(t):w;}).join(' ');}
 function cosPer(x){return x[3]==='kg'||x[3]==='l'?x[1]:x[3]==='buc'?x[1]/x[2]:x[1]/x[2]*1000;}
 function cosKind(x){return x[3]==='g'||x[3]==='kg'?'w':x[3]==='ml'||x[3]==='l'?'v':'b';}

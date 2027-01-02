@@ -62,6 +62,32 @@ def size_from(sizes, name):
     return hits.pop() if len(hits) == 1 else None
 
 
+NOT_EGG = re.compile(r'ciocolat|kinder|paste|fidea|taitei|spaghet|tagliat|macaroane|\bata\b|cuib|maionez|gofre|cus|biscui|vopsi|decor|suport|ambalaj|tava|fett|scoici|pene|melci|tortellini|ravioli|lasagn')
+
+
+def fix_units(res):
+    """Corecturi de unități în catalog:
+    - unele lanțuri (ex. Selgros) raportează ouăle la bucată: „6X30BUC – 0,97 lei” = 0,97 lei/ou → prețul cofrajului = 0,97 × 180;
+    - „paste cu 8 ouă 250 g” nu sunt „8 bucăți”, ci 250 g"""
+    n_egg = n_w = 0
+    for ch in res.get('chains', {}).values():
+        for x in ch.get('items', []):
+            nn = match.norm(x[0])
+            if x[3] == 'buc' and re.search(r'\d+\s*oua\b', nn):
+                w = re.search(r'(\d+(?:[.,]\d+)?)\s*(kg|g)\b', nn)
+                if w and NOT_EGG.search(nn):
+                    v = float(w.group(1).replace(',', '.')); x[2] = v * 1000 if w.group(2) == 'kg' else v; x[3] = 'g'; n_w += 1
+                    continue
+            if x[3] == 'buc' and x[2] == 1 and re.search(r'\boua\b', nn) and not NOT_EGG.search(nn):
+                c = re.search(r'\b(\d{1,3})\s*(?:b|bu|buc|bucati)\b|(?:\*|x)\s*(\d{1,3})\b', nn)
+                if c and 4 <= int(c.group(1) or c.group(2)) <= 360: x[2] = float(c.group(1) or c.group(2))
+            if x[3] == 'buc' and x[2] >= 4 and x[1] < 3.5 and re.search(r'\boua\b|\bou\b', nn) and not NOT_EGG.search(nn) \
+                    and not (len(x) > 4 and x[4] & 8):
+                x[1] = round(x[1] * x[2], 2); n_egg += 1
+    print('corecturi: ouă la bucată →', n_egg, '; „cu N ouă” → gramaj:', n_w)
+    return res
+
+
 def items(path, carrefour, sizes=None):
     d = json.load(open(path))
     match.K_IS_KG = carrefour
@@ -103,6 +129,7 @@ def main(d, outf, pdf=None):
     if not res['chains']:
         print('niciun fișier, catalogul rămâne cum era'); return
     res['date'] = max(c['date'] for c in res['chains'].values())
+    res = fix_units(res)
     # ofertele citite zilnic de pe site-urile magazinelor (offers_web.json) se pun din nou peste catalogul nou
     wj = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'offers_web.json')
     if os.path.exists(wj):

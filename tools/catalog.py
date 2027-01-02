@@ -77,6 +77,9 @@ def fix_units(res):
     for ch in res.get('chains', {}).values():
         for x in ch.get('items', []):
             nn = match.norm(x[0])
+            pm = re.search(r'\b(\d+)\s*\+\s*(\d+)\s*buc', nn)
+            if pm and x[3] == 'buc':   # „10+2 buc” = 12 bucăți, nu 2
+                x[2] = int(pm.group(1)) + int(pm.group(2))
             if x[3] == 'buc' and re.search(r'\d+\s*oua\b', nn):
                 w = re.search(r'(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b', nn)
                 if w:   # „cu 8 ouă 250 g”: gramajul contează, nu numărul de ouă din rețetă

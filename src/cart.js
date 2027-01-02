@@ -23,9 +23,11 @@ function cosMatches(chain,term,f){
   /* sinonime din magazin: „fasole boabe” (uscată) apare pe ambalaj ca „bob” sau „uscată”; „boabe” singur apare mai ales la conserve */
   /* cuvintele scurte („măr”, „ou”) se potrivesc doar ca un cuvânt întreg, altfel „mar” ar găsi și „mărar” */
   var has=function(n,a){return n.indexOf(' '+a+(a.length<=3?' ':''))>-1;};
-  var run=function(W){var A=W.map(cosAlt),M=[];idx.forEach(function(n,i){if(A.every(function(L){return L.some(function(a){return has(n,a);});}))M.push(C.items[i]);});return M;};
-  var M=run(W);
-  if(!M.length){var W2=W.map(function(w){return cosFix(w)||w;});if(W2.join(' ')!==W.join(' ')){M=run(W2);W=W2;}}   /* greșeli de scriere */
+  var qdrink=COS_DRINK.test(' '+W.join(' ')+' ');
+  var run=function(W,stem){var A=W.map(function(w){var L=cosAlt(w);return stem?L:L.filter(function(a){return a!==cosStem(w)||a===w;});}),M=[];idx.forEach(function(n,i){if(!qdrink&&COS_DRINK.test(n))return;if(A.every(function(L){return L.some(function(a){return has(n,a);});}))M.push(C.items[i]);});return M;};
+  var M=run(W,false);if(!M.length)M=run(W,true);
+  var exact=M.filter(function(x){var n=' '+cosDd(x[0])+' ';return W.every(function(w){return w.length<5||cosAlt(w).some(function(a){return n.indexOf(' '+a+' ')>-1;});});});if(exact.length)M=exact;   /* „grana” caută întâi „grana”, nu „gran…” (grâu, Grand) */
+  if(!M.length){var W2=W.map(function(w){return cosFix(w)||w;});if(W2.join(' ')!==W.join(' ')){M=run(W2,true);W=W2;}}   /* greșeli de scriere */
   var dry=W.some(function(w){return w==='boabe'||w==='bob'||w.indexOf('uscat')===0;})&&!W.some(function(w){return w.indexOf('conserv')===0;});
   if(f==='fresh')M=M.filter(function(x){return !((x[4]||0)&6);});else if(f==='frozen')M=M.filter(function(x){return (x[4]||0)&2;});
   /* produsul „curat” înaintea amestecurilor: primul cuvânt căutat apare printre primele două din nume (după marcă) */
@@ -35,7 +37,11 @@ function cosMatches(chain,term,f){
   var qmix=COS_MIXED.test(' '+W.join(' ')+' ');
   var mixed=function(x){if(qmix)return 0;var n=' '+cosDd(x[0])+' ';if(COS_OTHER.test(n))return 1;var p=n.search(COS_MIXED);if(p<0)return 0;var q=cosAlt(W[0]).map(function(a){return n.indexOf(' '+a);}).filter(function(i){return i>-1;});return q.length&&Math.min.apply(null,q)>p?1:0;};
   var qproc=COS_PROC.test(' '+W.join(' ')+' '),proc=function(x){return !qproc&&COS_PROC.test(' '+cosDd(x[0])+' ')?1:0;};
-  return M.sort(function(a,b){return can(a)-can(b)||mixed(a)-mixed(b)||proc(a)-proc(b)||Math.min(early(a),2)-Math.min(early(b),2)||cosPer(a)-cosPer(b);});
+  var ph=W.length>1?cosTr(term):'',phr=function(x){if(!ph)return 0;var n=' '+cosDd(x[0])+' ',P=W.filter(function(w){return !/^(de|din|cu|si)$/.test(w);}).map(cosAlt);for(var i=0;i<P[0].length;i++){var k=n.indexOf(' '+P[0][i]);if(k<0)continue;var rest=n.slice(k+1).split(' ').filter(function(t){return t&&!/^(de|din|cu|si)$/.test(t);});if(P.every(function(L,j){return rest[j]&&L.some(function(a){return rest[j].indexOf(a)===0;});}))return 0;}return 1;};
+  var hard=function(x){if(qmix)return 0;var n=' '+cosDd(x[0])+' ',q=cosAlt(W[0]).map(function(a){return n.indexOf(' '+a);}).filter(function(i){return i>-1;});if(!q.length)return 0;var k=Math.min.apply(null,q),pre=n.slice(0,k+1);return COS_MIXED.test(pre)||/ si $/.test(pre)||COS_HEAD.test(pre.replace(/.* (\S+ )$/,' $1'))||/ (cr|covr|almete) /.test(pre)?1:0;};
+  M=M.filter(function(x){return !hard(x);});
+  if(/ de /.test(' '+cosDd(term)+' ')&&W.length>1)M=M.filter(function(x){return !phr(x);});   /* „suc de roșii” nu e „suc de struguri roșii” */
+  return M.sort(function(a,b){return can(a)-can(b)||phr(a)-phr(b)||mixed(a)-mixed(b)||proc(a)-proc(b)||Math.min(early(a),2)-Math.min(early(b),2)||cosPer(a)-cosPer(b);});
 }
 /* cuvinte în portugheză / engleză -> cum apar în numele produselor din magazinele românești */
 var COS_TR={feijao:'fasole',feijoes:'fasole',beans:'fasole',bean:'fasole',frango:'pui',chicken:'pui',peito:'piept',breast:'piept',coxa:'pulpe',coxas:'pulpe',thigh:'pulpe',thighs:'pulpe',
@@ -52,7 +58,7 @@ var COS_TR={feijao:'fasole',feijoes:'fasole',beans:'fasole',bean:'fasole',frango
  couve:'varza',cabbage:'varza',grao:'naut',chickpeas:'naut',lentilhas:'linte',lentils:'linte',aveia:'ovaz',oats:'ovaz',mel:'miere',honey:'miere',nozes:'nuci',walnuts:'nuci',amendoas:'migdale',almonds:'migdale',
  presunto:'sunca',fiambre:'sunca',ham:'sunca',salsichas:'carnati',linguica:'carnati',sausages:'carnati',sausage:'carnati',peru:'curcan',turkey:'curcan',natas:'smantana',cream:'smantana'};
 /* Căutare „ca Google”: sinonime, prescurtări din bonurile magazinelor, singular/plural și greșeli de scriere */
-var COS_SYN=[['boabe','bob','uscat'],['rosii','rosie','tomate','tomat'],['dovlecel','dovlecei','zucchini','zuchini'],['vinete','vanata','vanat'],['mar','mere'],['para','pere'],
+var COS_SYN=[['grana','padano','parmezan','parmigiano'],['busuioc','basilico'],['boabe','bob','uscat'],['rosii','rosie','tomate','tomat'],['dovlecel','dovlecei','zucchini','zuchini'],['vinete','vanata','vanat'],['mar','mere'],['para','pere'],
  ['ceapa','cepe'],['ou','oua'],['cartof','cartofi'],['morcov','morcovi'],['broccoli','brocoli'],['salata','laptuci','lettuce'],['patrunjel','patrunj'],['telina','telin'],
  ['smantana','smant'],['cascaval','casc'],['branza','branz','brinza'],['telemea','telem'],['mozzarella','mozarella','mozzarela','mozz'],['parmezan','parmigiano','parmesan'],
  ['iaurt','iaurturi','yogurt'],['lapte','lactat'],['tocata','toc','tocatura'],['dezosat','dezosate','dez','dezos'],['superioare','superioara','sup'],['inferioare','inferioara','inf'],
@@ -74,8 +80,12 @@ function cosFix(w){if(w.length<5)return null;var V=cosVocab(),best=null;for(var 
 /* produs prelucrat: dacă nu l-ai cerut, alimentul simplu vine înainte */
 var COS_PROC=/ (pasate|pasat|tocate|uscate|uscat|murat|murati|murata|otet|saramura|conserva|borcan|pasta|pudra|praf|sos|pulbere|deshidratat|confiat|gem|dulceata|piure|suc|nectar|chips|afumat|afumate|marinat|marinate|pane|decojite|decojit|granulata|granulat|cuburi) /;
 /* altceva decât alimentul, oriunde ar apărea în nume */
-var COS_OTHER=/ (prepelita|cioco|ciocolata|kinder|jeleu|bomboane|surpriza|surp|fara|baton|napolitan|biscuit|chips|snack|tortelloni|tortellini|ravioli|fidea|taitei) /;
-var COS_MIXED=/ (cu|aroma|gust|sos|crema|chips|snack|biscuit|napolitan|bomboane|suc|nectar|bautura|ceai|condiment|cond|mix|salata de|pateu|pate|supa|ciorba|fidea|taitei|tortelloni|tortellini|ravioli|kinder|cioco|ciocolata|baton|jeleu) /;
+/* băuturi alcoolice: nu le arătăm la „busuioc” (Busuioacă) sau „roșii” (vin roșu) */
+/* alimente care, puse înaintea cuvântului căutat, îl fac doar adjectiv: „fasole roșie”, „suc de portocale” */
+var COS_HEAD=/^ (cirese|visine|capsuni|creveti|peste|fasole|linte|varza|ceapa|sfecla|cartofi|ardei|struguri|mere|pere|portocale|grepfrut|suc|paste|orez|cafea|fructe|piper|quinoa|naut|arahide|salata|icre) $/;
+var COS_DRINK=/ (ursus|remix|dragaica|vin|vinul|bere|busuioaca|busuioca|bohotin|feteasca|tamaioasa|merlot|cabernet|sauvignon|pinot|riesling|chardonnay|muscat|rose|lichior|vodka|whisky|whiskey|rom|gin|tuica|palinca|rachiu|sampanie|spumant|prosecco|cidru|lager|brandy|coniac|vermut|dms|dsc|demisec|demidulce|sgr) /;
+var COS_OTHER=/ (arah|chipsuri|jeleuri|pelete|fulgi|piure|bruschete|socitzi|amidon|ketchup|snacks|bisc|rolls|soia|sanpelegrino|cafea|arahide|humus|crutoane|icre|linte|germeni|brus|ata|tagliatele|tagliarele|almete|branza|br|top|prajita|caram|caramelizata|ulei|sticks|stick|covr|covrigei|covrigi|crackers|grisine|prepelita|cioco|ciocolata|kinder|jeleu|bomboane|surpriza|surp|fara|baton|napolitan|biscuit|chips|snack|torteloni|tortelini|ravioli|fidea|taitei) /;
+var COS_MIXED=/ (cu|aroma|gust|sos|crema|chips|snack|biscuit|napolitan|bomboane|suc|nectar|bautura|ceai|condiment|cond|mix|salata de|pateu|pate|supa|ciorba|fidea|taitei|torteloni|tortelini|ravioli|kinder|cioco|ciocolata|baton|jeleu) /;
 function cosTr(term){return cosDd(term).split(' ').map(function(w){var t=COS_TR[w]||COS_TR[w.replace(/s$/,'')];return t?cosDd(t):w;}).join(' ');}
 function cosPer(x){return x[3]==='kg'||x[3]==='l'?x[1]:x[3]==='buc'?x[1]/x[2]:x[1]/x[2]*1000;}
 function cosKind(x){return x[3]==='g'||x[3]==='kg'?'w':x[3]==='ml'||x[3]==='l'?'v':'b';}
@@ -83,6 +93,10 @@ function cosKind(x){return x[3]==='g'||x[3]==='kg'?'w':x[3]==='ml'||x[3]==='l'?'
 function cosFind(chain,id){
   var M=cosMatches(chain,cosTermText(id),COS.f[id]||'all');if(!M.length)return null;
   var pick=COS.ch[id+'|'+chain];if(pick){var x=M.filter(function(y){return y[0]===pick;})[0];if(x)return x;}
+  if(!COS_OTHER.test(' '+cosDd(cosTermText(id))+' ')){var tq=' '+cosDd(cosTermText(id))+' ',qp=COS_PROC.test(tq);M=M.filter(function(x){var n=' '+cosDd(x[0])+' ';return !COS_OTHER.test(n)&&(qp||!COS_PROC.test(n));});
+    /* alimentul căutat trebuie să fie printre primele cuvinte din nume (după marcă), nu un ingredient pomenit la coadă */
+    var A=cosAlt(cosTr(cosTermText(id)).split(' ')[0]);M=M.filter(function(x){var t=cosDd(x[0]).split(' ').filter(function(w){return w.length>1&&!/^\d/.test(w)&&!/^(de|din|cu|si|la)$/.test(w);});for(var i=0;i<Math.min(t.length,3);i++)if(A.some(function(a){return a.length<=3?t[i]===a:t[i].indexOf(a)===0;}))return true;return false;});
+    if(!M.length)return null;}
   var cnt={};M.forEach(function(x){var k=cosKind(x);cnt[k]=(cnt[k]||0)+1;});
   var best=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0];
   return M.filter(function(x){return cosKind(x)===best;})[0];

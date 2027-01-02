@@ -20,11 +20,15 @@ function cosMatches(chain,term,f){
   var C=CAT&&CAT.chains&&CAT.chains[chain];if(!C)return [];
   var idx=CAT_IDX[chain];if(!idx){idx=CAT_IDX[chain]=C.items.map(function(x){return ' '+cosDd(x[0])+' ';});}
   var W=cosTr(term).split(' ').filter(function(w){return w.length>1;});if(!W.length)return [];
-  var M=[];idx.forEach(function(n,i){if(W.every(function(w){return n.indexOf(' '+w)>-1;}))M.push(C.items[i]);});
+  /* sinonime din magazin: „fasole boabe” (uscată) apare pe ambalaj ca „bob” sau „uscată”; „boabe” singur apare mai ales la conserve */
+  var ALT=function(w){return COS_ALT[w]||[w];};
+  var M=[];idx.forEach(function(n,i){if(W.every(function(w){return ALT(w).some(function(a){return n.indexOf(' '+a)>-1;});}))M.push(C.items[i]);});
+  var dry=W.some(function(w){return w==='boabe'||w==='bob'||w.indexOf('uscat')===0;})&&!W.some(function(w){return w.indexOf('conserv')===0;});
   if(f==='fresh')M=M.filter(function(x){return !((x[4]||0)&6);});else if(f==='frozen')M=M.filter(function(x){return (x[4]||0)&2;});
   /* produsul „curat” înaintea amestecurilor: primul cuvânt căutat apare printre primele două din nume (după marcă) */
   var w0=W[0],early=function(x){var t=cosDd(x[0]).split(' ').filter(Boolean).slice(0,2);return t.some(function(y){return y.indexOf(w0)===0;})?0:1;};
-  return M.sort(function(a,b){return early(a)-early(b)||cosPer(a)-cosPer(b);});
+  var can=function(x){return dry&&((x[4]||0)&6)?1:0;};   /* la „boabe / uscată”: întâi produsele uscate, apoi conservele și congelatele */
+  return M.sort(function(a,b){return can(a)-can(b)||early(a)-early(b)||cosPer(a)-cosPer(b);});
 }
 /* cuvinte în portugheză / engleză -> cum apar în numele produselor din magazinele românești */
 var COS_TR={feijao:'fasole',feijoes:'fasole',beans:'fasole',bean:'fasole',frango:'pui',chicken:'pui',peito:'piept',breast:'piept',coxa:'pulpe',coxas:'pulpe',thigh:'pulpe',thighs:'pulpe',
@@ -40,6 +44,7 @@ var COS_TR={feijao:'fasole',feijoes:'fasole',beans:'fasole',bean:'fasole',frango
  alface:'salata',lettuce:'salata',pepino:'castraveti',cucumber:'castraveti',courgette:'dovlecei',abobrinha:'dovlecei',zucchini:'dovlecei',beringela:'vinete',eggplant:'vinete',aubergine:'vinete',
  couve:'varza',cabbage:'varza',grao:'naut',chickpeas:'naut',lentilhas:'linte',lentils:'linte',aveia:'ovaz',oats:'ovaz',mel:'miere',honey:'miere',nozes:'nuci',walnuts:'nuci',amendoas:'migdale',almonds:'migdale',
  presunto:'sunca',fiambre:'sunca',ham:'sunca',salsichas:'carnati',linguica:'carnati',sausages:'carnati',sausage:'carnati',peru:'curcan',turkey:'curcan',natas:'smantana',cream:'smantana'};
+var COS_ALT={boabe:['boabe','bob','uscat'],bob:['bob','boabe','uscat'],uscata:['uscat','bob','boabe'],uscat:['uscat','bob','boabe'],uscate:['uscat','bob','boabe']};
 function cosTr(term){return cosDd(term).split(' ').map(function(w){var t=COS_TR[w]||COS_TR[w.replace(/s$/,'')];return t?cosDd(t):w;}).join(' ');}
 function cosPer(x){return x[3]==='kg'||x[3]==='l'?x[1]:x[3]==='buc'?x[1]/x[2]:x[1]/x[2]*1000;}
 function cosKind(x){return x[3]==='g'||x[3]==='kg'?'w':x[3]==='ml'||x[3]==='l'?'v':'b';}

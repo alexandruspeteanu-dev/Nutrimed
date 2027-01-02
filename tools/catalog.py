@@ -65,6 +65,10 @@ def size_from(sizes, name):
 NOT_EGG = re.compile(r'ciocolat|kinder|paste|fidea|taitei|spaghet|tagliat|macaroane|\bata\b|cuib|maionez|gofre|cus|biscui|vopsi|decor|suport|ambalaj|tava|fett|scoici|pene|melci|tortellini|ravioli|lasagn')
 
 
+WEIGHED = re.compile(r'\b(pulp[ae]|piept|aripi|carne|cotlet|ceafa|muschi|muschiulet|spata|antricot|fleica|costita|coaste|tocatura|tocata|pastrav|crap|macrou|hering|somon|dorada|biban|salau|stiuca|ficat|pipote|inimi|gat|tacam|rasol|fusel|copane|jumatati|pui intreg|pulpa|ciolan|slanina|muschi|file de)\b')
+NOT_WEIGHED = re.compile(r'\bcond\b|conserv|pate|snitel|parizer|salam|crenvurst|chips|supa|ciorba|sos|condiment|hrana|pisic|caini|whiskas|pedigree|felix|friskies|sandvis|sandwich|pizza|burger|kebab|shaorma|wrap|biscuit|ciocolat')
+
+
 def fix_units(res):
     """Corecturi de unități în catalog:
     - unele lanțuri (ex. Selgros) raportează ouăle la bucată: „6X30BUC – 0,97 lei” = 0,97 lei/ou → prețul cofrajului = 0,97 × 180;
@@ -88,7 +92,15 @@ def fix_units(res):
             if x[3] == 'buc' and x[2] >= 4 and x[1] < 3.5 and re.search(r'\boua\b|\bou\b', nn) and not NOT_EGG.search(nn) \
                     and not (len(x) > 4 and x[4] & 8):
                 x[1] = round(x[1] * x[2], 2); n_egg += 1
-    print('corecturi: ouă la bucată →', n_egg, '; „cu N ouă” → gramaj:', n_w)
+    # carnea, peștele și organele fără gramaj în nume se vând la greutate: prețul din sursă e pe kg (ex. Lidl „Pulpe de pui dezosate – 17,90”)
+    n_kg = 0
+    for ch in res.get('chains', {}).values():
+        for x in ch.get('items', []):
+            nn = match.norm(x[0])
+            if x[3] == 'buc' and x[2] == 1 and x[1] > 4 and WEIGHED.search(nn) and not re.search(r'\d+\s*(g|gr|kg|ml|l|buc|bucati)\b', nn) \
+                    and not NOT_WEIGHED.search(nn):
+                x[2], x[3] = 1000, 'kg'; n_kg += 1
+    print('corecturi: ouă la bucată →', n_egg, '; „cu N ouă” → gramaj:', n_w, '; carne/pește la greutate →', n_kg)
     return res
 
 

@@ -89,7 +89,7 @@ function cosShareText(cur){
   cur.p.rows.forEach(function(r){var nm=r.term?cosTermText(r.id):ING[r.id].n;
     if(r.miss)L.push('☐ '+nm+' (nu e la acest magazin)');
     else{var ln=(r.term?r.prod:nm)+' · '+(r.term?r.lbl:cosPackLbl(r)).replace(/\u00a0/g,' ')+' · '+money(r.cost)+' lei';L.push(COS.done&&COS.done[r.id]?'☑ ~'+ln+'~':'☐ '+ln);}});
-  L.push('','Total: '+money(cur.p.total)+' lei','Făcută cu CosmoBite: https://cosmobitebudget.ro/#cos');
+  L.push('','Total estimat: '+money(cur.p.total)+' lei (la casă poate diferi)','Făcută cu CosmoBite: https://cosmobitebudget.ro/#cos');
   return L.join('\n');}
 function cosShare(){var t=COS.lastText;if(!t)return;
   if(navigator.share){navigator.share({text:t}).catch(function(){});return;}
@@ -145,7 +145,7 @@ function cosRenderRes(){
         cosWithTick(cosTermRow(r,cur.x.c),r.id,r.prod);
       return cosWithTick('<li class="cosing"><span>'+frEsc(ING[r.id].n)+'<small>'+cosPackLbl(r)+(r.offer?' · <em class="cosof">ofertă</em>':r.real?'':' · estimat')+'</small></span><b>'+money(r.cost)+' lei</b></li>',r.id,ING[r.id].n);}).join('')+
     '<li class="costr"><span>Total</span><b>'+money(cur.p.total)+' lei</b></li></ul>';
-  if(cur.p.rows.some(function(r){return r.x&&r.x[3]==='kg';}))h+='<p class="hint wn">La produsele la greutate (carne, legume, fructe vrac) prețul e pe kg. Caserola sau punga cântărește cât cântărește, deci la casă suma poate fi alta. Totalul de aici socotește 1 kg.</p>';
+  h+='<p class="hint wn">Prețurile sunt estimative și nu reflectă neapărat suma de la casă: nu știm mereu cât cântărește fiecare pachet, iar prețurile se pot schimba în magazin.'+(cur.p.rows.some(function(r){return r.x&&r.x[3]==='kg';})?' La produsele la greutate (carne, pește, legume și fructe vrac) prețul e pe kg, iar totalul de aici socotește 1 kg; caserola sau punga cântărește cât cântărește.':'')+' Prețul valabil este cel de la raft.</p>';
   var nd=cur.p.rows.filter(function(r){return !r.miss&&COS.done&&COS.done[r.id];}).length,nt=cur.p.rows.filter(function(r){return !r.miss;}).length;
   COS.lastText=cosShareText(cur);
   h+='<div class="cosact"><span class="hint">'+(nd?'Ai bifat '+nd+' din '+nt+(nd===nt?'. Gata cumpărăturile!':''):'Bifează produsele pe măsură ce le pui în coș.')+'</span>'+

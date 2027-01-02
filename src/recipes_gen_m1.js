@@ -17,9 +17,9 @@ r('gm18','Tăiței cu ou, pui și legume sotate','ld',25,'taitei:100,pui:170,oua
 CU.gm18='med';
 r('gm19','Cuscus cu miel, năut și legume','ld',35,'cuscus:90,miel:150,nut:80,ardei:60,ulei:10','Rumenește carnea și ceapa în ulei.|Adaugă restul ingredientelor și apă cât să acopere.|Fierbe la foc mic până se îngroașă.');
 CU.gm19='med';
-r('gm110','Chiftele de vită cu piure de cartofi și fasole verde','ld',45,'burger:180,cartofi:250,fasolev:100,oua:1,unt:10,lapte:50','Rumenește carnea și ceapa în ulei.|Adaugă restul ingredientelor și apă cât să acopere.|Fierbe la foc mic până se îngroașă.');
-CU.gm110='med';
-r('gm111','Ton cu paste integrale, roșii și măsline','ld',25,'ton:160,pastefg:100,rosii:120,masline:20,ulei:12','Condimentează carnea cu sare, piper și ulei.|Gătește-o la tigaie sau în cuptor până e gata.|Servește cu garnitura pregătită separat.');
+r('gm110','Chiftele de vită cu piure de cartofi și fasole verde','ld',45,'burger:180,cartofi:250,fasolev:100,oua:1,unt:10,lapte:50','Fierbe cartofii curățați 20 de minute, apoi pasează-i cu untul și laptele cald.|Amestecă carnea cu oul, sare și piper, formează 4 chiftele și prăjește-le 4–5 minute pe fiecare parte.|Fierbe fasolea verde 6 minute și servește-o cu piureul și chiftelele.');
+CU.gm110='ro';
+r('gm111','Paste cu ton, roșii și măsline','ld',25,'ton:160,paste:100,rosii:120,masline:20,ulei:12','Fierbe pastele în apă cu sare 9–10 minute și scurge-le.|Căliște roșiile tăiate cubulețe și măslinele feliate 3 minute în ulei.|Adaugă tonul scurs și pastele, amestecă, pune piper și servește.');
 CU.gm111='med';
 r('gm112','Pui cu cartofi dulci și mazăre','ld',40,'pui:220,cartofid:250,mazare:80,ulei:10','Condimentează carnea cu sare, piper și ulei.|Gătește-o la tigaie sau în cuptor până e gata.|Servește cu garnitura pregătită separat.');
 CU.gm112='med';

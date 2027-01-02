@@ -238,3 +238,6 @@ html,body{overflow-x:hidden}
 .paywv input{width:20px;height:20px;flex:0 0 auto;margin-top:1px;accent-color:var(--accent,#F26A0F)}
 .paywv.need{outline:2px solid #d33;border-radius:8px;padding:4px}
 .paygo[aria-disabled=true]{opacity:.55}
+
+/* poza unei rețete asemănătoare, nu a acestei rețete */
+.art .phnote{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;line-height:1;padding:5px 8px;border-radius:8px;pointer-events:none}

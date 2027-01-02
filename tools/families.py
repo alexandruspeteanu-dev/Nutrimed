@@ -47,7 +47,7 @@ RULES = [
  ('musaca', r'musaca|gratin|caserol|moussaka'),
  ('risotto', r'risotto|pilaf|paella|orez cu|orez prăjit|biryani|jambalaya'),
  ('quinoa', r'quinoa|bulgur|cușcuș|cuscus|hrișc|mei\b|orz\b|bowl'),
- ('chiftele', r'chiftel|perișoar|mici\b|pârjoal|chifteluț|köfte|meatball'),
+ ('chiftele', r'polpette|chiftel|perișoar|mici\b|pârjoal|chifteluț|köfte|meatball'),
  ('tocana', r'tocan|tocăni|ghiveci|gulaș|ostropel|stufat|ratatouille|ragu|tochitur|varz[ăa] călit|mâncare de'),
  ('vita', r'rață|miel|vit[ăa]|antricot|mușchi|vițel|steak|friptur[ăa] de vit'),
  ('porc', r'porc|ceaf[ăa]|cotlet|cârna|șuncă|pastram|costi|bacon'),
@@ -90,5 +90,9 @@ def aliases(recipes, have):
         f = family(name)
         if not f: continue
         ph = 'f-' + f if ('f-' + f) in have else FAM_PHOTO.get(f)
+        # poze prea specifice: bolognese doar la paste cu sos de roșii / carne tocată; sandvișul sărat nu ilustrează tartine dulci
+        if f == 'paste' and not re.search(r'bolognese|carne tocată|ragu', name, re.I): ph = None
+        if f == 'sandvis' and re.search(r'banan|arahide|miere|gem|ciocolat|nutella|dulce', name, re.I): ph = None
+        if f == 'omleta' and re.search(r'curcan|șunc|bacon|cârna', name, re.I) and ph == 'frittata': ph = None
         if ph and ph in have: out[rid] = ph
     return out

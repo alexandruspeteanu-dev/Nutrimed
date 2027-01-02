@@ -179,7 +179,9 @@ function needs(p){
   });
   return q;
 }
-function packsFor(id,qty){var n=Math.ceil(qty/PK[id][0]-1e-9);return n<1?1:n;}
+/* legume și fructe la vrac: cântărești cât îți trebuie (rotunjit la 50 g), nu cumperi „5 × 150 g” */
+function isLoose(id){var g=ING[id]||{};return (g.u==='g')&&/\bvrac\b/i.test(g.rl||g.lbl||'');}
+function packsFor(id,qty){if(isLoose(id)){var w=Math.max(50,Math.ceil(qty/50-1e-9)*50);return w/PK[id][0];}var n=Math.ceil(qty/PK[id][0]-1e-9);return n<1?1:n;}
 function realCost(p){
   var q=needs(p),t=0,id;
   for(id in q)t+=packsFor(id,q[id].q)*packPrice(id);
@@ -366,6 +368,7 @@ function fmtAmt(q,u){
   return Math.round(q)+(u==='g'?'\u00a0g':'\u00a0ml');
 }
 function packLabel(i){
+  if(isLoose(i.id))return 'vrac: cântărești ≈\u00a0'+fmtAmt(Math.round(i.packs*i.pack),i.u);
   if(i.u==='buc')return (i.packs*i.pack)+'\u00a0buc';
   return i.packs===1?fmtAmt(i.pack,i.u):i.packs+' × '+fmtAmt(i.pack,i.u);
 }
@@ -491,7 +494,7 @@ function artSvg(rec,cls){
   });
   var hot=!/Salată|Iaurt|Ovăz peste|Brânză de vaci|Bowl cu năut|Terci de ovăz cu|Fructe/i.test(name)||/Supă|Ciorbă/i.test(name);
   if(hot&&cls!=='xs'&&cls!=='sm')svg+='<g class="steam" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M82 30c-6-6 6-10 0-18"/><path d="M100 28c-6-6 6-10 0-18"/><path d="M118 30c-6-6 6-10 0-18"/></g>';
-  return '<span class="art '+cls+'" aria-hidden="true"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" focusable="false">'+svg+'</svg>'+(function(){var ph=typeof PHOTOS==='undefined'?0:PHOTOS[rec.id]?rec.id:(typeof PHALIAS!=='undefined'&&PHALIAS[rec.id]);return ph?'<img class="phimg" src="img/'+(cls==='xs'||cls==='sm'?'t/':'')+ph+'.webp" alt="" loading="lazy" decoding="async">':'';})()+'</span>';
+  return '<span class="art '+cls+'" aria-hidden="true"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" focusable="false">'+svg+'</svg>'+(function(){var ph=typeof PHOTOS==='undefined'?0:PHOTOS[rec.id]?rec.id:(typeof PHALIAS!=='undefined'&&PHALIAS[rec.id]);return ph?'<img class="phimg" src="img/'+(cls==='xs'||cls==='sm'?'t/':'')+ph+'.webp" alt="" loading="lazy" decoding="async">'+(ph!==rec.id&&cls!=='xs'&&cls!=='sm'?'<span class="phnote">Poză orientativă</span>':''):'';})()+'</span>';
 }
 function art(rec,cls){return artSvg(rec,cls);}
 function pulse(){
@@ -685,7 +688,7 @@ function renderShop(){
   var sh=function(t){return total>0?Math.round(items.reduce(function(a,i){return a+(i.src===t?i.cost:0);},0)/total*100):0;};var pc1=sh('c')+sh('l'),pc2=sh('o')+sh('a'),pc3=Math.max(0,100-pc1-pc2);
   var nChk=items.filter(function(i){return checked[i.id];}).length,allChk=items.length>0&&nChk===items.length;
   var h=(allChk?mascSay('jump','Ai luat tot! Poftă bună la gătit!'):mascSay('cart',nChk?'Mai ai '+(items.length-nChk)+' produse de pus în coș.':'Lista e gata! Bifează ce pui în coș.'))+'<div class="shshare"><button type="button" class="btn" data-a="shshare">Trimite lista</button><button type="button" class="btn ghost" data-a="shcopy">Copiază lista</button></div><p class="hint" style="margin-top:0">Bifează ce ai pus în coș. Cumperi ambalaje întregi, iar sub fiecare produs vezi în ce zile îl folosești.</p>';
-  h+=S.store==='lidl'?'<p class="hint">Prețuri reale Lidl, din lista zilnică de pe '+priceDate()+' și din catalog: '+(pc1+pc2)+'% din cost. Estimări: '+pc3+'%.</p>':'<p class="hint">Prețuri estimate pentru '+storeName()+', calculate din prețurile Lidl. Listele oficiale ale acestui lanț nu sunt încă în aplicație.</p>';
+  h+=S.store==='lidl'?'<p class="hint">Prețuri reale Lidl, din lista zilnică de pe '+priceDate()+' și din catalog: '+(pc1+pc2)+'% din cost. Estimări: '+pc3+'%.</p>':(function(){var nr=items.filter(function(i){return i.src==='r';}).length,ne=items.length-nr;return '<p class="hint">'+(nr?'Prețuri din Monitorul Prețurilor pentru '+nr+' din '+items.length+' produse.'+(ne?' Pentru celelalte '+ne+' folosim un preț estimat, scris sub fiecare produs.':''):'Prețuri estimate: magazinul nu apare încă în Monitorul Prețurilor pentru aceste produse.')+'</p>';})()
   CATS.forEach(function(c){
     var list=items.filter(function(i){return i.c===c;}).sort(function(a,b){return a.n.localeCompare(b.n,'ro');});
     if(!list.length)return;

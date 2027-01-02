@@ -33,7 +33,7 @@ r('gb5oualinte','Omletă cu ciuperci și cașcaval','b',12,'oua:3,ciuperci:100,c
 CU.gb5oualinte='fr';
 r('gb5mixfructe','Salată de fructe cu iaurt și granola','b',8,'portocale:100,mar:80,kiwi:60,iaurtg:150,granola:30','Curăță și taie fructele cuburi.|Amestecă-le într-un bol.|Adaugă iaurtul și granola.');
 CU.gb5mixfructe='ro';
-r('gb5curcanomleta','Omletă cu curcan afumat și roșii','b',10,'oua:3,curcant:50,rosii:80,ulei:4,paineint:40','Taie curcanul și roșiile mărunt.|Călește-le 2 minute în ulei.|Toarnă ouăle, gătește 3 minute și servește cu pâine.');
+r('gb5curcanomleta','Omletă cu carne de curcan și roșii','b',12,'oua:3,curcant:50,rosii:80,ulei:4,paineint:40','Rumenește carnea tocată de curcan 4 minute în ulei.|Adaugă roșiile tăiate mărunt și gătește încă 2 minute.|Toarnă ouăle bătute, gătește 3 minute și servește cu pâine.');
 CU.gb5curcanomleta='ro';
 r('gb5dovleaccrema','Pâine cu cremă de dovleac coaptă, brânză și semințe','b',25,'dovleac:120,paineint:70,branzacrema:30,semdovleac:10,ulei:4,oua:1','Coace dovleacul 20 de minute la 200°C cu ulei și piureaz-l.|Fierbe oul 8 minute.|Întinde brânza și piureul pe pâine; adaugă semințele și oul.');
 CU.gb5dovleaccrema='ro';

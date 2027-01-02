@@ -11,7 +11,7 @@ r('gl11macroupaste','Orez cu macrou, roșii și ceapă','ld',25,'macrou:140,orez
 CU.gl11macroupaste='ro';
 r('gl11cartofiagnetii','Tocăniță de cartofi cu cârnați și ardei','ld',40,'cartofi:250,carnati:120,ardei:80,ceapa:40,passata:40,ulei:4','Rumenește cârnații felii cu ceapa și ardeiul.|Adaugă cartofii cuburi, passata și 250 ml apă.|Fierbe 20 de minute și servește.');
 CU.gl11cartofiagnetii='ro';
-r('gl11spanactortelloni','Paste integrale cu ricotta, spanac și ou','ld',25,'pastefg:90,ricotta:100,spanac:100,oua:1,parmezan:15,ulei:5','Fierbe pastele 10 minute.|Amestecă ricotta cu spanacul călit și oul.|Toarnă peste paste, presară parmezan și coace 10 minute.');
+r('gl11spanactortelloni','Paste cu ricotta, spanac și ou','ld',25,'paste:90,ricotta:100,spanac:100,oua:1,parmezan:15,ulei:5','Fierbe pastele 10 minute.|Amestecă ricotta cu spanacul călit și oul.|Toarnă peste paste, presară parmezan și coace 10 minute.');
 CU.gl11spanactortelloni='it';
 r('gl11tonlegume','Ton cu cartofi, fasole verde și ou (salată niçoise)','ld',25,'ton:110,cartofi:200,fasolev:100,oua:2,masline:15,ulei:8,lamaie:5','Fierbe cartofii, fasolea și ouăle.|Aranjează totul într-un bol cu tonul și măslinele.|Stropește cu ulei și lămâie.');
 CU.gl11tonlegume='fr';

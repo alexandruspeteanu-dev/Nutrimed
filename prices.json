@@ -1542,11 +1542,6 @@
      "lbl": "HB PAINE CU SECARA FELIATA 500G",
      "pack": 500
     },
-    "unt": {
-     "p": 30.95,
-     "lbl": "BONI DE TOT UNT 65% GRAS 200G",
-     "pack": 200
-    },
     "miere": {
      "p": 24.99,
      "lbl": "HB MIERE POLIFLORA 900G",
@@ -2158,11 +2153,6 @@
      "p": 13.58,
      "lbl": "VEL PITAR PAINE CU SECARA FEL 500G",
      "pack": 500
-    },
-    "unt": {
-     "p": 42.38,
-     "lbl": "MICROPOP UNT 80G MOGYI",
-     "pack": 80
     },
     "miere": {
      "p": 25.43,
@@ -2894,11 +2884,6 @@
      "p": 2.8,
      "lbl": "Faina dietetica integrala Auchan din grau romanesc,1 Kg"
     },
-    "unt": {
-     "p": 34.95,
-     "lbl": "ALBALACT UNT 65% 200G",
-     "pack": 200
-    },
     "miere": {
      "p": 22.22,
      "lbl": "Miere cu lavanda Apilife, 225g",
@@ -3628,11 +3613,6 @@
      "lbl": "BARILLA FAINA INTEGRALA 1KG",
      "pack": 1000
     },
-    "unt": {
-     "p": 39.95,
-     "lbl": "ALBALACT UNT 65% 200G",
-     "pack": 200
-    },
     "miere": {
      "p": 24.99,
      "lbl": "MIERE POLIFLORA 900G CRF CLA",
@@ -4300,11 +4280,6 @@
      "lbl": "VEL PITAR PAINE CU SECARA FEL 500G",
      "pack": 500
     },
-    "unt": {
-     "p": 32.95,
-     "lbl": "PROXI UNT 65% 200 G",
-     "pack": 200
-    },
     "miere": {
      "p": 27.39,
      "lbl": "Miere poliflora"
@@ -4676,11 +4651,6 @@
      "p": 7.99,
      "lbl": "Bagel"
     },
-    "unt": {
-     "p": 39.95,
-     "lbl": "ALBALACT UNT 65% 200G",
-     "pack": 200
-    },
     "miere": {
      "p": 35.35,
      "lbl": "Miere poliflora BIO.400 g camara Noastra",
@@ -4991,11 +4961,6 @@
      "p": 4.02,
      "lbl": "PANIMON FAINA INTEGRALA 1KG",
      "pack": 1000
-    },
-    "unt": {
-     "p": 35.6,
-     "lbl": "MONOR UNT 65% 200G",
-     "pack": 200
     },
     "miere": {
      "p": 20.99,
@@ -5380,11 +5345,6 @@
      "p": 13.69,
      "lbl": "POSTAVARU PAINE SECARA&CARTOFI 1KG",
      "pack": 1000
-    },
-    "unt": {
-     "p": 39.95,
-     "lbl": "ALBALACT UNT 65% 200G",
-     "pack": 200
     },
     "seminteinul": {
      "p": 34.9,

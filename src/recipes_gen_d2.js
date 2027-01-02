@@ -27,8 +27,8 @@ r('gd213','Supă de pui cu legume și ou','ld',40,'pui:180,morcovi:60,telina:80,
 CU.gd213='med';
 r('gd214','Tocană de linte cu spanac și iaurt (bogată în fibre)','ld',35,'linte:90,spanac:100,ceapa:40,morcovi:60,usturoi:4,iaurtg:80,ulei:10,telina:50','Căliște ceapa și legumele 5 minute în ulei.|Adaugă proteina și 500 ml apă; fierbe 20 de minute.|Condimentează și servește fierbinte.');
 CU.gd214='med';
-r('gd215','Chili de fasole și curcan fără orez','ld',40,'curcant:150,fasole:120,passata:100,ardei:60,ceapa:40,ulei:10','Căliște ceapa și legumele 5 minute în ulei.|Adaugă proteina și 500 ml apă; fierbe 20 de minute.|Condimentează și servește fierbinte.');
-CU.gd215='med';
+r('gd215','Chili de fasole și curcan fără orez','ld',40,'curcant:150,fasole:120,passata:100,ardei:60,ceapa:40,ulei:10','Căliște ceapa și ardeiul tăiate mărunt 5 minute în ulei.|Adaugă carnea tocată de curcan și rumenește-o 5 minute.|Pune fasolea scursă, pasta de roșii și 300 ml apă, fierbe 20 de minute, condimentează și servește fierbinte.');
+CU.gd215='us';
 r('gd216','Năut cu spanac și ou la tigaie','ld',25,'nut:130,spanac:100,oua:2,ulei:10,usturoi:4,iaurtg:40','Taie ingredientele principale în bucăți egale.|Rumenește-le în ulei la tigaie, apoi adaugă legumele.|Gătește până sunt fragede și servește imediat.');
 CU.gd216='med';
 r('gd217','Tofu cu legume wok și arahide','ld',25,'tofu:200,brocoli:120,ardei:80,arahide:20,ulei:12,ghimbir:4','Taie ingredientele principale în bucăți egale.|Rumenește-le în ulei la tigaie, apoi adaugă legumele.|Gătește până sunt fragede și servește imediat.');

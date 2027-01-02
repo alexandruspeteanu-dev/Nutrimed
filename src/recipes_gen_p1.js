@@ -33,7 +33,7 @@ r('gp116','Mușchi de vită cu sos de ciuperci și cartofi gratinați','ld',50,'
 CU.gp116='med';
 r('gp117','Somon cu crustă de nuci, quinoa și spanac','ld',35,'somon:170,nuci:25,quinoa:70,spanac:80,mustar:10,ulei:10','Încinge cuptorul la 200°C.|Așază ingredientele în tavă cu ulei, ierburi, sare și piper.|Coace 20–30 de minute, până se rumenesc, și servește.');
 CU.gp117='med';
-r('gp118','Ton cu paste integrale, roșii și capere','ld',25,'tonsteak:150,pastefg:100,rosii:150,masline:20,ulei:12','Fierbe pastele sau gnocchii în apă cu sare.|Pregătește sosul într-o tigaie cu proteina și legumele.|Amestecă totul, adaugă brânza și servește.');
+r('gp118','Ton cu paste, roșii și măsline','ld',25,'tonsteak:150,paste:100,rosii:150,masline:20,ulei:12','Fierbe pastele sau gnocchii în apă cu sare.|Pregătește sosul într-o tigaie cu proteina și legumele.|Amestecă totul, adaugă brânza și servește.');
 CU.gp118='med';
 r('gp119','Vită cu legume la cuptor, ierburi și cartofi dulci','ld',55,'muschivita:170,cartofid:250,ardei:100,ceapa:40,ulei:12','Încinge cuptorul la 200°C.|Așază ingredientele în tavă cu ulei, ierburi, sare și piper.|Coace 20–30 de minute, până se rumenesc, și servește.');
 CU.gp119='med';

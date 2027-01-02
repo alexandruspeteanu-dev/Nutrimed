@@ -60,7 +60,7 @@ R = {
  'bagel': (r"bagel", r"chips", 'buc'),
  'tarate': (r"tarate", r"paine|biscuit|baton", 'g'),
  'fainaint': (r"faina.*integral|integral.*faina", r"orez|naut|migdale|cocos|porumb|malai|paine|biscuit", 'g'),
- 'unt': (r"^(?!.*(arahide|migdale|cacao|shea|corp|cu sare|aromat|ierburi|usturoi|tartinabil|grasime)).*\bunt\b.*(8[0-9]|7[0-9]|\b82|\b80|\b65|\bunt de vaca|extra)", r"margarin|biscuit|cozonac|croissant|paine|fursec|napolitan|aluat|foietaj|chips|popcorn|ghee", 'g'),
+ 'unt': (r"^(?!.*(arahide|migdale|cacao|shea|corp|cu sare|aromat|ierburi|usturoi|tartinabil|grasime)).*\bunt\b.*(\b8[0-9]([.,]\d)? ?%|\b8[0-9]([.,]\d)? ?gr|\bunt de vaca|extra)", r"micropop|popcorn|floricele|margarin|biscuit|cozonac|croissant|paine|fursec|napolitan|aluat|foietaj|chips|popcorn|ghee", 'g'),
  'miere': (r"^miere\b|\bmiere (de )?(salcam|poliflora|tei|munte|manuka|rapita|floarea)", r"turta|cu nuci|cereale|propolis|ceai|bomboane|lamaie|ghimbir|batoane|bauturi|suc|biscuit", 'g'),
  'untarahide': (r"unt de arahide|crema de arahide|pasta de arahide", r"biscuit|cioc|baton|bomboane", 'g'),
  'cacao': (r"\bcacao\b.*(pudra|praf|neagra|degresat|100)|cacao (neagra|pudra)", r"cereale|biscuit|cioc|lapte|bautura|instant|crema|unt de cacao|baton|napolitan|cozonac", 'g'),

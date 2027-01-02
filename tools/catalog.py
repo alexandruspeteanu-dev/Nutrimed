@@ -74,9 +74,10 @@ def fix_units(res):
         for x in ch.get('items', []):
             nn = match.norm(x[0])
             if x[3] == 'buc' and re.search(r'\d+\s*oua\b', nn):
-                w = re.search(r'(\d+(?:[.,]\d+)?)\s*(kg|g)\b', nn)
-                if w and NOT_EGG.search(nn):
-                    v = float(w.group(1).replace(',', '.')); x[2] = v * 1000 if w.group(2) == 'kg' else v; x[3] = 'g'; n_w += 1
+                w = re.search(r'(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b', nn)
+                if w:   # „cu 8 ouă 250 g”: gramajul contează, nu numărul de ouă din rețetă
+                    v = float(w.group(1).replace(',', '.')); x[2] = v * 1000 if w.group(2) in ('kg', 'l') else v
+                    x[3] = 'ml' if w.group(2) in ('ml', 'l') else 'g'; n_w += 1
                     continue
             if x[3] == 'buc' and x[2] == 1 and re.search(r'\boua\b', nn) and not NOT_EGG.search(nn):
                 c = re.search(r'\b(\d{1,3})\s*(?:b|bu|buc|bucati)\b|(?:\*|x)\s*(\d{1,3})\b', nn)

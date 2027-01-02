@@ -123,6 +123,7 @@ def selgros(d):
     P = {}
     for f in pages(d, 'html'):
         s = open(f, encoding='utf-8').read()
+        app = os.path.basename(f) != 'p0.html'          # p1 = pagina cu ofertele din aplicația Selgros
         for m in re.finditer(r'<a href="/exploreaza-sortimentul-selgros/product/[^"]+"[^>]*data-product-id="(\d+)"[\s\S]*?</a>', s):
             a = m.group(0); t = txt(a)
             dates = re.findall(r'\d{2}/\d{2}/\d{4}', t)
@@ -137,8 +138,11 @@ def selgros(d):
             new = float(pairs[-1][0] + '.' + pairs[-1][1]); old = float(pairs[0][0] + '.' + pairs[0][1]) if len(pairs) > 1 else None
             nm = H.unescape(name.group(1))
             u = 'kg' if re.search(r'\bper kg\b', pre, re.I) or re.search(r'\bKG$', nm) else ''
-            add(P, m.group(1), re.sub(r'\s+KG$', '', nm) if u else nm, new, u, frm=dmy(dates[0]), until=dmy(dates[1]),
-                old=old if old and old > new else None)
+            nm2 = re.sub(r'\s+KG$', '', nm) if u else nm
+            if app and old and old > new:                # preț doar cu aplicația: la raft rămâne prețul vechi
+                add(P, m.group(1), nm2, old, u, frm=dmy(dates[0]), until=dmy(dates[1]), plus=new)
+            elif not app:
+                add(P, m.group(1), nm2, new, u, frm=dmy(dates[0]), until=dmy(dates[1]), old=old if old and old > new else None)
     return P
 
 

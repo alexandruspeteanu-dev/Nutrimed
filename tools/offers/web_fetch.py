@@ -9,7 +9,7 @@ import json, os, re, sys, time, hashlib
 STORES = {
     'penny': ['https://www.penny.ro/oferta-saptamanii'],
     'carrefour': ['https://carrefour.ro/campanii/oferte-saptamanale?l1Category=bacanie-lichide'],
-    'selgros': ['https://www.selgros.ro/'],
+    'selgros': ['https://www.selgros.ro/', 'https://www.selgros.ro/exploreaza-sortimentul-selgros?lf_labels=isApp'],   # a doua: ofertele cu aplicația Selgros
     'profi': ['https://www.profi.ro/'],   # are verificare anti-bot (Cloudflare): nu o ocolim, doar încercăm o dată
     'auchan': ['https://www.auchan.ro/promotii/profita'],
     'mega': ['https://www.mega-image.ro/Mega-Promotia-Saptamanii/c/7_newcateg'],

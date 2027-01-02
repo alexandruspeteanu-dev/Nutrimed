@@ -1,5 +1,5 @@
 /* Magazine, prețuri reale Lidl (prices.json) și estimări pentru celelalte lanțuri */
-var STORES=[['lidl','Lidl',1],['kaufland','Kaufland',1.02],['penny','Penny',1.04],['auchan','Auchan',1.05],['selgros','Selgros',1.03],['carrefour','Carrefour',1.08],['profi','Profi',1.1],['mega','Mega Image',1.15],['supeco','Supeco',1.0],['metro','Metro',1.06],['altul','Alt magazin',1.1]];
+var STORES=[['lidl','Lidl',1],['kaufland','Kaufland',1.02],['penny','Penny',1.04],['auchan','Auchan',1.05],['selgros','Selgros',1.03],['carrefour','Carrefour',1.08],['profi','Profi',1.1],['mega','Mega Image',1.15],['supeco','Supeco',1.0],['altul','Alt magazin',1.1]];
 var PRICES=null;
 /* Logourile magazinelor (Wikimedia Commons, domeniu public / mărci înregistrate ale proprietarilor; folosite doar ca să identificăm magazinul) */
 var STORE_LOGO={lidl:'img/store-lidl.svg',kaufland:'img/store-kaufland.svg',penny:'img/store-penny.svg',auchan:'img/store-auchan.svg',profi:'img/store-profi.png',mega:'img/store-mega.png',carrefour:'img/store-carrefour.png',selgros:'img/store-selgros.png'};

@@ -821,7 +821,7 @@ function pantryChips(){
 function pantrySearch(q){
   var box=el('pan-r');if(!box)return;var n=fnz(q.trim());
   if(n.length<2){box.hidden=true;box.innerHTML='';return;}
-  var r=Object.keys(ING).filter(function(id){return fnz(ING[id].n).indexOf(n)>-1;}).slice(0,8);
+  var r=smartFind(Object.keys(ING),smartIngName,q,8);
   box.hidden=false;
   box.innerHTML=r.length?r.map(function(id){return '<button type="button" class="fr" data-a="pantry" data-p="'+id+'">'+ING[id].n+(S.pantry[id]?' ✓':'')+'</button>';}).join(''):
     '<p class="hint">Nu folosim acest aliment în rețete, așa că nu schimbă costul planului.</p>';

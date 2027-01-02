@@ -9,7 +9,7 @@ function scanSave(items){try{localStorage.setItem(scanKey(),JSON.stringify({d:sc
 function scanGrams(rec){var g=0;rec.ing.forEach(function(x){var u=ING[x.id]&&ING[x.id].u;g+=u==='buc'?x.q*60:x.q;});return Math.max(150,Math.round(g/10)*10);}
 function scanMacros(rec,m){var b=baseN(rec),k=b.k*m,p=b.p*m,c=b.c*m;return {k:k,p:p,c:c,f:Math.max(0,(k-4*p-4*c)/9)};}
 function scanPool(){return RECIPES.filter(function(r){return !HOL[r.id]&&r.meals&&(r.meals.indexOf('l')>-1||r.meals.indexOf('d')>-1||r.meals.indexOf('b')>-1);});}
-function scanFind(q){q=fnz(q||'').trim();if(q.length<2)return [];return RECIPES.filter(function(r){return fnz(r.name).indexOf(q)>-1;}).slice(0,8);}
+function scanFind(q){q=fnz(q||'').trim();if(q.length<2)return [];return smartFind(RECIPES,function(r){return typeof LANG!=='undefined'&&LANG!=='ro'&&typeof tx==='function'?[r.name,tx(r.name)]:r.name;},q,8);}
 function scanResHtml(){
   var rs=scanFind(SCAN.q);if(!rs.length)return SCAN.q&&SCAN.q.length>1?'<p class="hint">Nu am găsit nicio masă cu numele ăsta.</p>':'';
   return '<div class="acts" style="flex-direction:column;align-items:stretch">'+rs.map(function(r){return '<button type="button" class="btn ghost" data-x="scanpick" data-id="'+r.id+'" style="text-align:left">'+r.name+'</button>';}).join('')+'</div>';

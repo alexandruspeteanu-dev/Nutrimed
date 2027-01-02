@@ -135,9 +135,9 @@ function cosRenderItems(){
   var ids=cosIds();
   el('cosSel').innerHTML=ids.length?ids.map(function(id){var t=cosIsTerm(id),g=t?{n:cosTermText(id),u:'buc'}:ING[id];
     return '<div class="cosit"><span class="cosn">'+frEsc(g.n)+(t?'<span class="cosflt" role="group" aria-label="Ce fel">'+[['all','Toate'],['fresh','Proaspăt'],['frozen','Congelat']].map(function(o){var on=(COS.f[id]||'all')===o[0];return '<button type="button" class="chip mini" data-cos="flt" data-i="'+frEsc(id)+'" data-f="'+o[0]+'" aria-pressed="'+on+'">'+o[1]+'</button>';}).join('')+'</span>':'<small>'+frEsc(fmtAmt((g.pk0||PK[id][0])*COS.items[id],g.u))+'</small>')+'</span>'+
-      '<span class="cosq"><button type="button" class="stepb" data-cos="minus" data-i="'+id+'" aria-label="Mai puțin">−</button><b aria-live="polite">'+COS.items[id]+'</b>'+
-      '<button type="button" class="stepb" data-cos="plus" data-i="'+id+'" aria-label="Mai mult">+</button>'+
-      '<button type="button" class="cosx" data-cos="del" data-i="'+id+'" aria-label="Scoate '+frEsc(g.n)+'">×</button></span></div>';}).join('')+
+      '<span class="cosq"><button type="button" class="stepb" data-cos="minus" data-i="'+frEsc(id)+'" aria-label="Mai puțin">−</button><b aria-live="polite">'+COS.items[id]+'</b>'+
+      '<button type="button" class="stepb" data-cos="plus" data-i="'+frEsc(id)+'" aria-label="Mai mult">+</button>'+
+      '<button type="button" class="cosx" data-cos="del" data-i="'+frEsc(id)+'" aria-label="Scoate '+frEsc(g.n)+'">×</button></span></div>';}).join('')+
     '<button type="button" class="chip ghost" data-cos="clear">Golește lista</button>':'<p class="hint">Lista e goală. Caută și adaugă alimentele cu care vrei să gătești.</p>';
 }
 /* căutarea: direct în produsele magazinelor din jur (fără locație: în toate lanțurile) */
@@ -255,3 +255,29 @@ document.addEventListener('cb-geo',function(){if(COS.built&&!el('v-cos').hidden)
   function add(){var ch=false;if(typeof EN_UI!=='undefined')Object.keys(en).forEach(function(k){if(!(k in EN_UI)){EN_UI[k]=en[k];ch=true;}});if(typeof PT_UI!=='undefined')Object.keys(pt).forEach(function(k){if(!(k in PT_UI)){PT_UI[k]=pt[k];ch=true;}});if(ch&&typeof _dc!=='undefined')_dc={};}
   add();setTimeout(add,0);setTimeout(add,1500);
 })();
+
+/* ===== Căutare inteligentă comună (Frigider, Cămară, Alimente evitate, Scanare, Listă) =====
+   Fără diacritice, singular/plural, sinonime, greșeli de scriere. Textul căutat e folosit doar
+   pentru comparații: nu ajunge niciodată în pagină fără frEsc și nu e executat. */
+function smartWords(q){q=String(q==null?'':q).slice(0,60);return cosTr(q).split(' ').filter(function(w){return w&&!/^(de|cu|si|la|in|din|pt|pentru|the|of|and|com|e|da|do)$/.test(w);}).slice(0,6);}
+function smartScore(name,W){
+  if(!W.length)return -1;var T=cosDd(name).split(' ').filter(Boolean),tot=0;
+  for(var k=0;k<W.length;k++){
+    var A=cosAlt(W[k]),best=-1;
+    for(var i=0;i<T.length&&best!==0;i++)A.forEach(function(a){var s=T[i]===a?0:(T[i].indexOf(a)===0?1:(a.length>=4&&T[i].indexOf(a)>0?2:-1));if(s>=0){s=s*20+i;if(best<0||s<best)best=s;}});
+    if(best<0)return -1;tot+=best;
+  }
+  return tot;
+}
+function smartFind(list,nameOf,q,limit){
+  var W=smartWords(q);if(!W.length||W.join('').length<2)return [];
+  var run=function(W){var R=[];list.forEach(function(it){var nm=nameOf(it),nms=Array.isArray(nm)?nm:[nm],sc=-1;nms.forEach(function(n){if(!n)return;var s=smartScore(n,W);if(s>=0&&(sc<0||s<sc))sc=s;});if(sc>=0)R.push({it:it,s:sc,l:String(nms[0]).length});});return R;};
+  var R=run(W);
+  if(!R.length){var V={};list.forEach(function(it){var nm=nameOf(it);(Array.isArray(nm)?nm:[nm]).forEach(function(n){cosDd(n||'').split(' ').forEach(function(t){if(t.length>=4)V[t]=1;});});});V=Object.keys(V);
+    var W2=W.map(function(w){if(w.length<4)return w;for(var i=0;i<V.length;i++)if(cosEd1(w,V[i]))return V[i];return w;});if(W2.join()!==W.join())R=run(W2);}
+  /* cuvânt scurt („măr”, „ou”): dacă există potriviri exacte, nu mai arătăm „mărar” sau „mare” */
+  if(W.length===1&&W[0].length<=3&&R.some(function(x){return x.s<20;}))R=R.filter(function(x){return x.s<20;});
+  R.sort(function(a,b){return a.s-b.s||a.l-b.l;});
+  return R.slice(0,limit||8).map(function(x){return x.it;});
+}
+function smartIngName(id){var n=ING[id].n;if(typeof LANG!=='undefined'&&LANG!=='ro'&&typeof tx==='function'){var t=tx(n);if(t&&t!==n)return [n,t];}return n;}

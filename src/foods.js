@@ -11,9 +11,10 @@ function dislikeHit(rec){
 function foodResults(q){
   var n=fnz(q.trim()),out=[],seen={};
   if(n.length<2)return out;
-  Object.keys(ING).forEach(function(id){if(id!=='ulei'&&fnz(ING[id].n).indexOf(n)>-1&&out.length<9){out.push({key:id,label:ING[id].n});seen[fnz(ING[id].n)]=1;}});
+  smartFind(Object.keys(ING).filter(function(id){return id!=='ulei';}),smartIngName,q,9).forEach(function(id){out.push({key:id,label:ING[id].n});seen[fnz(ING[id].n)]=1;});
+  var SW=smartWords(q);
   FOODVOC.forEach(function(v){
-    var vn=fnz(v);if(vn.indexOf(n)<0||seen[vn]||out.length>=9)return;
+    var vn=fnz(v);if(smartScore(v,SW)<0||seen[vn]||out.length>=9)return;
     var dup=Object.keys(ING).some(function(id){var g=fnz(ING[id].n);return g.indexOf(vn)>-1||vn.indexOf(g)>-1;});
     if(dup&&out.some(function(o){return ING[o.key]&&(fnz(ING[o.key].n).indexOf(vn)>-1||vn.indexOf(fnz(ING[o.key].n))>-1);}))return;
     seen[vn]=1;out.push({key:'f:'+vn,label:v});

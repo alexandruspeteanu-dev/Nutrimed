@@ -183,7 +183,7 @@ document.addEventListener('input',function(e){
   else if(id==='wz-fat'){S.fat=(v>=15&&v<=300)?Math.round(v):(t.value===''?0:S.fat);}
   else if(id==='wz-budget'&&v>0){S.budget=v;var sl=el('wz-bsl');if(sl)sl.value=Math.min(2500,Math.max(50,v));budHint();}
   else if(id==='wz-bsl'){S.budget=v;var b=el('wz-budget');if(b)b.value=v;budHint();}
-  else if(id==='wz-find'){var q=t.value.trim().toLowerCase();Array.prototype.forEach.call(document.querySelectorAll('#wz-chips .chip'),function(c){c.hidden=q&&c.dataset.n.indexOf(q)<0;});}
+  else if(id==='wz-find'){var W=smartWords(t.value);Array.prototype.forEach.call(document.querySelectorAll('#wz-chips .chip'),function(c){c.hidden=W.length>0&&smartScore(c.dataset.n,W)<0;});}
   save();
 });
 (function(){

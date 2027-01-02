@@ -82,6 +82,9 @@ def fix_units(res):
             if x[3] == 'buc' and x[2] == 1 and re.search(r'\boua\b', nn) and not NOT_EGG.search(nn):
                 c = re.search(r'\b(\d{1,3})\s*(?:b|bu|buc|bucati)\b|(?:\*|x)\s*(\d{1,3})\b', nn)
                 if c and 4 <= int(c.group(1) or c.group(2)) <= 360: x[2] = float(c.group(1) or c.group(2))
+            mm = re.search(r'\b(\d{1,2})\s*x\s*(\d{1,3})\s*(?:b|bu|buc|bucati)?\b', nn)
+            if x[3] == 'buc' and mm and re.search(r'\boua\b', nn) and not NOT_EGG.search(nn) and x[2] == float(mm.group(2)):
+                x[2] = float(int(mm.group(1)) * int(mm.group(2)))     # „6X30 BUCATI” = 180 ouă
             if x[3] == 'buc' and x[2] >= 4 and x[1] < 3.5 and re.search(r'\boua\b|\bou\b', nn) and not NOT_EGG.search(nn) \
                     and not (len(x) > 4 and x[4] & 8):
                 x[1] = round(x[1] * x[2], 2); n_egg += 1

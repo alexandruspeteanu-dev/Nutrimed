@@ -661,7 +661,8 @@ function shopText(){
     list.forEach(function(i){var ln=tx(i.n)+' · '+tx(packLabel(i).replace(/\u00a0/g,' '))+' · '+money(i.cost)+' lei';L.push(checked[i.id]?'☑ ~'+ln+'~':'☐ '+ln);any=true;});
     L.push('');
   });
-  L.push(tx('Total estimat')+': ≈ '+money(total)+' lei');
+  L.push(tx('Total estimat')+': ≈ '+money(total)+' lei '+tx('(la casă poate diferi)'));
+  L.push('',tx('Făcută cu CosmoBite')+': https://cosmobitebudget.ro/');
   var t=L.join('\n');
   return LANG==='en'?t.replace(/(\d),(\d)/g,'$1.$2'):t;
 }
